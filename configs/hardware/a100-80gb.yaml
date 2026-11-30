@@ -1,0 +1,4 @@
+gpu: NVIDIA A100
+nominal_memory_gb: 80
+precision: bf16
+status: requires_profiling

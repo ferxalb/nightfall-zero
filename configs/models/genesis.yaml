@@ -1,0 +1,6 @@
+status: experimental_target_not_implemented
+width: 256
+cells: 16
+plastic_rank: 16
+vocab_size: 8192
+context_length: 512
