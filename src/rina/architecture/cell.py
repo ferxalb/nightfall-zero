@@ -1,8 +1,10 @@
 import torch
 from torch import nn
 
+
 class RecursiveCell(nn.Module):
     """Minimal recurrent cell; state is explicit and never shared across samples."""
+
     def __init__(self, width: int, rank: int):
         super().__init__()
         self.norm = nn.LayerNorm(width)

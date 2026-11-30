@@ -1,0 +1,27 @@
+# NIGHTFALL ZERO — durable project constraints
+
+Experimental research repo (RINA architecture). Evidence over appearance of progress.
+
+## Hard rules
+- No synthetic training data (LLM text, Q&A, traces, code). Test-only tensors/strings never enter a corpus.
+- No pretrained weights/adapters/distillation in RINA Genesis.
+- Unknown provenance/rights/authorship => quarantine. Admission is fail-closed (`admission_violations`).
+- Acquisition never approves. Only a human `ReviewDecision` + frozen snapshot can admit data.
+- Training reads ONLY `rina.data.snapshots.load_snapshot` (verified). Never raw/quarantine dirs.
+- No paid cloud job without owner authorization (`infra/modal/plan.py::require_authorization`).
+  CPU work never gets a GPU. GPU id is `A100-80GB`; no silent substitution.
+- No credentials in Git. No public endpoints. No autonomous self-modification.
+- Never claim a test/benchmark/cost result that was not actually run/read from a primary source.
+- Approved corpus size is 0 until real documents are reviewed and frozen. Never fabricate one.
+
+## Commands (verified 2026-11-30)
+- Data tests (no torch): `pytest -q --ignore=tests/unit/test_cell.py`
+- Cell test needs torch: `pytest tests/unit/test_cell.py`
+- Lint: `ruff check . && ruff format --check .`
+- Corpus status / verify: `python -m rina.data.cli status` / `python -m rina.data.cli verify-snapshot <dir>`
+- Cost plan (dry run): `python -c "import infra.modal.plan"`; `modal run infra/modal/app.py::plan_gpu`
+- Local machine is Intel macOS: PyTorch >=2.5 has no wheel here; torch tests need Linux/arm64/Modal.
+
+## Map
+`src/rina/data/{acquisition,extraction,provenance,quality,deduplication,contamination,snapshots}`,
+`infra/modal/`, `research/` (audit, ADRs, governance, runbook, roadmap). Details live there.

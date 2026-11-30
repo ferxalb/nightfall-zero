@@ -1,1 +1,21 @@
-src/.DS_Store
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.claude/settings.local.json
+.env
+.env.*
+# Corpus data lives outside Git (Modal volumes / local ignored dirs)
+data/raw/*
+data/quarantine/*
+data/curated/*
+data/tokenized/*
+data/evaluation/*
+data/snapshots/*
+artifacts/*
+!**/.gitkeep
+!data/registry/*.yaml
+!data/manifests/.gitkeep

@@ -1,0 +1,5 @@
+# Data governance (extends data-policy.md)
+Lifecycle: register source (human; terms + robots read) → acquire (never approves) → raw archive (write-once) / quarantine → extract → quality assess (objective failures vs. heuristic flags; no aggregate score) → dedup/families/splits → contamination scan → **human `ReviewDecision` with evidence** → freeze → verify → export.
+Rules: no synthetic data; unknown rights/authorship ⇒ quarantine; dataset-level license ≠ document-level rights; do not bypass paywalls/robots/rate limits; families (mirrors, editions, sections) split together; evaluation text is never readable by training jobs; every filter's impact is recorded (`filter_impact`).
+**Status:** 0 registered sources, 0 acquired documents, 0 reviewed documents, **approved corpus size = 0**. Candidate sources in the directive are *unevaluated candidates*, not registered.
+Known gaps: PDF extraction unsupported; language ID is a stopword heuristic; PII detection is regex-only; LSH parameters/threshold (0.8) are conventions, validated only on a small test-only sample; contamination index has no benchmark data loaded; no human review UI beyond JSONL.

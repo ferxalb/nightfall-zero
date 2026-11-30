@@ -1,0 +1,3 @@
+# Registered acquisition sources. EMPTY by design: a source is added only after a
+# human has read its reuse terms and robots policy (see research/data-governance.md).
+sources: []

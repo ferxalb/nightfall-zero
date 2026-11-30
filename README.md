@@ -1,20 +1,16 @@
 # NIGHTFALL ZERO — RINA Genesis
 
-Research scaffold, v0.1.0. No pretrained weights, no bundled corpus.
+Research scaffold v0.2.0. No pretrained weights. **Approved corpus: 0 documents** (no source registered, nothing reviewed). The pipeline exists; the corpus does not.
 
-## Start
-
-Use Python 3.11 and install a CUDA-compatible PyTorch wheel following <https://pytorch.org/get-started/locally/> .
-
+## Verify
 ```sh
-python -m pip install -e '.[dev]'
-python scripts/inspect_hardware.py
-pytest -q
-python scripts/validate_corpus.py data/manifests/approved.jsonl
+uv venv --python 3.11 .venv && source .venv/bin/activate
+uv pip install -e '.[dev,cloud]'        # torch>=2.5 needs Linux, Apple-silicon macOS, or Modal
+pytest -q                               # add --ignore=tests/unit/test_cell.py without torch
+ruff check . && ruff format --check .
+python -m rina.data.cli status
 ```
+## Layout
+`src/rina/data/` acquisition → extraction → quality → dedup/contamination → snapshots; `infra/modal/` cost-gated cloud definitions; `research/` audit, ADRs, governance, runbook, roadmap. See `CLAUDE.md` for constraints and `research/audit-m01.2.md` for the verified state and limitations.
 
-The final command intentionally fails until a nonempty approved manifest exists. No training command is provided yet. The cell is a minimal causal recurrent experiment, not the complete RINA architecture. Random/constant tensors in unit tests are not training data.
-
-## Next gate
-
-Approve real source documents, freeze splits, implement tokenizer and baseline, then profile a causal model on the actual A100. Do not start training before these gates.
+The cell is a minimal recurrent experiment, not the full RINA architecture; no scientific claim is made. No training command exists; do not train before the gates in `research/roadmap.md`.

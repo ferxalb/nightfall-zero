@@ -1,5 +1,7 @@
 import torch
+
 from rina.architecture.cell import RecursiveCell
+
 
 def test_shape_and_gradients():
     cell = RecursiveCell(32, 4)
