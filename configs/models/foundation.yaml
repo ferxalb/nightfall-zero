@@ -1,0 +1,12 @@
+# Metadata only; no configuration loader or trainer yet.
+status: reference_candidate
+vocab: 8192
+width: 256
+heads: 4
+experts: 8
+hidden: 512
+rank: 16
+loops: 2
+context_target: 512
+max_loops_target: 4
+physical_stages: 1
