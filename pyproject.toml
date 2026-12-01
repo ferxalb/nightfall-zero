@@ -30,6 +30,8 @@ testpaths = ["tests"]
 
 [tool.ruff]
 line-length = 120
+# Hash-pinned evidence archive (SHA256SUMS): bytes must not change, so it is not linted/formatted.
+extend-exclude = ["research/foundation/f1"]
 target-version = "py311"
 src = ["src", "tests", "infra"]
 
@@ -37,5 +39,5 @@ src = ["src", "tests", "infra"]
 select = ["E", "F", "I", "B", "UP", "S"]
 
 [tool.ruff.lint.per-file-ignores]
-"research/**" = ["E401", "E731", "F401", "I001", "S310", "B023"]  # exploratory evidence scripts
-"tests/**" = ["S101", "S103", "S104", "S105", "S106", "S311", "S603", "S607"]
+"research/**" = ["S101", "E401", "E731", "F401", "I001", "S310", "B023"]  # exploratory evidence scripts
+"tests/**" = ["E402", "S101", "S103", "S104", "S105", "S106", "S311", "S603", "S607"]

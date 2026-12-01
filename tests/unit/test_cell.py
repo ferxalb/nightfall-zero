@@ -1,4 +1,6 @@
-import torch
+import pytest
+
+torch = pytest.importorskip("torch")  # torch>=2.5 is unavailable on the Intel-macOS dev machine
 
 from rina.architecture.cell import RecursiveCell
 

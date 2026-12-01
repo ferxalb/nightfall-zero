@@ -13,4 +13,4 @@ python -m rina.data.cli status
 ## Layout
 `src/rina/data/` acquisition → extraction → quality → dedup/contamination → snapshots; `infra/modal/` cost-gated cloud definitions; `research/` audit, ADRs, governance, runbook, roadmap. See `CLAUDE.md` for constraints and `research/audit-m01.2.md` for the verified state and limitations.
 
-The cell is a minimal recurrent experiment, not the full RINA architecture; no scientific claim is made. No training command exists; do not train before the gates in `research/roadmap.md`.
+The canonical architecture is specified in `research/architecture.md` (F1; design only, not yet implemented). `src/rina/architecture/foundation.py` is the F0 reference oracle and `cell.py` a legacy control; no scientific claim is made. No training command exists; do not train before the gates in `research/roadmap.md`.

@@ -1,4 +1,5 @@
 """Foundation F0: transparent CPU reference, not a throughput kernel."""
+
 from dataclasses import dataclass
 
 import torch
@@ -17,8 +18,7 @@ class FoundationConfig:
     loops: int = 2
 
     def __post_init__(self):
-        if min(self.vocab, self.width, self.heads, self.experts,
-               self.hidden, self.rank, self.loops) <= 0:
+        if min(self.vocab, self.width, self.heads, self.experts, self.hidden, self.rank, self.loops) <= 0:
             raise ValueError("dimensions must be positive")
         if self.width % self.heads or self.experts < 2 or self.rank > self.width:
             raise ValueError("invalid heads, experts or rank")
@@ -39,9 +39,7 @@ class TemporalCore(nn.Module):
         q = F.normalize(q.float(), dim=-1, eps=1e-6)
         k = F.normalize(k.float(), dim=-1, eps=1e-6)
         v = v.float()
-        a, beta = self.gates(x).float().sigmoid().reshape(
-            b, t, 2, self.heads
-        ).unbind(2)
+        a, beta = self.gates(x).float().sigmoid().reshape(b, t, 2, self.heads).unbind(2)
         shape = (b, self.heads, self.dim, self.dim)
         s = x.new_zeros(shape, dtype=torch.float32) if state is None else state.float()
         if s.shape != shape or s.device != x.device:

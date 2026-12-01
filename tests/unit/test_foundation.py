@@ -1,4 +1,6 @@
-import torch
+import pytest
+
+torch = pytest.importorskip("torch")  # torch>=2.5 is unavailable on the Intel-macOS dev machine
 from torch.nn import functional as F
 
 from rina.architecture.foundation import Foundation, FoundationConfig
@@ -6,8 +8,7 @@ from rina.architecture.foundation import Foundation, FoundationConfig
 
 def tiny():
     torch.manual_seed(42)
-    return Foundation(FoundationConfig(vocab=32, width=16, heads=2,
-                                       experts=3, hidden=32, rank=4))
+    return Foundation(FoundationConfig(vocab=32, width=16, heads=2, experts=3, hidden=32, rank=4))
 
 
 def test_causal_and_streaming():
@@ -41,7 +42,6 @@ def test_gradients_and_routing():
         if p.grad is not None:
             assert torch.isfinite(p.grad).all()
     assert m.router.weight.grad.abs().sum() > 0
-    assert any(e.plastic_b.weight.grad is not None and
-               e.plastic_b.weight.grad.abs().sum() > 0 for e in m.experts)
+    assert any(e.plastic_b.weight.grad is not None and e.plastic_b.weight.grad.abs().sum() > 0 for e in m.experts)
     assert torch.isfinite(state).all() and torch.isfinite(balance)
     torch.testing.assert_close(loads.sum(-1), torch.ones(m.cfg.loops))

@@ -98,3 +98,16 @@ Legend: ● direct prior art for the *mechanism*; ◐ partial/related; ○ not a
 
 ## Open items
 1. Owner to confirm/replace the paper list (D1). 2. Read Dohare 2024 full text (needs a copy: login redirect). 3. Confirm venues for LoRA, MoE, UT, Mamba, TTT, Titans (OpenReview blocked automated access). 4. Read bodies of Pascanu, Hochreiter, Kirkpatrick, McClelland. 5. Re-read Titans Table 5/appendices and Ibrahim tables verbatim.
+
+## F1 additions (2026-11-30, consolidation session)
+Verified directly by me (arXiv API metadata + arXiv HTML body text fetched and searched; no subagent). These are mechanism sources for `research/architecture.md`, not evidence of RINA performance. Not added to `metadata.json`/`verify_metadata.py`.
+
+| id | Title | Identifier | Venue (primary evidence) | What was read / used |
+|---|---|---|---|---|
+| yang2024gdn | Gated Delta Networks: Improving Mamba2 with Delta Rule (Yang, Kautz, Hatamizadeh) | arXiv:2412.06464v3, 2024-12-09 | arXiv comment "ICLR 2025 camera ready"; venue page **not** read | Body: Eq. 10 gated delta rule (identical to F0 update), block design (mixer+SwiGLU per layer, L2-norm q/k, short conv, output gate/norm), 400M/15B ablation table (w/o short conv 28.95, w/o output gate 29.12, full 27.35 avg-PPL) |
+| bae2025mor | Mixture-of-Recursions (Bae, Kim, Bayat, …; 11 authors) | arXiv:2507.10524v3, 2025-07-14 | none found (no venue in arXiv comment) | Body §2: recursive transformer parameter sharing (Cycle/Middle-Cycle), attention at every recursion, token-choice routing over recursion depth, expert-choice causality leakage |
+| fedus2021switch | (already registered) | arXiv:2101.03961v3 | JMLR (arXiv comment; registry confirmed) | Body: top-1 routing in FP32, balance loss `α·N·Σ f_i P_i` (Eq. 4–5), α=10⁻² |
+| hayou2024loracinit | The Impact of Initialization on LoRA Finetuning Dynamics (Hayou, Ghosh, Yu) | arXiv:2406.08447v1, 2024-06-12 | none found | Abstract only: B=0/A random is generally better than the reverse |
+| chen2015net2net | Net2Net: Accelerating Learning via Knowledge Transfer (Chen, Goodfellow, Shlens) | arXiv:1511.05641v4 | arXiv comment "ICLR 2016 submission" only | Abstract only (function-preserving transformations); **not** relied on in F1 |
+
+Local diagnostic (random fixtures, numpy, not a corpus): embedding-only cross-entropy with tied head and RMS-normalised input, V=8192, d=256: σ=1 → 255.05; σ=0.02 → 9.07 (ln V = 9.011). Script was in the session scratchpad; trivially reproducible from the description.

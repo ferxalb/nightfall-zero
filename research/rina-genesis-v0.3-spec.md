@@ -1,5 +1,7 @@
 # RINA Genesis v0.3 — research specification (2026-11-30)
 
+> **SUPERSEDED as architecture by `research/architecture.md` (F1).** The GRU `RecursiveCell` described here is retained only as an independent temporal control. Its derivations and probe findings (§2) remain valid history; hypotheses A, G, R and experiment E1 are not scheduled — R is covered by the canonical isolation/reset tests, and E1 still needs owner decision O1.
+
 Status: **specification only. No hypothesis is supported. Nothing here implements the full architecture, autonomous self-modification, or recursive self-improvement (explicitly out of scope).**
 Evidence base: `src/rina/architecture/cell.py` (19 lines), `research/experiments/m01.3-cell-probe/` (run under **torch 2.2.2, non-conforming; exploratory; re-run on canonical Linux before citing**), `research/evidence/registry.md`.
 

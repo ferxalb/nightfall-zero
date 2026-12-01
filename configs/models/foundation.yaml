@@ -1,12 +1,16 @@
-# Metadata only; no configuration loader or trainer yet.
-status: reference_candidate
-vocab: 8192
+# Canonical F1 target. Authority: research/architecture.md. Specified, NOT yet loaded by any code.
+# F0 behaviour = temporal_schedule: single, temporal_backend: reference, gate_init: default, embed_std: null.
+status: specified_f1_not_implemented
+vocab: 8192            # pre-data choice (open decision O2)
 width: 256
 heads: 4
 experts: 8
 hidden: 512
 rank: 16
-loops: 2
-context_target: 512
-max_loops_target: 4
-physical_stages: 1
+loops: 2               # fixed; no halting or growth in F1
+temporal_schedule: interleaved   # interleaved | single (control)
+temporal_backend: chunk          # chunk | reference (oracle)
+chunk_size: 64                   # performance only; no semantic effect
+gate_init: multiscale            # multiscale | default (control)
+embed_std: 0.02                  # null = torch default N(0,1) (control)
+train_seq_len: 512               # training length, not a context limit

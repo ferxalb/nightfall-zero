@@ -1,5 +1,7 @@
 # RINA Genesis — Foundation F0
 
+> **Superseded by `research/architecture.md` (canonical F1).** F0 = `temporal_schedule: single` + default initialisation; kept as the oracle/control. Statements here that differ from the canonical file (e.g. padding, target masking, init) are resolved there.
+
 Status: CPU reference candidate, not a validated or trained model. No pretrained weights.
 Preserve the original GRU cell as an independent control. This proposal does not
 replace the existing genesis.yaml until reviewed.
