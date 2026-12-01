@@ -1,0 +1,74 @@
+[
+  {
+    "seed": 0,
+    "interleaved": false,
+    "params": 5575944,
+    "output_max": 7.152557373046875e-07,
+    "state_max": 5.960464477539063e-08,
+    "grad_max": 1.2218952178955078e-06,
+    "causal_max": 4.76837158203125e-07,
+    "stream_max": 6.258487701416016e-07,
+    "reset_max": 5.960464477539062e-07,
+    "earlier_gradient_l2": 0.0
+  },
+  {
+    "seed": 0,
+    "interleaved": true,
+    "params": 5575944,
+    "output_max": 9.5367431640625e-07,
+    "state_max": 2.2351741790771484e-07,
+    "grad_max": 1.9669532775878906e-06,
+    "causal_max": 6.556510925292969e-07,
+    "stream_max": 7.748603820800781e-07,
+    "reset_max": 7.152557373046875e-07,
+    "earlier_gradient_l2": 0.04263400658965111
+  },
+  {
+    "seed": 1,
+    "interleaved": false,
+    "params": 5575944,
+    "output_max": 7.152557373046875e-07,
+    "state_max": 8.940696716308594e-08,
+    "grad_max": 1.0728836059570312e-06,
+    "causal_max": 4.76837158203125e-07,
+    "stream_max": 7.152557373046875e-07,
+    "reset_max": 5.960464477539062e-07,
+    "earlier_gradient_l2": 0.0
+  },
+  {
+    "seed": 1,
+    "interleaved": true,
+    "params": 5575944,
+    "output_max": 9.5367431640625e-07,
+    "state_max": 2.2351741790771484e-07,
+    "grad_max": 2.3283064365386963e-06,
+    "causal_max": 7.152557373046875e-07,
+    "stream_max": 8.493661880493164e-07,
+    "reset_max": 7.748603820800781e-07,
+    "earlier_gradient_l2": 0.044309962540864944
+  },
+  {
+    "seed": 2,
+    "interleaved": false,
+    "params": 5575944,
+    "output_max": 6.556510925292969e-07,
+    "state_max": 8.940696716308594e-08,
+    "grad_max": 1.2814998626708984e-06,
+    "causal_max": 5.066394805908203e-07,
+    "stream_max": 6.556510925292969e-07,
+    "reset_max": 5.364418029785156e-07,
+    "earlier_gradient_l2": 0.0
+  },
+  {
+    "seed": 2,
+    "interleaved": true,
+    "params": 5575944,
+    "output_max": 9.834766387939453e-07,
+    "state_max": 2.5331974029541016e-07,
+    "grad_max": 2.3245811462402344e-06,
+    "causal_max": 5.364418029785156e-07,
+    "stream_max": 8.344650268554688e-07,
+    "reset_max": 6.556510925292969e-07,
+    "earlier_gradient_l2": 0.05411923676729202
+  }
+]
