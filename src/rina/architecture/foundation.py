@@ -1,62 +1,56 @@
-"""Foundation F0: transparent CPU reference, not a throughput kernel."""
-
-from dataclasses import dataclass
+"""Foundation (canonical F1, research/architecture.md). Not a throughput kernel; routing loops are Python."""
 
 import torch
 from torch import nn
 from torch.nn import functional as F
 
+from rina.architecture.config import FoundationConfig
+from rina.architecture.temporal import gated_delta
 
-@dataclass(frozen=True)
-class FoundationConfig:
-    vocab: int = 8192
-    width: int = 256
-    heads: int = 4
-    experts: int = 8
-    hidden: int = 512
-    rank: int = 16
-    loops: int = 2
+__all__ = ["Foundation", "FoundationConfig", "foundation_loss", "multiscale_half_lives", "target_mask"]
 
-    def __post_init__(self):
-        if min(self.vocab, self.width, self.heads, self.experts, self.hidden, self.rank, self.loops) <= 0:
-            raise ValueError("dimensions must be positive")
-        if self.width % self.heads or self.experts < 2 or self.rank > self.width:
-            raise ValueError("invalid heads, experts or rank")
+HALF_LIFE_MIN, HALF_LIFE_MAX = 8.0, 512.0
+
+
+def multiscale_half_lives(heads: int) -> list[float]:
+    """Per-head retention half-lives, geometric from 8 to 512 tokens (8, 32, 128, 512 for four heads)."""
+    if heads == 1:
+        return [HALF_LIFE_MIN]
+    ratio = HALF_LIFE_MAX / HALF_LIFE_MIN
+    return [HALF_LIFE_MIN * ratio ** (i / (heads - 1)) for i in range(heads)]
 
 
 class TemporalCore(nn.Module):
     def __init__(self, cfg):
         super().__init__()
+        self.cfg = cfg
         self.heads = cfg.heads
         self.dim = cfg.width // cfg.heads
         self.qkv = nn.Linear(cfg.width, 3 * cfg.width, bias=False)
         self.gates = nn.Linear(cfg.width, 2 * cfg.heads)
         self.out = nn.Linear(cfg.width, cfg.width, bias=False)
 
-    def forward(self, x, state=None, reset=None):
+    def forward(self, x, state, reset=None, valid=None):
+        """x [B,T,d]; state [B,H,Dh,Dh] fp32. Returns (memory [B,T,d], new state)."""
         b, t, d = x.shape
-        q, k, v = self.qkv(x).reshape(b, t, 3, self.heads, self.dim).unbind(2)
+        q, k, v = self.qkv(x).reshape(b, t, 3, self.heads, self.dim).permute(2, 0, 3, 1, 4).unbind(0)
         q = F.normalize(q.float(), dim=-1, eps=1e-6)
         k = F.normalize(k.float(), dim=-1, eps=1e-6)
         v = v.float()
-        a, beta = self.gates(x).float().sigmoid().reshape(b, t, 2, self.heads).unbind(2)
-        shape = (b, self.heads, self.dim, self.dim)
-        s = x.new_zeros(shape, dtype=torch.float32) if state is None else state.float()
-        if s.shape != shape or s.device != x.device:
-            raise ValueError("invalid recurrent state")
-        if reset is not None and (reset.shape != (b, t) or reset.dtype != torch.bool):
-            raise ValueError("reset must be boolean [batch, time]")
-        ys = []
-        for j in range(t):
-            if reset is not None:
-                s = s.masked_fill(reset[:, j, None, None, None], 0)
-            key = k[:, j]
-            old = s * a[:, j].reshape(b, self.heads, 1, 1)
-            pred = (old * key.unsqueeze(-2)).sum(-1)
-            err = beta[:, j].reshape(b, self.heads, 1) * (v[:, j] - pred)
-            s = old + err.unsqueeze(-1) * key.unsqueeze(-2)
-            ys.append((s * q[:, j].unsqueeze(-2)).sum(-1))
-        return self.out(torch.stack(ys, 1).reshape(b, t, d).to(x.dtype)), s
+        alpha, beta = self.gates(x).float().sigmoid().reshape(b, t, 2, self.heads).permute(2, 0, 3, 1).unbind(0)
+        y, state = gated_delta(
+            q,
+            k,
+            v,
+            alpha,
+            beta,
+            state,
+            reset,
+            valid,
+            backend=self.cfg.temporal_backend,
+            chunk_size=self.cfg.chunk_size,
+        )
+        return self.out(y.transpose(1, 2).reshape(b, t, d).to(x.dtype)), state
 
 
 class RinaExpert(nn.Module):
@@ -75,8 +69,9 @@ class RinaExpert(nn.Module):
 
 
 class Foundation(nn.Module):
-    def __init__(self, cfg=FoundationConfig()):
+    def __init__(self, cfg=None):
         super().__init__()
+        cfg = FoundationConfig() if cfg is None else cfg
         self.cfg = cfg
         self.embedding = nn.Embedding(cfg.vocab, cfg.width)
         self.temporal_norm = nn.RMSNorm(cfg.width)
@@ -86,28 +81,82 @@ class Foundation(nn.Module):
         self.loop_norm = nn.RMSNorm(cfg.width)
         self.depth = nn.Parameter(torch.zeros(cfg.loops, cfg.width))
         self.final_norm = nn.RMSNorm(cfg.width)
+        self._init_canonical()
 
-    def forward(self, ids, state=None, reset=None):
+    def _init_canonical(self):
+        cfg = self.cfg
+        if cfg.embed_std is not None:
+            nn.init.normal_(self.embedding.weight, mean=0.0, std=cfg.embed_std)
+        if cfg.gate_init == "multiscale":
+            with torch.no_grad():
+                g = self.temporal.gates
+                g.weight.zero_()
+                retention = torch.tensor([2.0 ** (-1.0 / h) for h in multiscale_half_lives(cfg.heads)])
+                g.bias[: cfg.heads] = torch.log(retention / (1 - retention))  # alpha = 2^(-1/half_life)
+                g.bias[cfg.heads :] = 0.0  # beta = 0.5
+
+    def initial_state(self, batch, device=None):
+        c = self.cfg
+        dev = device if device is not None else self.embedding.weight.device
+        return torch.zeros(batch, c.depth_states, c.heads, c.width // c.heads, c.width // c.heads, device=dev)
+
+    def forward(self, ids, state=None, reset=None, valid=None):
+        """Returns (logits [B,T,V], state [B,S,H,Dh,Dh], balance [], load [L,E]) per research/architecture.md §2."""
         if ids.ndim != 2 or ids.shape[1] == 0:
             raise ValueError("ids must be nonempty [batch, time]")
+        b, t = ids.shape
+        cfg = self.cfg
+        for name, m in (("reset", reset), ("valid", valid)):
+            if m is not None and (m.dtype != torch.bool or m.shape != (b, t) or m.device != ids.device):
+                raise ValueError(f"{name} must be boolean [batch, time] on the ids device")
+        state = self.initial_state(b, ids.device) if state is None else state.float()
+        if state.shape != self.initial_state(b, ids.device).shape:
+            raise ValueError("invalid recurrent state")
+        flat_valid = torch.ones(b * t, dtype=torch.bool, device=ids.device) if valid is None else valid.reshape(-1)
+        n_valid = flat_valid.sum().clamp(min=1)
         h = self.embedding(ids)
-        memory, state = self.temporal(self.temporal_norm(h), state, reset)
-        h = h + memory
-        balances = []
-        loads = []
-        for r in range(self.cfg.loops):
-            z = self.loop_norm(h + self.depth[r]).reshape(-1, self.cfg.width)
+        new_states, balances, loads = [], [], []
+        for r in range(cfg.loops):
+            if cfg.temporal_schedule == "interleaved" or r == 0:
+                s = r if cfg.temporal_schedule == "interleaved" else 0
+                memory, ns = self.temporal(self.temporal_norm(h), state[:, s], reset, valid)
+                h = h + memory
+                new_states.append(ns)
+            z = self.loop_norm(h + self.depth[r]).reshape(-1, cfg.width)
             p = self.router(z).float().softmax(-1)
             weight, index = p.max(-1)
             update = torch.zeros_like(z)
             for i, expert in enumerate(self.experts):
-                rows = (index == i).nonzero(as_tuple=True)[0]
+                rows = ((index == i) & flat_valid).nonzero(as_tuple=True)[0]
                 if rows.numel():
                     values = expert(z[rows]) * weight[rows, None].to(z.dtype)
                     update = update.index_copy(0, rows, values.to(z.dtype))
-            load = F.one_hot(index, self.cfg.experts).float().mean(0)
-            balances.append(self.cfg.experts * (load * p.mean(0)).sum())
+            onehot = F.one_hot(index, cfg.experts).float() * flat_valid[:, None]
+            load = onehot.sum(0) / n_valid
+            mean_p = (p * flat_valid[:, None]).sum(0) / n_valid
+            balances.append(cfg.experts * (load * mean_p).sum())
             loads.append(load.detach())
-            h = h + update.reshape_as(h) / self.cfg.loops
+            h = h + update.reshape_as(h) / cfg.loops
         logits = F.linear(self.final_norm(h), self.embedding.weight)
-        return logits, state, torch.stack(balances).mean(), torch.stack(loads)
+        return logits, torch.stack(new_states, 1), torch.stack(balances).mean(), torch.stack(loads)
+
+
+def target_mask(ids, valid=None, reset=None):
+    """R5: position t supervises ids[t+1] iff valid[t] & valid[t+1] & ~reset[t+1]. Shape [B, T-1]."""
+    mask = torch.ones_like(ids[:, 1:], dtype=torch.bool)
+    if valid is not None:
+        mask = mask & valid[:, :-1] & valid[:, 1:]
+    if reset is not None:
+        mask = mask & ~reset[:, 1:]
+    return mask
+
+
+def foundation_loss(logits, balance, ids, valid=None, reset=None, balance_coef=0.01):
+    """Token-mean next-token cross-entropy over target_mask plus balance_coef * balance. Returns (total, ce)."""
+    mask = target_mask(ids, valid, reset)
+    losses = F.cross_entropy(
+        logits[:, :-1].float().reshape(-1, logits.shape[-1]), ids[:, 1:].reshape(-1), reduction="none"
+    )
+    count = mask.sum()
+    ce = (losses * mask.reshape(-1)).sum() / count.clamp(min=1)
+    return ce + balance_coef * balance, ce

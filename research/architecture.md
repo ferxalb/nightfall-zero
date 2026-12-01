@@ -110,7 +110,7 @@ Reading: at this size the 8192-way head, not the experts, dominates compute, so 
 
 ## 7. Minimum implementation to integrate the core (ordered; each step independently reviewable)
 
-No step is started. None needs data, a GPU or money except the final two gates.
+**Status 2026-11-30: steps 1–4 implemented** (`config.py`, `temporal.py`, `foundation.py`, `tests/unit/test_{config,temporal,foundation}.py`, `configs/models/foundation.yaml`). Verified only on an exploratory, non-conforming runtime (torch 2.2.2 + RMSNorm shim): 77 tests pass; see `research/foundation/validation-plan.md` §1. **Steps 5–6 not run; nothing is verified on the conforming runtime.** None of the steps needs data; 5–6 need money and authorisation (plans in `validation-plan.md`).
 
 1. **`src/rina/architecture/config.py`** — torch-free `FoundationConfig` (fields: `vocab,width,heads,experts,hidden,rank,loops,temporal_schedule,temporal_backend,chunk_size,gate_init,embed_std`), re-exported by `foundation.py`; `configs/models/foundation.yaml` is loaded by it, and a test asserts YAML keys == dataclass fields (runs locally, no torch).
 2. **`src/rina/architecture/temporal.py`** — `gated_delta_reference` and `gated_delta_chunk` over `[B,H,T,Dh]` with `valid`/`reset` per R3–R4; port of the archived prototype, no new maths.
