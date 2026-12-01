@@ -46,7 +46,7 @@ def test_mixed_resolution_rejected():
 
 
 def test_valid_url_ok():
-    assert validate_url("https://docs.example.org/a", HOSTS, PUBLIC) == ("docs.example.org", "93.184.216.34")
+    assert validate_url("https://docs.example.org/a", HOSTS, PUBLIC) == ("docs.example.org", ["93.184.216.34"])
 
 
 def source(**kw):

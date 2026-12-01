@@ -1,0 +1,72 @@
+# PROPOSED pilot manifest — NOT APPROVED, NOT REGISTERED. URL existence has not been checked (no fetch performed).
+status: proposed
+approved_documents: 0
+sources:
+  - source_id: python-docs-3-12
+    description: "Python 3.12 documentation (tutorial + selected HOWTOs)"
+    allowed_hosts: [docs.python.org]
+    allowed_content_types: [text/html]
+    license_hint: "PSF-2.0 (text); 0BSD additionally for code examples (since 3.8.6)"
+    rights_policy_url: https://docs.python.org/3/license.html
+    robots_reviewed: PENDING_OWNER
+    max_bytes: 5000000
+    min_interval_seconds: 2.0
+    registered_by: PENDING_OWNER
+    registered_on: PENDING_OWNER
+    urls:
+      - https://docs.python.org/3.12/tutorial/appetite.html
+      - https://docs.python.org/3.12/tutorial/interpreter.html
+      - https://docs.python.org/3.12/tutorial/introduction.html
+      - https://docs.python.org/3.12/tutorial/controlflow.html
+      - https://docs.python.org/3.12/tutorial/datastructures.html
+      - https://docs.python.org/3.12/tutorial/modules.html
+      - https://docs.python.org/3.12/tutorial/inputoutput.html
+      - https://docs.python.org/3.12/tutorial/errors.html
+      - https://docs.python.org/3.12/tutorial/classes.html
+      - https://docs.python.org/3.12/tutorial/stdlib.html
+      - https://docs.python.org/3.12/tutorial/stdlib2.html
+      - https://docs.python.org/3.12/tutorial/venv.html
+      - https://docs.python.org/3.12/tutorial/whatnow.html
+      - https://docs.python.org/3.12/howto/logging.html
+      - https://docs.python.org/3.12/howto/sorting.html
+      - https://docs.python.org/3.12/howto/regex.html
+      - https://docs.python.org/3.12/howto/argparse.html
+      - https://docs.python.org/3.12/howto/functional.html
+      - https://docs.python.org/3.12/howto/descriptor.html
+      - https://docs.python.org/3.12/reference/datamodel.html
+  - source_id: ietf-rfc-post2008
+    description: "IETF-stream RFCs published after 2008-11-10 (text)"
+    blocked_pending: "owner/legal decision on TLP 5.0 §3.d.i (modification outside Standards Process); confirm current TLP authority at IPMC"
+    allowed_hosts: [www.rfc-editor.org]
+    allowed_content_types: [text/plain]
+    license_hint: "IETF Trust TLP 5.0 (copy unmodified; no derivative-work license outside Standards Process)"
+    rights_policy_url: https://trustee.ietf.org/documents/trust-legal-provisions/tlp-5/
+    robots_reviewed: PENDING_OWNER
+    max_bytes: 3000000
+    min_interval_seconds: 2.0
+    registered_by: PENDING_OWNER
+    registered_on: PENDING_OWNER
+    urls:  # each must also be checked for pre-5378 material and stream (IETF) before approval
+      - https://www.rfc-editor.org/rfc/rfc9110.txt
+      - https://www.rfc-editor.org/rfc/rfc9111.txt
+      - https://www.rfc-editor.org/rfc/rfc9112.txt
+      - https://www.rfc-editor.org/rfc/rfc9113.txt
+      - https://www.rfc-editor.org/rfc/rfc9114.txt
+      - https://www.rfc-editor.org/rfc/rfc9000.txt
+      - https://www.rfc-editor.org/rfc/rfc9001.txt
+      - https://www.rfc-editor.org/rfc/rfc9002.txt
+      - https://www.rfc-editor.org/rfc/rfc9293.txt
+      - https://www.rfc-editor.org/rfc/rfc8446.txt
+      - https://www.rfc-editor.org/rfc/rfc8200.txt
+      - https://www.rfc-editor.org/rfc/rfc7519.txt
+      - https://www.rfc-editor.org/rfc/rfc6749.txt
+      - https://www.rfc-editor.org/rfc/rfc6455.txt
+      - https://www.rfc-editor.org/rfc/rfc8259.txt
+      - https://www.rfc-editor.org/rfc/rfc7540.txt
+      - https://www.rfc-editor.org/rfc/rfc6585.txt
+      - https://www.rfc-editor.org/rfc/rfc5789.txt
+      - https://www.rfc-editor.org/rfc/rfc8941.txt
+      - https://www.rfc-editor.org/rfc/rfc9204.txt
+excluded:
+  - source: openstax
+    reason: "license contradiction (CC BY-NC-SA per FAQ vs CC BY per some repos), terms page 404, GPTBot disallow on /books/; see dossier"

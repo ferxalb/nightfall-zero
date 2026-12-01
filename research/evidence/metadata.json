@@ -1,0 +1,274 @@
+{
+ "dohare2024": {
+  "doi": "10.1038/s41586-024-07711-7",
+  "title": "Loss of plasticity in deep continual learning",
+  "venue": "Nature",
+  "published": [
+   2024,
+   8,
+   21
+  ],
+  "authors": [
+   "Shibhansh Dohare",
+   "J. Fernando Hernandez-Garcia",
+   "Qingfeng Lan",
+   "Parash Rahman",
+   "A. Rupam Mahmood",
+   "Richard S. Sutton"
+  ],
+  "url": "https://doi.org/10.1038/s41586-024-07711-7",
+  "type": "journal-article"
+ },
+ "kirkpatrick2017": {
+  "doi": "10.1073/pnas.1611835114",
+  "title": "Overcoming catastrophic forgetting in neural networks",
+  "venue": "Proceedings of the National Academy of Sciences",
+  "published": [
+   2017,
+   3,
+   14
+  ],
+  "authors": [
+   "James Kirkpatrick",
+   "Razvan Pascanu",
+   "Neil Rabinowitz",
+   "Joel Veness",
+   "Guillaume Desjardins",
+   "Andrei A. Rusu",
+   "Kieran Milan",
+   "John Quan",
+   "Tiago Ramalho",
+   "Agnieszka Grabska-Barwinska",
+   "Demis Hassabis",
+   "Claudia Clopath",
+   "Dharshan Kumaran",
+   "Raia Hadsell"
+  ],
+  "url": "https://doi.org/10.1073/pnas.1611835114",
+  "type": "journal-article"
+ },
+ "hochreiter1997": {
+  "doi": "10.1162/neco.1997.9.8.1735",
+  "title": "Long Short-Term Memory",
+  "venue": "Neural Computation",
+  "published": [
+   1997,
+   11,
+   1
+  ],
+  "authors": [
+   "Sepp Hochreiter",
+   "Jürgen Schmidhuber"
+  ],
+  "url": "https://doi.org/10.1162/neco.1997.9.8.1735",
+  "type": "journal-article"
+ },
+ "mcclelland1995": {
+  "doi": "10.1037/0033-295X.102.3.419",
+  "title": "Why there are complementary learning systems in the hippocampus and neocortex: Insights from the successes and failures of connectionist models of learning and memory.",
+  "venue": "Psychological Review",
+  "published": [
+   1995,
+   7
+  ],
+  "authors": [
+   "James L. McClelland",
+   "Bruce L. McNaughton",
+   "Randall C. O'Reilly"
+  ],
+  "url": "https://doi.org/10.1037/0033-295x.102.3.419",
+  "type": "journal-article"
+ },
+ "sun2024ttt": {
+  "arxiv": "2407.04620",
+  "title": "Learning to (Learn at Test Time): RNNs with Expressive Hidden States",
+  "published_v1": "2024-07-05",
+  "authors": [
+   "Yu Sun",
+   "Xinhao Li",
+   "Karan Dalal",
+   "Jiarui Xu",
+   "Arjun Vikram",
+   "Genghan Zhang",
+   "Yann Dubois",
+   "Xinlei Chen",
+   "Xiaolong Wang",
+   "Sanmi Koyejo",
+   "Tatsunori Hashimoto",
+   "Carlos Guestrin"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": "The current version contains updates on related work and limitations. All experiments were completed in the first version"
+ },
+ "pascanu2013": {
+  "arxiv": "1211.5063",
+  "title": "On the difficulty of training Recurrent Neural Networks",
+  "published_v1": "2012-11-21",
+  "authors": [
+   "Razvan Pascanu",
+   "Tomas Mikolov",
+   "Yoshua Bengio"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": "Improved description of the exploding gradient problem and description and analysis of the vanishing gradient problem"
+ },
+ "cho2014gru": {
+  "arxiv": "1406.1078",
+  "title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation",
+  "published_v1": "2014-06-03",
+  "authors": [
+   "Kyunghyun Cho",
+   "Bart van Merrienboer",
+   "Caglar Gulcehre",
+   "Dzmitry Bahdanau",
+   "Fethi Bougares",
+   "Holger Schwenk",
+   "Yoshua Bengio"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": "EMNLP 2014"
+ },
+ "fedus2021switch": {
+  "arxiv": "2101.03961",
+  "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+  "published_v1": "2021-01-11",
+  "authors": [
+   "William Fedus",
+   "Barret Zoph",
+   "Noam Shazeer"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": "JMLR"
+ },
+ "gu2023mamba": {
+  "arxiv": "2312.00752",
+  "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+  "published_v1": "2023-12-01",
+  "authors": [
+   "Albert Gu",
+   "Tri Dao"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": null
+ },
+ "titans2025": {
+  "arxiv": "2501.00663",
+  "title": "Titans: Learning to Memorize at Test Time",
+  "published_v1": "2024-12-31",
+  "authors": [
+   "Ali Behrouz",
+   "Peilin Zhong",
+   "Vahab Mirrokni"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": null
+ },
+ "dehghani2018ut": {
+  "arxiv": "1807.03819",
+  "title": "Universal Transformers",
+  "published_v1": "2018-07-10",
+  "authors": [
+   "Mostafa Dehghani",
+   "Stephan Gouws",
+   "Oriol Vinyals",
+   "Jakob Uszkoreit",
+   "Łukasz Kaiser"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": "Published at ICLR2019"
+ },
+ "rusu2016prognn": {
+  "arxiv": "1606.04671",
+  "title": "Progressive Neural Networks",
+  "published_v1": "2016-06-15",
+  "authors": [
+   "Andrei A. Rusu",
+   "Neil C. Rabinowitz",
+   "Guillaume Desjardins",
+   "Hubert Soyer",
+   "James Kirkpatrick",
+   "Koray Kavukcuoglu",
+   "Razvan Pascanu",
+   "Raia Hadsell"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": null
+ },
+ "ba2016fastweights": {
+  "arxiv": "1610.06258",
+  "title": "Using Fast Weights to Attend to the Recent Past",
+  "published_v1": "2016-10-20",
+  "authors": [
+   "Jimmy Ba",
+   "Geoffrey Hinton",
+   "Volodymyr Mnih",
+   "Joel Z. Leibo",
+   "Catalin Ionescu"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": "Added [Schmidhuber 1993] citation to the last paragraph of the introduction. Fixed typo appendix A.1 uniform initialization to 1/\\sqrt{H}"
+ },
+ "ibrahim2024": {
+  "arxiv": "2403.08763",
+  "title": "Simple and Scalable Strategies to Continually Pre-train Large Language Models",
+  "published_v1": "2024-03-13",
+  "authors": [
+   "Adam Ibrahim",
+   "Benjamin Thérien",
+   "Kshitij Gupta",
+   "Mats L. Richter",
+   "Quentin Anthony",
+   "Timothée Lesort",
+   "Eugene Belilovsky",
+   "Irina Rish"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": null
+ },
+ "hu2021lora": {
+  "arxiv": "2106.09685",
+  "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+  "published_v1": "2021-06-17",
+  "authors": [
+   "Edward J. Hu",
+   "Yelong Shen",
+   "Phillip Wallis",
+   "Zeyuan Allen-Zhu",
+   "Yuanzhi Li",
+   "Shean Wang",
+   "Lu Wang",
+   "Weizhu Chen"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": "Draft V2 includes better baselines, experiments on GLUE, and more on adapter latency"
+ },
+ "shazeer2017moe": {
+  "arxiv": "1701.06538",
+  "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+  "published_v1": "2017-01-23",
+  "authors": [
+   "Noam Shazeer",
+   "Azalia Mirhoseini",
+   "Krzysztof Maziarz",
+   "Andy Davis",
+   "Quoc Le",
+   "Geoffrey Hinton",
+   "Jeff Dean"
+  ],
+  "doi": null,
+  "journal_ref": null,
+  "comment": null
+ },
+ "_missing": []
+}

@@ -12,6 +12,8 @@ from __future__ import annotations
 from pathlib import Path
 
 import modal
+from infra.modal import checks
+from infra.modal.jobs import JOBS
 from infra.modal.plan import GPU_ID_A100_80GB, JobPlan, require_authorization
 from infra.modal.storage import VOLUME_CATEGORIES, inventory
 
@@ -20,11 +22,19 @@ IMAGE_VERSION = "2026-11-30.1"  # bump on any image change; recorded in experime
 
 app = modal.App(APP_NAME)
 
+# Built from uv.lock (frozen): the lockfile, not a pip range, determines every package version.
+# NOT yet built on Modal (no authorization); first build is part of job `cpu_env_verify`.
+_REPO = Path(__file__).resolve().parents[2]
 image = (
     modal.Image.debian_slim(python_version="3.11")
-    .pip_install("pyarrow>=15", "pydantic>=2", "pyyaml>=6", "torch>=2.5,<3")
-    .env({"NZ_IMAGE_VERSION": IMAGE_VERSION, "PYTHONHASHSEED": "0"})
+    .uv_sync(str(_REPO), extras=["neural", "dev"], frozen=True, extra_options="--no-install-project")
+    .env({"NZ_IMAGE_VERSION": IMAGE_VERSION, "PYTHONHASHSEED": "0", "PYTHONPATH": "/repo/src:/repo"})
     .add_local_python_source("rina", "infra")
+    .add_local_dir(str(_REPO / "tests"), "/repo/tests")
+    .add_local_file(str(_REPO / "pyproject.toml"), "/repo/pyproject.toml")
+    .add_local_dir(str(_REPO / "src"), "/repo/src")
+    .add_local_dir(str(_REPO / "infra"), "/repo/infra")
+    .add_local_file(str(_REPO / "data/registry/sources.yaml"), "/repo/data/registry/sources.yaml")
 )
 
 # One Volume per storage category; the training job gets only snapshots/tokenizers/checkpoints/metrics.
@@ -120,3 +130,96 @@ def storage_inventory(authorization: str, limit_gib: float | None = None) -> Non
 def gpu_check(authorization: str) -> None:
     require_authorization(GPU_PLAN, Path(authorization))
     print(gpu_hardware_check.remote())
+
+
+# ---- M01.3 validation jobs: each independently gated; none trains anything -------------------------------------
+scratch = modal.Volume.from_name("nz-scratch", create_if_missing=True)
+
+
+def _fn(job: str, **extra):
+    plan = JOBS[job]
+    kw = dict(
+        image=image,
+        cpu=plan.cpu_cores,
+        memory=int(plan.memory_gib * 1024),
+        timeout=plan.timeout_s,
+        retries=plan.max_retries,
+        max_containers=1,
+        block_network=True,
+    )
+    if plan.kind == "gpu":
+        kw["gpu"] = plan.gpu
+    kw.update(extra)
+    return app.function(**kw)
+
+
+@_fn("cpu_env_verify")
+def cpu_env_verify_remote() -> dict:
+    rep = checks.env_report()
+    missing = [k for k, v in rep["packages"].items() if v is None]
+    if missing or rep["machine"] != "x86_64":
+        raise RuntimeError(f"environment mismatch: {rep}")
+    return rep
+
+
+@_fn("cpu_test_suite")
+def cpu_test_suite_remote() -> dict:
+    return checks.run_pytest(Path("/repo"), ["tests"])
+
+
+@_fn("volume_integrity", volumes={"/scratch": scratch})
+def volume_write_remote(run_id: str) -> dict:
+    out = checks.volume_roundtrip(Path("/scratch"), run_id)
+    scratch.commit()
+    return out
+
+
+@_fn("volume_integrity", volumes={"/scratch": scratch})
+def volume_verify_remote(run_id: str, sha256: str) -> dict:
+    scratch.reload()
+    return checks.volume_verify(Path("/scratch"), run_id, sha256)
+
+
+@_fn("gpu_hardware")
+def gpu_hardware_remote() -> dict:
+    return checks.gpu_hardware()
+
+
+@_fn("gpu_bf16")
+def gpu_bf16_remote() -> dict:
+    return checks.bf16_check()
+
+
+@_fn("gpu_cell_fwd_bwd")
+def gpu_cell_remote() -> dict:
+    return [checks.cell_check("cuda", "fp32"), checks.cell_check("cuda", "bf16")]
+
+
+@app.local_entrypoint()
+def plan_all() -> None:
+    """Dry run: prints every job plan and cost; performs no remote computation."""
+    for plan in JOBS.values():
+        print(plan.report())
+
+
+@app.local_entrypoint()
+def run_job(job: str, authorization: str) -> None:
+    """Run ONE validation job after `require_authorization` accepts an owner-signed approval of its exact plan."""
+    plan = JOBS[job]
+    require_authorization(plan, Path(authorization))
+    if job == "cpu_env_verify":
+        print(cpu_env_verify_remote.remote())
+    elif job == "cpu_test_suite":
+        print(cpu_test_suite_remote.remote())
+    elif job == "volume_integrity":
+        from uuid import uuid4
+
+        run_id = uuid4().hex
+        w = volume_write_remote.remote(run_id)
+        print(w, volume_verify_remote.remote(run_id, w["sha256"]))
+    elif job == "gpu_hardware":
+        print(gpu_hardware_remote.remote())
+    elif job == "gpu_bf16":
+        print(gpu_bf16_remote.remote())
+    elif job == "gpu_cell_fwd_bwd":
+        print(gpu_cell_remote.remote())

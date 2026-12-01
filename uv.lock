@@ -1590,7 +1590,6 @@ dependencies = [
     { name = "pyarrow" },
     { name = "pydantic" },
     { name = "pyyaml" },
-    { name = "torch" },
 ]
 
 [package.optional-dependencies]
@@ -1601,6 +1600,9 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+neural = [
+    { name = "torch" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -1610,9 +1612,9 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8,<10" },
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.9,<1" },
-    { name = "torch", specifier = ">=2.5,<3" },
+    { name = "torch", marker = "extra == 'neural'", specifier = ">=2.5,<3" },
 ]
-provides-extras = ["dev", "cloud"]
+provides-extras = ["neural", "dev", "cloud"]
 
 [[package]]
 name = "ruff"

@@ -1,29 +1,36 @@
 """Bounded, polite, SSRF-aware HTTPS acquisition.
 
-Network access is behind the ``Transport`` protocol so the policy logic is
-unit-testable without network. The real transport (``UrllibTransport``) never
-follows redirects itself, requests ``Accept-Encoding: identity`` (so no
-decompression bomb is possible), enforces a hard byte cap while streaming, and
-applies a timeout. Downloaded bytes are never executed or interpreted.
+Network access is behind the ``Transport`` protocol so policy logic is
+unit-testable without network. The real transport (``PinnedHTTPSTransport``,
+ADR-0005) connects only to the addresses this module vetted, so the hostname is
+never re-resolved between validation and connection. Redirects are never
+followed by the transport; every hop is re-validated here. Downloaded bytes are
+never executed or interpreted.
 """
 
 from __future__ import annotations
 
+import ssl
 import time
-import urllib.error
-import urllib.request
 from collections.abc import Callable
-from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import Protocol
 from urllib.parse import urljoin, urlsplit
 from urllib.robotparser import RobotFileParser
 
 from rina.data.acquisition.sources import SourceRegistration
 from rina.data.acquisition.store import AcquisitionRecord, RawStore
-from rina.data.acquisition.urlguard import Resolver, UnsafeURLError, system_resolver, validate_url
+from rina.data.acquisition.transport import (
+    USER_AGENT,
+    DeadlineExceeded,
+    PinnedHTTPSTransport,
+    Response,
+    SizeLimitExceeded,
+    Transport,
+)
+from rina.data.acquisition.urlguard import Resolver, UnsafeURLError, check_url, resolve_public, system_resolver
 
-USER_AGENT = "nightfall-zero-research-acquirer/0.1 (non-commercial research)"
+__all__ = ["Acquirer", "Response", "SizeLimitExceeded", "Transport", "sniff_problem"]
+
 MAX_REDIRECTS = 3
 MAX_RETRIES = 3
 MAX_RETRY_AFTER_S = 60.0
@@ -43,47 +50,6 @@ _FORBIDDEN_MAGIC = (
     (b"7z\xbc\xaf", "7z archive"),
     (b"\xd0\xcf\x11\xe0", "OLE office document (macros)"),
 )
-
-
-@dataclass(frozen=True)
-class Response:
-    status: int
-    headers: dict[str, str]  # lower-cased names
-    body: bytes
-
-
-class Transport(Protocol):
-    def get(self, url: str, pinned_ip: str, max_bytes: int, timeout: float) -> Response: ...
-
-
-class SizeLimitExceeded(Exception):
-    pass
-
-
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *args, **kwargs):  # type: ignore[no-untyped-def]
-        return None
-
-
-class UrllibTransport:
-    """Stdlib transport. Redirects surface as HTTP errors for the caller to vet."""
-
-    def get(self, url: str, pinned_ip: str, max_bytes: int, timeout: float) -> Response:
-        # url is https + allowlisted + public-IP checked by validate_url before this call
-        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Encoding": "identity"})  # noqa: S310
-        opener = urllib.request.build_opener(_NoRedirect)
-        try:
-            resp = opener.open(req, timeout=timeout)
-        except urllib.error.HTTPError as err:
-            return Response(err.code, {k.lower(): v for k, v in err.headers.items()}, b"")
-        with resp:
-            declared = resp.headers.get("Content-Length")
-            if declared is not None and declared.isdigit() and int(declared) > max_bytes:
-                raise SizeLimitExceeded(f"declared length {declared} > {max_bytes}")
-            body = resp.read(max_bytes + 1)
-            if len(body) > max_bytes:
-                raise SizeLimitExceeded(f"body exceeds {max_bytes} bytes")
-            return Response(resp.status, {k.lower(): v for k, v in resp.headers.items()}, body)
 
 
 def sniff_problem(data: bytes, content_type: str) -> str | None:
@@ -114,7 +80,7 @@ class Acquirer:
         clock: Callable[[], float] = time.monotonic,
     ) -> None:
         self.store, self.source = store, source
-        self.transport = transport or UrllibTransport()
+        self.transport = transport or PinnedHTTPSTransport()
         self.resolver, self._sleep, self._clock = resolver, sleep, clock
         self._last_request: float | None = None
         self._robots: dict[str, RobotFileParser | None] = {}
@@ -128,14 +94,15 @@ class Acquirer:
 
     def _request(self, url: str) -> Response:
         """One validated GET with bounded retries (no redirect following)."""
-        _, ip = validate_url(url, self.source.allowed_hosts, self.resolver)
+        host = check_url(url, self.source.allowed_hosts)
+        ips = resolve_public(host, self.resolver)  # the ONLY resolution for this hop; transport pins it
         last_exc: Exception | None = None
         for attempt in range(MAX_RETRIES + 1):
             self._throttle()
             try:
-                resp = self.transport.get(url, ip, self.source.max_bytes, TIMEOUT_S)
-            except SizeLimitExceeded:
-                raise
+                resp = self.transport.get(url, ips, self.source.max_bytes, TIMEOUT_S)
+            except (SizeLimitExceeded, ssl.SSLCertVerificationError, DeadlineExceeded):
+                raise  # oversize, failed server identity and deadline overrun are never retried
             except (OSError, TimeoutError) as exc:
                 last_exc = exc
             else:
@@ -156,7 +123,7 @@ class Acquirer:
         if origin not in self._robots:
             try:
                 resp = self._request(f"{origin}/robots.txt")
-            except (UnsafeURLError, RuntimeError, SizeLimitExceeded):
+            except (UnsafeURLError, RuntimeError, SizeLimitExceeded, ssl.SSLCertVerificationError, DeadlineExceeded):
                 self._robots[origin] = None
             else:
                 if resp.status == 404:
@@ -187,7 +154,7 @@ class Acquirer:
 
         current = url
         for _ in range(MAX_REDIRECTS + 1):
-            validate_url(current, self.source.allowed_hosts, self.resolver)  # every hop, before any I/O
+            check_url(current, self.source.allowed_hosts)  # every hop, before any I/O (no DNS here)
             if not self._robots_allows(current):
                 raise PermissionError(f"robots.txt disallows or is unreadable for {current}")
             resp = self._request(current)
@@ -209,6 +176,9 @@ class Acquirer:
         problem = sniff_problem(resp.body, ctype)
         if problem:
             return quarantine(current, resp.body, ctype, problem)
+        encoding = resp.headers.get("content-encoding", "identity").strip().lower()
+        if encoding not in ("", "identity"):
+            return quarantine(current, resp.body, ctype, f"unexpected content-encoding: {encoding!r}")
         if not resp.body:
             return quarantine(current, resp.body, ctype, "empty body")
         return self.store.archive(

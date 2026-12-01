@@ -6,14 +6,18 @@ build-backend = "setuptools.build_meta"
 name = "rina-genesis"
 version = "0.2.0"
 requires-python = ">=3.11"
+# Data-processing core only: installable and testable on any dev machine (no torch).
 dependencies = [
-  "torch>=2.5,<3",
   "pydantic>=2.6,<3",
   "pyyaml>=6,<7",
   "pyarrow>=15,<25",
 ]
 
 [project.optional-dependencies]
+# Neural computation. The official constraint is unchanged (torch>=2.5,<3); it is simply not
+# required to run data tests. The canonical runtime is Linux x86-64 (Modal): install with
+# `uv sync --frozen --extra neural --extra dev`. PyTorch publishes no macOS-x86_64 wheel >=2.5.
+neural = ["torch>=2.5,<3"]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 cloud = ["modal>=1.6,<2"]
 
@@ -33,4 +37,5 @@ src = ["src", "tests", "infra"]
 select = ["E", "F", "I", "B", "UP", "S"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S103", "S105", "S106", "S311"]
+"research/**" = ["E401", "E731", "F401", "I001", "S310", "B023"]  # exploratory evidence scripts
+"tests/**" = ["S101", "S103", "S104", "S105", "S106", "S311", "S603", "S607"]

@@ -1,0 +1,81 @@
+/private/tmp/claude-501/-Users-fer-Projects-nightfall-zero/708c5224-c870-430b-bcde-68d5e669683c/scratchpad/torchenv/lib/python3.11/site-packages/torch/autograd/__init__.py:266: UserWarning: Skipping device NVIDIA GeForce GT 730 that does not support Metal 2.0 (Triggered internally at /Users/runner/work/pytorch/pytorch/pytorch/aten/src/ATen/mps/MPSDevice.mm:101.)
+  Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+{
+  "torch": "2.2.2",
+  "note": "non-conforming version; exploratory",
+  "params": [
+    {
+      "width": 32,
+      "rank": 4,
+      "actual": 8768,
+      "formula": 8768
+    },
+    {
+      "width": 256,
+      "rank": 16,
+      "actual": 535040,
+      "formula": 535040
+    },
+    {
+      "width": 1024,
+      "rank": 64,
+      "actual": 8529920,
+      "formula": 8529920
+    }
+  ],
+  "init_down_grad_abs_max": 0.0,
+  "init_up_grad_abs_max": 0.005197557155042887,
+  "branch_vs_merged_linear_max_abs_diff": 5.960464477539062e-07,
+  "gradient_vs_length": [
+    {
+      "T": 16,
+      "dhT_dh0_norm_ratio_median": 0.0003462760183211944,
+      "dhT_dh0_range": [
+        0.00025426846104974833,
+        0.00039407641440581206
+      ],
+      "param_grad_norm_median": 49.176395416259766,
+      "all_finite": true
+    },
+    {
+      "T": 64,
+      "dhT_dh0_norm_ratio_median": 9.132508152893324e-14,
+      "dhT_dh0_range": [
+        7.743866196212858e-14,
+        1.1729839511097403e-13
+      ],
+      "param_grad_norm_median": 46.372337341308594,
+      "all_finite": true
+    },
+    {
+      "T": 256,
+      "dhT_dh0_norm_ratio_median": 0.0,
+      "dhT_dh0_range": [
+        0.0,
+        0.0
+      ],
+      "param_grad_norm_median": 48.18335723876953,
+      "all_finite": true
+    },
+    {
+      "T": 1024,
+      "dhT_dh0_norm_ratio_median": 0.0,
+      "dhT_dh0_range": [
+        0.0,
+        0.0
+      ],
+      "param_grad_norm_median": 49.847984313964844,
+      "all_finite": true
+    },
+    {
+      "T": 4096,
+      "dhT_dh0_norm_ratio_median": 0.0,
+      "dhT_dh0_range": [
+        0.0,
+        0.0
+      ],
+      "param_grad_norm_median": 44.650611877441406,
+      "all_finite": true
+    }
+  ]
+}
