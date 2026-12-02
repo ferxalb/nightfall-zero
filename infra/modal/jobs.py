@@ -176,4 +176,37 @@ JOBS: dict[str, JobPlan] = {
         "SEPARATE authorization: times AdamW steps on a throwaway random-init model with random-token tensors; "
         "no checkpoint written, no data, nothing trained or kept; no retries",
     ),
+    "gpu_opt_parity": JobPlan(
+        "gpu-opt-parity",
+        "gpu",
+        GPU_ID_A100_80GB,
+        1,
+        2.0,
+        16.0,
+        90,
+        300,
+        0,
+        0.0,
+        0.0,
+        "PARITY ONLY: optimized backends (grouped expert dispatch, chunk_wy operator, ignore_index loss) vs the "
+        "oracles at real shapes, FP32 (TF32 off), thresholds of gpu_foundation_parity; grouped dispatch run under "
+        "CUDA sync-debug 'error'; raises on any violation; no optimizer; random-token test tensors; no data; "
+        "no retries",
+    ),
+    "gpu_fp32_sweep": JobPlan(
+        "gpu-fp32-sweep",
+        "gpu",
+        GPU_ID_A100_80GB,
+        1,
+        2.0,
+        16.0,
+        480,
+        900,
+        0,
+        0.0,
+        0.0,
+        "MEASUREMENT ONLY: FP32 (TF32 off) batch 8..256 x chunk 32/64/128 sweep (memory-bounded at 60 GiB "
+        "predicted peak, stops on OOM, 420 s internal time budget) for baseline vs optimized backends plus "
+        "ablations; NO optimizer; random-token test tensors only; no data; no retries",
+    ),
 }

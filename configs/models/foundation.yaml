@@ -9,7 +9,8 @@ hidden: 512
 rank: 16
 loops: 2               # fixed; no halting or growth in F1
 temporal_schedule: interleaved   # interleaved | single (control)
-temporal_backend: chunk          # chunk | reference (oracle)
+temporal_backend: chunk          # chunk | chunk_wy (batched WY form) | reference (oracle)
+expert_backend: loop             # loop (oracle) | grouped (sync-free block dispatch, fused projections)
 chunk_size: 64                   # performance only; no semantic effect
 gate_init: multiscale            # multiscale | default (control)
 embed_std: 0.02                  # null = torch default N(0,1) (control)

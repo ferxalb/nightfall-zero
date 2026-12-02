@@ -165,3 +165,22 @@ Parameters 21.3 MiB (FP32). Medians over 10 iterations after 3 warmups.
 - **Planning consequence (arithmetic, not a training result):** at ~144k tokens/s FP32 forward+backward (optimizer excluded), 112 M tokens (20 tokens/parameter) is ≈13 min of A100 time (≈$0.6 at $0.000809/s) and 1 B tokens ≈ 2 h (≈$5.6). Compute is not the bottleneck for a first checkpoint; **data is**.
 
 **F1 is closed.** Canonical architecture `research/architecture.md`; validated: Linux CPU suite (266/0/0, §10), A100 FP32 operator/model parity and invariants (§9), FP32 profile (this section). **FP32 is the validated precision; BF16 is deferred** (acceptance failed 1/24, §10). Not validated and not claimed: any learning behaviour (no data, no optimizer step has ever been run), BF16, the optimizer step cost.
+
+
+## 13. Optimization milestone (OPT-01..04): local validation done, A100 jobs prepared — **NOT launched** (2026-12-02)
+Details, equivalence proofs and measured/estimated split: `research/foundation/optimization.md`. Base commit `d660152`.
+- **Executed (local, exploratory torch 2.2.2 CPU + shim, non-conforming):** 372 passed / 3 skipped (2 need `modal`, 1 platform alias); new `test_optimized.py` 69 passed; repo `.venv`: 220 passed / 5 skipped, infra jobs 15 passed with modal; ruff check + format clean; 10 of 11 mutations caught (the survivor is an equivalent mutant). `cpu_test_suite` now also requires `test_optimized` (≥69 executed) and raised floors for temporal (40), foundation (55), gpu_checks (15).
+- **Not executed:** Linux torch 2.15 CPU suite on this tree; any A100 job. No GPU number for the optimized backends exists.
+
+| order | job | body | plan sha256 | expected / worst USD (A100 $0.000747/s + 2 cores + 16 GiB = $0.000809/s) |
+|---|---|---|---|---|
+| 1 | `gpu_opt_parity` | `checks.optimized_parity` — FP32 TF32-off parity of `chunk_wy`, grouped dispatch, `ignore_index` loss vs oracles (2e-4; grad rel-L2 1e-3; same parameter set), invariants, sync-free dispatch under `set_sync_debug_mode("error")` | `44e8800f0e5ef4667027fa1b0d589f6f1de0b7275bcc1b68f1c8bba6284f022d` | 0.0728 / 0.2426 |
+| 2 | `gpu_fp32_sweep` | `checks.fp32_sweep` — memory-bounded batch 8…256 × chunk 32/64/128 sweep, baseline vs optimized + ablations, supervised tokens/s, cold step, syncs, launches; no optimizer | `75e5b10cbba26361e87c896deb465d9f851aa1385cc771b8b089756c72f1a4ac` | 0.3882 / 0.7278 |
+
+Source-tree digest of the tested tree (`checks.source_digest`, 70 files): **`d20ecd923b7ac1c558ce7d443defd7184edc3d6924d3669ead8c07f60d79c2a0`** (recompute at commit time; `run_job` refuses a mismatch). Pricing as re-read 2026-12-02 (§11); re-verify before approving. Estimates are not caps.
+
+**Exact authorization required** (approval JSON with `plan_sha256`, `source_tree_sha256`, `approver`, run via `modal run infra/modal/app.py::run_job --job <name> --authorization <file>`):
+1. Run `gpu_opt_parity` once on A100-80GB only, FP32 (TF32 off), no retries, no optimizer, no data. Stop at first failure.
+2. Only if 1 passes: run `gpu_fp32_sweep` once under the same conditions.
+3. Cumulative cap **$1.00** (sum of worst cases $0.971; expected ≈ $0.46). Commit both raw result JSONs bound to the source-tree digest.
+Switching any default backend after the results is a separate owner decision.

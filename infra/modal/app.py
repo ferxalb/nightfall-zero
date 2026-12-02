@@ -246,6 +246,20 @@ def gpu_fp32_optimizer_step_remote(expected_source_sha256: str | None = None) ->
     return {"source_tree": src, "hardware": hw, "result": checks.plain(checks.fp32_optimizer_step_profile("cuda"))}
 
 
+@_fn("gpu_opt_parity")
+def gpu_opt_parity_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(checks.optimized_parity("cuda"))}
+
+
+@_fn("gpu_fp32_sweep")
+def gpu_fp32_sweep_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(checks.fp32_sweep("cuda"))}
+
+
 @app.local_entrypoint()
 def plan_all() -> None:
     """Dry run: prints every job plan and cost; performs no remote computation."""
@@ -283,6 +297,8 @@ def run_job(job: str, authorization: str) -> None:
         "gpu_bf16_acceptance",
         "gpu_fp32_profile",
         "gpu_fp32_optimizer_step",
+        "gpu_opt_parity",
+        "gpu_fp32_sweep",
     ):
         import json
 
@@ -297,6 +313,8 @@ def run_job(job: str, authorization: str) -> None:
             "gpu_bf16_acceptance": gpu_bf16_acceptance_remote,
             "gpu_fp32_profile": gpu_fp32_profile_remote,
             "gpu_fp32_optimizer_step": gpu_fp32_optimizer_step_remote,
+            "gpu_opt_parity": gpu_opt_parity_remote,
+            "gpu_fp32_sweep": gpu_fp32_sweep_remote,
         }[job]
         out = fn.remote(local["sha256"])
         assert out["source_tree"]["sha256"] == local["sha256"]  # noqa: S101

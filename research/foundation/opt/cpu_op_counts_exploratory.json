@@ -1,0 +1,241 @@
+{
+ "runtime": "exploratory torch 2.2.2 CPU (non-conforming; NOT a GPU measurement)",
+ "rows": [
+  {
+   "variant": "baseline",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 32,
+   "aten_ops": 29436,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 1813.2
+  },
+  {
+   "variant": "baseline",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 25836,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 1766.6
+  },
+  {
+   "variant": "baseline",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 128,
+   "aten_ops": 24036,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 2336.8
+  },
+  {
+   "variant": "baseline",
+   "batch": 2,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 25836,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 340.2
+  },
+  {
+   "variant": "optimized",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 32,
+   "aten_ops": 4926,
+   "host_sync_ops": 0,
+   "host_sync_by_op": {},
+   "cpu_step_ms_single_run": 2644.6
+  },
+  {
+   "variant": "optimized",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 5006,
+   "host_sync_ops": 0,
+   "host_sync_by_op": {},
+   "cpu_step_ms_single_run": 2176.7
+  },
+  {
+   "variant": "optimized",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 128,
+   "aten_ops": 6966,
+   "host_sync_ops": 0,
+   "host_sync_by_op": {},
+   "cpu_step_ms_single_run": 2438.3
+  },
+  {
+   "variant": "optimized",
+   "batch": 2,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 5006,
+   "host_sync_ops": 0,
+   "host_sync_by_op": {},
+   "cpu_step_ms_single_run": 436.3
+  },
+  {
+   "variant": "grouped_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 32,
+   "aten_ops": 28558,
+   "host_sync_ops": 0,
+   "host_sync_by_op": {},
+   "cpu_step_ms_single_run": 2209.8
+  },
+  {
+   "variant": "grouped_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 24958,
+   "host_sync_ops": 0,
+   "host_sync_by_op": {},
+   "cpu_step_ms_single_run": 2064.8
+  },
+  {
+   "variant": "grouped_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 128,
+   "aten_ops": 23158,
+   "host_sync_ops": 0,
+   "host_sync_by_op": {},
+   "cpu_step_ms_single_run": 2330.2
+  },
+  {
+   "variant": "grouped_only",
+   "batch": 2,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 24958,
+   "host_sync_ops": 0,
+   "host_sync_by_op": {},
+   "cpu_step_ms_single_run": 499.5
+  },
+  {
+   "variant": "chunk_wy_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 32,
+   "aten_ops": 5810,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 2329.7
+  },
+  {
+   "variant": "chunk_wy_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 5890,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 2207.9
+  },
+  {
+   "variant": "chunk_wy_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 128,
+   "aten_ops": 7850,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 2479.9
+  },
+  {
+   "variant": "chunk_wy_only",
+   "batch": 2,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 5890,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 255.0
+  },
+  {
+   "variant": "loss_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 32,
+   "aten_ops": 29430,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 1752.9
+  },
+  {
+   "variant": "loss_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 25830,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 1726.0
+  },
+  {
+   "variant": "loss_only",
+   "batch": 16,
+   "seq": 512,
+   "chunk": 128,
+   "aten_ops": 24030,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 2074.0
+  },
+  {
+   "variant": "loss_only",
+   "batch": 2,
+   "seq": 512,
+   "chunk": 64,
+   "aten_ops": 25830,
+   "host_sync_ops": 20,
+   "host_sync_by_op": {
+    "aten._local_scalar_dense": 4,
+    "aten.nonzero": 16
+   },
+   "cpu_step_ms_single_run": 270.9
+  }
+ ]
+}

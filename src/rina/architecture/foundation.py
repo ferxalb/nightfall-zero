@@ -1,10 +1,11 @@
-"""Foundation (canonical F1, research/architecture.md). Not a throughput kernel; routing loops are Python."""
+"""Foundation (canonical F1, research/architecture.md). Expert dispatch: `expert_backend` (loop = oracle, grouped)."""
 
 import torch
 from torch import nn
 from torch.nn import functional as F
 
 from rina.architecture.config import FoundationConfig
+from rina.architecture.dispatch import grouped_expert_update, loop_expert_update, route_onehot, stacked_expert_weights
 from rina.architecture.temporal import gated_delta
 
 __all__ = ["Foundation", "FoundationConfig", "foundation_loss", "multiscale_half_lives", "target_mask"]
@@ -101,6 +102,20 @@ class Foundation(nn.Module):
                 g.bias[: cfg.heads] = torch.log(retention / (1 - retention))  # alpha = 2^(-1/half_life)
                 g.bias[cfg.heads :] = 0.0  # beta = 0.5
 
+    def release_unrouted_expert_grads(self, load):
+        """Call after backward, before the optimizer step, with the `load` [L,E] returned by forward.
+
+        The loop oracle never puts an expert that received no valid token (in any loop) into the graph, so its
+        gradients stay None and optimizers such as AdamW skip it (no moment decay, no weight decay). The grouped
+        backend touches every expert's weights and produces exact zeros instead; this restores the oracle's None.
+        One host read of `load` per step, outside the dispatch. No-op for experts that received tokens.
+        """
+        unrouted = (load.detach().sum(0) == 0).tolist()
+        for expert, empty in zip(self.experts, unrouted, strict=True):
+            if empty:
+                for p in expert.parameters():
+                    p.grad = None
+
     def initial_state(self, batch, device=None):
         c = self.cfg
         dev = device if device is not None else self.embedding.weight.device
@@ -122,6 +137,8 @@ class Foundation(nn.Module):
         n_valid = flat_valid.sum().clamp(min=1)
         h = self.embedding(ids)
         new_states, balances, loads = [], [], []
+        grouped = cfg.expert_backend == "grouped"
+        stacked = stacked_expert_weights(self.experts) if grouped else None  # once per call, shared by all loops
         for r in range(cfg.loops):
             if cfg.temporal_schedule == "interleaved" or r == 0:
                 s = r if cfg.temporal_schedule == "interleaved" else 0
@@ -131,13 +148,12 @@ class Foundation(nn.Module):
             z = self.loop_norm(h + self.depth[r]).reshape(-1, cfg.width)
             p = fp32_apply(self.router, z).softmax(-1)
             weight, index = p.max(-1)
-            update = torch.zeros_like(z)
-            for i, expert in enumerate(self.experts):
-                rows = ((index == i) & flat_valid).nonzero(as_tuple=True)[0]
-                if rows.numel():
-                    values = expert(z[rows]) * weight[rows, None].to(z.dtype)
-                    update = update.index_copy(0, rows, values.to(z.dtype))
-            onehot = F.one_hot(index, cfg.experts).float() * flat_valid[:, None]
+            if grouped:
+                update = grouped_expert_update(z, index, weight, flat_valid, *stacked, hidden=cfg.hidden)
+                onehot = route_onehot(index, cfg.experts) * flat_valid[:, None]
+            else:
+                update = loop_expert_update(z, index, weight, flat_valid, self.experts)
+                onehot = F.one_hot(index, cfg.experts).float() * flat_valid[:, None]
             load = onehot.sum(0) / n_valid
             mean_p = (p * flat_valid[:, None]).sum(0) / n_valid
             balances.append(cfg.experts * (load * mean_p).sum())
@@ -157,9 +173,29 @@ def target_mask(ids, valid=None, reset=None):
     return mask
 
 
-def foundation_loss(logits, balance, ids, valid=None, reset=None, balance_coef=0.01):
-    """Token-mean next-token cross-entropy over target_mask plus balance_coef * balance. Returns (total, ce)."""
+LOSS_IMPLS = ("reference", "ignore_index")
+
+
+def foundation_loss(logits, balance, ids, valid=None, reset=None, balance_coef=0.01, impl="reference"):
+    """Token-mean next-token cross-entropy over target_mask plus balance_coef * balance. Returns (total, ce).
+
+    impl="reference": slice logits[:, :-1] (a full copy of the logits), per-token losses, multiply by the mask.
+    impl="ignore_index": same objective, exact algebra — targets shifted in place of the logits, unsupervised
+    positions (mask false, and the last position) get ignore_index, summed CE / count. No logits copy, no [N] mask
+    product; only the FP32 summation order differs. Same vocabulary, same full softmax, same gradients.
+    """
+    if impl not in LOSS_IMPLS:
+        raise ValueError(f"impl must be one of {LOSS_IMPLS}")
     mask = target_mask(ids, valid, reset)
+    count = mask.sum()
+    if impl == "ignore_index":
+        targets = torch.full_like(ids, -100)
+        targets[:, :-1] = torch.where(mask, ids[:, 1:], -100)
+        total_ce = F.cross_entropy(
+            logits.float().reshape(-1, logits.shape[-1]), targets.reshape(-1), ignore_index=-100, reduction="sum"
+        )
+        ce = total_ce / count.clamp(min=1)
+        return ce + balance_coef * balance, ce
     losses = F.cross_entropy(
         logits[:, :-1].float().reshape(-1, logits.shape[-1]), ids[:, 1:].reshape(-1), reduction="none"
     )

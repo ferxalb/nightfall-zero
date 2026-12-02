@@ -1,6 +1,6 @@
 # RINA Genesis — Canonical Architecture Specification (F1)
 
-Status: **canonical design, 2026-11-30. Specified, not yet implemented.** Where this file disagrees with any other document
+Status: **canonical design, 2026-11-30.** *(Update 2026-12-02: implemented and validated — Linux CPU suite and A100 FP32 parity/profile, F1 closed; see `foundation/validation-plan.md` §8–§12. Optional optimized backends: `foundation/optimization.md`. The "specified / not run" wording below is kept as history.)* Where this file disagrees with any other document
 (v0.3 spec, F0 specification, F1 `CONTRACT.md`/`REPORT.md`, configs, roadmap), **this file wins**; §9 lists every disagreement found and its resolution.
 No performance, continual-learning or novelty claim is made or supported. No training, no paid infrastructure, no data was touched.
 
@@ -84,6 +84,8 @@ Only the selected expert runs for each token (no capacity drops). Invalid rows m
 |---|---|---|
 | `reference` | sequential Python loop; numerical oracle; always available | exists (F0 `TemporalCore`, `f1_reference.seq`) |
 | `chunk` (default) | block-parallel via unit-lower-triangular solve; pure PyTorch, in-repo | prototype [A] (`f1_reference.block`): output/state/grad max error ≤ 2.0e-6 vs oracle over 15 FP32 cases incl. resets and saturated gates; FP64 asserted at 1e-9. **Not yet in `src/`.** |
+
+Optimized backends (2026-12-02, opt-in, same semantics; `foundation/optimization.md`): `temporal_backend: chunk_wy` (all state-independent chunk terms batched, WY/UT form, exact); `expert_backend: grouped` (sync-free block-padded dispatch with fused `[gate;up;A]` / `[down|B]` projections, exact; parameters stay per expert) vs the `loop` oracle (default); `foundation_loss(impl="ignore_index")` (exact, no logits copy). A trainer using `grouped` must call `release_unrouted_expert_grads(load)` to keep the oracle's `grad=None` for unrouted experts. A100 parity of these backends is **not yet measured**.
 
 `chunk_size` (default 64) has **no semantic effect**; it is a performance parameter. Reset at chunk boundaries and irregular tail chunks must be tested. Block algebra uses products `D_ji=∏α` directly, never ratios (zero gates / resets break ratios) [A]. For normalised keys and gates in [0,1] the state Jacobian `α(I−β kkᵀ)` is non-expansive; this does **not** bound end-to-end gradients or prove long-range memory [A].
 No third-party kernel (e.g. flash-linear-attention) is a dependency; it is not in `uv.lock` and not evaluated. It may later serve as a *comparator* only, after owner authorisation.

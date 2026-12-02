@@ -195,9 +195,16 @@ def cell_check(device: str, dtype: str, width: int = 256, rank: int = 16, steps:
 
 
 # ---- Linux CPU neural suite: fails on any failure, error, or skipped neural test -------------------------------
-NEURAL_MODULES = ("test_cell", "test_config", "test_temporal", "test_foundation", "test_gpu_checks")
+NEURAL_MODULES = ("test_cell", "test_config", "test_temporal", "test_foundation", "test_gpu_checks", "test_optimized")
 # Minimum executed tests per neural module (observed locally at registration time); guards against silent shrinkage.
-MIN_EXECUTED = {"test_cell": 1, "test_config": 10, "test_temporal": 30, "test_foundation": 35, "test_gpu_checks": 5}
+MIN_EXECUTED = {
+    "test_cell": 1,
+    "test_config": 10,
+    "test_temporal": 40,
+    "test_foundation": 55,
+    "test_gpu_checks": 15,
+    "test_optimized": 69,
+}
 
 
 def summarize_junit(xml_text: str) -> dict:
@@ -353,8 +360,10 @@ def _rel_l2(a, b) -> float:
     return float((a - b).norm() / b.norm().clamp(min=1e-30))
 
 
-def operator_parity(device: str, batch=8, heads=4, seq=512, dim=64, chunks=(32, 64, 128), seed=0) -> dict:
-    """FP32 chunk vs FP64 sequential oracle (and vs FP32 sequential): outputs, state and all six gradients."""
+def operator_parity(
+    device: str, batch=8, heads=4, seq=512, dim=64, chunks=(32, 64, 128), seed=0, backend="chunk"
+) -> dict:
+    """FP32 chunk (or chunk_wy) vs FP64 sequential oracle (and vs FP32 sequential): outputs, state, six gradients."""
     import torch
     import torch.nn.functional as F
 
@@ -386,7 +395,7 @@ def operator_parity(device: str, batch=8, heads=4, seq=512, dim=64, chunks=(32, 
     oracle = run(torch.float64, "reference", 64)
     refs = {"fp64_oracle": oracle, "fp32_sequential": run(torch.float32, "reference", 64)}
     for chunk in chunks:
-        y, s, gr = run(torch.float32, "chunk", chunk)
+        y, s, gr = run(torch.float32, backend, chunk)
         for name, (oy, os_, og) in refs.items():
             if name == "fp32_sequential" and chunk != chunks[0]:
                 continue
@@ -402,7 +411,7 @@ def operator_parity(device: str, batch=8, heads=4, seq=512, dim=64, chunks=(32, 
     return out
 
 
-def _models(device: str, cfg, seed: int):
+def _models(device: str, cfg, seed: int, ref_overrides=None):
     import dataclasses
 
     import torch
@@ -411,7 +420,7 @@ def _models(device: str, cfg, seed: int):
 
     torch.manual_seed(seed)
     chunk = Foundation(cfg).to(device)
-    ref = Foundation(dataclasses.replace(cfg, temporal_backend="reference")).to(device)
+    ref = Foundation(dataclasses.replace(cfg, **(ref_overrides or {"temporal_backend": "reference"}))).to(device)
     ref.load_state_dict(chunk.state_dict())
     return chunk, ref
 
@@ -422,21 +431,25 @@ def _route_capture(model):
     return store, handle
 
 
-def model_parity(device: str, cfg=None, batch=8, seq=512, seed=0) -> dict:
-    """Full model, FP32: chunk vs sequential backend (logits, state, balance, load, gradients, route flips)."""
+def model_parity(device: str, cfg=None, batch=8, seq=512, seed=0, ref_overrides=None, loss_impl="reference") -> dict:
+    """Full model, FP32: candidate `cfg` vs oracle backends (logits, state, balance, load, gradients, route flips).
+
+    Default: chunk vs sequential temporal backend. With ref_overrides={"temporal_backend": "reference",
+    "expert_backend": "loop"} it compares an optimized configuration against the complete oracle."""
 
     from rina.architecture.config import FoundationConfig
     from rina.architecture.foundation import foundation_loss
 
     cfg = cfg or FoundationConfig()
-    chunk, ref = _models(device, cfg, seed)
+    chunk, ref = _models(device, cfg, seed, ref_overrides)
     ids, valid, reset = (x.to(device) for x in _fixture(seed, batch, seq, cfg.vocab))
     res, routes, grads = [], [], []
-    for m in (chunk, ref):
+    for m, impl in ((chunk, loss_impl), (ref, "reference")):
         routes.append(_route_capture(m)[0])
         logits, state, bal, load = m(ids, reset=reset, valid=valid)
-        total, _ = foundation_loss(logits, bal, ids, valid, reset)
+        total, _ = foundation_loss(logits, bal, ids, valid, reset, impl=impl)
         total.backward()
+        m.release_unrouted_expert_grads(load)
         res.append((logits.detach()[valid], state.detach(), bal.detach(), load))
         grads.append({n: p.grad.detach() for n, p in m.named_parameters() if p.grad is not None})
     out = {
@@ -447,7 +460,11 @@ def model_parity(device: str, cfg=None, batch=8, seq=512, seed=0) -> dict:
     flat = valid.reshape(-1)
     flips = [int((a[flat] != b[flat]).sum()) for a, b in zip(routes[0], routes[1], strict=True)]
     out["route_flips_per_loop"] = flips  # reported, not failed (near-tie flips)
-    worst = max((_rel_l2(grads[0][n], grads[1][n]), n) for n in grads[0] if float(grads[1][n].norm()) > 0)
+    only = sorted(set(grads[0]) ^ set(grads[1]))
+    out["grad_param_sets"] = {"ok": not only, "mismatched": only}
+    worst = max(
+        (_rel_l2(grads[0][n], grads[1][n]), n) for n in grads[0] if n in grads[1] and float(grads[1][n].norm()) > 0
+    )
     out["grad_rel_l2_worst"] = {"value": worst[0], "param": worst[1], "ok": worst[0] <= MODEL_GRAD_REL_L2}
     out["ok"] = all(v["ok"] for k, v in out.items() if isinstance(v, dict))
     return out
@@ -823,3 +840,375 @@ def fp32_optimizer_step_profile(device="cuda", cfg=None, batch=8, seq=512, warmu
         "peak_alloc_bytes": peak,
         "finite": finite,
     }
+
+
+# --------------------------------------------------------------------------------------------------
+# Optimization milestone (OPT-01..04). Measurement and parity only: no optimizer, no data, no training.
+# --------------------------------------------------------------------------------------------------
+OPTIMIZED_BACKENDS = {"expert_backend": "grouped", "temporal_backend": "chunk_wy"}
+ORACLE_BACKENDS = {"expert_backend": "loop", "temporal_backend": "reference"}
+SWEEP_BATCHES = (8, 16, 32, 64, 128, 256)
+SWEEP_CHUNKS = (32, 64, 128)
+SWEEP_SEQ = 512
+SWEEP_MEMORY_BUDGET_BYTES = 60 * 2**30  # of 80 GB; leaves headroom for allocator fragmentation
+SWEEP_TIME_BUDGET_S = 420.0  # remaining configurations are recorded as skipped, never silently dropped
+# variant -> (config overrides, loss impl). "baseline" = the configuration measured in gpu_fp32_profile.json.
+SWEEP_VARIANTS = {"baseline": ({}, "reference"), "optimized": (OPTIMIZED_BACKENDS, "ignore_index")}
+SWEEP_ABLATIONS = {
+    "grouped_only": ({"expert_backend": "grouped"}, "reference"),
+    "chunk_wy_only": ({"temporal_backend": "chunk_wy"}, "reference"),
+    "loss_only": ({}, "ignore_index"),
+}
+# aten ops that read a device value on the host (or need it to size an output) => CUDA synchronisation points
+HOST_SYNC_OPS = frozenset(
+    {
+        "aten.nonzero",
+        "aten._local_scalar_dense",
+        "aten.item",
+        "aten.bincount",
+        "aten.unique",
+        "aten._unique2",
+        "aten.masked_select",
+        "aten.one_hot",
+        "aten.repeat_interleave",
+        "aten.is_nonzero",
+    }
+)
+
+
+def predicted_peak_bytes(prev_batch: int, prev_peak: int, batch: int) -> int:
+    """Linear-in-batch extrapolation of peak memory. Conservative: the fixed (parameter) part is scaled too."""
+    return int(prev_peak * batch / prev_batch)
+
+
+def aten_op_counts(step) -> dict:
+    """Run `step()` once under a dispatch-mode logger: aten ops dispatched (a device-independent proxy for kernel
+    launches) and how many of them are host-synchronising. Counts, not time."""
+    from torch.utils._python_dispatch import TorchDispatchMode
+
+    ops: list[str] = []
+
+    class _Log(TorchDispatchMode):
+        def __torch_dispatch__(self, func, types, args=(), kwargs=None):
+            ops.append(str(func.overloadpacket))
+            return func(*args, **(kwargs or {}))
+
+    with _Log():
+        step()
+    syncs = [o for o in ops if o in HOST_SYNC_OPS]
+    by_op = {o: syncs.count(o) for o in set(syncs)}
+    return {"aten_ops": len(ops), "host_sync_ops": len(syncs), "host_sync_by_op": by_op}
+
+
+def _cuda_sync_events(step) -> int:
+    """Synchronisations CUDA itself reports for one step (torch.cuda.set_sync_debug_mode warnings)."""
+    import warnings
+
+    import torch
+
+    torch.cuda.synchronize()
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        torch.cuda.set_sync_debug_mode("warn")
+        try:
+            step()
+        finally:
+            torch.cuda.set_sync_debug_mode("default")
+    torch.cuda.synchronize()
+    return sum("synchroniz" in str(w.message).lower() for w in caught)
+
+
+def _launch_profile(device: str, step) -> dict:
+    """One profiled step: device kernels launched, device busy time vs wall time (gap = launch/host overhead)."""
+    import torch
+    from torch.profiler import ProfilerActivity, profile
+
+    if device != "cuda":
+        return {"device_events": None, "device_busy_ms": None, "wall_ms": None, "device_busy_fraction": None}
+    t = _Timer(device)
+    with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
+        a = t.mark()
+        step()
+        b = t.mark()
+        torch.cuda.synchronize()
+    wall = t.ms(a, b)
+    # Device-type events only (kernels, memcpy, memset). Summing self device time over key_averages() instead counts
+    # each kernel twice (its own row and its launching aten op's row), as _operator_table does.
+    kernels = [e for e in prof.events() if str(getattr(e, "device_type", "")).endswith("CUDA")]
+    busy_us = sum(getattr(e, "self_device_time_total", getattr(e, "self_cuda_time_total", 0)) for e in kernels)
+    launch_cpu_us = sum(e.self_cpu_time_total for e in prof.key_averages() if "LaunchKernel" in e.key)
+    return {
+        "device_events": len(kernels),
+        "device_busy_ms": busy_us / 1000.0,
+        "wall_ms": wall,
+        "device_busy_fraction": busy_us / 1000.0 / wall if wall else None,
+        "launch_api_cpu_ms": launch_cpu_us / 1000.0,
+    }
+
+
+def sweep_one(device, cfg, loss_impl, batch, seq, warmup=3, iters=10, seed=0) -> dict:
+    """One configuration. Cold first step (allocator / cuBLAS initialisation; no compilation is used anywhere) is
+    reported separately from the warm medians. Supervised tokens = target_mask count (padding/resets excluded)."""
+    import torch
+
+    from rina.architecture.foundation import Foundation, foundation_loss, target_mask
+
+    t = _Timer(device)
+    torch.manual_seed(seed)
+    m = Foundation(cfg).to(device)
+    ids, valid, reset = (x.to(device) for x in _fixture(seed, batch, seq, cfg.vocab))
+    supervised = int(target_mask(ids, valid, reset).sum())
+    cuda = device == "cuda"
+
+    def step():
+        m.zero_grad(set_to_none=True)
+        logits, _, bal, _ = m(ids, reset=reset, valid=valid)
+        foundation_loss(logits, bal, ids, valid, reset, impl=loss_impl)[0].backward()
+
+    if cuda:
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+    a = t.mark()
+    step()
+    cold = t.ms(a, t.mark())
+    fwd, bwd, inf = [], [], []
+    for i in range(warmup + iters):
+        m.zero_grad(set_to_none=True)
+        a = t.mark()
+        logits, _, bal, _ = m(ids, reset=reset, valid=valid)
+        total, _ = foundation_loss(logits, bal, ids, valid, reset, impl=loss_impl)
+        b = t.mark()
+        total.backward()
+        c = t.mark()
+        if i >= warmup:
+            fwd.append(t.ms(a, b))
+            bwd.append(t.ms(b, c))
+    del logits, total
+    peak = torch.cuda.max_memory_allocated() if cuda else None
+    with torch.no_grad():
+        for i in range(warmup + iters):
+            a = t.mark()
+            m(ids, reset=reset, valid=valid)
+            b = t.mark()
+            if i >= warmup:
+                inf.append(t.ms(a, b))
+    step_ms = _stats([f + g for f, g in zip(fwd, bwd, strict=True)])
+    out = {
+        "batch": batch,
+        "seq": seq,
+        "chunk_size": cfg.chunk_size,
+        "expert_backend": cfg.expert_backend,
+        "temporal_backend": cfg.temporal_backend,
+        "loss_impl": loss_impl,
+        "tokens_per_step": batch * seq,
+        "supervised_tokens_per_step": supervised,
+        "cold_first_step_ms": cold,
+        "forward_ms": _stats(fwd),
+        "backward_ms": _stats(bwd),
+        "forward_backward_ms": step_ms,
+        "inference_forward_ms": _stats(inf),
+        "train_tokens_per_s_median": batch * seq / (step_ms["median"] / 1000.0),
+        "supervised_tokens_per_s_median": supervised / (step_ms["median"] / 1000.0),
+        "inference_tokens_per_s_median": batch * seq / (_stats(inf)["median"] / 1000.0),
+        "peak_alloc_bytes_forward_backward": peak,
+        "ops_per_train_step": aten_op_counts(step),
+        "cuda_sync_events_per_train_step": _cuda_sync_events(step) if cuda else None,
+        "launch_profile": _launch_profile(device, step),
+    }
+    return out
+
+
+def fp32_sweep(
+    device="cuda",
+    cfg=None,
+    batches=SWEEP_BATCHES,
+    chunks=SWEEP_CHUNKS,
+    seq=SWEEP_SEQ,
+    warmup=3,
+    iters=10,
+    seed=0,
+    memory_budget_bytes=SWEEP_MEMORY_BUDGET_BYTES,
+    time_budget_s=SWEEP_TIME_BUDGET_S,
+) -> dict:
+    """OPT-01 controlled sweep, FP32 (TF32 off), NO optimizer. Not every combination is run:
+    A) batch sweep at the configured chunk for baseline and optimized, ascending; a batch is skipped when its
+       linearly predicted peak exceeds the memory budget, and ascent stops on OOM;
+    B) chunk sweep for both variants at batch 16 (the recorded baseline shape) and at each variant's best batch;
+    C) single-backend ablations at batch 16 and at the optimized best batch.
+    Anything not run (memory, OOM, time budget) is listed under `skipped` with the reason."""
+    import dataclasses
+    import time
+
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+
+    cfg = cfg or FoundationConfig()
+    cuda = device == "cuda"
+    if cuda:
+        _no_tf32()
+    oom_types = (torch.cuda.OutOfMemoryError,) if cuda else (MemoryError,)
+    t0 = time.monotonic()
+    rows, skipped = [], []
+    done: dict = {}
+
+    def measure(variant, overrides, impl, batch, chunk):
+        key = (variant, batch, chunk)
+        if key in done:
+            return done[key]
+        if time.monotonic() - t0 > time_budget_s:
+            skipped.append({"variant": variant, "batch": batch, "chunk": chunk, "reason": "time budget"})
+            return None
+        c = dataclasses.replace(cfg, **overrides, chunk_size=chunk)
+        try:
+            r = sweep_one(device, c, impl, batch, seq, warmup, iters, seed)
+        except oom_types as exc:
+            if cuda:
+                torch.cuda.empty_cache()
+            skipped.append({"variant": variant, "batch": batch, "chunk": chunk, "reason": f"OOM: {exc}"[:300]})
+            return "oom"
+        r["variant"] = variant
+        rows.append(r)
+        done[key] = r
+        return r
+
+    best = {}
+    for variant, (overrides, impl) in SWEEP_VARIANTS.items():
+        prev = None
+        for batch in sorted(batches):
+            if prev is not None and prev["peak_alloc_bytes_forward_backward"]:
+                pred = predicted_peak_bytes(prev["batch"], prev["peak_alloc_bytes_forward_backward"], batch)
+                if pred > memory_budget_bytes:
+                    skipped.append(
+                        {
+                            "variant": variant,
+                            "batch": batch,
+                            "chunk": cfg.chunk_size,
+                            "reason": f"predicted peak {pred} B > budget {memory_budget_bytes} B",
+                        }
+                    )
+                    break
+            r = measure(variant, overrides, impl, batch, cfg.chunk_size)
+            if r == "oom":
+                break
+            if r is not None:
+                prev = r
+        runs = [r for r in rows if r["variant"] == variant]
+        if runs:
+            best[variant] = max(runs, key=lambda r: r["supervised_tokens_per_s_median"])["batch"]
+    for variant, (overrides, impl) in SWEEP_VARIANTS.items():
+        for batch in sorted({b for b in (16, best.get(variant)) if b in batches}):
+            for chunk in chunks:
+                measure(variant, overrides, impl, batch, chunk)
+    for variant, (overrides, impl) in SWEEP_ABLATIONS.items():
+        for batch in sorted({b for b in (16, best.get("optimized")) if b in batches}):
+            measure(variant, overrides, impl, batch, cfg.chunk_size)
+
+    def pick(variant, batch, chunk):
+        return done.get((variant, batch, chunk)) if isinstance(done.get((variant, batch, chunk)), dict) else None
+
+    summary = {}
+    b16 = (pick("baseline", 16, cfg.chunk_size), pick("optimized", 16, cfg.chunk_size))
+    if all(b16):
+        summary[f"speedup_at_batch16_chunk{cfg.chunk_size}"] = (
+            b16[0]["forward_backward_ms"]["median"] / b16[1]["forward_backward_ms"]["median"]
+        )
+    for variant in SWEEP_VARIANTS:
+        runs = [r for r in rows if r["variant"] == variant]
+        if runs:
+            top = max(runs, key=lambda r: r["supervised_tokens_per_s_median"])
+            summary[f"best_{variant}"] = {
+                k: top[k]
+                for k in (
+                    "batch",
+                    "chunk_size",
+                    "supervised_tokens_per_s_median",
+                    "train_tokens_per_s_median",
+                    "peak_alloc_bytes_forward_backward",
+                )
+            }
+    return {
+        "precision": "fp32 (TF32 off)",
+        "optimizer": None,
+        "compilation": "none (eager PyTorch only; cold_first_step_ms isolates first-step initialisation)",
+        "device": torch.cuda.get_device_name() if cuda else "cpu",
+        "config": cfg.to_dict(),
+        "variants": {
+            k: {"overrides": o, "loss_impl": i} for k, (o, i) in {**SWEEP_VARIANTS, **SWEEP_ABLATIONS}.items()
+        },
+        "memory_budget_bytes": memory_budget_bytes,
+        "time_budget_s": time_budget_s,
+        "elapsed_s": time.monotonic() - t0,
+        "rows": rows,
+        "skipped": skipped,
+        "summary": summary,
+        "exploratory_target_supervised_tokens_per_s": 700_000,  # NOT an acceptance threshold
+    }
+
+
+def dispatch_sync_free(device: str, n_tokens=8192, seed=0) -> dict:
+    """Grouped dispatch forward+backward at a real shape with CUDA sync debug mode = error: any host
+    synchronisation inside the dispatch raises. On CPU, falls back to the aten-op check."""
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+    from rina.architecture.dispatch import grouped_expert_update, stacked_expert_weights
+    from rina.architecture.foundation import Foundation
+
+    cfg = FoundationConfig()
+    torch.manual_seed(seed)
+    m = Foundation(cfg).to(device)
+    g = torch.Generator().manual_seed(seed)
+    z = torch.randn(n_tokens, cfg.width, generator=g).to(device).requires_grad_()
+    w = torch.rand(n_tokens, generator=g).to(device).requires_grad_()
+    idx = torch.randint(0, cfg.experts, (n_tokens,), generator=g).to(device)
+    valid = (torch.rand(n_tokens, generator=g) > 0.05).to(device)
+
+    def step():
+        y = grouped_expert_update(z, idx, w, valid, *stacked_expert_weights(m.experts), cfg.hidden)
+        y.sum().backward()
+
+    counts = aten_op_counts(step)
+    raised = None
+    if device == "cuda":
+        torch.cuda.synchronize()
+        torch.cuda.set_sync_debug_mode("error")
+        try:
+            step()
+        except RuntimeError as exc:
+            raised = str(exc)[:300]
+        finally:
+            torch.cuda.set_sync_debug_mode("default")
+        torch.cuda.synchronize()
+    return {**counts, "cuda_sync_error": raised, "ok": counts["host_sync_ops"] == 0 and raised is None}
+
+
+def optimized_parity(device: str = "cuda", **small) -> dict:
+    """FP32 acceptance of the optimized backends against the oracles, same thresholds as foundation_parity
+    (atol=rtol=2e-4; parameter-gradient rel-L2 1e-3), TF32 off. Raises on any violation."""
+    import dataclasses
+
+    from rina.architecture.config import FoundationConfig
+
+    if device == "cuda":
+        _no_tf32()
+    opt_cfg = dataclasses.replace(small.get("cfg") or FoundationConfig(), **OPTIMIZED_BACKENDS)
+    out = {
+        "operator_chunk_wy": operator_parity(device, backend="chunk_wy", **small.get("operator", {})),
+        "model_optimized_vs_oracle": model_parity(
+            device, opt_cfg, ref_overrides=ORACLE_BACKENDS, loss_impl="ignore_index", **small.get("model", {})
+        ),
+        "model_optimized_vs_baseline_chunk": model_parity(
+            device,
+            opt_cfg,
+            ref_overrides={"expert_backend": "loop", "temporal_backend": "chunk"},
+            loss_impl="ignore_index",
+            **small.get("model", {}),
+        ),
+        "invariants_optimized": invariants(device, opt_cfg, **small.get("inv", {})),
+        "dispatch_sync_free": dispatch_sync_free(device, **small.get("dispatch", {})),
+    }
+    out["ok"] = all(v["ok"] for v in out.values())
+    if not out["ok"]:
+        raise RuntimeError(json.dumps(out, indent=2, default=str))
+    return out

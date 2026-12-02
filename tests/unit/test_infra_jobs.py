@@ -23,6 +23,8 @@ def test_registered_jobs_each_valid_bounded_and_gpu_only_where_needed():
         "gpu_bf16_acceptance",
         "gpu_fp32_profile",
         "gpu_fp32_optimizer_step",
+        "gpu_opt_parity",
+        "gpu_fp32_sweep",
     }
     for key, plan in JOBS.items():
         plan.validate()
@@ -168,3 +170,17 @@ def test_profile_job_constructs_no_optimizer_and_optimizer_job_is_separate():
     assert 'optimizer": None' in prof
     assert "AdamW" in src[src.index("def fp32_optimizer_step_profile") :]
     assert JOBS["gpu_fp32_profile"].digest() != JOBS["gpu_fp32_optimizer_step"].digest()
+
+
+def test_optimization_jobs_bind_source_and_construct_no_optimizer():
+    app_src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
+    for name in ("gpu_opt_parity", "gpu_fp32_sweep"):
+        block = app_src[app_src.index(f"def {name}_remote") :].split("\n\n\n")[0]
+        assert "checks.verify_source(" in block and "checks.plain(" in block, name
+        assert f'"{name}": {name}_remote' in app_src
+        plan = JOBS[name]
+        assert plan.gpu == GPU_ID_A100_80GB and plan.max_retries == 0 and "no optimizer" in plan.termination.lower()
+    src = Path(checks.__file__).read_text()
+    milestone = src[src.index("# Optimization milestone (OPT-01..04)") :]
+    assert "optim" not in milestone.replace("optimizer", "").replace("optimized", "")  # no torch.optim at all
+    assert '"optimizer": None' in milestone

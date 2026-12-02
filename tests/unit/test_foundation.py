@@ -24,6 +24,9 @@ VARIANTS = {
     "canonical-chunk": {},
     "canonical-reference": {"temporal_backend": "reference"},
     "f0-control": "f0",
+    # optimized backends (OPT-02/03/04): every invariant below must hold for them too
+    "grouped-chunk": {"expert_backend": "grouped"},
+    "grouped-chunk_wy": {"expert_backend": "grouped", "temporal_backend": "chunk_wy"},
 }
 
 

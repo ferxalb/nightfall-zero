@@ -1,4 +1,4 @@
-"""Operator tests: chunk backend vs sequential oracle vs an independent explicit-matrix oracle."""
+"""Operator tests: chunk backends (chunk, chunk_wy) vs sequential oracle vs an independent explicit-matrix oracle."""
 
 import pytest
 
@@ -64,7 +64,7 @@ def test_chunk_matches_oracle_fp64(t, chunk):
     valid[0, t - 1] = False if t > 2 else True  # right padding
     reset &= valid
     y0, s0 = oracle(q, k, v, a, be, s, reset, valid)
-    for backend in ("reference", "chunk"):
+    for backend in ("reference", "chunk", "chunk_wy"):
         y, sn = gated_delta(q, k, v, a, be, s, reset, valid, backend=backend, chunk_size=chunk)
         torch.testing.assert_close(sn, s0, atol=1e-9, rtol=1e-9)
         m = valid[:, None, :, None].expand_as(y)
@@ -81,28 +81,31 @@ def test_chunk_gradient_parity(dtype, tol, t, chunk):
     cot = cot * valid[:, None, :, None]
     gs = torch.randn(2, 2, 6, 8, dtype=dtype, generator=torch.Generator().manual_seed(5))
     out = {}
-    for backend in ("reference", "chunk"):
+    for backend in ("reference", "chunk", "chunk_wy"):
         ins = [x.clone().requires_grad_() for x in base]
         y, s = gated_delta(*ins, reset, valid, backend=backend, chunk_size=chunk)
         g = torch.autograd.grad((y, s), ins, (cot, gs))
         out[backend] = (y * valid[:, None, :, None], s, g)
-    (ya, sa, ga), (yb, sb, gb) = out["reference"], out["chunk"]
-    torch.testing.assert_close(yb, ya, atol=tol, rtol=tol)
-    torch.testing.assert_close(sb, sa, atol=tol, rtol=tol)
-    for u, w in zip(ga, gb, strict=True):
-        torch.testing.assert_close(w, u, atol=tol, rtol=tol)
+    ya, sa, ga = out["reference"]
+    for cand in ("chunk", "chunk_wy"):
+        yb, sb, gb = out[cand]
+        torch.testing.assert_close(yb, ya, atol=tol, rtol=tol)
+        torch.testing.assert_close(sb, sa, atol=tol, rtol=tol)
+        for u, w in zip(ga, gb, strict=True):
+            torch.testing.assert_close(w, u, atol=tol, rtol=tol)
 
 
-def test_chunk_size_has_no_semantic_effect():
+@pytest.mark.parametrize("backend", ["chunk", "chunk_wy"])
+def test_chunk_size_has_no_semantic_effect(backend):
     q, k, v, a, be, s = make(t=70)
     reset, valid = masks(2, 70, resets=[(0, 33), (1, 7)], right_pad=5)
-    runs = [gated_delta(q, k, v, a, be, s, reset, valid, chunk_size=c) for c in (1, 5, 16, 64, 200)]
+    runs = [gated_delta(q, k, v, a, be, s, reset, valid, backend, c) for c in (1, 5, 16, 64, 200)]
     for y, sn in runs[1:]:
         torch.testing.assert_close(sn, runs[0][1], atol=1e-9, rtol=1e-9)
         torch.testing.assert_close(y[:, :, :65], runs[0][0][:, :, :65], atol=1e-9, rtol=1e-9)
 
 
-@pytest.mark.parametrize("backend", ["reference", "chunk"])
+@pytest.mark.parametrize("backend", ["reference", "chunk", "chunk_wy"])
 def test_streaming_equals_single_call(backend):
     q, k, v, a, be, s = make(t=40)
     reset, valid = masks(2, 40, resets=[(0, 17), (1, 8)])
@@ -152,7 +155,7 @@ def test_invalid_tokens_are_identity_and_ignore_reset():
     assert eb[0, 0, 3] == pytest.approx(0.7)
 
 
-@pytest.mark.parametrize("backend", ["reference", "chunk"])
+@pytest.mark.parametrize("backend", ["reference", "chunk", "chunk_wy"])
 def test_padding_does_not_change_state(backend):
     q, k, v, a, be, s = make(t=24)
     valid = torch.ones(2, 24, dtype=torch.bool)
@@ -176,7 +179,7 @@ def test_padding_does_not_change_state(backend):
     assert keep.sum() == 15
 
 
-@pytest.mark.parametrize("backend", ["reference", "chunk"])
+@pytest.mark.parametrize("backend", ["reference", "chunk", "chunk_wy"])
 def test_extreme_gates_finite_and_parity(backend):
     q, k, v, _, _, s = make(t=33, dtype=torch.float32)
     for av, bv in [(0.0, 0.0), (1.0, 1.0), (0.0, 1.0), (1.0, 0.0)]:
@@ -200,7 +203,7 @@ def test_input_validation():
         gated_delta(q, k, v, a, be, s, backend="fused")
 
 
-@pytest.mark.parametrize("backend", ["reference", "chunk"])
+@pytest.mark.parametrize("backend", ["reference", "chunk", "chunk_wy"])
 def test_operator_stays_fp32_under_autocast(backend):
     q, k, v, a, be, s = make(t=40, dtype=torch.float32)
     plain = gated_delta(q, k, v, a, be, s, backend=backend, chunk_size=8)
@@ -209,3 +212,19 @@ def test_operator_stays_fp32_under_autocast(backend):
     assert mixed[0].dtype == mixed[1].dtype == torch.float32
     torch.testing.assert_close(mixed[0], plain[0], atol=0, rtol=0)
     torch.testing.assert_close(mixed[1], plain[1], atol=0, rtol=0)
+
+
+@pytest.mark.parametrize("chunk", [1, 3, 8, 16, 64])
+def test_chunk_wy_resets_on_chunk_boundaries_and_irregular_tails(chunk):
+    """Resets exactly at, just before and just after chunk boundaries; T never a multiple of the chunk (tail pad)."""
+    t = 4 * chunk + 3
+    q, k, v, a, be, s = make(t=t, seed=7)
+    edges = [(0, chunk), (0, 2 * chunk - 1), (1, chunk + 1), (1, 3 * chunk)]
+    reset, valid = masks(2, t, resets=[(i, j) for i, j in edges if j < t], right_pad=2)
+    if chunk > 1:
+        valid[0, chunk] = False  # a padded boundary token carrying a reset: the reset must be ignored (R4)
+    y0, s0 = oracle(q, k, v, a, be, s, reset, valid)
+    y, sn = gated_delta(q, k, v, a, be, s, reset, valid, backend="chunk_wy", chunk_size=chunk)
+    m = valid[:, None, :, None].expand_as(y)
+    torch.testing.assert_close(sn, s0, atol=1e-9, rtol=1e-9)
+    torch.testing.assert_close(y[m], y0[m], atol=1e-9, rtol=1e-9)

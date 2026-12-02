@@ -120,3 +120,59 @@ def test_optimizer_step_profile_is_finite_and_isolated_on_cpu():
     r = checks.fp32_optimizer_step_profile("cpu", cfg=CFG, batch=2, seq=24, warmup=1, iters=2)
     assert r["finite"] and r["optimizer_state_bytes"] > 0 and r["optimizer_step_ms"]["n"] == 2
     json.dumps(checks.plain(r))
+
+
+def test_fp32_sweep_logic_on_cpu_records_every_shape_and_no_optimizer():
+    r = checks.fp32_sweep("cpu", cfg=CFG, batches=(1, 2), chunks=(4, 8), seq=24, warmup=1, iters=2)
+    assert r["optimizer"] is None and r["precision"].startswith("fp32") and not r["skipped"]
+    variants = {row["variant"] for row in r["rows"]}
+    assert {"baseline", "optimized", "grouped_only", "chunk_wy_only", "loss_only"} <= variants
+    for row in r["rows"]:
+        assert row["supervised_tokens_per_step"] < row["tokens_per_step"]  # padding/resets are not counted
+        assert row["supervised_tokens_per_s_median"] > 0 and row["cold_first_step_ms"] > 0
+        assert row["ops_per_train_step"]["aten_ops"] > 0
+    opt = [x for x in r["rows"] if x["variant"] == "optimized"]
+    base = [x for x in r["rows"] if x["variant"] == "baseline"]
+    assert all(x["ops_per_train_step"]["host_sync_ops"] == 0 for x in opt)
+    assert all(x["ops_per_train_step"]["host_sync_ops"] > 0 for x in base)  # nonzero/one_hot in the oracle loop
+    assert {(x["batch"], x["chunk_size"]) for x in opt} >= {(1, 8), (2, 8), (2, 4)}
+    json.dumps(checks.plain(r))
+
+
+def test_fp32_sweep_time_budget_skips_are_recorded_not_dropped():
+    r = checks.fp32_sweep("cpu", cfg=CFG, batches=(1, 2), chunks=(4,), seq=16, warmup=0, iters=1, time_budget_s=0.0)
+    assert not r["rows"] and r["skipped"] and all(s["reason"] == "time budget" for s in r["skipped"])
+
+
+def test_memory_prediction_is_linear_and_conservative():
+    assert checks.predicted_peak_bytes(16, 1_759_777_280, 256) == 16 * 1_759_777_280
+    assert checks.predicted_peak_bytes(8, 100, 12) == 150
+
+
+def test_optimized_parity_logic_on_cpu():
+    import dataclasses
+
+    small = {
+        "cfg": CFG,
+        "operator": {"batch": 2, "heads": 2, "seq": 40, "dim": 8, "chunks": (8, 16)},
+        "model": {"batch": 2, "seq": 24},
+        "inv": {},
+        "dispatch": {"n_tokens": 64},
+    }
+    r = checks.optimized_parity("cpu", **small)
+    assert r["ok"] and r["dispatch_sync_free"]["host_sync_ops"] == 0
+    assert r["model_optimized_vs_oracle"]["grad_param_sets"]["ok"]
+    assert dataclasses.replace(CFG).expert_backend == "loop"
+
+
+def test_optimized_parity_failure_raises(monkeypatch):
+    monkeypatch.setattr(checks, "FP32_ATOL", 0.0)
+    monkeypatch.setattr(checks, "FP32_RTOL", 0.0)
+    with pytest.raises(RuntimeError):
+        checks.optimized_parity(
+            "cpu",
+            cfg=CFG,
+            operator={"batch": 1, "heads": 1, "seq": 20, "dim": 4, "chunks": (8,)},
+            model={"batch": 2, "seq": 16},
+            dispatch={"n_tokens": 32},
+        )

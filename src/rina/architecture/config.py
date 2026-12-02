@@ -8,7 +8,8 @@ from pathlib import Path
 import yaml
 
 SCHEDULES = ("interleaved", "single")
-BACKENDS = ("chunk", "reference")
+BACKENDS = ("chunk", "reference", "chunk_wy")
+EXPERT_BACKENDS = ("loop", "grouped")
 GATE_INITS = ("multiscale", "default")
 
 
@@ -23,6 +24,7 @@ class FoundationConfig:
     loops: int = 2
     temporal_schedule: str = "interleaved"
     temporal_backend: str = "chunk"
+    expert_backend: str = "loop"
     chunk_size: int = 64
     gate_init: str = "multiscale"
     embed_std: float | None = 0.02
@@ -38,6 +40,8 @@ class FoundationConfig:
             raise ValueError(f"temporal_schedule must be one of {SCHEDULES}")
         if self.temporal_backend not in BACKENDS:
             raise ValueError(f"temporal_backend must be one of {BACKENDS}")
+        if self.expert_backend not in EXPERT_BACKENDS:
+            raise ValueError(f"expert_backend must be one of {EXPERT_BACKENDS}")
         if self.gate_init not in GATE_INITS:
             raise ValueError(f"gate_init must be one of {GATE_INITS}")
         if self.embed_std is not None and self.embed_std <= 0:

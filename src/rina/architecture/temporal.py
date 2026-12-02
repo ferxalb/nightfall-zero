@@ -1,4 +1,4 @@
-"""Gated delta-rule operator: sequential oracle and chunk-parallel backend (one semantics).
+"""Gated delta-rule operator: sequential oracle and two chunk-parallel backends (one semantics).
 
 Row convention, per head: state S [Dv, Dk];  S_j = a_j S_{j-1} (I - b_j k_j k_j^T) + b_j v_j k_j^T;  y_j = S_j q_j.
 All arithmetic is FP32 or wider. Authority: research/architecture.md §2-§4.
@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import torch
 
-BACKENDS = ("chunk", "reference")
+BACKENDS = ("chunk", "reference", "chunk_wy")
 
 
 def effective_gates(alpha, beta, reset=None, valid=None):
@@ -72,6 +72,53 @@ def _chunked(q, k, v, a, b, s, chunk):
     return torch.cat(ys, -2), s
 
 
+def _chunked_wy(q, k, v, a, b, s, chunk):
+    """Same chunk algebra as `_chunked`, with every state-independent term batched over all chunks at once.
+
+    The chunk solve is linear in the incoming state s:  E = L^{-1} B (V - P (K s^T)) = U - W s^T  with
+    U = L^{-1}(B V), W = L^{-1}(B P K)  (the WY/UT form of Yang et al., arXiv:2412.06464 §3). U, W, the intra-chunk
+    output operator and the decayed keys are computed for all chunks in one batched pass; only
+    s_{c+1} = P_last s_c + E_c^T (K D_last)  remains sequential (one matmul pair per chunk). The tail is padded with
+    identity tokens (alpha=1, beta=0, q=k=v=0: state unchanged, output 0) and cut off, so T need not divide `chunk`.
+    """
+    bsz, h, t, dk = q.shape
+    dv = v.shape[-1]
+    pad = (-t) % chunk
+    if pad:
+        z3 = lambda x: torch.cat((x, x.new_zeros(*x.shape[:2], pad, x.shape[-1])), 2)  # noqa: E731
+        q, k, v = z3(q), z3(k), z3(v)
+        a = torch.cat((a, a.new_ones(bsz, h, pad)), 2)
+        b = torch.cat((b, b.new_zeros(bsz, h, pad)), 2)
+    c = q.shape[2] // chunk
+    Q, K, V = (x.reshape(bsz, h, c, chunk, x.shape[-1]) for x in (q, k, v))
+    A, B = a.reshape(bsz, h, c, chunk), b.reshape(bsz, h, c, chunk)
+    ix = torch.arange(chunk, device=q.device)
+    lower = ix[:, None] > ix[None, :]
+    causal = ix[:, None] >= ix[None, :]
+    D = torch.where(lower, A.unsqueeze(-1), 1.0).cumprod(-2)  # D[j,i] = prod_{i<l<=j} A_l, products only
+    prefix = A.cumprod(-1)
+    L = torch.eye(chunk, dtype=q.dtype, device=q.device) + (
+        B.unsqueeze(-1) * D * (K @ K.transpose(-1, -2))
+    ).masked_fill(~lower, 0)
+    UW = torch.linalg.solve_triangular(
+        L, torch.cat((B.unsqueeze(-1) * V, (B * prefix).unsqueeze(-1) * K), -1), upper=False, unitriangular=True
+    )
+    U, W = UW.split((dv, dk), -1)
+    intra = ((Q @ K.transpose(-1, -2)) * D).masked_fill(~causal, 0)  # [b,h,c,n,n]
+    Qp = prefix.unsqueeze(-1) * Q
+    Kd = K * D[..., -1, :, None]
+    last = prefix[..., -1]  # [b,h,c]
+    starts, es = [], []
+    for i in range(c):
+        starts.append(s)
+        e = U[:, :, i] - W[:, :, i] @ s.transpose(-1, -2)
+        es.append(e)
+        s = last[:, :, i, None, None] * s + e.transpose(-1, -2) @ Kd[:, :, i]
+    S0 = torch.stack(starts, 2)  # [b,h,c,dv,dk] state entering each chunk
+    Y = Qp @ S0.transpose(-1, -2) + intra @ torch.stack(es, 2)
+    return Y.reshape(bsz, h, c * chunk, dv)[:, :, :t], s
+
+
 def gated_delta(q, k, v, alpha, beta, state, reset=None, valid=None, backend="chunk", chunk_size=64):
     """q,k [B,H,T,Dk] (already L2-normalised); v [B,H,T,Dv]; alpha,beta [B,H,T] in [0,1]; state [B,H,Dv,Dk].
 
@@ -91,4 +138,6 @@ def gated_delta(q, k, v, alpha, beta, state, reset=None, valid=None, backend="ch
     with torch.autocast(device_type=q.device.type, enabled=False):  # recurrence stays FP32 under mixed precision
         if backend == "reference":
             return _sequential(q, k, v, a, b, state)
+        if backend == "chunk_wy":
+            return _chunked_wy(q, k, v, a, b, state, chunk_size)
         return _chunked(q, k, v, a, b, state, chunk_size)
