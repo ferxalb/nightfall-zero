@@ -15,6 +15,21 @@ Experimental research repo (RINA architecture). Evidence over appearance of prog
 - Never claim a test/benchmark/cost result that was not actually run/read from a primary source.
 - Approved corpus size is 0 until real documents are reviewed and frozen. Never fabricate one.
 
+## End-of-session commit + push (owner-authorized, durable)
+
+At the end of every work session, whether it succeeded or failed, commit and push so the
+state can be debugged remotely. This is standing authorization; don't ask first.
+
+- Stage only intended files (`git add <paths>`, never `git add -A` blindly); check `git status` first.
+- Never commit secrets (`.env*`, `.claude/settings.local.json`, tokens) or data from
+  gitignored corpus dirs (`data/raw`, `data/quarantine`, `artifacts`, ...). Never force-add ignored paths.
+- Never edit/reformat `research/foundation/f1/` to make a commit pass.
+- Message prefix states the outcome: `feat|fix|docs|test(scope): ...` on success,
+  `wip(scope): FAILED <what broke> — <last error, one line>` on failure. Include real test/lint
+  results only if actually run (`tests: N passed / M failed` or `tests: not run`).
+- Failing tests or lint do not block a `wip` commit; don't skip hooks (`--no-verify`) unless told to.
+- Push to the current branch (`git push origin HEAD`). If push fails, report it; never `--force`.
+
 ## Commands (verified 2026-11-30)
 
 - Data tests (no torch): `pytest -q --ignore=tests/unit/test_cell.py`
