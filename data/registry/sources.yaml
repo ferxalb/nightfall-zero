@@ -19,5 +19,6 @@ sources:
     min_interval_seconds: 2.0
     registered_by: >-
       ferxalbs (owner) by F2 directive 2026-12-01 instructing verification of GovInfo policies and a bounded pilot;
-      primary pages read by Claude Code on the owner's behalf; owner re-confirmation recorded in ADR-0006 as pending
+      primary pages read by Claude Code on the owner's behalf; confirmed by the owner as the pilot source
+      2026-12-01 (ADR-0006 D4)
     registered_on: "2026-12-02"

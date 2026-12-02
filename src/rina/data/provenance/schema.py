@@ -26,6 +26,7 @@ DEFAULT_DOMAINS = frozenset(
         "computer_systems",
         "natural_sciences",
         "interdisciplinary",
+        "legal",  # owner decision ADR-0006 D1 (2026-12-01): statutes, bills, regulations
     }
 )
 
@@ -71,7 +72,7 @@ class DocumentRecord(BaseModel):
     retrieval_date: str  # ISO-8601 UTC timestamp
     author: str = UNKNOWN
     revision: str = UNKNOWN
-    license_id: str = UNKNOWN  # SPDX identifier when available
+    license_id: str = UNKNOWN  # SPDX id when one exists, else an internal rights-status id (e.g. US-GOV-17-USC-105)
     rights_evidence: list[str] = Field(default_factory=list)
     authorship_evidence: list[str] = Field(default_factory=list)
     review_evidence: list[str] = Field(default_factory=list)

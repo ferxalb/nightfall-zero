@@ -1,0 +1,11 @@
+{
+  "approved": 0,
+  "conflicting_decisions": [],
+  "decided": 0,
+  "decisions_outside_sample": 0,
+  "family_quarantined": false,
+  "passed": false,
+  "rejected_by_class": {},
+  "sample_size": 50,
+  "undecided": 50
+}

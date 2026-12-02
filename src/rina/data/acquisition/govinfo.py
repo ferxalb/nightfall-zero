@@ -22,6 +22,8 @@ from collections.abc import Iterable
 from dataclasses import dataclass, field
 
 HOST = "www.govinfo.gov"
+#: Internal rights-status identifier (not SPDX) for US Government works, 17 U.S.C. 105 (ADR-0006 D2).
+US_GOV_RIGHTS_ID = "US-GOV-17-USC-105"
 SITEMAP_URL = "https://www.govinfo.gov/sitemap/BILLS_{year}_sitemap.xml"
 MEASURE_TYPES = ("hr", "s", "hjres", "sjres", "hconres", "sconres", "hres", "sres")
 INTRODUCED = ("ih", "is")
@@ -45,7 +47,7 @@ RIGHTS_MARKERS = re.compile(
     r"copyright|©|\(c\)\s*\d{4}|all rights reserved|reprinted (?:by|with) permission|used (?:by|with) permission",
     re.IGNORECASE,
 )
-# Private bills name individuals ("For the relief of <person>"); excluded pending an owner PII decision.
+# Private bills name individuals ("For the relief of <person>"); quarantined by owner decision (ADR-0006 D3).
 PRIVATE_BILL = re.compile(r"\bfor the relief of\b", re.IGNORECASE)
 
 
