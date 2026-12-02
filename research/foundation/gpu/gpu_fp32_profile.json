@@ -1,0 +1,340 @@
+{
+  "job": "gpu_fp32_profile",
+  "date_utc": "2026-12-02",
+  "wall_seconds_client": 30,
+  "approval": {
+    "plan_sha256": "b0e348170758386c9d31b13c1ff719467dc481acdd01b8eb0b1ac3064be32eed",
+    "source_tree_sha256": "b945e45e6b51b8ce4d5465fcc2f5b3c1e56f4cf09d66d3a8085a1925cc6af1bd",
+    "source_files": 63,
+    "base_commit": "7eee7cddcf389a3bb0a314c881ed7f0a4b194230"
+  },
+  "remote_source_tree_equals_approved": true,
+  "output": {
+    "source_tree": {
+      "sha256": "b945e45e6b51b8ce4d5465fcc2f5b3c1e56f4cf09d66d3a8085a1925cc6af1bd",
+      "files": 63
+    },
+    "hardware": {
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memory_bytes": 85123137536,
+      "compute_capability": "8.0",
+      "device_count": 1,
+      "torch": "2.15.0+cu132",
+      "cuda_runtime": "13.2",
+      "nvidia_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 620.70.06",
+      "is_a100_80gb": true,
+      "kernel_smoke": {
+        "torch.float32": true,
+        "torch.bfloat16": true
+      }
+    },
+    "result": {
+      "precision": "fp32 (TF32 off)",
+      "optimizer": null,
+      "device": "NVIDIA A100-SXM4-80GB",
+      "config": {
+        "vocab": 8192,
+        "width": 256,
+        "heads": 4,
+        "experts": 8,
+        "hidden": 512,
+        "rank": 16,
+        "loops": 2,
+        "temporal_schedule": "interleaved",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "gate_init": "multiscale",
+        "embed_std": 0.02,
+        "train_seq_len": 512
+      },
+      "shapes": [
+        {
+          "batch": 8,
+          "seq": 512,
+          "tokens_per_step": 4096,
+          "forward_ms": {
+            "median": 14.923775672912598,
+            "min": 14.76095962524414,
+            "max": 17.473535537719727,
+            "n": 10
+          },
+          "backward_ms": {
+            "median": 34.516990661621094,
+            "min": 33.78483200073242,
+            "max": 37.04422378540039,
+            "n": 10
+          },
+          "forward_backward_ms": {
+            "median": 49.44076633453369,
+            "min": 48.54579162597656,
+            "max": 54.51775932312012,
+            "n": 10
+          },
+          "inference_forward_ms": {
+            "median": 12.551168441772461,
+            "min": 11.744256019592285,
+            "max": 12.696576118469238,
+            "n": 10
+          },
+          "train_tokens_per_s_median": 82846.6122932848,
+          "inference_tokens_per_s_median": 326344.1183983957,
+          "param_bytes": 22303776,
+          "peak_alloc_bytes_after_forward": 754189824,
+          "peak_alloc_bytes_forward_backward": 888354816
+        },
+        {
+          "batch": 16,
+          "seq": 512,
+          "tokens_per_step": 8192,
+          "forward_ms": {
+            "median": 17.184768676757812,
+            "min": 16.1843204498291,
+            "max": 18.79961585998535,
+            "n": 10
+          },
+          "backward_ms": {
+            "median": 39.69331359863281,
+            "min": 37.921791076660156,
+            "max": 40.25958251953125,
+            "n": 10
+          },
+          "forward_backward_ms": {
+            "median": 56.86783981323242,
+            "min": 54.10611152648926,
+            "max": 59.0591983795166,
+            "n": 10
+          },
+          "inference_forward_ms": {
+            "median": 14.576640129089355,
+            "min": 13.025279998779297,
+            "max": 14.637056350708008,
+            "n": 10
+          },
+          "train_tokens_per_s_median": 144053.3001940022,
+          "inference_tokens_per_s_median": 561995.0775660521,
+          "param_bytes": 22303776,
+          "peak_alloc_bytes_after_forward": 1491447808,
+          "peak_alloc_bytes_forward_backward": 1759777280
+        },
+        {
+          "batch": 8,
+          "seq": 1024,
+          "tokens_per_step": 8192,
+          "forward_ms": {
+            "median": 24.28620719909668,
+            "min": 23.975936889648438,
+            "max": 26.021888732910156,
+            "n": 10
+          },
+          "backward_ms": {
+            "median": 62.58995056152344,
+            "min": 61.9315185546875,
+            "max": 66.01420593261719,
+            "n": 10
+          },
+          "forward_backward_ms": {
+            "median": 86.87615776062012,
+            "min": 86.03238296508789,
+            "max": 91.32338905334473,
+            "n": 10
+          },
+          "inference_forward_ms": {
+            "median": 20.599807739257812,
+            "min": 18.780160903930664,
+            "max": 20.65817642211914,
+            "n": 10
+          },
+          "train_tokens_per_s_median": 94295.14623071109,
+          "inference_tokens_per_s_median": 397673.61441865325,
+          "param_bytes": 22303776,
+          "peak_alloc_bytes_after_forward": 1493605888,
+          "peak_alloc_bytes_forward_backward": 1761935360
+        }
+      ],
+      "operators": {
+        "batch": 8,
+        "seq": 512,
+        "steps_profiled": 3,
+        "wall_ms": 321.28955078125,
+        "device_busy_fraction": 0.5397577965990682,
+        "top_ops": [
+          {
+            "op": "aten::mm",
+            "count": 795,
+            "self_device_us": 23726.764999999672,
+            "self_cpu_us": 11758.13799999921,
+            "device_pct": 13.681792615715008
+          },
+          {
+            "op": "aten::bmm",
+            "count": 888,
+            "self_device_us": 14402.97899999932,
+            "self_cpu_us": 22152.70599999999,
+            "device_pct": 8.305328253830295
+          },
+          {
+            "op": "aten::copy_",
+            "count": 1767,
+            "self_device_us": 7188.450999998944,
+            "self_cpu_us": 7212.874000000497,
+            "device_pct": 4.1451456113050416
+          },
+          {
+            "op": "ampere_sgemm_32x32_sliced1x4_nt",
+            "count": 180,
+            "self_device_us": 6333.855000000185,
+            "self_cpu_us": 0,
+            "device_pct": 3.652351703572455
+          },
+          {
+            "op": "aten::mul",
+            "count": 1686,
+            "self_device_us": 6067.048999998546,
+            "self_cpu_us": 13898.289000000315,
+            "device_pct": 3.4985007946663766
+          },
+          {
+            "op": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1} const&)::{lambda(int)#1})",
+            "count": 1086,
+            "self_device_us": 5190.0059999989935,
+            "self_cpu_us": 0,
+            "device_pct": 2.9927630575134785
+          },
+          {
+            "op": "ampere_sgemm_128x128_nt",
+            "count": 276,
+            "self_device_us": 5085.247999999861,
+            "self_cpu_us": 0,
+            "device_pct": 2.9323554448100517
+          },
+          {
+            "op": "ampere_sgemm_64x32_sliced1x4_nn",
+            "count": 87,
+            "self_device_us": 4786.033999999803,
+            "self_cpu_us": 0,
+            "device_pct": 2.7598167992880263
+          },
+          {
+            "op": "ampere_sgemm_128x128_tn",
+            "count": 234,
+            "self_device_us": 4285.122999999881,
+            "self_cpu_us": 0,
+            "device_pct": 2.470971673501622
+          },
+          {
+            "op": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1})",
+            "count": 1008,
+            "self_device_us": 4166.874999999503,
+            "self_cpu_us": 0,
+            "device_pct": 2.4027851924019754
+          },
+          {
+            "op": "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>, false>(int, at::native::CUDAFunctor_add<float>, std::array<char*, 3ul>)",
+            "count": 1230,
+            "self_device_us": 3937.968999999972,
+            "self_cpu_us": 0,
+            "device_pct": 2.2707889248751343
+          },
+          {
+            "op": "aten::sum",
+            "count": 519,
+            "self_device_us": 3431.48200000023,
+            "self_cpu_us": 4817.137000000073,
+            "device_pct": 1.9787284566000782
+          },
+          {
+            "op": "aten::add_",
+            "count": 903,
+            "self_device_us": 3139.864000000256,
+            "self_cpu_us": 3550.976000000228,
+            "device_pct": 1.810569965587533
+          },
+          {
+            "op": "ampere_sgemm_128x64_tn",
+            "count": 9,
+            "self_device_us": 3116.2079999999914,
+            "self_cpu_us": 0,
+            "device_pct": 1.7969289788739635
+          },
+          {
+            "op": "ampere_sgemm_64x32_sliced1x4_tn",
+            "count": 132,
+            "self_device_us": 2686.0419999999467,
+            "self_cpu_us": 0,
+            "device_pct": 1.548878222593773
+          },
+          {
+            "op": "aten::linalg_solve_triangular",
+            "count": 96,
+            "self_device_us": 2589.2010000000755,
+            "self_cpu_us": 2133.2870000001203,
+            "device_pct": 1.4930358657155087
+          },
+          {
+            "op": "void magma_sgemmEx_kernel<float, float, float, false, false, 6, 3, 5, 3, 3>(int, int, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, BatchedTensor, int, int, int, float const*, float const*, float, float, int, cublasLtEpilogue_t, int, void const*, long)",
+            "count": 246,
+            "self_device_us": 2566.18299999991,
+            "self_cpu_us": 0,
+            "device_pct": 1.4797627750758535
+          },
+          {
+            "op": "ampere_sgemm_128x128_tt",
+            "count": 132,
+            "self_device_us": 2466.424999999668,
+            "self_cpu_us": 0,
+            "device_pct": 1.4222383604427662
+          },
+          {
+            "op": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+            "count": 345,
+            "self_device_us": 2184.74500000045,
+            "self_cpu_us": 0,
+            "device_pct": 1.2598105139165348
+          },
+          {
+            "op": "Memset (Device)",
+            "count": 714,
+            "self_device_us": 2097.118999999593,
+            "self_cpu_us": 0,
+            "device_pct": 1.2092818910825165
+          }
+        ]
+      },
+      "reference_backend_comparison": {
+        "batch": 8,
+        "seq": 512,
+        "tokens_per_step": 4096,
+        "forward_ms": {
+          "median": 183.06243896484375,
+          "min": 181.8546905517578,
+          "max": 211.4787139892578,
+          "n": 3
+        },
+        "backward_ms": {
+          "median": 652.415283203125,
+          "min": 646.0460205078125,
+          "max": 659.6414184570312,
+          "n": 3
+        },
+        "forward_backward_ms": {
+          "median": 834.2699737548828,
+          "min": 829.1084594726562,
+          "max": 871.1201324462891,
+          "n": 3
+        },
+        "inference_forward_ms": {
+          "median": 144.0463104248047,
+          "min": 144.0135955810547,
+          "max": 144.28781127929688,
+          "n": 3
+        },
+        "train_tokens_per_s_median": 4909.681672426398,
+        "inference_tokens_per_s_median": 28435.2996471798,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes_after_forward": 1703872000,
+        "peak_alloc_bytes_forward_backward": 1838036992
+      },
+      "chunk_vs_reference_speedup": 16.874131119042886
+    }
+  }
+}

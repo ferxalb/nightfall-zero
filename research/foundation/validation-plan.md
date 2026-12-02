@@ -146,3 +146,22 @@ Reading (facts, not a verdict on BF16): routing differences are small and within
 3. Stop at first failure; no relaunch without new approval.
 4. Commit raw result JSON bound to the source-tree digest.
 An optimizer-step measurement needs a separate sentence of authorization naming `gpu_fp32_optimizer_step` (+ $0.25 cap) and is optional for closing F1.
+
+
+## 12. FP32 profiling result and F1 closure (2026-12-02) — PASSED
+Raw evidence: `research/foundation/gpu/gpu_fp32_profile.json`. One execution, A100-SXM4-80GB, torch 2.15.0+cu132, FP32 (TF32 off), no optimizer, no data, no retries; plan `b0e34817…2eed`; source-tree sha256 `b945e45e6b51b8ce4d5465fcc2f5b3c1e56f4cf09d66d3a8085a1925cc6af1bd` (commit `7eee7cd`), recomputed in the container and equal to the approved value. Client wall 30 s; itemised A100 billing $0.0040 (billing lags; upper bound at the full rate ≈ $0.025) against the $0.50 cap.
+
+| (batch, seq) | fwd ms | bwd ms | fwd+bwd ms | inference fwd ms | train tok/s | inference tok/s | peak mem fwd / fwd+bwd |
+|---|---|---|---|---|---|---|---|
+| (8, 512) | 14.9 | 34.5 | 49.4 | 12.6 | 82,847 | 326,344 | 0.70 / 0.83 GiB |
+| (16, 512) | 17.2 | 39.7 | 56.9 | 14.6 | **144,053** | 561,995 | 1.39 / 1.64 GiB |
+| (8, 1024) | 24.3 | 62.6 | 86.9 | 20.6 | 94,295 | 397,674 | 1.39 / 1.64 GiB |
+Parameters 21.3 MiB (FP32). Medians over 10 iterations after 3 warmups.
+
+- **Launch-bound, not compute-bound:** doubling the batch (8→16 at seq 512) costs only +15% time (49.4→56.9 ms) for +74% throughput; device-busy fraction at (8,512) is **54%** over 3 profiled steps. The Python per-expert routing loops and many small kernels dominate; larger batches amortise them. The top operators are `aten::mm` 13.7% and `aten::bmm` 8.3% of device time, `copy_` 4.1%, elementwise ops each 2–4%; no single kernel dominates (the profile is flat).
+- **Memory is far from binding:** ≤1.64 GiB peak at these shapes on an 80 GB device.
+- **Chunk backend is 16.9× faster than the reference backend** (834 ms vs 49.4 ms fwd+bwd at (8,512)).
+- Not measured: GPU utilisation from `nvidia-smi` sampling (the device-busy fraction from the profiler is the utilisation measure); optimizer step (separate job, not authorised, not run); BF16.
+- **Planning consequence (arithmetic, not a training result):** at ~144k tokens/s FP32 forward+backward (optimizer excluded), 112 M tokens (20 tokens/parameter) is ≈13 min of A100 time (≈$0.6 at $0.000809/s) and 1 B tokens ≈ 2 h (≈$5.6). Compute is not the bottleneck for a first checkpoint; **data is**.
+
+**F1 is closed.** Canonical architecture `research/architecture.md`; validated: Linux CPU suite (266/0/0, §10), A100 FP32 operator/model parity and invariants (§9), FP32 profile (this section). **FP32 is the validated precision; BF16 is deferred** (acceptance failed 1/24, §10). Not validated and not claimed: any learning behaviour (no data, no optimizer step has ever been run), BF16, the optimizer step cost.
