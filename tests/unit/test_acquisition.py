@@ -239,7 +239,11 @@ def test_registry_requires_robots_review_and_unique_ids(tmp_path):
         source(min_interval_seconds=0.0)
 
 
-def test_repo_registry_is_empty():
+def test_repo_registry_is_exactly_the_reviewed_set():
+    """Registration is a deliberate, reviewed change: adding a source must also change this test (ADR-0006)."""
     from pathlib import Path
 
-    assert len(SourceRegistry.load(Path("data/registry/sources.yaml"))) == 0
+    reg = SourceRegistry.load(Path("data/registry/sources.yaml"))
+    assert len(reg) == 1
+    src = reg.get("govinfo-bills")
+    assert src.allowed_hosts == ("www.govinfo.gov",) and src.rights_policy_url.startswith("https://")

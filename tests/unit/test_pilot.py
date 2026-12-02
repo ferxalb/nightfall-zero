@@ -36,7 +36,7 @@ def test_bounds_enforced(tmp_path):
     with pytest.raises(ValueError):
         run_pilot(reg(tmp_path), "s1", [], tmp_path / "w")
     with pytest.raises(ValueError):
-        run_pilot(reg(tmp_path), "s1", [f"https://docs.example.org/{i}" for i in range(51)], tmp_path / "w")
+        run_pilot(reg(tmp_path), "s1", [f"https://docs.example.org/{i}" for i in range(201)], tmp_path / "w")
 
 
 def test_stage_counts_with_fake_transport_and_no_approval(tmp_path):

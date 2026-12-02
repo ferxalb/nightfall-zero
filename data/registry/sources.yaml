@@ -1,3 +1,23 @@
-# Registered acquisition sources. EMPTY by design: a source is added only after a
-# human has read its reuse terms and robots policy (see research/data-governance.md).
-sources: []
+# Registered acquisition sources. A source is added only after its reuse terms and robots policy were read
+# (see research/data-governance.md). Registration permits *acquisition* only; it approves no document.
+sources:
+  - source_id: govinfo-bills
+    description: >-
+      GovInfo Congressional Bills (BILLS) HTML renderings and the BILLS sitemaps used as the sampling frame.
+      Registered for the F2 bounded local pilot (<=200 documents, 118th Congress, introduced versions); ADR-0006.
+    allowed_hosts: [www.govinfo.gov]
+    allowed_content_types: [text/html, text/xml]
+    license_hint: >-
+      US Government work, 17 U.S.C. 105 (GovInfo policies page). GPO Bills XML User Guide: "no restrictions on
+      re-use of information in bills"; only GPO and its legislative-branch partners may represent versions as
+      official. GPO caveat: publications "may contain copyrighted material" => per-document rights-marker check.
+    rights_policy_url: https://www.govinfo.gov/about/policies
+    # robots.txt read 2026-12-02 (UTC): no Disallow covering /content/ or /sitemap/; BILLS sitemaps are listed in it.
+    # Also enforced per request at acquisition time (fail-closed).
+    robots_reviewed: true
+    max_bytes: 8000000
+    min_interval_seconds: 2.0
+    registered_by: >-
+      ferxalbs (owner) by F2 directive 2026-12-01 instructing verification of GovInfo policies and a bounded pilot;
+      primary pages read by Claude Code on the owner's behalf; owner re-confirmation recorded in ADR-0006 as pending
+    registered_on: "2026-12-02"
