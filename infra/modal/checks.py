@@ -50,6 +50,14 @@ def source_digest(root: Path) -> dict:
     return {"sha256": hashlib.sha256("".join(entries).encode()).hexdigest(), "files": len(entries)}
 
 
+def verify_source(root: Path, expected_sha256: str | None) -> dict:
+    """Fail unless the tree under ``root`` is the approved one; returns the digest for the evidence record."""
+    d = source_digest(root)
+    if expected_sha256 is not None and d["sha256"] != expected_sha256:
+        raise RuntimeError(f"source tree {d['sha256']} != approved {expected_sha256}")
+    return d
+
+
 def plain(obj):
     """Round-trip through JSON so remote results contain only builtin types. Library types such as
     torch.__version__ (a str subclass) pickle by reference to their module and cannot be read by a client
@@ -126,6 +134,16 @@ def gpu_hardware() -> dict:
     info["is_a100_80gb"] = "A100" in p.name and p.total_memory >= A100_80GB_MIN_BYTES
     if not info["is_a100_80gb"]:
         raise RuntimeError(f"expected A100 80GB, got {info}")
+    # Kernel smoke test: an available device is not proof that the locked CUDA wheels can launch kernels.
+    smoke = {}
+    for dtype in (torch.float32, torch.bfloat16):
+        x = torch.randn(256, 256, device="cuda", dtype=dtype)
+        y = (x @ x).float().sum().item()
+        torch.cuda.synchronize()
+        smoke[str(dtype)] = bool(y == y and abs(y) != float("inf"))
+    info["kernel_smoke"] = smoke
+    if not all(smoke.values()):
+        raise RuntimeError(f"CUDA kernel smoke test failed: {info}")
     return info
 
 

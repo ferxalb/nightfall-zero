@@ -1,0 +1,33 @@
+{
+  "job": "gpu_hardware",
+  "date_utc": "2026-12-02",
+  "wall_seconds_client": 72,
+  "gpu": "A100-80GB (NVIDIA A100-SXM4-80GB, verified in-job)",
+  "approval": {
+    "plan_sha256": "5dddd6af41162ff29eb349f2f7edf33f19dc27856ca35b3563a8febddd5b6714",
+    "source_tree_sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+    "source_files": 63,
+    "base_commit": "f550794868570a0bbff45bc7f6a7fa6598dcaa01"
+  },
+  "remote_source_tree_equals_approved": true,
+  "output": {
+    "source_tree": {
+      "sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+      "files": 63
+    },
+    "result": {
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memory_bytes": 85123137536,
+      "compute_capability": "8.0",
+      "device_count": 1,
+      "torch": "2.15.0+cu132",
+      "cuda_runtime": "13.2",
+      "nvidia_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 620.70.06",
+      "is_a100_80gb": true,
+      "kernel_smoke": {
+        "torch.float32": true,
+        "torch.bfloat16": true
+      }
+    }
+  }
+}

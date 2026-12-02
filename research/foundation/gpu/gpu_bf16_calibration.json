@@ -1,0 +1,83 @@
+{
+  "job": "gpu_bf16_calibration",
+  "date_utc": "2026-12-02",
+  "wall_seconds_client": 15,
+  "gpu": "A100-80GB (NVIDIA A100-SXM4-80GB, verified in-job)",
+  "approval": {
+    "plan_sha256": "fb6d46b5ce30d7aad29a8bc97cf138b5c9f881e8e9bd317c4f688b54550da9cc",
+    "source_tree_sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+    "source_files": 63,
+    "base_commit": "f550794868570a0bbff45bc7f6a7fa6598dcaa01"
+  },
+  "remote_source_tree_equals_approved": true,
+  "output": {
+    "source_tree": {
+      "sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+      "files": 63
+    },
+    "hardware": {
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memory_bytes": 85123137536,
+      "compute_capability": "8.0",
+      "device_count": 1,
+      "torch": "2.15.0+cu132",
+      "cuda_runtime": "13.2",
+      "nvidia_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 620.70.06",
+      "is_a100_80gb": true,
+      "kernel_smoke": {
+        "torch.float32": true,
+        "torch.bfloat16": true
+      }
+    },
+    "result": {
+      "seeds": [
+        0,
+        1,
+        2
+      ],
+      "runs": {
+        "0": {
+          "logits_rel_l2": 0.02332528680562973,
+          "logits_max_abs": 0.4820999801158905,
+          "ce_abs_diff": 7.05718994140625e-05,
+          "state_rel_l2": 0.020646290853619576,
+          "balance_abs_diff": 1.537799835205078e-05,
+          "route_flip_frac": 0.004711900915455035,
+          "grad_rel_l2_global": 0.03259361535310745,
+          "grad_rel_l2_max_param": 0.0947985127568245
+        },
+        "1": {
+          "logits_rel_l2": 0.023085149005055428,
+          "logits_max_abs": 0.7299866676330566,
+          "ce_abs_diff": 9.632110595703125e-05,
+          "state_rel_l2": 0.01083639357239008,
+          "balance_abs_diff": 1.0848045349121094e-05,
+          "route_flip_frac": 0.006189451022604951,
+          "grad_rel_l2_global": 0.03522424399852753,
+          "grad_rel_l2_max_param": 0.09628953784704208
+        },
+        "2": {
+          "logits_rel_l2": 0.021511051803827286,
+          "logits_max_abs": 0.41118288040161133,
+          "ce_abs_diff": 2.384185791015625e-05,
+          "state_rel_l2": 0.012131697498261929,
+          "balance_abs_diff": 7.152557373046875e-06,
+          "route_flip_frac": 0.005917159763313609,
+          "grad_rel_l2_global": 0.0319119393825531,
+          "grad_rel_l2_max_param": 0.09546376019716263
+        }
+      },
+      "rule": "threshold = max(2.0 * max over calibration seeds, floor); floor 1e-3 for route_flip_frac else 1e-6",
+      "thresholds": {
+        "logits_rel_l2": 0.04665057361125946,
+        "logits_max_abs": 1.4599733352661133,
+        "ce_abs_diff": 0.0001926422119140625,
+        "state_rel_l2": 0.04129258170723915,
+        "balance_abs_diff": 3.075599670410156e-05,
+        "route_flip_frac": 0.012378902045209902,
+        "grad_rel_l2_global": 0.07044848799705505,
+        "grad_rel_l2_max_param": 0.19257907569408417
+      }
+    }
+  }
+}

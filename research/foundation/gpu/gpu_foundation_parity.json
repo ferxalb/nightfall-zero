@@ -1,0 +1,240 @@
+{
+  "job": "gpu_foundation_parity",
+  "date_utc": "2026-12-02",
+  "wall_seconds_client": 16,
+  "gpu": "A100-80GB (NVIDIA A100-SXM4-80GB, verified in-job)",
+  "approval": {
+    "plan_sha256": "6355717c5357809fc4cdcaa2045d703f331f8bd49a6907376e1feebeff13b08a",
+    "source_tree_sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+    "source_files": 63,
+    "base_commit": "f550794868570a0bbff45bc7f6a7fa6598dcaa01"
+  },
+  "remote_source_tree_equals_approved": true,
+  "output": {
+    "source_tree": {
+      "sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+      "files": 63
+    },
+    "hardware": {
+      "name": "NVIDIA A100-SXM4-80GB",
+      "memory_bytes": 85123137536,
+      "compute_capability": "8.0",
+      "device_count": 1,
+      "torch": "2.15.0+cu132",
+      "cuda_runtime": "13.2",
+      "nvidia_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 620.70.06",
+      "is_a100_80gb": true,
+      "kernel_smoke": {
+        "torch.float32": true,
+        "torch.bfloat16": true
+      }
+    },
+    "result": {
+      "operator": {
+        "chunk32_vs_fp64_oracle": {
+          "y": {
+            "max_abs": 4.76837158203125e-07,
+            "max_rel": 0.38984280824661255,
+            "ok": true
+          },
+          "state": {
+            "max_abs": 1.7881393432617188e-07,
+            "max_rel": 0.001632789266295731,
+            "ok": true
+          },
+          "grad_q": {
+            "max_abs": 3.814697265625e-06,
+            "max_rel": 0.15119637548923492,
+            "ok": true
+          },
+          "grad_k": {
+            "max_abs": 7.62939453125e-06,
+            "max_rel": 1.9794317483901978,
+            "ok": true
+          },
+          "grad_v": {
+            "max_abs": 7.152557373046875e-07,
+            "max_rel": 0.037647590041160583,
+            "ok": true
+          },
+          "grad_alpha": {
+            "max_abs": 6.67572021484375e-06,
+            "max_rel": 0.0022113281302154064,
+            "ok": true
+          },
+          "grad_beta": {
+            "max_abs": 4.76837158203125e-06,
+            "max_rel": 0.0021876657847315073,
+            "ok": true
+          },
+          "grad_state0": {
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "ok": true
+          }
+        },
+        "chunk32_vs_fp32_sequential": {
+          "y": {
+            "max_abs": 5.364418029785156e-07,
+            "max_rel": 3.5,
+            "ok": true
+          },
+          "state": {
+            "max_abs": 3.5762786865234375e-07,
+            "max_rel": 0.0030361374374479055,
+            "ok": true
+          },
+          "grad_q": {
+            "max_abs": 3.814697265625e-06,
+            "max_rel": 0.12025316804647446,
+            "ok": true
+          },
+          "grad_k": {
+            "max_abs": 6.67572021484375e-06,
+            "max_rel": 1.453125,
+            "ok": true
+          },
+          "grad_v": {
+            "max_abs": 9.5367431640625e-07,
+            "max_rel": 0.05960114672780037,
+            "ok": true
+          },
+          "grad_alpha": {
+            "max_abs": 7.62939453125e-06,
+            "max_rel": 0.001732494798488915,
+            "ok": true
+          },
+          "grad_beta": {
+            "max_abs": 4.76837158203125e-06,
+            "max_rel": 0.0018119068117812276,
+            "ok": true
+          },
+          "grad_state0": {
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "ok": true
+          }
+        },
+        "chunk64_vs_fp64_oracle": {
+          "y": {
+            "max_abs": 4.76837158203125e-07,
+            "max_rel": 0.301565557718277,
+            "ok": true
+          },
+          "state": {
+            "max_abs": 1.7881393432617188e-07,
+            "max_rel": 0.0018020173301920295,
+            "ok": true
+          },
+          "grad_q": {
+            "max_abs": 3.814697265625e-06,
+            "max_rel": 0.26111337542533875,
+            "ok": true
+          },
+          "grad_k": {
+            "max_abs": 7.62939453125e-06,
+            "max_rel": 4.555742263793945,
+            "ok": true
+          },
+          "grad_v": {
+            "max_abs": 7.152557373046875e-07,
+            "max_rel": 0.040301963686943054,
+            "ok": true
+          },
+          "grad_alpha": {
+            "max_abs": 4.76837158203125e-06,
+            "max_rel": 0.002730698324739933,
+            "ok": true
+          },
+          "grad_beta": {
+            "max_abs": 3.814697265625e-06,
+            "max_rel": 0.003294104477390647,
+            "ok": true
+          },
+          "grad_state0": {
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "ok": true
+          }
+        },
+        "chunk128_vs_fp64_oracle": {
+          "y": {
+            "max_abs": 4.76837158203125e-07,
+            "max_rel": 0.8339061141014099,
+            "ok": true
+          },
+          "state": {
+            "max_abs": 1.7881393432617188e-07,
+            "max_rel": 0.0018020173301920295,
+            "ok": true
+          },
+          "grad_q": {
+            "max_abs": 2.86102294921875e-06,
+            "max_rel": 0.1444351077079773,
+            "ok": true
+          },
+          "grad_k": {
+            "max_abs": 7.62939453125e-06,
+            "max_rel": 4.555742263793945,
+            "ok": true
+          },
+          "grad_v": {
+            "max_abs": 7.152557373046875e-07,
+            "max_rel": 0.050969090312719345,
+            "ok": true
+          },
+          "grad_alpha": {
+            "max_abs": 4.5299530029296875e-06,
+            "max_rel": 0.0015879757702350616,
+            "ok": true
+          },
+          "grad_beta": {
+            "max_abs": 3.814697265625e-06,
+            "max_rel": 0.003294104477390647,
+            "ok": true
+          },
+          "grad_state0": {
+            "max_abs": 0.0,
+            "max_rel": 0.0,
+            "ok": true
+          }
+        },
+        "ok": true
+      },
+      "model": {
+        "logits": {
+          "max_abs": 1.817941665649414e-06,
+          "max_rel": 59.08021545410156,
+          "ok": true
+        },
+        "state": {
+          "max_abs": 9.5367431640625e-07,
+          "max_rel": 0.046371836215257645,
+          "ok": true
+        },
+        "balance": {
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "ok": true
+        },
+        "route_flips_per_loop": [
+          0,
+          0
+        ],
+        "grad_rel_l2_worst": {
+          "value": 9.222525250152103e-07,
+          "param": "loop_norm.weight",
+          "ok": true
+        },
+        "ok": true
+      },
+      "invariants": {
+        "causal_max": 3.5762786865234375e-07,
+        "streaming_max": 1.519918441772461e-06,
+        "padding_max": 1.3113021850585938e-06,
+        "ok": true
+      },
+      "ok": true
+    }
+  }
+}

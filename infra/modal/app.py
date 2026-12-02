@@ -195,8 +195,9 @@ def volume_verify_remote(run_id: str, sha256: str) -> dict:
 
 
 @_fn("gpu_hardware")
-def gpu_hardware_remote() -> dict:
-    return checks.plain(checks.gpu_hardware())
+def gpu_hardware_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    return {"source_tree": src, "result": checks.plain(checks.gpu_hardware())}
 
 
 @_fn("gpu_bf16")
@@ -210,21 +211,25 @@ def gpu_cell_remote() -> dict:
 
 
 @_fn("gpu_foundation_parity")
-def gpu_foundation_parity_remote() -> dict:
-    checks.gpu_hardware()  # fails fast if this is not an A100-80GB
-    return checks.plain(checks.foundation_parity("cuda"))
+def gpu_foundation_parity_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())  # fails fast if this is not an A100-80GB
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(checks.foundation_parity("cuda"))}
 
 
 @_fn("gpu_bf16_calibration")
-def gpu_bf16_calibration_remote() -> dict:
-    checks.gpu_hardware()
-    return checks.plain(checks.bf16_calibration("cuda"))
+def gpu_bf16_calibration_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(checks.bf16_calibration("cuda"))}
 
 
 @_fn("gpu_bf16_acceptance")
-def gpu_bf16_acceptance_remote() -> dict:
-    checks.gpu_hardware()
-    return checks.plain(checks.bf16_acceptance(Path("/repo") / THRESHOLDS_REL, "cuda"))
+def gpu_bf16_acceptance_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    result = checks.bf16_acceptance(Path("/repo") / THRESHOLDS_REL, "cuda")
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(result)}
 
 
 @app.local_entrypoint()
@@ -257,15 +262,25 @@ def run_job(job: str, authorization: str) -> None:
         run_id = uuid4().hex
         w = volume_write_remote.remote(run_id)
         print(w, volume_verify_remote.remote(run_id, w["sha256"]))
-    elif job == "gpu_hardware":
-        print(gpu_hardware_remote.remote())
+    elif job in ("gpu_hardware", "gpu_foundation_parity", "gpu_bf16_calibration", "gpu_bf16_acceptance"):
+        import json
+
+        local = checks.source_digest(_REPO)
+        approved = json.loads(Path(authorization).read_text()).get("source_tree_sha256")
+        if approved is not None and approved != local["sha256"]:
+            raise PermissionError(f"source tree {local['sha256']} differs from the approved {approved}")
+        fn = {
+            "gpu_hardware": gpu_hardware_remote,
+            "gpu_foundation_parity": gpu_foundation_parity_remote,
+            "gpu_bf16_calibration": gpu_bf16_calibration_remote,
+            "gpu_bf16_acceptance": gpu_bf16_acceptance_remote,
+        }[job]
+        out = fn.remote(local["sha256"])
+        assert out["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
+        print("RESULT_JSON_BEGIN")
+        print(json.dumps(out, indent=2))
+        print("RESULT_JSON_END")
     elif job == "gpu_bf16":
         print(gpu_bf16_remote.remote())
     elif job == "gpu_cell_fwd_bwd":
         print(gpu_cell_remote.remote())
-    elif job == "gpu_foundation_parity":
-        print(gpu_foundation_parity_remote.remote())
-    elif job == "gpu_bf16_calibration":
-        print(gpu_bf16_calibration_remote.remote())
-    elif job == "gpu_bf16_acceptance":
-        print(gpu_bf16_acceptance_remote.remote())

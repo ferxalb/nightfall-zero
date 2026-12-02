@@ -134,3 +134,25 @@ def test_image_file_set_matches_source_digest_scope():
         assert rel in src, rel  # every digested file is shipped to the image
     for d in checks.SOURCE_DIRS:
         assert f'"/repo/{d}"' in src, d
+
+
+def test_gpu_jobs_verify_the_source_tree_remotely_and_return_json():
+    src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
+    for name in ("gpu_hardware", "gpu_foundation_parity", "gpu_bf16_calibration", "gpu_bf16_acceptance"):
+        block = src[src.index(f"def {name}_remote") :].split("\n\n\n")[0]
+        assert "checks.verify_source(" in block and "checks.plain(" in block, name
+    assert "RESULT_JSON_BEGIN" in src
+
+
+def test_verify_source_rejects_a_different_tree(tmp_path):
+    for rel in checks.SOURCE_FILES:
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(rel)
+    for d in checks.SOURCE_DIRS:
+        (tmp_path / d).mkdir(exist_ok=True)
+        (tmp_path / d / "m.py").write_text(d)
+    ok = checks.verify_source(tmp_path, None)
+    assert checks.verify_source(tmp_path, ok["sha256"]) == ok
+    with pytest.raises(RuntimeError):
+        checks.verify_source(tmp_path, "0" * 64)
