@@ -96,7 +96,13 @@ def cmd_packet(_: argparse.Namespace) -> int:
 
 
 def cmd_record(a: argparse.Namespace) -> int:
-    data = json.loads(Path(a.file).read_text(encoding="utf-8"))
+    src = Path(a.file).expanduser()
+    if not src.is_file():
+        found = sorted(Path("~/Downloads").expanduser().glob("f2-review-*.json"))
+        hint = "\n  ".join(map(str, found)) or "none: decide documents in the packet, then 'Export decisions JSON'"
+        print(f"no such file: {src}\nexports found in ~/Downloads:\n  {hint}", file=sys.stderr)
+        return 2
+    data = json.loads(src.read_text(encoding="utf-8"))
     sample = _sample()
     ids = {s["document_id"]: s for s in sample}
     reviewer = (data.get("reviewer") or "").strip()
