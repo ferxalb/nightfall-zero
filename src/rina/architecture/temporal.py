@@ -88,6 +88,7 @@ def gated_delta(q, k, v, alpha, beta, state, reset=None, valid=None, backend="ch
     dt = torch.promote_types(q.dtype, torch.float32)
     q, k, v, alpha, beta, state = (x.to(dt) for x in (q, k, v, alpha, beta, state))
     a, b = effective_gates(alpha, beta, reset, valid)
-    if backend == "reference":
-        return _sequential(q, k, v, a, b, state)
-    return _chunked(q, k, v, a, b, state, chunk_size)
+    with torch.autocast(device_type=q.device.type, enabled=False):  # recurrence stays FP32 under mixed precision
+        if backend == "reference":
+            return _sequential(q, k, v, a, b, state)
+        return _chunked(q, k, v, a, b, state, chunk_size)

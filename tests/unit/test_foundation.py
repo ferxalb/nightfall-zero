@@ -6,7 +6,9 @@ from pathlib import Path
 
 import pytest
 
-torch = pytest.importorskip("torch")
+from tests.torchgate import require_torch
+
+torch = require_torch()
 from torch.nn import functional as F  # noqa: E402
 
 from rina.architecture.foundation import (  # noqa: E402
@@ -331,3 +333,45 @@ def test_full_model_state_stability_and_gradients(full):
     assert sum(float(e.plastic_b.weight.grad.abs().sum()) for e in full.experts) > 0
     for n in ("router.weight", "temporal.qkv.weight", "temporal.gates.weight", "temporal.gates.bias", "depth"):
         assert float(dict(full.named_parameters())[n].grad.abs().sum()) > 0, n
+
+
+def test_router_and_gates_are_fp32_under_autocast():
+    m, x = tiny(), ids_()
+    seen = {}
+    for name, mod in (("router", m.router), ("gates", m.temporal.gates)):
+        mod.register_forward_hook(lambda _m, _i, o, n=name: seen.__setitem__(n, o.dtype))
+    with torch.autocast(device_type="cpu", dtype=torch.bfloat16):
+        logits, state, bal, _ = m(x)
+    assert seen == {"router": torch.float32, "gates": torch.float32}
+    assert state.dtype == torch.float32 and bal.dtype == torch.float32 and torch.isfinite(logits.float()).all()
+
+
+def test_plastic_a_receives_gradient_once_plastic_b_is_nonzero_isolated_expert():
+    """Isolated fixture: one expert, no router/temporal. Zero-init B kills dA exactly; after B moves, dA > 0."""
+    from rina.architecture.foundation import RinaExpert
+
+    torch.manual_seed(0)
+    e = RinaExpert(FoundationConfig(vocab=8, width=16, heads=2, experts=2, hidden=32, rank=4))
+    x = torch.randn(32, 16)
+    target = torch.randn(32, 16)
+    loss = (e(x) - target).square().mean()
+    loss.backward()
+    assert torch.count_nonzero(e.plastic_a.weight.grad) == 0  # dL/dA == 0 exactly while B == 0
+    assert e.plastic_b.weight.grad.abs().sum() > 0  # B is the only plastic parameter that learns first
+    with torch.no_grad():
+        e.plastic_b.weight -= 0.1 * e.plastic_b.weight.grad  # one plain SGD step on B alone
+    assert e.plastic_b.weight.abs().sum() > 0
+    e.zero_grad()
+    (e(x) - target).square().mean().backward()
+    ga = e.plastic_a.weight.grad
+    assert torch.isfinite(ga).all() and ga.abs().sum() > 0 and torch.count_nonzero(ga) == ga.numel()
+
+
+def test_plastic_a_gradient_in_full_model_after_b_nonzero():
+    m = tiny("canonical-chunk").train()  # tiny() randomises plastic_b (nonzero)
+    x = ids_(b=3, t=16)
+    logits, _, bal, _ = m(x)
+    foundation_loss(logits, bal, x)[0].backward()
+    routed = [i for i, e in enumerate(m.experts) if e.plastic_a.weight.grad is not None]
+    assert routed and all(torch.isfinite(m.experts[i].plastic_a.weight.grad).all() for i in routed)
+    assert sum(float(m.experts[i].plastic_a.weight.grad.abs().sum()) for i in routed) > 0

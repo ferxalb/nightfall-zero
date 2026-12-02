@@ -20,6 +20,12 @@ def multiscale_half_lives(heads: int) -> list[float]:
     return [HALF_LIFE_MIN * ratio ** (i / (heads - 1)) for i in range(heads)]
 
 
+def fp32_apply(module, x):
+    """Run `module` in FP32 even inside torch.autocast (spec section 5: gates and router logits are FP32)."""
+    with torch.autocast(device_type=x.device.type, enabled=False):
+        return module(x.float())
+
+
 class TemporalCore(nn.Module):
     def __init__(self, cfg):
         super().__init__()
@@ -37,7 +43,7 @@ class TemporalCore(nn.Module):
         q = F.normalize(q.float(), dim=-1, eps=1e-6)
         k = F.normalize(k.float(), dim=-1, eps=1e-6)
         v = v.float()
-        alpha, beta = self.gates(x).float().sigmoid().reshape(b, t, 2, self.heads).permute(2, 0, 3, 1).unbind(0)
+        alpha, beta = fp32_apply(self.gates, x).sigmoid().reshape(b, t, 2, self.heads).permute(2, 0, 3, 1).unbind(0)
         y, state = gated_delta(
             q,
             k,
@@ -123,7 +129,7 @@ class Foundation(nn.Module):
                 h = h + memory
                 new_states.append(ns)
             z = self.loop_norm(h + self.depth[r]).reshape(-1, cfg.width)
-            p = self.router(z).float().softmax(-1)
+            p = fp32_apply(self.router, z).softmax(-1)
             weight, index = p.max(-1)
             update = torch.zeros_like(z)
             for i, expert in enumerate(self.experts):

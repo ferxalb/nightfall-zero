@@ -8,10 +8,13 @@ from __future__ import annotations
 
 import hashlib
 import importlib.metadata as md
+import json
 import os
 import platform
 import subprocess
 import sys
+import tempfile
+import xml.etree.ElementTree as ET  # noqa: S405  (parses our own pytest junit output)
 from pathlib import Path
 
 REQUIRED_PACKAGES = ("torch", "pydantic", "pyyaml", "pyarrow", "pytest")
@@ -135,3 +138,395 @@ def cell_check(device: str, dtype: str, width: int = 256, rank: int = 16, steps:
         "all_finite": all(v == v and v != float("inf") for v in norms.values()),
         "grad_norms": norms,
     }
+
+
+# ---- Linux CPU neural suite: fails on any failure, error, or skipped neural test -------------------------------
+NEURAL_MODULES = ("test_cell", "test_config", "test_temporal", "test_foundation", "test_gpu_checks")
+# Minimum executed tests per neural module (observed locally at registration time); guards against silent shrinkage.
+MIN_EXECUTED = {"test_cell": 1, "test_config": 10, "test_temporal": 30, "test_foundation": 35, "test_gpu_checks": 5}
+
+
+def summarize_junit(xml_text: str) -> dict:
+    """Count executed/skipped/failed per test module from pytest's junit XML."""
+    root = ET.fromstring(xml_text)  # noqa: S314
+    per: dict[str, dict[str, int]] = {}
+    skipped, failed = [], []
+    for case in root.iter("testcase"):
+        mod = case.get("classname", "").split(".")[-1]
+        d = per.setdefault(mod, {"executed": 0, "skipped": 0, "failed": 0})
+        if case.find("skipped") is not None:
+            d["skipped"] += 1
+            skipped.append(f"{mod}::{case.get('name')}")
+        elif case.find("failure") is not None or case.find("error") is not None:
+            d["failed"] += 1
+            failed.append(f"{mod}::{case.get('name')}")
+        else:
+            d["executed"] += 1
+    return {"per_module": per, "skipped": skipped, "failed": failed}
+
+
+def neural_problems(summary: dict, torch_version: str) -> list[str]:
+    """Reasons the neural validation must be rejected (empty list = accepted)."""
+    problems = []
+    major, minor = (int(x) for x in torch_version.split("+")[0].split(".")[:2])
+    if (major, minor) < (2, 5) or major >= 3:
+        problems.append(f"torch {torch_version} is outside the declared >=2.5,<3")
+    for mod in NEURAL_MODULES:
+        d = summary["per_module"].get(mod)
+        if d is None:
+            problems.append(f"{mod}: not collected")
+            continue
+        if d["skipped"]:
+            problems.append(f"{mod}: {d['skipped']} skipped")
+        if d["executed"] < MIN_EXECUTED[mod]:
+            problems.append(f"{mod}: executed {d['executed']} < required {MIN_EXECUTED[mod]}")
+    if summary["failed"]:
+        problems.append(f"failed/errored: {summary['failed'][:10]}")
+    return problems
+
+
+def neural_suite(repo: Path) -> dict:
+    """Run the complete suite with torch REQUIRED, reject any neural skip, then reproduce the init report."""
+    import torch
+
+    xml_path = Path(tempfile.gettempdir()) / "nz-junit.xml"  # /repo may be a read-only mount
+    env = {**os.environ, "RINA_REQUIRE_TORCH": "1"}
+    proc = subprocess.run(  # noqa: S603
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", "-rs", f"--junitxml={xml_path}", "tests"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+        env=env,
+    )
+    summary = (
+        summarize_junit(xml_path.read_text()) if xml_path.exists() else {"per_module": {}, "skipped": [], "failed": []}
+    )
+    problems = neural_problems(summary, torch.__version__)
+    if proc.returncode != 0:
+        problems.append(f"pytest returncode {proc.returncode}")
+    report = subprocess.run(  # noqa: S603
+        [sys.executable, "research/foundation/init_report.py"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        check=False,
+        env=env,
+    )
+    if report.returncode != 0:
+        problems.append(f"init_report failed: {report.stderr[-500:]}")
+    from rina.architecture.foundation import Foundation, FoundationConfig
+
+    params = sum(p.numel() for p in Foundation(FoundationConfig()).parameters())
+    if params != 5_575_944:
+        problems.append(f"canonical parameter count {params} != 5575944")
+    out = {
+        "ok": not problems,
+        "problems": problems,
+        "torch": torch.__version__,
+        "parameters": params,
+        "summary": summary["per_module"],
+        "non_neural_skips": [x for x in summary["skipped"] if x.split("::")[0] not in NEURAL_MODULES],
+        "pytest_tail": "\n".join(proc.stdout.splitlines()[-8:]),
+        "init_report": report.stdout,
+    }
+    if problems:
+        raise RuntimeError(json.dumps(out, indent=2))
+    return out
+
+
+# ---- A100 Foundation checks (registered, NOT launched without authorisation) ------------------------------------
+# Thresholds below are fixed BEFORE any run. FP32 parity thresholds come from f1/CONTRACT.md; BF16 thresholds do
+# not exist until a calibration run has been recorded and derived by derive_bf16_thresholds() (fixed rule).
+FP32_ATOL = FP32_RTOL = 2e-4
+MODEL_GRAD_REL_L2 = 1e-3
+BF16_CAL_SEEDS = (0, 1, 2)
+BF16_ACCEPT_SEEDS = (100, 101, 102)  # disjoint from calibration
+BF16_THRESHOLD_MULTIPLIER = 2.0
+BF16_THRESHOLD_FLOORS = {"route_flip_frac": 1e-3}  # every other metric: 1e-6
+BF16_METRICS = (
+    "logits_rel_l2",
+    "logits_max_abs",
+    "ce_abs_diff",
+    "state_rel_l2",
+    "balance_abs_diff",
+    "route_flip_frac",
+    "grad_rel_l2_global",
+    "grad_rel_l2_max_param",
+)
+BF16_RULE = "threshold = max(2.0 * max over calibration seeds, floor); floor 1e-3 for route_flip_frac else 1e-6"
+
+
+def _fixture(seed: int, batch: int, seq: int, vocab: int):
+    """Random-token fixture (test only, never a corpus): ids, valid (right+interior padding), reset (valid only)."""
+    import torch
+
+    g = torch.Generator().manual_seed(seed)
+    ids = torch.randint(0, vocab, (batch, seq), generator=g)
+    valid = torch.rand(batch, seq, generator=g) > 0.03
+    valid[batch // 2 :, seq - seq // 8 :] = False
+    valid[:, 0] = True
+    reset = (torch.rand(batch, seq, generator=g) < 0.02) & valid
+    reset[:, 0] = True
+    return ids, valid, reset
+
+
+def _no_tf32() -> None:
+    import torch
+
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.set_float32_matmul_precision("highest")
+
+
+def _close(a, b, atol: float, rtol: float) -> dict:
+    d = (a - b).abs()
+    return {
+        "max_abs": float(d.max()),
+        "max_rel": float((d / b.abs().clamp(min=1e-12)).max()),
+        "ok": bool((d <= atol + rtol * b.abs()).all()),
+    }
+
+
+def _rel_l2(a, b) -> float:
+    return float((a - b).norm() / b.norm().clamp(min=1e-30))
+
+
+def operator_parity(device: str, batch=8, heads=4, seq=512, dim=64, chunks=(32, 64, 128), seed=0) -> dict:
+    """FP32 chunk vs FP64 sequential oracle (and vs FP32 sequential): outputs, state and all six gradients."""
+    import torch
+    import torch.nn.functional as F
+
+    from rina.architecture.temporal import gated_delta
+
+    g = torch.Generator().manual_seed(seed)
+    r = lambda *sh: torch.randn(*sh, generator=g)  # noqa: E731
+    base = [
+        F.normalize(r(batch, heads, seq, dim), dim=-1),
+        F.normalize(r(batch, heads, seq, dim), dim=-1),
+        r(batch, heads, seq, dim),
+        torch.rand(batch, heads, seq, generator=g) * 0.2 + 0.8,
+        torch.rand(batch, heads, seq, generator=g),
+        r(batch, heads, dim, dim),
+    ]
+    _, valid, reset = _fixture(seed + 1, batch, seq, 2)
+    cot_y, cot_s = r(batch, heads, seq, dim), r(batch, heads, dim, dim)
+    valid_m = valid[:, None, :, None].to(device)
+    out: dict = {}
+
+    def run(dtype, backend, chunk):
+        ins = [x.to(device=device, dtype=dtype).requires_grad_() for x in base]
+        y, s = gated_delta(*ins, reset.to(device), valid.to(device), backend=backend, chunk_size=chunk)
+        gr = torch.autograd.grad(
+            (y, s), ins, (cot_y.to(device=device, dtype=dtype) * valid_m, cot_s.to(device=device, dtype=dtype))
+        )
+        return y.detach() * valid_m, s.detach(), [x.detach() for x in gr]
+
+    oracle = run(torch.float64, "reference", 64)
+    refs = {"fp64_oracle": oracle, "fp32_sequential": run(torch.float32, "reference", 64)}
+    for chunk in chunks:
+        y, s, gr = run(torch.float32, "chunk", chunk)
+        for name, (oy, os_, og) in refs.items():
+            if name == "fp32_sequential" and chunk != chunks[0]:
+                continue
+            ref_cast = lambda x: x.to(torch.float32)  # noqa: E731
+            res = {
+                "y": _close(y, ref_cast(oy), FP32_ATOL, FP32_RTOL),
+                "state": _close(s, ref_cast(os_), FP32_ATOL, FP32_RTOL),
+            }
+            for label, a, b in zip(("q", "k", "v", "alpha", "beta", "state0"), gr, og, strict=True):
+                res[f"grad_{label}"] = _close(a, ref_cast(b), FP32_ATOL, FP32_RTOL)
+            out[f"chunk{chunk}_vs_{name}"] = res
+    out["ok"] = all(v["ok"] for case in out.values() for v in case.values())
+    return out
+
+
+def _models(device: str, cfg, seed: int):
+    import dataclasses
+
+    import torch
+
+    from rina.architecture.foundation import Foundation
+
+    torch.manual_seed(seed)
+    chunk = Foundation(cfg).to(device)
+    ref = Foundation(dataclasses.replace(cfg, temporal_backend="reference")).to(device)
+    ref.load_state_dict(chunk.state_dict())
+    return chunk, ref
+
+
+def _route_capture(model):
+    store: list = []
+    handle = model.router.register_forward_hook(lambda mod, i, o, s=store: s.append(o.detach().argmax(-1)))
+    return store, handle
+
+
+def model_parity(device: str, cfg=None, batch=8, seq=512, seed=0) -> dict:
+    """Full model, FP32: chunk vs sequential backend (logits, state, balance, load, gradients, route flips)."""
+
+    from rina.architecture.config import FoundationConfig
+    from rina.architecture.foundation import foundation_loss
+
+    cfg = cfg or FoundationConfig()
+    chunk, ref = _models(device, cfg, seed)
+    ids, valid, reset = (x.to(device) for x in _fixture(seed, batch, seq, cfg.vocab))
+    res, routes, grads = [], [], []
+    for m in (chunk, ref):
+        routes.append(_route_capture(m)[0])
+        logits, state, bal, load = m(ids, reset=reset, valid=valid)
+        total, _ = foundation_loss(logits, bal, ids, valid, reset)
+        total.backward()
+        res.append((logits.detach()[valid], state.detach(), bal.detach(), load))
+        grads.append({n: p.grad.detach() for n, p in m.named_parameters() if p.grad is not None})
+    out = {
+        "logits": _close(res[0][0], res[1][0], FP32_ATOL, FP32_RTOL),
+        "state": _close(res[0][1], res[1][1], FP32_ATOL, FP32_RTOL),
+        "balance": _close(res[0][2], res[1][2], FP32_ATOL, FP32_RTOL),
+    }
+    flat = valid.reshape(-1)
+    flips = [int((a[flat] != b[flat]).sum()) for a, b in zip(routes[0], routes[1], strict=True)]
+    out["route_flips_per_loop"] = flips  # reported, not failed (near-tie flips)
+    worst = max((_rel_l2(grads[0][n], grads[1][n]), n) for n in grads[0] if float(grads[1][n].norm()) > 0)
+    out["grad_rel_l2_worst"] = {"value": worst[0], "param": worst[1], "ok": worst[0] <= MODEL_GRAD_REL_L2}
+    out["ok"] = all(v["ok"] for k, v in out.items() if isinstance(v, dict))
+    return out
+
+
+def invariants(device: str, cfg=None, seed=0) -> dict:
+    """Causality, streaming parity and padding invariance of the chunk model on the target device."""
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+    from rina.architecture.foundation import Foundation
+
+    cfg = cfg or FoundationConfig()
+    torch.manual_seed(seed)
+    m = Foundation(cfg).to(device).eval()
+    ids, valid, reset = (x.to(device) for x in _fixture(seed, 2, 96, cfg.vocab))
+    full = torch.ones_like(valid)
+    with torch.no_grad():
+        y = m(ids, reset=reset)[0]
+        alt = ids.clone()
+        alt[:, 50:] = (alt[:, 50:] + 7) % cfg.vocab
+        causal = float((m(alt, reset=reset)[0][:, :50] - y[:, :50]).abs().max())
+        st, ys = None, []
+        for lo, hi in ((0, 5), (5, 6), (6, 40), (40, 96)):
+            yy, st, _, _ = m(ids[:, lo:hi], st, reset[:, lo:hi])
+            ys.append(yy)
+        stream = float((torch.cat(ys, 1) - y).abs().max())
+        keep = torch.arange(0, 96, 2, device=device)  # interior padding: drop every other token
+        ya, sa, _, _ = m(ids[:, keep], reset=reset[:, keep])
+        padded_valid = torch.zeros_like(full)
+        padded_valid[:, keep] = True
+        pad_ids = ids.clone()
+        pad_ids[:, 1::2] = 0
+        yb, sb, _, _ = m(pad_ids, reset=torch.zeros_like(reset) | (reset & padded_valid), valid=padded_valid)
+        pad = max(float((yb[:, keep] - ya).abs().max()), float((sb - sa).abs().max()))
+    res = {"causal_max": causal, "streaming_max": stream, "padding_max": pad}
+    res["ok"] = max(res.values()) <= FP32_ATOL
+    return res
+
+
+def foundation_parity(device: str = "cuda", **small) -> dict:
+    """FP32 acceptance on real shapes; TF32 off. Raises if any acceptance threshold is violated."""
+    if device == "cuda":
+        _no_tf32()
+    out = {
+        "operator": operator_parity(device, **small.get("operator", {})),
+        "model": model_parity(device, **small.get("model", {})),
+        "invariants": invariants(device, **small.get("inv", {})),
+    }
+    out["ok"] = all(v["ok"] for v in out.values())
+    if not out["ok"]:
+        raise RuntimeError(json.dumps(out, indent=2))
+    return out
+
+
+def bf16_metrics(device: str, seed: int, cfg=None, batch=8, seq=512) -> dict:
+    """BF16-autocast vs FP32 on identical weights/inputs. Pure measurement: returns numbers, applies no threshold."""
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+    from rina.architecture.foundation import Foundation, foundation_loss
+
+    cfg = cfg or FoundationConfig()
+    if device == "cuda":
+        _no_tf32()
+    torch.manual_seed(seed)
+    m = Foundation(cfg).to(device)
+    ids, valid, reset = (x.to(device) for x in _fixture(seed, batch, seq, cfg.vocab))
+    runs = []
+    for mode in ("fp32", "bf16"):
+        m.zero_grad()
+        routes, hook = _route_capture(m)
+        with torch.autocast(device_type=device, dtype=torch.bfloat16, enabled=mode == "bf16"):
+            logits, state, bal, _ = m(ids, reset=reset, valid=valid)
+        total, ce = foundation_loss(logits.float(), bal, ids, valid, reset)
+        total.backward()
+        grads = {n: p.grad.detach().float().clone() for n, p in m.named_parameters() if p.grad is not None}
+        runs.append(
+            (logits.detach().float()[valid], state.detach(), bal.detach().float(), ce.detach().float(), routes, grads)
+        )
+        hook.remove()
+    (l32, s32, b32, c32, r32, g32), (l16, s16, b16, c16, r16, g16) = runs
+    flat = valid.reshape(-1)
+    flips = sum(int((a[flat] != b[flat]).sum()) for a, b in zip(r32, r16, strict=True))
+    per_param = [_rel_l2(g16[n], g32[n]) for n in g32 if float(g32[n].norm()) > 0]
+    cat = lambda g: torch.cat([g[n].flatten() for n in sorted(g)])  # noqa: E731
+    finite = all(torch.isfinite(x).all() for x in (l16, s16, b16, c16, cat(g16)))
+    if not finite:
+        raise RuntimeError("non-finite BF16 outputs or gradients")
+    return {
+        "logits_rel_l2": _rel_l2(l16, l32),
+        "logits_max_abs": float((l16 - l32).abs().max()),
+        "ce_abs_diff": float((c16 - c32).abs()),
+        "state_rel_l2": _rel_l2(s16, s32),
+        "balance_abs_diff": float((b16 - b32).abs()),
+        "route_flip_frac": flips / (len(r32) * int(flat.sum())),
+        "grad_rel_l2_global": _rel_l2(cat(g16), cat(g32)),
+        "grad_rel_l2_max_param": max(per_param),
+    }
+
+
+def bf16_calibration(device: str = "cuda", **small) -> dict:
+    """CALIBRATION ONLY: records the BF16 error envelope on seeds BF16_CAL_SEEDS. Has no pass/fail threshold."""
+    runs = {str(s): bf16_metrics(device, s, **small) for s in BF16_CAL_SEEDS}
+    return {"seeds": list(BF16_CAL_SEEDS), "runs": runs, "rule": BF16_RULE, "thresholds": derive_bf16_thresholds(runs)}
+
+
+def derive_bf16_thresholds(runs: dict) -> dict:
+    """The only way thresholds are produced: fixed multiplier over the calibration maximum, with fixed floors."""
+    return {
+        m: max(BF16_THRESHOLD_MULTIPLIER * max(r[m] for r in runs.values()), BF16_THRESHOLD_FLOORS.get(m, 1e-6))
+        for m in BF16_METRICS
+    }
+
+
+def validate_threshold_file(spec: dict) -> dict:
+    """Reject thresholds that are not exactly the pre-registered function of recorded calibration runs."""
+    if spec.get("rule") != BF16_RULE or tuple(spec.get("seeds", ())) != BF16_CAL_SEEDS:
+        raise ValueError("threshold file does not follow the pre-registered rule/seeds")
+    expected = derive_bf16_thresholds(spec["runs"])
+    got = spec["thresholds"]
+    if set(got) != set(expected) or any(
+        abs(got[k] - expected[k]) > 1e-12 * max(1.0, abs(expected[k])) for k in expected
+    ):
+        raise ValueError("thresholds do not equal derive_bf16_thresholds(calibration runs)")
+    return got
+
+
+def bf16_acceptance(thresholds_path: Path, device: str = "cuda", **small) -> dict:
+    """ACCEPTANCE: fresh seeds, thresholds only from a validated calibration record. Raises on any violation."""
+    thresholds = validate_threshold_file(json.loads(Path(thresholds_path).read_text()))
+    runs = {str(s): bf16_metrics(device, s, **small) for s in BF16_ACCEPT_SEEDS}
+    bad = {s: {m: v for m, v in r.items() if v > thresholds[m]} for s, r in runs.items()}
+    out = {
+        "seeds": list(BF16_ACCEPT_SEEDS),
+        "runs": runs,
+        "thresholds": thresholds,
+        "violations": {s: b for s, b in bad.items() if b},
+    }
+    out["ok"] = not out["violations"]
+    if not out["ok"]:
+        raise RuntimeError(json.dumps(out, indent=2))
+    return out

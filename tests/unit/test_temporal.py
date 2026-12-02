@@ -2,7 +2,9 @@
 
 import pytest
 
-torch = pytest.importorskip("torch")
+from tests.torchgate import require_torch
+
+torch = require_torch()
 import torch.nn.functional as F  # noqa: E402
 
 from rina.architecture.temporal import effective_gates, gated_delta  # noqa: E402
@@ -196,3 +198,14 @@ def test_input_validation():
         gated_delta(q, k, v, a, be, s, reset=torch.zeros(2, 4))
     with pytest.raises(ValueError):
         gated_delta(q, k, v, a, be, s, backend="fused")
+
+
+@pytest.mark.parametrize("backend", ["reference", "chunk"])
+def test_operator_stays_fp32_under_autocast(backend):
+    q, k, v, a, be, s = make(t=40, dtype=torch.float32)
+    plain = gated_delta(q, k, v, a, be, s, backend=backend, chunk_size=8)
+    with torch.autocast(device_type="cpu", dtype=torch.bfloat16):
+        mixed = gated_delta(q, k, v, a, be, s, backend=backend, chunk_size=8)
+    assert mixed[0].dtype == mixed[1].dtype == torch.float32
+    torch.testing.assert_close(mixed[0], plain[0], atol=0, rtol=0)
+    torch.testing.assert_close(mixed[1], plain[1], atol=0, rtol=0)

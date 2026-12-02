@@ -1,6 +1,6 @@
-import pytest
+from tests.torchgate import require_torch
 
-torch = pytest.importorskip("torch")  # torch>=2.5 is unavailable on the Intel-macOS dev machine
+torch = require_torch()  # skips locally without torch; hard error when RINA_REQUIRE_TORCH=1
 
 from rina.architecture.cell import RecursiveCell
 

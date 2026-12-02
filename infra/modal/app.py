@@ -18,24 +18,36 @@ from infra.modal.plan import GPU_ID_A100_80GB, JobPlan, require_authorization
 from infra.modal.storage import VOLUME_CATEGORIES, inventory
 
 APP_NAME = "nightfall-zero"
-IMAGE_VERSION = "2026-11-30.1"  # bump on any image change; recorded in experiment manifests
+IMAGE_VERSION = "2026-12-01.1"  # bump on any image change; recorded in experiment manifests
+
+THRESHOLDS_REL = "research/foundation/bf16_thresholds.json"
 
 app = modal.App(APP_NAME)
 
 # Built from uv.lock (frozen): the lockfile, not a pip range, determines every package version.
-# NOT yet built on Modal (no authorization); first build is part of job `cpu_env_verify`.
-_REPO = Path(__file__).resolve().parents[2]
-image = (
-    modal.Image.debian_slim(python_version="3.11")
-    .uv_sync(str(_REPO), extras=["neural", "dev"], frozen=True, extra_options="--no-install-project")
-    .env({"NZ_IMAGE_VERSION": IMAGE_VERSION, "PYTHONHASHSEED": "0", "PYTHONPATH": "/repo/src:/repo"})
-    .add_local_python_source("rina", "infra")
-    .add_local_dir(str(_REPO / "tests"), "/repo/tests")
-    .add_local_file(str(_REPO / "pyproject.toml"), "/repo/pyproject.toml")
-    .add_local_dir(str(_REPO / "src"), "/repo/src")
-    .add_local_dir(str(_REPO / "infra"), "/repo/infra")
-    .add_local_file(str(_REPO / "data/registry/sources.yaml"), "/repo/data/registry/sources.yaml")
-)
+# First build succeeded 2026-12-01 (a container started from it); no job has completed yet.
+_REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo")
+if modal.is_local():
+    image = (
+        modal.Image.debian_slim(python_version="3.11")
+        .uv_sync(str(_REPO), extras=["neural", "dev"], frozen=True, extra_options="--no-install-project")
+        .env({"NZ_IMAGE_VERSION": IMAGE_VERSION, "PYTHONHASHSEED": "0", "PYTHONPATH": "/repo/src:/repo"})
+        .add_local_python_source("rina", "infra")
+        .add_local_dir(str(_REPO / "tests"), "/repo/tests")
+        .add_local_file(str(_REPO / "pyproject.toml"), "/repo/pyproject.toml")
+        .add_local_dir(str(_REPO / "src"), "/repo/src")
+        .add_local_dir(str(_REPO / "infra"), "/repo/infra")
+        .add_local_file(str(_REPO / "data/registry/sources.yaml"), "/repo/data/registry/sources.yaml")
+        # Files the neural tests and validation jobs read at run time (checked by tests/unit/test_infra_jobs.py).
+        .add_local_file(str(_REPO / "uv.lock"), "/repo/uv.lock")
+        .add_local_file(str(_REPO / "configs/models/foundation.yaml"), "/repo/configs/models/foundation.yaml")
+        .add_local_file(str(_REPO / "research/foundation/accounting.py"), "/repo/research/foundation/accounting.py")
+        .add_local_file(str(_REPO / "research/foundation/init_report.py"), "/repo/research/foundation/init_report.py")
+    )
+    if (_REPO / THRESHOLDS_REL).exists():  # exists only after a recorded calibration
+        image = image.add_local_file(str(_REPO / THRESHOLDS_REL), f"/repo/{THRESHOLDS_REL}")
+else:  # inside the container this module is imported as /root/app.py; the image is already built
+    image = modal.Image.debian_slim(python_version="3.11")
 
 # One Volume per storage category; the training job gets only snapshots/tokenizers/checkpoints/metrics.
 volumes = {cat: modal.Volume.from_name(f"nz-{cat}", create_if_missing=True) for cat in VOLUME_CATEGORIES}
@@ -164,7 +176,7 @@ def cpu_env_verify_remote() -> dict:
 
 @_fn("cpu_test_suite")
 def cpu_test_suite_remote() -> dict:
-    return checks.run_pytest(Path("/repo"), ["tests"])
+    return checks.neural_suite(Path("/repo"))
 
 
 @_fn("volume_integrity", volumes={"/scratch": scratch})
@@ -195,6 +207,24 @@ def gpu_cell_remote() -> dict:
     return [checks.cell_check("cuda", "fp32"), checks.cell_check("cuda", "bf16")]
 
 
+@_fn("gpu_foundation_parity")
+def gpu_foundation_parity_remote() -> dict:
+    checks.gpu_hardware()  # fails fast if this is not an A100-80GB
+    return checks.foundation_parity("cuda")
+
+
+@_fn("gpu_bf16_calibration")
+def gpu_bf16_calibration_remote() -> dict:
+    checks.gpu_hardware()
+    return checks.bf16_calibration("cuda")
+
+
+@_fn("gpu_bf16_acceptance")
+def gpu_bf16_acceptance_remote() -> dict:
+    checks.gpu_hardware()
+    return checks.bf16_acceptance(Path("/repo") / THRESHOLDS_REL, "cuda")
+
+
 @app.local_entrypoint()
 def plan_all() -> None:
     """Dry run: prints every job plan and cost; performs no remote computation."""
@@ -223,3 +253,9 @@ def run_job(job: str, authorization: str) -> None:
         print(gpu_bf16_remote.remote())
     elif job == "gpu_cell_fwd_bwd":
         print(gpu_cell_remote.remote())
+    elif job == "gpu_foundation_parity":
+        print(gpu_foundation_parity_remote.remote())
+    elif job == "gpu_bf16_calibration":
+        print(gpu_bf16_calibration_remote.remote())
+    elif job == "gpu_bf16_acceptance":
+        print(gpu_bf16_acceptance_remote.remote())

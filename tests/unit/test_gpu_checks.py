@@ -1,0 +1,98 @@
+"""The A100 validation check bodies, exercised on tiny CPU shapes (logic only; no GPU claim)."""
+
+import json
+
+import pytest
+
+from tests.torchgate import require_torch
+
+torch = require_torch()
+
+from infra.modal import checks  # noqa: E402
+
+from rina.architecture.config import FoundationConfig  # noqa: E402
+
+CFG = FoundationConfig(vocab=48, width=16, heads=2, experts=3, hidden=32, rank=4, chunk_size=8)
+SMALL = {"cfg": CFG, "batch": 4, "seq": 40}
+
+
+def test_operator_parity_logic_on_cpu():
+    r = checks.operator_parity("cpu", batch=2, heads=2, seq=40, dim=8, chunks=(8, 16))
+    assert r["ok"] and "chunk8_vs_fp64_oracle" in r and "chunk8_vs_fp32_sequential" in r
+
+
+def test_foundation_parity_runs_and_reports():
+    r = checks.foundation_parity(
+        "cpu",
+        operator={"batch": 2, "heads": 2, "seq": 40, "dim": 8, "chunks": (8,)},
+        model={**SMALL, "batch": 4},
+        inv={"cfg": CFG},
+    )
+    assert r["ok"] and r["model"]["grad_rel_l2_worst"]["ok"] and len(r["model"]["route_flips_per_loop"]) == 2
+
+
+def test_parity_failure_raises(monkeypatch):
+    monkeypatch.setattr(checks, "FP32_ATOL", -1.0)  # impossible threshold must fail the job, not pass quietly
+    with pytest.raises(RuntimeError):
+        checks.foundation_parity(
+            "cpu", operator={"batch": 1, "heads": 1, "seq": 16, "dim": 4, "chunks": (4,)}, model=SMALL, inv={"cfg": CFG}
+        )
+
+
+def test_bf16_calibration_has_no_thresholds_to_fail_and_is_deterministic():
+    a = checks.bf16_calibration("cpu", **SMALL)
+    b = checks.bf16_calibration("cpu", **SMALL)
+    assert set(a["runs"]) == {"0", "1", "2"} and a["runs"] == b["runs"]
+    assert set(a["thresholds"]) == set(checks.BF16_METRICS)
+    for m, t in a["thresholds"].items():
+        assert t >= 2.0 * max(r[m] for r in a["runs"].values()) - 1e-12
+    assert set(checks.BF16_CAL_SEEDS).isdisjoint(checks.BF16_ACCEPT_SEEDS)
+
+
+def test_threshold_file_must_be_the_preregistered_function_of_calibration(tmp_path):
+    cal = checks.bf16_calibration("cpu", **SMALL)
+    assert checks.validate_threshold_file(cal) == cal["thresholds"]
+    for tamper in (
+        lambda c: c["thresholds"].__setitem__("logits_rel_l2", 1.0),  # loosened after the fact
+        lambda c: c.__setitem__("rule", "something else"),
+        lambda c: c.__setitem__("seeds", [5, 6, 7]),
+    ):
+        bad = json.loads(json.dumps(cal))
+        tamper(bad)
+        with pytest.raises(ValueError):
+            checks.validate_threshold_file(bad)
+
+
+def test_bf16_acceptance_pass_and_fail(tmp_path):
+    cal = checks.bf16_calibration("cpu", **SMALL)
+    loose = json.loads(json.dumps(cal))
+    for r in loose["runs"].values():  # make a *valid* record with generous measured values
+        r.update({m: 1.0 for m in checks.BF16_METRICS})
+    loose["thresholds"] = checks.derive_bf16_thresholds(loose["runs"])
+    p = tmp_path / "loose.json"
+    p.write_text(json.dumps(loose))
+    assert checks.bf16_acceptance(p, "cpu", **SMALL)["ok"]
+    tight = json.loads(json.dumps(cal))
+    for r in tight["runs"].values():
+        r.update({m: 0.0 for m in checks.BF16_METRICS})
+    tight["thresholds"] = checks.derive_bf16_thresholds(tight["runs"])  # floors only
+    q = tmp_path / "tight.json"
+    q.write_text(json.dumps(tight))
+    with pytest.raises(RuntimeError):
+        checks.bf16_acceptance(q, "cpu", **SMALL)
+
+
+def test_junit_summary_rejects_neural_skips_and_shrinkage():
+    xml = (
+        "<testsuites><testsuite>"
+        + "".join(f'<testcase classname="tests.unit.test_temporal" name="t{i}"/>' for i in range(40))
+        + '<testcase classname="tests.unit.test_foundation" name="s"><skipped message="no torch"/></testcase>'
+        + '<testcase classname="tests.unit.test_other" name="o"><skipped message="x"/></testcase>'
+        + "</testsuite></testsuites>"
+    )
+    sm = checks.summarize_junit(xml)
+    assert sm["per_module"]["test_temporal"]["executed"] == 40 and "test_other::o" in sm["skipped"]
+    problems = checks.neural_problems(sm, "2.15.0+cpu")
+    joined = " | ".join(problems)
+    assert "test_foundation: 1 skipped" in joined and "test_cell: not collected" in joined
+    assert any("outside the declared" in p for p in checks.neural_problems(sm, "2.2.2"))

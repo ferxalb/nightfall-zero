@@ -10,7 +10,7 @@ from infra.modal.jobs import JOBS
 from infra.modal.plan import GPU_ID_A100_80GB, require_authorization
 
 
-def test_six_jobs_each_valid_bounded_and_gpu_only_where_needed():
+def test_registered_jobs_each_valid_bounded_and_gpu_only_where_needed():
     assert set(JOBS) == {
         "cpu_env_verify",
         "cpu_test_suite",
@@ -18,6 +18,9 @@ def test_six_jobs_each_valid_bounded_and_gpu_only_where_needed():
         "gpu_hardware",
         "gpu_bf16",
         "gpu_cell_fwd_bwd",
+        "gpu_foundation_parity",
+        "gpu_bf16_calibration",
+        "gpu_bf16_acceptance",
     }
     for key, plan in JOBS.items():
         plan.validate()
@@ -61,3 +64,20 @@ def test_lock_declares_torch_for_linux_x86_64_wheels():
         "macosx" in w["url"] and "x86_64" in w["url"] for w in torch["wheels"]
     )  # documents the dev-Mac limit
     assert all(w["hash"].startswith("sha256:") for w in torch["wheels"])
+
+
+def test_image_ships_every_file_the_neural_suite_reads():
+    src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
+    for needed in ("uv.lock", "configs/models/foundation.yaml", "research/foundation/accounting.py", "init_report.py"):
+        assert needed in src, needed
+
+
+def test_app_module_imports_inside_the_container_layout(monkeypatch):
+    """Regression (first Modal run, 2026-12-01): the container imports this file as /root/app.py, where
+    Path(__file__).parents[2] raised IndexError. It must import without any repo-relative path."""
+    modal = pytest.importorskip("modal")
+    monkeypatch.setattr(modal, "is_local", lambda: False)
+    src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
+    ns = {"__file__": "/root/app.py", "__name__": "app_in_container"}
+    exec(compile(src, "/root/app.py", "exec"), ns)  # noqa: S102
+    assert ns["app"].name == "nightfall-zero"
