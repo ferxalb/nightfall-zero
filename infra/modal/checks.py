@@ -591,3 +591,235 @@ def bf16_acceptance(thresholds_path: Path, device: str = "cuda", **small) -> dic
     if not out["ok"]:
         raise RuntimeError(json.dumps(out, indent=2))
     return out
+
+
+# --------------------------------------------------------------------------------------------------
+# FP32 profiling (measurement only). The forward/backward profile NEVER constructs an optimizer; the
+# optimizer step lives in its own function and its own job so that it needs its own authorization.
+# --------------------------------------------------------------------------------------------------
+PROFILE_SHAPES = ((8, 512), (16, 512), (8, 1024))  # (batch, seq); (8, 512) is the validated acceptance shape
+PROFILE_OP_SHAPE = (8, 512)
+
+
+class _Timer:
+    """CUDA-event timer on GPU (async-correct), perf_counter on CPU (logic tests only)."""
+
+    def __init__(self, device: str):
+        import torch
+
+        self.torch, self.cuda = torch, device == "cuda"
+
+    def mark(self):
+        if self.cuda:
+            e = self.torch.cuda.Event(enable_timing=True)
+            e.record()
+            return e
+        import time
+
+        return time.perf_counter()
+
+    def ms(self, a, b) -> float:
+        if self.cuda:
+            b.synchronize()
+            return float(a.elapsed_time(b))
+        return (b - a) * 1000.0
+
+
+def _stats(xs: list[float]) -> dict:
+    xs = sorted(xs)
+    return {"median": xs[len(xs) // 2], "min": xs[0], "max": xs[-1], "n": len(xs)}
+
+
+def _profile_one(device, cfg, batch, seq, warmup, iters, seed):
+    import torch
+
+    from rina.architecture.foundation import Foundation, foundation_loss
+
+    t = _Timer(device)
+    torch.manual_seed(seed)
+    m = Foundation(cfg).to(device)
+    ids, valid, reset = (x.to(device) for x in _fixture(seed, batch, seq, cfg.vocab))
+    cuda = device == "cuda"
+    if cuda:
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
+    param_bytes = sum(p.numel() * p.element_size() for p in m.parameters())
+    fwd, bwd, inf = [], [], []
+    peak_fwd = peak_bwd = None
+    for i in range(warmup + iters):
+        m.zero_grad(set_to_none=True)
+        if cuda:
+            torch.cuda.reset_peak_memory_stats()
+        a = t.mark()
+        logits, _, bal, _ = m(ids, reset=reset, valid=valid)
+        total, _ = foundation_loss(logits, bal, ids, valid, reset)
+        b = t.mark()
+        if cuda and i == warmup:
+            peak_fwd = torch.cuda.max_memory_allocated()
+        total.backward()
+        c = t.mark()
+        if i >= warmup:
+            fwd.append(t.ms(a, b))
+            bwd.append(t.ms(b, c))
+            if cuda and peak_bwd is None:
+                peak_bwd = torch.cuda.max_memory_allocated()
+    with torch.no_grad():
+        for i in range(warmup + iters):
+            a = t.mark()
+            m(ids, reset=reset, valid=valid)
+            b = t.mark()
+            if i >= warmup:
+                inf.append(t.ms(a, b))
+    step = [f + g for f, g in zip(fwd, bwd, strict=True)]
+    med = _stats(step)["median"]
+    return {
+        "batch": batch,
+        "seq": seq,
+        "tokens_per_step": batch * seq,
+        "forward_ms": _stats(fwd),
+        "backward_ms": _stats(bwd),
+        "forward_backward_ms": _stats(step),
+        "inference_forward_ms": _stats(inf),
+        "train_tokens_per_s_median": batch * seq / (med / 1000.0),
+        "inference_tokens_per_s_median": batch * seq / (_stats(inf)["median"] / 1000.0),
+        "param_bytes": param_bytes,
+        "peak_alloc_bytes_after_forward": peak_fwd,
+        "peak_alloc_bytes_forward_backward": peak_bwd,
+    }
+
+
+def _operator_table(device, cfg, batch, seq, seed, top):
+    """Self device time per operator over fwd+bwd of 3 steps; also the device-busy fraction (launch-bound test)."""
+    import torch
+    from torch.profiler import ProfilerActivity, profile
+
+    from rina.architecture.foundation import Foundation, foundation_loss
+
+    torch.manual_seed(seed)
+    m = Foundation(cfg).to(device)
+    ids, valid, reset = (x.to(device) for x in _fixture(seed, batch, seq, cfg.vocab))
+
+    def step():
+        m.zero_grad(set_to_none=True)
+        logits, _, bal, _ = m(ids, reset=reset, valid=valid)
+        foundation_loss(logits, bal, ids, valid, reset)[0].backward()
+
+    for _ in range(2):
+        step()
+    acts = [ProfilerActivity.CPU] + ([ProfilerActivity.CUDA] if device == "cuda" else [])
+    t = _Timer(device)
+    with profile(activities=acts) as prof:
+        a = t.mark()
+        for _ in range(3):
+            step()
+        b = t.mark()
+        if device == "cuda":
+            torch.cuda.synchronize()
+    wall_ms = t.ms(a, b)
+    key = (
+        "self_device_time_total"
+        if hasattr(prof.key_averages()[0], "self_device_time_total")
+        else "self_cuda_time_total"
+    )
+    ev = [e for e in prof.key_averages() if getattr(e, key) > 0 or device == "cpu"]
+    ev.sort(key=lambda e: -(getattr(e, key) if device == "cuda" else e.self_cpu_time_total))
+    total_dev = sum(getattr(e, key) for e in prof.key_averages()) if device == "cuda" else None
+    rows = [
+        {
+            "op": e.key,
+            "count": e.count,
+            "self_device_us": getattr(e, key),
+            "self_cpu_us": e.self_cpu_time_total,
+            "device_pct": (100.0 * getattr(e, key) / total_dev) if total_dev else None,
+        }
+        for e in ev[:top]
+    ]
+    return {
+        "batch": batch,
+        "seq": seq,
+        "steps_profiled": 3,
+        "wall_ms": wall_ms,
+        "device_busy_fraction": (total_dev / 1000.0 / wall_ms) if total_dev else None,
+        "top_ops": rows,
+    }
+
+
+def fp32_profile(device="cuda", cfg=None, shapes=PROFILE_SHAPES, warmup=3, iters=10, seed=0, top=20) -> dict:
+    """Throughput, memory, forward/backward latency and operator bottlenecks, FP32 (TF32 off). NO optimizer."""
+    import dataclasses
+
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+
+    cfg = cfg or FoundationConfig()
+    if device == "cuda":
+        _no_tf32()
+    out = {
+        "precision": "fp32 (TF32 off)",
+        "optimizer": None,
+        "device": torch.cuda.get_device_name() if device == "cuda" else "cpu",
+        "config": cfg.to_dict(),
+        "shapes": [_profile_one(device, cfg, b, s, warmup, iters, seed) for b, s in shapes],
+        "operators": _operator_table(device, cfg, *PROFILE_OP_SHAPE if device == "cuda" else shapes[0], seed, top),
+    }
+    ref_cfg = dataclasses.replace(cfg, temporal_backend="reference")
+    b, s = PROFILE_OP_SHAPE if device == "cuda" else shapes[0]
+    out["reference_backend_comparison"] = _profile_one(device, ref_cfg, b, s, 1, 3, seed)
+    out["chunk_vs_reference_speedup"] = (
+        out["reference_backend_comparison"]["forward_backward_ms"]["median"]
+        / next(r for r in out["shapes"] if (r["batch"], r["seq"]) == (b, s))["forward_backward_ms"]["median"]
+        if any((r["batch"], r["seq"]) == (b, s) for r in out["shapes"])
+        else None
+    )
+    return out
+
+
+def fp32_optimizer_step_profile(device="cuda", cfg=None, batch=8, seq=512, warmup=3, iters=10, seed=0) -> dict:
+    """SEPARATE, separately-authorized job body. Times AdamW steps on a THROWAWAY random-init model with random-token
+    test tensors: no data, no checkpoint is written, nothing is trained or kept. Measures step latency and the extra
+    memory held by optimizer state; says nothing about learning."""
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+    from rina.architecture.foundation import Foundation, foundation_loss
+
+    cfg = cfg or FoundationConfig()
+    if device == "cuda":
+        _no_tf32()
+    t = _Timer(device)
+    torch.manual_seed(seed)
+    m = Foundation(cfg).to(device)
+    opt = torch.optim.AdamW(m.parameters(), lr=1e-4, weight_decay=0.0)
+    ids, valid, reset = (x.to(device) for x in _fixture(seed, batch, seq, cfg.vocab))
+    step_ms, full_ms = [], []
+    peak = None
+    for i in range(warmup + iters):
+        opt.zero_grad(set_to_none=True)
+        a = t.mark()
+        logits, _, bal, _ = m(ids, reset=reset, valid=valid)
+        foundation_loss(logits, bal, ids, valid, reset)[0].backward()
+        b = t.mark()
+        opt.step()
+        c = t.mark()
+        if i >= warmup:
+            step_ms.append(t.ms(b, c))
+            full_ms.append(t.ms(a, c))
+    if device == "cuda":
+        peak = torch.cuda.max_memory_allocated()
+    finite = all(bool(torch.isfinite(p).all()) for p in m.parameters())
+    if not finite:
+        raise RuntimeError("non-finite parameters after optimizer steps")
+    state_bytes = sum(
+        v.numel() * v.element_size() for s in opt.state.values() for v in s.values() if torch.is_tensor(v)
+    )
+    return {
+        "optimizer": "AdamW(lr=1e-4, weight_decay=0) on a throwaway random-init model; nothing saved",
+        "batch": batch,
+        "seq": seq,
+        "optimizer_step_ms": _stats(step_ms),
+        "forward_backward_plus_step_ms": _stats(full_ms),
+        "optimizer_state_bytes": state_bytes,
+        "peak_alloc_bytes": peak,
+        "finite": finite,
+    }

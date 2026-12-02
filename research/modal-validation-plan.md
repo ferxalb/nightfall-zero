@@ -32,3 +32,7 @@ Hash-pinned Linux x86-64 install plan resolved offline from `uv.lock` (`uv pip i
 ## Added 2026-12-01 — Foundation GPU checks (registered, **not launched, not authorised**)
 
 `gpu_foundation_parity` (`6355717c…b08a`), `gpu_bf16_calibration` (`fb6d46b5…a9cc`), `gpu_bf16_acceptance` (`12e1621e…4e65`): each 1×A100-80GB, 2 cores, 8 GiB, timeout 600 s, expected $0.1107 / worst $0.4428, no retries, no network, no data, no optimizer. Bodies: `infra/modal/checks.py`. Each starts with `gpu_hardware()` and fails unless the device is an A100 with ≥75 GiB. BF16 calibration (seeds 0–2) only *records*; acceptance (seeds 100–102) refuses to run unless `research/foundation/bf16_thresholds.json` equals `derive_bf16_thresholds()` of the recorded calibration (rule fixed in code: 2.0× calibration max, floors 1e-3 for route flips else 1e-6). `gpu_foundation_profile` (contains an optimizer step) is **not** registered.
+
+
+## FP32 profiling jobs (registered 2026-12-02, not launched; pricing re-read 2026-12-02)
+A100-80GB is now **$0.000747/s** (CPU and memory unchanged; `plan.py` updated). `gpu_fp32_profile` (`b0e34817…2eed`): 1×A100-80GB, 2 cores, 16 GiB, timeout 600 s, expected $0.194 / worst $0.485, no optimizer. `gpu_fp32_optimizer_step` (`a357989c…1023`): timeout 300 s, expected $0.073 / worst $0.243, separate authorization. With the new price the earlier A100 job worst cases are: parity/calibration/acceptance $0.475 each, `gpu_hardware` $0.237. See `research/foundation/validation-plan.md` §11 for the exact authorization text.

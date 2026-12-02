@@ -10,7 +10,7 @@ CPU = JobPlan("c", "cpu", None, 0, 1.0, 2.0, 60, 300, 1, 0.0, 0.0, "stops at tim
 
 
 def test_cost_arithmetic():
-    assert GPU.expected_usd() == pytest.approx(60 * (0.000694 + 2 * 0.0000131 + 8 * 0.00000222))
+    assert GPU.expected_usd() == pytest.approx(60 * (0.000747 + 2 * 0.0000131 + 8 * 0.00000222))
     assert GPU.worst_case_usd() > GPU.expected_usd()
     assert CPU.worst_case_usd() == pytest.approx(300 * 2 * (0.0000131 + 2 * 0.00000222))
 

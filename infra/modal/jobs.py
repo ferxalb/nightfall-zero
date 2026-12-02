@@ -145,4 +145,35 @@ JOBS: dict[str, JobPlan] = {
         "ACCEPTANCE on disjoint seeds 100-102 against thresholds that must equal the pre-registered function of a "
         "recorded calibration (refuses to run otherwise); no optimizer, no data; no retries",
     ),
+    "gpu_fp32_profile": JobPlan(
+        "gpu-fp32-profile",
+        "gpu",
+        GPU_ID_A100_80GB,
+        1,
+        2.0,
+        16.0,
+        240,
+        600,
+        0,
+        0.0,
+        0.0,
+        "MEASUREMENT ONLY: FP32 (TF32 off) forward/backward latency, throughput, peak memory and operator table at "
+        "(8,512), (16,512), (8,1024) plus the reference-backend comparison; NO optimizer is constructed; random-token "
+        "test tensors only; no data; no retries",
+    ),
+    "gpu_fp32_optimizer_step": JobPlan(
+        "gpu-fp32-optimizer-step",
+        "gpu",
+        GPU_ID_A100_80GB,
+        1,
+        2.0,
+        16.0,
+        90,
+        300,
+        0,
+        0.0,
+        0.0,
+        "SEPARATE authorization: times AdamW steps on a throwaway random-init model with random-token tensors; "
+        "no checkpoint written, no data, nothing trained or kept; no retries",
+    ),
 }

@@ -1,6 +1,6 @@
 """Cloud job planning, cost estimation and authorization. Imports no cloud SDK.
 
-Prices were read from https://modal.com/pricing on 2026-11-30 and MUST be
+Prices were read from https://modal.com/pricing on 2026-12-02 and MUST be
 re-verified before quoting costs. Estimates are not spending caps.
 """
 
@@ -12,8 +12,8 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 PRICING_SOURCE = "https://modal.com/pricing"
-PRICING_VERIFIED_ON = "2026-11-30"
-USD_PER_GPU_SECOND = {"A100-80GB": 0.000694}  # Nvidia A100, 80 GB
+PRICING_VERIFIED_ON = "2026-12-02"
+USD_PER_GPU_SECOND = {"A100-80GB": 0.000747}  # Nvidia A100, 80 GB
 USD_PER_CPU_CORE_SECOND = 0.0000131
 USD_PER_GIB_SECOND = 0.00000222
 GPU_ID_A100_80GB = "A100-80GB"  # identifier from https://modal.com/docs/guide/gpu

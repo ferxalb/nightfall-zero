@@ -21,6 +21,8 @@ def test_registered_jobs_each_valid_bounded_and_gpu_only_where_needed():
         "gpu_foundation_parity",
         "gpu_bf16_calibration",
         "gpu_bf16_acceptance",
+        "gpu_fp32_profile",
+        "gpu_fp32_optimizer_step",
     }
     for key, plan in JOBS.items():
         plan.validate()
@@ -156,3 +158,13 @@ def test_verify_source_rejects_a_different_tree(tmp_path):
     assert checks.verify_source(tmp_path, ok["sha256"]) == ok
     with pytest.raises(RuntimeError):
         checks.verify_source(tmp_path, "0" * 64)
+
+
+def test_profile_job_constructs_no_optimizer_and_optimizer_job_is_separate():
+    src = Path(checks.__file__).read_text()
+    prof = src[src.index("def fp32_profile") : src.index("def fp32_optimizer_step_profile")]
+    helpers = src[src.index("class _Timer") : src.index("def fp32_profile")]
+    assert "optim" not in (prof + helpers).replace("optimizer", "")  # no torch.optim anywhere in the profile path
+    assert 'optimizer": None' in prof
+    assert "AdamW" in src[src.index("def fp32_optimizer_step_profile") :]
+    assert JOBS["gpu_fp32_profile"].digest() != JOBS["gpu_fp32_optimizer_step"].digest()

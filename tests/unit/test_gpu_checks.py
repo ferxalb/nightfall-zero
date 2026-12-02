@@ -105,3 +105,18 @@ def test_junit_failures_carry_their_message():
     )
     sm = checks.summarize_junit(xml)
     assert sm["failed"] == ["test_x::t -> boom AssertionError: no"]
+
+
+def test_fp32_profile_logic_on_cpu_has_no_optimizer():
+    r = checks.fp32_profile("cpu", cfg=CFG, shapes=((2, 24),), warmup=1, iters=2, top=5)
+    assert r["optimizer"] is None and r["precision"].startswith("fp32")
+    row = r["shapes"][0]
+    assert row["forward_backward_ms"]["n"] == 2 and row["train_tokens_per_s_median"] > 0
+    assert r["operators"]["top_ops"] and r["reference_backend_comparison"]["batch"] == 2
+    json.dumps(checks.plain(r))
+
+
+def test_optimizer_step_profile_is_finite_and_isolated_on_cpu():
+    r = checks.fp32_optimizer_step_profile("cpu", cfg=CFG, batch=2, seq=24, warmup=1, iters=2)
+    assert r["finite"] and r["optimizer_state_bytes"] > 0 and r["optimizer_step_ms"]["n"] == 2
+    json.dumps(checks.plain(r))

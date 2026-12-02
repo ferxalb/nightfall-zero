@@ -232,6 +232,20 @@ def gpu_bf16_acceptance_remote(expected_source_sha256: str | None = None) -> dic
     return {"source_tree": src, "hardware": hw, "result": checks.plain(result)}
 
 
+@_fn("gpu_fp32_profile")
+def gpu_fp32_profile_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(checks.fp32_profile("cuda"))}
+
+
+@_fn("gpu_fp32_optimizer_step")
+def gpu_fp32_optimizer_step_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(checks.fp32_optimizer_step_profile("cuda"))}
+
+
 @app.local_entrypoint()
 def plan_all() -> None:
     """Dry run: prints every job plan and cost; performs no remote computation."""
@@ -262,7 +276,14 @@ def run_job(job: str, authorization: str) -> None:
         run_id = uuid4().hex
         w = volume_write_remote.remote(run_id)
         print(w, volume_verify_remote.remote(run_id, w["sha256"]))
-    elif job in ("gpu_hardware", "gpu_foundation_parity", "gpu_bf16_calibration", "gpu_bf16_acceptance"):
+    elif job in (
+        "gpu_hardware",
+        "gpu_foundation_parity",
+        "gpu_bf16_calibration",
+        "gpu_bf16_acceptance",
+        "gpu_fp32_profile",
+        "gpu_fp32_optimizer_step",
+    ):
         import json
 
         local = checks.source_digest(_REPO)
@@ -274,6 +295,8 @@ def run_job(job: str, authorization: str) -> None:
             "gpu_foundation_parity": gpu_foundation_parity_remote,
             "gpu_bf16_calibration": gpu_bf16_calibration_remote,
             "gpu_bf16_acceptance": gpu_bf16_acceptance_remote,
+            "gpu_fp32_profile": gpu_fp32_profile_remote,
+            "gpu_fp32_optimizer_step": gpu_fp32_optimizer_step_remote,
         }[job]
         out = fn.remote(local["sha256"])
         assert out["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
