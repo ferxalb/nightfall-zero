@@ -1,0 +1,71 @@
+{
+  "job": "gpu_bf16_acceptance",
+  "date_utc": "2026-12-02",
+  "verdict": "FAILED (1 violation)",
+  "wall_seconds_client": 14,
+  "gpu": "A100-80GB (hardware assertion passed in-job before the check ran)",
+  "approval": {
+    "plan_sha256": "12e1621e4e54f91fb77e2055781e07814eda96ed6b5cf3348839b2902eb14e65",
+    "source_tree_sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+    "source_files": 63,
+    "base_commit": "9a239c361799aca69764e805c6786e198f65b0e5",
+    "thresholds_file_sha256": "f3d709c287acf2f3b4abee22f51f26c3f4051d61296a23bd154ab26010f051df"
+  },
+  "source_tree_verified_remotely": "verify_source() against the approved digest runs first in the job; the job reached the acceptance check, so it passed. The failure path does not return the digest object.",
+  "thresholds_equal_frozen_file": true,
+  "result": {
+    "seeds": [
+      100,
+      101,
+      102
+    ],
+    "runs": {
+      "100": {
+        "logits_rel_l2": 0.02114296890795231,
+        "logits_max_abs": 0.5298898220062256,
+        "ce_abs_diff": 4.100799560546875e-05,
+        "state_rel_l2": 0.006416673772037029,
+        "balance_abs_diff": 2.5033950805664062e-06,
+        "route_flip_frac": 0.00561647499331372,
+        "grad_rel_l2_global": 0.03042600303888321,
+        "grad_rel_l2_max_param": 0.08039496839046478
+      },
+      "101": {
+        "logits_rel_l2": 0.02969040721654892,
+        "logits_max_abs": 1.002633810043335,
+        "ce_abs_diff": 8.869171142578125e-05,
+        "state_rel_l2": 0.007876557298004627,
+        "balance_abs_diff": 2.3484230041503906e-05,
+        "route_flip_frac": 0.006032171581769437,
+        "grad_rel_l2_global": 0.07024437934160233,
+        "grad_rel_l2_max_param": 0.21419061720371246
+      },
+      "102": {
+        "logits_rel_l2": 0.03307195007801056,
+        "logits_max_abs": 0.7323191165924072,
+        "ce_abs_diff": 0.00018978118896484375,
+        "state_rel_l2": 0.01667940616607666,
+        "balance_abs_diff": 3.5762786865234375e-06,
+        "route_flip_frac": 0.009698275862068966,
+        "grad_rel_l2_global": 0.05115070939064026,
+        "grad_rel_l2_max_param": 0.15604352951049805
+      }
+    },
+    "thresholds": {
+      "logits_rel_l2": 0.04665057361125946,
+      "logits_max_abs": 1.4599733352661133,
+      "ce_abs_diff": 0.0001926422119140625,
+      "state_rel_l2": 0.04129258170723915,
+      "balance_abs_diff": 3.075599670410156e-05,
+      "route_flip_frac": 0.012378902045209902,
+      "grad_rel_l2_global": 0.07044848799705505,
+      "grad_rel_l2_max_param": 0.19257907569408417
+    },
+    "violations": {
+      "101": {
+        "grad_rel_l2_max_param": 0.21419061720371246
+      }
+    },
+    "ok": false
+  }
+}

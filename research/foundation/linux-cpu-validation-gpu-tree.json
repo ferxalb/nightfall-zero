@@ -1,0 +1,107 @@
+{
+  "what": "Linux CPU suite on the exact GPU-tested source tree",
+  "date_utc": "2026-12-02",
+  "wall_seconds_client": 39,
+  "approval": {
+    "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+    "source_tree_sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+    "source_files": 63,
+    "base_commit": "9a239c361799aca69764e805c6786e198f65b0e5"
+  },
+  "remote_source_tree_equals_approved": true,
+  "result": {
+    "ok": true,
+    "problems": [],
+    "torch": "2.15.0+cu132",
+    "parameters": 5575944,
+    "source_tree": {
+      "sha256": "f820484f659447fbf970fb85fc2bb1fae363590853f8a9ea1365311cccf20ba7",
+      "files": 63
+    },
+    "totals": {
+      "executed": 266,
+      "skipped": 0,
+      "failed": 0
+    },
+    "summary": {
+      "test_snapshot": {
+        "executed": 9,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_acquisition": {
+        "executed": 37,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_cell": {
+        "executed": 1,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_config": {
+        "executed": 12,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_dedup": {
+        "executed": 7,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_extraction": {
+        "executed": 9,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_foundation": {
+        "executed": 39,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_gpu_checks": {
+        "executed": 8,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_infra_jobs": {
+        "executed": 13,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_infra_plan": {
+        "executed": 4,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_pilot": {
+        "executed": 3,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_provenance": {
+        "executed": 18,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_quality": {
+        "executed": 5,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_temporal": {
+        "executed": 30,
+        "skipped": 0,
+        "failed": 0
+      },
+      "test_transport_security": {
+        "executed": 71,
+        "skipped": 0,
+        "failed": 0
+      }
+    },
+    "non_neural_skips": [],
+    "pytest_tail": "\ntests/unit/test_foundation.py::test_padding_invariance[canonical-chunk]\n  /repo/tests/unit/test_foundation.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n  Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n    assert math.isclose(float(ce_b), float(manual), rel_tol=1e-5)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n266 passed, 2 warnings in 12.52s",
+    "init_report": "canonical params 5575944 | CE 9.0648 (lnV 9.0109) | balance 1.003 | state fro-norm max 34.077 min 31.093 | logits std 0.320\n   alpha per head mean [0.917, 0.9786, 0.9946, 0.9986] std [0.0, 0.0, 0.0, 0.0] | beta mean [0.5, 0.5, 0.5, 0.5] std [0.0, 0.0, 0.0, 0.0]\n   grad norms: total 1.437 | emb 1.142 qkv 0.739 gates.w 0.0963 router 0.0239 plastic_b 0.1224 plastic_a 0.0\n   load per loop (expert fractions): [[0.11, 0.14, 0.12, 0.12, 0.14, 0.15, 0.09, 0.12], [0.12, 0.15, 0.12, 0.11, 0.13, 0.16, 0.12, 0.09]]\nf0-control params 5575944 | CE 255.4006 (lnV 9.0109) | balance 1.001 | state fro-norm max 6.017 min 4.793 | logits std 16.255\n   alpha per head mean [0.5115, 0.4956, 0.5021, 0.4899] std [0.1334, 0.1309, 0.1368, 0.1385] | beta mean [0.492, 0.503, 0.482, 0.499] std [0.1302, 0.1307, 0.1348, 0.1325]\n   grad norms: total 16.050 | emb 0.883 qkv 0.607 gates.w 0.1098 router 0.2156 plastic_b 0.8466 plastic_a 0.0\n   load per loop (expert fractions): [[0.14, 0.1, 0.12, 0.12, 0.14, 0.12, 0.13, 0.12], [0.14, 0.1, 0.12, 0.12, 0.14, 0.12, 0.13, 0.12]]\n"
+  }
+}
