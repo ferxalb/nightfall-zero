@@ -92,6 +92,14 @@ def ok(body=b"hello world", ctype="text/plain"):
     return Response(200, {"content-type": ctype}, body)
 
 
+def assert_read_only_archive(p):
+    """Immutability contract: the archived file's mode is exactly 0444. Root bypasses permission bits, so
+    os.access(W_OK) is only meaningful (and only asserted) for unprivileged users."""
+    assert stat.S_IMODE(p.stat().st_mode) == 0o444
+    if os.geteuid() != 0:
+        assert not os.access(p, os.W_OK)
+
+
 def test_archive_and_idempotence(tmp_path):
     a, _, _ = acquirer(tmp_path, {"https://docs.example.org/a": ok()})
     r1 = a.acquire("https://docs.example.org/a")
@@ -100,8 +108,27 @@ def test_archive_and_idempotence(tmp_path):
     assert len(a.store.records()) == 1
     p = a.store.raw_path(r1.sha256)
     assert p.read_bytes() == b"hello world"
-    assert not os.access(p, os.W_OK) and stat.S_IMODE(p.stat().st_mode) == 0o444
+    assert_read_only_archive(p)
     assert a.store.verify() == []
+
+
+def test_immutability_check_holds_under_privileged_execution(tmp_path, monkeypatch):
+    """Regression (Modal CPU run 2026-12-02): root always passes os.access(W_OK); the exact mode is the contract."""
+    a, _, _ = acquirer(tmp_path, {"https://docs.example.org/a": ok()})
+    p = a.store.raw_path(a.acquire("https://docs.example.org/a").sha256)
+    monkeypatch.setattr(os, "geteuid", lambda: 0)
+    monkeypatch.setattr(os, "access", lambda *_a, **_k: True)  # root semantics
+    assert_read_only_archive(p)  # passes: mode is exactly 0444
+
+
+def test_immutability_check_detects_mode_drift_for_any_user(tmp_path, monkeypatch):
+    a, _, _ = acquirer(tmp_path, {"https://docs.example.org/a": ok()})
+    p = a.store.raw_path(a.acquire("https://docs.example.org/a").sha256)
+    p.chmod(0o644)
+    monkeypatch.setattr(os, "geteuid", lambda: 0)  # even as root the exact-mode assertion must fire
+    with pytest.raises(AssertionError):
+        assert_read_only_archive(p)
+    p.chmod(0o444)
 
 
 def test_new_revision_when_content_changes(tmp_path):

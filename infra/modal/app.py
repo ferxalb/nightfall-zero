@@ -20,6 +20,7 @@ from infra.modal.storage import VOLUME_CATEGORIES, inventory
 APP_NAME = "nightfall-zero"
 IMAGE_VERSION = "2026-12-01.1"  # bump on any image change; recorded in experiment manifests
 
+STARTUP_TIMEOUT_S = 180
 THRESHOLDS_REL = "research/foundation/bf16_thresholds.json"
 
 app = modal.App(APP_NAME)
@@ -155,6 +156,7 @@ def _fn(job: str, **extra):
         cpu=plan.cpu_cores,
         memory=int(plan.memory_gib * 1024),
         timeout=plan.timeout_s,
+        startup_timeout=STARTUP_TIMEOUT_S,  # bounds container start/import; the first attempt hung on a startup error
         retries=plan.max_retries,
         max_containers=1,
         block_network=True,
@@ -171,12 +173,12 @@ def cpu_env_verify_remote() -> dict:
     missing = [k for k, v in rep["packages"].items() if v is None]
     if missing or rep["machine"] != "x86_64":
         raise RuntimeError(f"environment mismatch: {rep}")
-    return rep
+    return checks.plain(rep)
 
 
 @_fn("cpu_test_suite")
-def cpu_test_suite_remote() -> dict:
-    return checks.neural_suite(Path("/repo"))
+def cpu_test_suite_remote(expected_source_sha256: str | None = None) -> dict:
+    return checks.plain(checks.neural_suite(Path("/repo"), expected_source_sha256))
 
 
 @_fn("volume_integrity", volumes={"/scratch": scratch})
@@ -194,35 +196,35 @@ def volume_verify_remote(run_id: str, sha256: str) -> dict:
 
 @_fn("gpu_hardware")
 def gpu_hardware_remote() -> dict:
-    return checks.gpu_hardware()
+    return checks.plain(checks.gpu_hardware())
 
 
 @_fn("gpu_bf16")
 def gpu_bf16_remote() -> dict:
-    return checks.bf16_check()
+    return checks.plain(checks.bf16_check())
 
 
 @_fn("gpu_cell_fwd_bwd")
 def gpu_cell_remote() -> dict:
-    return [checks.cell_check("cuda", "fp32"), checks.cell_check("cuda", "bf16")]
+    return checks.plain([checks.cell_check("cuda", "fp32"), checks.cell_check("cuda", "bf16")])
 
 
 @_fn("gpu_foundation_parity")
 def gpu_foundation_parity_remote() -> dict:
     checks.gpu_hardware()  # fails fast if this is not an A100-80GB
-    return checks.foundation_parity("cuda")
+    return checks.plain(checks.foundation_parity("cuda"))
 
 
 @_fn("gpu_bf16_calibration")
 def gpu_bf16_calibration_remote() -> dict:
     checks.gpu_hardware()
-    return checks.bf16_calibration("cuda")
+    return checks.plain(checks.bf16_calibration("cuda"))
 
 
 @_fn("gpu_bf16_acceptance")
 def gpu_bf16_acceptance_remote() -> dict:
     checks.gpu_hardware()
-    return checks.bf16_acceptance(Path("/repo") / THRESHOLDS_REL, "cuda")
+    return checks.plain(checks.bf16_acceptance(Path("/repo") / THRESHOLDS_REL, "cuda"))
 
 
 @app.local_entrypoint()
@@ -240,7 +242,15 @@ def run_job(job: str, authorization: str) -> None:
     if job == "cpu_env_verify":
         print(cpu_env_verify_remote.remote())
     elif job == "cpu_test_suite":
-        print(cpu_test_suite_remote.remote())
+        import json
+
+        local = checks.source_digest(_REPO)
+        approved = json.loads(Path(authorization).read_text()).get("source_tree_sha256")
+        if approved is not None and approved != local["sha256"]:
+            raise PermissionError(f"source tree {local['sha256']} differs from the approved {approved}")
+        result = cpu_test_suite_remote.remote(local["sha256"])
+        assert result["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
+        print(json.dumps(result, indent=2))
     elif job == "volume_integrity":
         from uuid import uuid4
 

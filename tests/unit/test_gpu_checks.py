@@ -96,3 +96,12 @@ def test_junit_summary_rejects_neural_skips_and_shrinkage():
     joined = " | ".join(problems)
     assert "test_foundation: 1 skipped" in joined and "test_cell: not collected" in joined
     assert any("outside the declared" in p for p in checks.neural_problems(sm, "2.2.2"))
+
+
+def test_junit_failures_carry_their_message():
+    xml = (
+        '<testsuites><testsuite><testcase classname="tests.unit.test_x" name="t">'
+        '<failure message="boom">AssertionError: no</failure></testcase></testsuite></testsuites>'
+    )
+    sm = checks.summarize_junit(xml)
+    assert sm["failed"] == ["test_x::t -> boom AssertionError: no"]

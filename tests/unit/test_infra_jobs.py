@@ -81,3 +81,56 @@ def test_app_module_imports_inside_the_container_layout(monkeypatch):
     ns = {"__file__": "/root/app.py", "__name__": "app_in_container"}
     exec(compile(src, "/root/app.py", "exec"), ns)  # noqa: S102
     assert ns["app"].name == "nightfall-zero"
+
+
+def test_remote_results_are_plain_builtin_types():
+    """Regression (2026-12-02): a str subclass from torch made a completed job's result unreadable locally."""
+
+    class Version(str):  # stands in for torch.torch_version.TorchVersion
+        pass
+
+    out = checks.plain({"torch": Version("2.15.0+cu132"), "n": [1, 2.5, True, None], "d": {"v": Version("x")}})
+    assert type(out["torch"]) is str and type(out["d"]["v"]) is str
+    assert out == {"torch": "2.15.0+cu132", "n": [1, 2.5, True, None], "d": {"v": "x"}}
+
+
+def test_every_remote_job_returns_through_plain():
+    import re
+
+    src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
+    bodies = re.findall(r"@_fn\(.*?\)\ndef (\w+_remote)\(.*?\n(?=\n\n|\Z)", src, flags=re.S)
+    assert len(bodies) >= 9
+    for name in (
+        "cpu_env_verify_remote",
+        "cpu_test_suite_remote",
+        "gpu_hardware_remote",
+        "gpu_foundation_parity_remote",
+    ):
+        block = src[src.index(f"def {name}") :].split("\n\n\n")[0]
+        assert "checks.plain(" in block, name
+
+
+def test_source_digest_is_deterministic_and_sensitive(tmp_path):
+    for rel, text in (("src/a.py", "x"), ("tests/t.py", "y"), ("infra/i.py", "z")):
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(text)
+    for rel in checks.SOURCE_FILES:
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(rel)
+    d1 = checks.source_digest(tmp_path)
+    (tmp_path / "src" / "__pycache__").mkdir()
+    (tmp_path / "src" / "__pycache__" / "a.pyc").write_bytes(b"junk")  # ignored
+    assert checks.source_digest(tmp_path) == d1
+    (tmp_path / "src" / "a.py").write_text("changed")
+    assert checks.source_digest(tmp_path)["sha256"] != d1["sha256"]
+    assert d1["files"] == 3 + len(checks.SOURCE_FILES)
+
+
+def test_image_file_set_matches_source_digest_scope():
+    src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
+    for rel in (*checks.SOURCE_FILES,):
+        assert rel in src, rel  # every digested file is shipped to the image
+    for d in checks.SOURCE_DIRS:
+        assert f'"/repo/{d}"' in src, d

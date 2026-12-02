@@ -21,6 +21,42 @@ REQUIRED_PACKAGES = ("torch", "pydantic", "pyyaml", "pyarrow", "pytest")
 A100_80GB_MIN_BYTES = 75 * 2**30  # an A100-40GB reports ~40 GiB; 80 GB parts report ~79 GiB
 
 
+SOURCE_DIRS = ("tests", "src", "infra")
+SOURCE_FILES = (
+    "pyproject.toml",
+    "uv.lock",
+    "data/registry/sources.yaml",
+    "configs/models/foundation.yaml",
+    "research/foundation/accounting.py",
+    "research/foundation/init_report.py",
+)
+_SKIP_PARTS = {"__pycache__", ".DS_Store"}
+
+
+def source_digest(root: Path) -> dict:
+    """SHA-256 over exactly the files the Modal image ships (path + per-file digest, sorted). Identical on the
+    local tree and on /repo in the container, so a result can be bound to the exact source that was tested."""
+    root = Path(root)
+    paths = [root / f for f in SOURCE_FILES]
+    for d in SOURCE_DIRS:
+        paths += [p for p in (root / d).rglob("*") if p.is_file()]
+    entries = []
+    for p in paths:
+        rel = p.relative_to(root).as_posix()
+        if _SKIP_PARTS & set(p.parts) or p.suffix == ".pyc" or ".egg-info" in rel:
+            continue
+        entries.append(f"{rel}\0{hashlib.sha256(p.read_bytes()).hexdigest()}\n")
+    entries.sort()
+    return {"sha256": hashlib.sha256("".join(entries).encode()).hexdigest(), "files": len(entries)}
+
+
+def plain(obj):
+    """Round-trip through JSON so remote results contain only builtin types. Library types such as
+    torch.__version__ (a str subclass) pickle by reference to their module and cannot be read by a client
+    that lacks that library (run 2026-12-02: DeserializationError after a completed job)."""
+    return json.loads(json.dumps(obj, default=str))
+
+
 def env_report() -> dict:
     pkgs = {}
     for name in REQUIRED_PACKAGES:
@@ -159,7 +195,9 @@ def summarize_junit(xml_text: str) -> dict:
             skipped.append(f"{mod}::{case.get('name')}")
         elif case.find("failure") is not None or case.find("error") is not None:
             d["failed"] += 1
-            failed.append(f"{mod}::{case.get('name')}")
+            bad = case.find("failure") if case.find("failure") is not None else case.find("error")
+            detail = " ".join(((bad.get("message") or "") + " " + (bad.text or "")).split())[:600]
+            failed.append(f"{mod}::{case.get('name')} -> {detail}")
         else:
             d["executed"] += 1
     return {"per_module": per, "skipped": skipped, "failed": failed}
@@ -185,7 +223,7 @@ def neural_problems(summary: dict, torch_version: str) -> list[str]:
     return problems
 
 
-def neural_suite(repo: Path) -> dict:
+def neural_suite(repo: Path, expected_source_sha256: str | None = None) -> dict:
     """Run the complete suite with torch REQUIRED, reject any neural skip, then reproduce the init report."""
     import torch
 
@@ -203,6 +241,9 @@ def neural_suite(repo: Path) -> dict:
         summarize_junit(xml_path.read_text()) if xml_path.exists() else {"per_module": {}, "skipped": [], "failed": []}
     )
     problems = neural_problems(summary, torch.__version__)
+    src = source_digest(repo)
+    if expected_source_sha256 is not None and src["sha256"] != expected_source_sha256:
+        problems.append(f"source tree digest {src['sha256']} != expected {expected_source_sha256}")
     if proc.returncode != 0:
         problems.append(f"pytest returncode {proc.returncode}")
     report = subprocess.run(  # noqa: S603
@@ -223,8 +264,10 @@ def neural_suite(repo: Path) -> dict:
     out = {
         "ok": not problems,
         "problems": problems,
-        "torch": torch.__version__,
+        "torch": str(torch.__version__),
         "parameters": params,
+        "source_tree": src,
+        "totals": {k: sum(d[k] for d in summary["per_module"].values()) for k in ("executed", "skipped", "failed")},
         "summary": summary["per_module"],
         "non_neural_skips": [x for x in summary["skipped"] if x.split("::")[0] not in NEURAL_MODULES],
         "pytest_tail": "\n".join(proc.stdout.splitlines()[-8:]),

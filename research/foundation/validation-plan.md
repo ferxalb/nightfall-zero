@@ -3,10 +3,11 @@
 **Nothing paid has been launched.** Plans below are proposals; each needs a separate owner authorisation bound to the plan digest (`infra/modal/plan.py::require_authorization`, an audit control, not cryptographic enforcement). Estimates are not spending caps — set a Modal workspace spend limit manually (not verifiable from here).
 
 ## 1. Executed this session (local, **exploratory, non-conforming**)
+
 Runtime: Python 3.11, **torch 2.2.2 CPU, below the declared `torch>=2.5`**, with a local shim for `nn.RMSNorm` (absent before torch 2.4; the shim is a scratch `sitecustomize.py`, not in the repo; `nn.RMSNorm` semantics `x·rsqrt(mean(x²)+eps)·w`). These are the first neural executions of this branch's code. They do **not** replace the Linux/torch-2.15 run (§2).
 
 | Command | Result |
-|---|---|
+| --- | --- |
 | exploratory runtime: `pytest tests/unit/test_cell.py test_config.py test_temporal.py test_foundation.py` | **77 passed** |
 | repo `.venv` (no torch): `pytest -q` | 177 passed, 4 skipped (torch modules skip), `ruff check .` and `ruff format --check .` clean |
 | mutation check (temporary edits, reverted, file restored byte-identical) | tests failed for: reset ignored (8), padding writes state (9), chunk state decay removed (23), target mask ignores reset (5), load counts padding (10), one state shared by both loops (2), depth embedding ignored (9) |
@@ -16,7 +17,7 @@ Tests were written reference-first: an independent explicit-matrix FP64 oracle f
 Full-model initialisation (`research/foundation/init_report.py`; random token ids, seed 0, B=2, T=512, 5,575,944 parameters, exploratory runtime):
 
 | | canonical | F0 control |
-|---|---|---|
+| --- | --- | --- |
 | initial cross-entropy (ln V = 9.0109) | **9.0648** | **255.40** |
 | logits std | 0.320 | 16.26 |
 | α per head (mean; std over inputs) | 0.917, 0.979, 0.995, 0.9986; std 0 (input-independent, = 2^(−1/h), h=8/32/128/512) | ≈0.50; std ≈0.13 |
@@ -28,20 +29,22 @@ Full-model initialisation (`research/foundation/init_report.py`; random token id
 The F0 control's 255.40 independently agrees with the earlier embedding-only diagnostic (255.05). Caveats: one seed, one batch of random ids, one non-conforming torch build; no claim about trained behaviour. State norms ~5× larger under multiscale retention are expected (long half-lives accumulate) and are bounded by the non-expansive update, but whether that helps or hurts learning is exactly what comparison T2 tests.
 
 ## 2. Linux CPU plan (existing jobs; no new code needed)
+
 Prices read from modal.com/pricing on 2026-11-30 (re-verify before authorising). All jobs: `retries=0`, `block_network`, `max_containers=1`, no secrets, no data, no training.
 
 | order | job | resources | timeout | expected / worst USD | digest (`infra/modal/jobs.py`) |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | `cpu_env_verify` | 1 core, 2 GiB | 120 s | 0.2505 / 0.2521 (includes $0.25 **unmeasured** image-build allowance) | `beaffd76…0d91` |
 | 2 | `cpu_test_suite` | 2 cores, 8 GiB | 900 s | 0.0106 / 0.0396 | `d295b179…c59bfe` |
 
 **Acceptance (all must hold):** torch version is the locked 2.15.x and `x86_64`; **zero failures and zero errors** in `pytest tests`; the neural modules are *executed, not skipped* (the job report must show `test_cell`, `test_temporal`, `test_foundation` collected with 0 skipped — the `importorskip` guard otherwise lets a missing torch pass silently; **the job body must be changed to fail on neural skips before authorisation**); this is the first run of the locked image, so an image-build failure is a legitimate, informative outcome. **Stop rule:** any failure ends the sequence; no retries. Subtotal expected ≈ $0.26, worst ≈ $0.29. If any test fails on Linux that passed locally, the Linux result governs and §1 is not cited.
 
 ## 3. A100-80GB plan (proposed new jobs; **not yet registered in `infra/modal/jobs.py`; check bodies not written**)
+
 Prerequisite: Linux CPU plan passed. `gpu_hardware` (existing; expected $0.0443 / worst $0.2214, digest `5dddd6af…`) first, because CUDA-13 wheel vs Modal driver compatibility is **unverified**; failure ends the sequence. GPU id is `A100-80GB` only; one GPU; CPU work never gets one. Digests below are provisional — they change when the plans are finalised and registered.
 
 | job | content | resources / timeout | expected / worst USD | provisional digest |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `gpu_foundation_parity` | (a) operator, real shape B=8, H=4, T=512, Dh=64, chunk 32/64/128, with resets and padding: chunk-FP32 vs FP64 oracle and vs sequential-FP32, **TF32 disabled**; (b) full model chunk vs reference, forward + gradients, FP32; (c) BF16 autocast vs FP32 on the same inputs: **record** error envelope, finiteness, route-flip rate. Random-token fixtures only | 1×A100-80GB, 2 cores, 8 GiB, 600 s | 0.1107 / 0.4428 | `7a5eab42…147e` |
 | `gpu_foundation_profile` | forward/backward and one AdamW step on random-token fixtures for `interleaved/chunk`, `single/chunk`: tokens/s (non-padding, excluding compile/warm-up, reported separately), peak VRAM, per-phase time, actual billed seconds. **Profiling only: no corpus, no checkpoint saved, results discarded.** | same, 600 s | 0.1771 / 0.4428 | `3adabe6d…ee7` |
 
@@ -50,12 +53,39 @@ Prerequisite: Linux CPU plan passed. `gpu_hardware` (existing; expected $0.0443 
 **Costs:** sequence `gpu_hardware` + parity + profile: expected **$0.33**, worst case **$1.09** (every job to its timeout). Combined with the CPU plan: expected ≈ $0.59, worst ≈ $1.38. Both are far under the proposed $10 total infrastructure cap in `experimental-protocol.md`; image-build cost is the largest unknown. **Execution limits:** one job at a time; stop at first failure; no retries; `block_network`; no secrets; no data volumes mounted; owner reviews Modal billing between jobs; the optimizer step in `gpu_foundation_profile` is a weight update on random fixtures and needs its own explicit approval line in the authorisation.
 
 ## 4. Before either plan can run
+
 1. Owner authorises each digest separately. 2. For GPU: write the two check bodies in `infra/modal/checks.py`, register in `jobs.py`, add tests (the plan arithmetic and no-GPU-for-CPU rules are already tested), re-issue digests. 3. Change `cpu_test_suite` to fail on skipped neural modules.
 
-
 ## 5. Linux CPU validation attempt — 2026-12-01 (owner authorised: Linux CPU only, max $0.30; **stopped at first failure**)
+
 - Pricing re-read directly from modal.com/pricing on 2026-12-01: A100-80GB $0.000694/s, CPU $0.0000131/core-s, memory $0.00000222/GiB-s (unchanged vs `plan.py`). Locked env: `uv lock --check` consistent; lock pins torch 2.15.0, pyyaml 6.0.4, pydantic 2.14.4, pyarrow 24.0.0, pytest 9.2.0.
 - Pre-launch changes: neural-skip loophole closed (`RINA_REQUIRE_TORCH=1`; `neural_suite` rejects any neural skip/failure/error/shrinkage/torch outside >=2.5,<3); image now ships the files the new tests read (`uv.lock`, `foundation.yaml`, `accounting.py`, `init_report.py`). Local rehearsal on exactly that file set: all tests pass, 0 neural skips; sole rejection = exploratory torch 2.2.2 (as intended).
 - **Launched `cpu_env_verify` once** (approval bound to digest `beaffd76…0d91`, approval file kept outside the repo, written by Claude Code on the owner's in-session instruction). The image **built and a container started**, then the function failed during startup: `IndexError: 2` at `app.py` line 29 (`Path(__file__).resolve().parents[2]`), because Modal imports the module as `/root/app.py`. This is a latent defect in `infra/modal/app.py` (never executed before), not a model/test failure. I killed the hung local client; no user code ran remotely; `cpu_test_suite` was **not** launched.
 - Cost: `modal billing summary` showed **$0.00** metered/billed after the attempt (may lag; image-build time is not itemised). Wall time of the attempt ≈ 18 min before I stopped it (it was retrying startup). Treat actual cost as ≤ the $0.25 build allowance but **not confirmed**; re-check the billing page.
 - Fix (local only, not re-launched): the image is built only when `modal.is_local()`; regression test `test_app_module_imports_inside_the_container_layout`. Results of the Linux validation (torch 2.15 suite, init report on Linux, parameter count) therefore remain **unobtained**.
+
+## 6. Linux CPU validation, second attempt — 2026-12-02 (stopped at first failure)
+
+- **Reconciliation (Modal billing report, read-only):** first attempt (`ap-7PoZor…`, 2026-12-01) metered CPU $0.00326 + memory $0.00006 + network egress $0.00059 = **$0.0039**; no apps/containers were active before relaunch. `Volumes $0.24` in the monthly summary is storage on pre-existing `nz-*` volumes, offset by free storage (billed $0.00); not attributable to these jobs. Budget before relaunch: $0.30 − $0.0039 = $0.296 ≥ revised worst case $0.2917 (env $0.2521 + suite $0.0396). Bounded startup: `startup_timeout=180 s` on every Modal function plus a local 600 s / 1200 s watchdog.
+- **`cpu_env_verify` PASSED** (ap-EDRosY…, ≈ seconds): Linux x86_64 (gVisor), CPython 3.11.18; torch **2.15.0** (+cu132), pydantic 2.14.4, pyyaml 6.0.4, pyarrow 24.0.0, pytest 9.2.0 — equal to `uv.lock`.
+- **`cpu_test_suite` FAILED** (ap-DtCzIK…, 30 s wall): pytest **256 passed, 1 failed**, 0 skipped anywhere. Failing test: `tests/unit/test_acquisition.py::test_archive_and_idempotence` (data layer, not neural). All neural modules executed with 0 skips/0 failures: test_cell 1, test_config 12, test_temporal 30, test_foundation 39, test_gpu_checks 7. Parameter count on Linux: **5,575,944** (confirmed). Init report reproduced on Linux torch 2.15: canonical CE 9.0648 / balance 1.003 / state norm 31.1–34.1 / plastic_a grad 0.0; F0 control CE 255.4006 — identical to the exploratory values to the printed precision.
+- **Cause of the failure: not confirmed** (the job report did not include the message; now fixed). Leading hypothesis: the test asserts `not os.access(path, os.W_OK)` on a 0444 file, which is always false for root, and Modal containers run as root. Unverified.
+- Not yet verified on Linux because the job aborts on any failure: **recurrent operator parity** is covered by `test_temporal` (30 passed in this run), but the suite as a whole is not accepted until the failure is resolved.
+
+## 7. Third and fourth `cpu_test_suite` attempts — 2026-12-02 (stopped at each first failure; **validation NOT passed; nothing committed**)
+
+- **Attempt 3 (after the root-permission fix):** the failing data test was reproduced locally only as *emulated* root (`os.access` patched; real root unavailable: no sudo/Docker) — it failed on exactly the `not os.access(p, os.W_OK)` line. Fix: `assert_read_only_archive` asserts `stat.S_IMODE == 0o444` always and `os.access` only when `geteuid() != 0`; regression tests: passes under emulated root, and an `0o644` file is detected even as root. Whole `test_acquisition.py` also passes with root emulated (37 passed). Whether it passes on real root in Modal is **not yet shown**.
+- **Remote result: lost.** The job ran to completion (30 s) but the client raised `DeserializationError: 'torch' module is not available in the local environment`: the success path returned `torch.__version__` (a `TorchVersion` str subclass, pickled by reference to torch). The pytest outcome of that run was therefore **not observed** and must not be cited. Same latent bug existed in `gpu_hardware`. Fix: every remote job returns `checks.plain(...)` (JSON round-trip); tests: `test_remote_results_are_plain_builtin_types`, `test_every_remote_job_returns_through_plain`.
+- Approval digest `42c8af15…` equals the current `cpu_test_suite` plan (plan fields unchanged). The digest covers plan fields, **not** the executable code; code scope changes (failure messages, `plain`, root-aware test) are not bound by it.
+- Consumption (Modal billing report, lags): see final report; budget remains far above the $0.0396 worst case of one more suite run.
+
+
+## 8. Final Linux CPU validation — **PASSED** (2026-12-02)
+Record: `research/foundation/linux-cpu-validation.json` (plain JSON; the complete job result). Approval bound **plan digest** `42c8af15…cdef` and **source-tree digest** `2465d7ae95672ba7d71f04817c7c7d4b8ebb19ebe4266669e92e1a1893c3138b` (63 files: exactly the image file set, `checks.source_digest`), base commit recorded in the approval. The container recomputed the digest over `/repo` and it **equals** the approved value; the local tree was re-hashed after the run and is unchanged. Evidence files live outside the digested set, so committing them does not alter the tested source.
+- Runtime: Linux x86_64, CPython 3.11.18, **torch 2.15.0+cu132** (the locked version); `torch>=2.5,<3` satisfied.
+- Suite: **264 passed, 0 failed, 0 errors, 0 skipped** (no neural skips; no non-neural skips). Neural modules: test_cell 1, test_config 12, test_temporal 30 (operator parity: chunk vs sequential vs independent FP64 oracle, gradients, resets, padding, streaming), test_foundation 39, test_gpu_checks 8.
+- Canonical parameter count **5,575,944** (also asserted by the job).
+- Initialization report reproduced on Linux torch 2.15, identical to the exploratory values: canonical CE 9.0648 (ln V 9.0109), balance 1.003, state Frobenius norm 31.1–34.1, α per head 0.917/0.979/0.995/0.9986, `plastic_a` gradient exactly 0; F0 control CE 255.4006.
+- The earlier root-permission failure is resolved on real root in Modal (`test_archive_and_idempotence` passes; exact 0o444 mode asserted).
+- **Consumption:** itemised Modal metering for the attempts on 2026-12-01/02: $0.0039 (first), $0.0010 (failed suite), $0.0010 (lost-result suite); `cpu_env_verify` and this final run were not yet itemised (billing lags) — upper bounds from their timeouts: ≈$0.002 and ≤$0.0396. Cumulative worst case ≈ **$0.048 ≪ $0.30**; monthly summary billed $0.00 (free credits). Re-check the Modal billing page for the final figure.
+- **Not covered (unchanged):** all A100 checks (parity, BF16 calibration/acceptance) remain registered but **not run**; no training; corpus still 0; BF16 thresholds do not exist.
