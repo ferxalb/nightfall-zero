@@ -1,7 +1,7 @@
 # Foundation F1 optimization milestone (OPT-01..04) — 2026-12-02
 
-Status: **implemented behind reversible flags; locally verified on an exploratory runtime only; A100 parity and
-throughput NOT measured.** Defaults are unchanged (oracle backends). No architecture, parameter, objective or
+Status (updated 2026-12-03): **A100 parity PASSED and throughput measured — see `acceptance.md`.** Original status: implemented behind reversible flags; locally verified on an exploratory runtime only; A100 parity and
+throughput NOT measured. Defaults are unchanged (oracle backends). No architecture, parameter, objective or
 precision change. Nothing paid was launched.
 
 Evidence labels: **[M]** measured this session (state where), **[D]** derived analytically, **[V]** read in a primary
@@ -31,7 +31,7 @@ source this session, **[A]** archived evidence in the repo, **[U]** unverified /
 | `expert_backend` | `loop` (oracle), `grouped` | OPT-02 sync-free block-padded dispatch + OPT-03 fused projections (`dispatch.py`) |
 | `temporal_backend` | `chunk` (default), `reference` (oracle), `chunk_wy` | OPT-04 batched WY/UT chunk form (`temporal.py::_chunked_wy`) |
 | `foundation_loss(impl=…)` | `reference`, `ignore_index` | OPT-04 exact loss path without the shifted-logits copy |
-| `Foundation.release_unrouted_expert_grads(load)` | — | restores oracle `grad=None` for experts that received no valid token |
+| `Foundation.release_unrouted_expert_grads(activity)` + `ExpertActivity` | — | restores oracle `grad=None` for experts that received no valid token in the whole optimizer step (accumulated over microbatches and loops; fixed 2026-12-02, see `acceptance.md` §0) |
 
 Files: `src/rina/architecture/{dispatch.py (new), foundation.py, temporal.py, config.py}`,
 `configs/models/foundation.yaml`, `infra/modal/{checks.py, jobs.py, app.py}`,
@@ -60,7 +60,7 @@ differs from the oracle.
 
 **Empty-expert optimizer semantics.** The oracle never puts an unrouted expert in the graph ⇒ `grad is None` ⇒ AdamW
 skips it. The grouped path yields exact zeros, and AdamW would then still apply stale moments and weight decay.
-`release_unrouted_expert_grads(load)` restores `None` (one host read of `load` per step, outside the dispatch). **Any
+`release_unrouted_expert_grads(activity)` restores `None` (one host read per step, outside the dispatch; with gradient accumulation `activity` MUST cover every microbatch — **corrected 2026-12-02**, the original single-`load` form dropped real gradients under accumulation). **Any
 future trainer using `grouped` must call it**; tests assert identical None-sets vs the oracle.
 
 **OPT-04 temporal, WY/UT form [V: Yang et al. 2412.06464 Eqs. 6–9 + gated variant].** In the existing chunk algebra

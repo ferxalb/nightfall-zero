@@ -1,0 +1,2215 @@
+{
+  "source_tree": {
+    "sha256": "43b6f427a5f29d8358eba4d693158a0c9ba389f123ed6d79e429f81ac7ed280f",
+    "files": 70
+  },
+  "hardware": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "memory_bytes": 85123137536,
+    "compute_capability": "8.0",
+    "device_count": 1,
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "nvidia_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 620.70.06",
+    "is_a100_80gb": true,
+    "kernel_smoke": {
+      "torch.float32": true,
+      "torch.bfloat16": true
+    }
+  },
+  "result": {
+    "precision": "fp32 (TF32 off)",
+    "optimizer": null,
+    "compilation": "none (eager PyTorch only; cold_first_step_ms isolates first-step initialisation)",
+    "device": "NVIDIA A100-SXM4-80GB",
+    "config": {
+      "vocab": 8192,
+      "width": 256,
+      "heads": 4,
+      "experts": 8,
+      "hidden": 512,
+      "rank": 16,
+      "loops": 2,
+      "temporal_schedule": "interleaved",
+      "temporal_backend": "chunk",
+      "expert_backend": "loop",
+      "chunk_size": 64,
+      "gate_init": "multiscale",
+      "embed_std": 0.02,
+      "train_seq_len": 512
+    },
+    "variants": {
+      "baseline": {
+        "overrides": {},
+        "loss_impl": "reference"
+      },
+      "optimized": {
+        "overrides": {
+          "expert_backend": "grouped",
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "ignore_index"
+      },
+      "grouped_only": {
+        "overrides": {
+          "expert_backend": "grouped"
+        },
+        "loss_impl": "reference"
+      },
+      "chunk_wy_only": {
+        "overrides": {
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "reference"
+      },
+      "loss_only": {
+        "overrides": {},
+        "loss_impl": "ignore_index"
+      }
+    },
+    "memory_budget_bytes": 64424509440,
+    "allocator_memory_fraction_cap": 0.7568389900190626,
+    "time_budget_s": 420.0,
+    "elapsed_s": 131.745885994,
+    "rows": [
+      {
+        "batch": 8,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 4096,
+        "supervised_tokens_per_step": 3515,
+        "cold_first_step_ms": 481.98663330078125,
+        "forward_ms": {
+          "median": 15.546367645263672,
+          "min": 15.377408027648926,
+          "max": 17.24825668334961,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 35.85331344604492,
+          "min": 34.96345520019531,
+          "max": 36.934654235839844,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 51.491841316223145,
+          "min": 50.35315132141113,
+          "max": 54.18291091918945,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 13.310976028442383,
+          "min": 12.53990364074707,
+          "max": 13.35807991027832,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 79546.58243517706,
+        "supervised_tokens_per_s_median": 68263.2415184686,
+        "inference_tokens_per_s_median": 307715.9774946499,
+        "peak_alloc_bytes_forward_backward": 888354816,
+        "peak_alloc_bytes_all_phases": 888355840,
+        "ops_per_train_step": {
+          "aten_ops": 6105,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 49,
+        "launch_profile": {
+          "device_events": 4548,
+          "kernels": 4104,
+          "memcpy_memset": 444,
+          "busy_union_us": 28143.368999999915,
+          "busy_sum_us": 28143.368999999915,
+          "overlap_us": 0.0,
+          "span_us": 99425.583,
+          "device_busy_ms": 28.143368999999915,
+          "wall_ms": 100.25468444824219,
+          "device_busy_fraction": 0.28071874301823074,
+          "device_span_utilization": 0.2830596326500788,
+          "kernel_launch_api_calls": 4104,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 48,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 16.17966799999994
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": null,
+          "basis": null
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 152.75975036621094,
+        "forward_ms": {
+          "median": 20.689056396484375,
+          "min": 20.527584075927734,
+          "max": 23.167295455932617,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 48.332801818847656,
+          "min": 48.201087951660156,
+          "max": 49.4147834777832,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 68.9976978302002,
+          "min": 68.74140739440918,
+          "max": 72.58207893371582,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 18.348512649536133,
+          "min": 16.627647399902344,
+          "max": 18.400543212890625,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 118728.59903471117,
+        "supervised_tokens_per_s_median": 101974.41684670749,
+        "inference_tokens_per_s_median": 446466.70585624286,
+        "peak_alloc_bytes_forward_backward": 1761307136,
+        "peak_alloc_bytes_all_phases": 1761308160,
+        "ops_per_train_step": {
+          "aten_ops": 6105,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 48,
+        "launch_profile": {
+          "device_events": 4632,
+          "kernels": 4168,
+          "memcpy_memset": 464,
+          "busy_union_us": 37067.69700000017,
+          "busy_sum_us": 37067.69700000017,
+          "overlap_us": 0.0,
+          "span_us": 92424.129,
+          "device_busy_ms": 37.067697000000166,
+          "wall_ms": 93.102783203125,
+          "device_busy_fraction": 0.39813736737739097,
+          "device_span_utilization": 0.4010608203838217,
+          "kernel_launch_api_calls": 4168,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 48,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 15.452252000000138
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 1776711680,
+          "basis": [
+            "baseline",
+            8,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 32,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 16384,
+        "supervised_tokens_per_step": 14156,
+        "cold_first_step_ms": 110.5745620727539,
+        "forward_ms": {
+          "median": 24.63599967956543,
+          "min": 23.829151153564453,
+          "max": 25.460031509399414,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 56.53580856323242,
+          "min": 56.13081741333008,
+          "max": 58.050174713134766,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 81.15382385253906,
+          "min": 80.24691200256348,
+          "max": 83.51020622253418,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 20.22256088256836,
+          "min": 18.547264099121094,
+          "max": 20.275680541992188,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 201888.20713821967,
+        "supervised_tokens_per_s_median": 174434.17115775376,
+        "inference_tokens_per_s_median": 810184.234090888,
+        "peak_alloc_bytes_forward_backward": 3502939136,
+        "peak_alloc_bytes_all_phases": 3502940160,
+        "ops_per_train_step": {
+          "aten_ops": 6105,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 48,
+        "launch_profile": {
+          "device_events": 4631,
+          "kernels": 4154,
+          "memcpy_memset": 477,
+          "busy_union_us": 56801.32100000015,
+          "busy_sum_us": 56801.32100000015,
+          "overlap_us": 0.0,
+          "span_us": 104767.61300000001,
+          "device_busy_ms": 56.80132100000015,
+          "wall_ms": 105.25529479980469,
+          "device_busy_fraction": 0.5396528612459461,
+          "device_span_utilization": 0.5421648863948073,
+          "kernel_launch_api_calls": 4154,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 48,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 15.52160500000017
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 3522616320,
+          "basis": [
+            "baseline",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 64,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 32768,
+        "supervised_tokens_per_step": 28221,
+        "cold_first_step_ms": 145.95596313476562,
+        "forward_ms": {
+          "median": 31.055967330932617,
+          "min": 30.195039749145508,
+          "max": 32.27199935913086,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 75.45398712158203,
+          "min": 75.2192611694336,
+          "max": 79.17139434814453,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 106.62806129455566,
+          "min": 106.04818916320801,
+          "max": 110.06179428100586,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 26.518272399902344,
+          "min": 26.459936141967773,
+          "max": 26.587936401367188,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 307311.2237263673,
+        "supervised_tokens_per_s_median": 264667.66494085116,
+        "inference_tokens_per_s_median": 1235676.2727922152,
+        "peak_alloc_bytes_forward_backward": 6950931456,
+        "peak_alloc_bytes_all_phases": 6950932480,
+        "ops_per_train_step": {
+          "aten_ops": 6105,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 48,
+        "launch_profile": {
+          "device_events": 4873,
+          "kernels": 4250,
+          "memcpy_memset": 623,
+          "busy_union_us": 94319.1849999994,
+          "busy_sum_us": 94319.1849999994,
+          "overlap_us": 0.0,
+          "span_us": 125673.925,
+          "device_busy_ms": 94.31918499999941,
+          "wall_ms": 126.4194564819336,
+          "device_busy_fraction": 0.7460812411693798,
+          "device_span_utilization": 0.7505071955061434,
+          "kernel_launch_api_calls": 4250,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 48,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 15.475898000000141
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 7005880320,
+          "basis": [
+            "baseline",
+            32,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 128,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 65536,
+        "supervised_tokens_per_step": 56504,
+        "cold_first_step_ms": 304.0767822265625,
+        "forward_ms": {
+          "median": 51.743873596191406,
+          "min": 51.61119842529297,
+          "max": 51.78166580200195,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 125.25296020507812,
+          "min": 125.13772583007812,
+          "max": 125.59667205810547,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 177.01971435546875,
+          "min": 176.87443161010742,
+          "max": 177.20787048339844,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 45.67923355102539,
+          "min": 45.610816955566406,
+          "max": 45.73382568359375,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 370218.651852521,
+        "supervised_tokens_per_s_median": 319196.0861858344,
+        "inference_tokens_per_s_median": 1434700.07934336,
+        "peak_alloc_bytes_forward_backward": 13863930880,
+        "peak_alloc_bytes_all_phases": 13863930880,
+        "ops_per_train_step": {
+          "aten_ops": 6105,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 48,
+        "launch_profile": {
+          "device_events": 4860,
+          "kernels": 4234,
+          "memcpy_memset": 626,
+          "busy_union_us": 168722.5959999991,
+          "busy_sum_us": 168722.5959999991,
+          "overlap_us": 0.0,
+          "span_us": 184663.345,
+          "device_busy_ms": 168.7225959999991,
+          "wall_ms": 185.39292907714844,
+          "device_busy_fraction": 0.9100810739647345,
+          "device_span_utilization": 0.9136767017839902,
+          "kernel_launch_api_calls": 4234,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 48,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 15.304193999999985
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 13901864960,
+          "basis": [
+            "baseline",
+            64,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 550.8966064453125,
+        "forward_ms": {
+          "median": 98.36102294921875,
+          "min": 98.13932800292969,
+          "max": 98.56419372558594,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 229.3360595703125,
+          "min": 229.13658142089844,
+          "max": 229.51263427734375,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 327.69708251953125,
+          "min": 327.3419189453125,
+          "max": 328.0467224121094,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 86.5670394897461,
+          "min": 86.39952087402344,
+          "max": 86.65251159667969,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 399979.14840205485,
+        "supervised_tokens_per_s_median": 344409.5355755059,
+        "inference_tokens_per_s_median": 1514109.767095888,
+        "peak_alloc_bytes_forward_backward": 27696056320,
+        "peak_alloc_bytes_all_phases": 27696057344,
+        "ops_per_train_step": {
+          "aten_ops": 6105,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 48,
+        "launch_profile": {
+          "device_events": 4900,
+          "kernels": 4271,
+          "memcpy_memset": 629,
+          "busy_union_us": 319506.57600000076,
+          "busy_sum_us": 319506.57600000076,
+          "overlap_us": 0.0,
+          "span_us": 333769.52,
+          "device_busy_ms": 319.50657600000073,
+          "wall_ms": 335.00946044921875,
+          "device_busy_fraction": 0.9537240398273231,
+          "device_span_utilization": 0.9572670865811855,
+          "kernel_launch_api_calls": 4271,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 48,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 15.559800000000083
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 27727861760,
+          "basis": [
+            "baseline",
+            128,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 8,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 4096,
+        "supervised_tokens_per_step": 3515,
+        "cold_first_step_ms": 79.73097229003906,
+        "forward_ms": {
+          "median": 9.535967826843262,
+          "min": 9.368608474731445,
+          "max": 10.670463562011719,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 15.525247573852539,
+          "min": 15.408639907836914,
+          "max": 16.007200241088867,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 25.10649585723877,
+          "min": 24.77724838256836,
+          "max": 26.387551307678223,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 8.159775733947754,
+          "min": 6.758880138397217,
+          "max": 8.193056106567383,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 163145.02921039978,
+        "supervised_tokens_per_s_median": 140003.60783070195,
+        "inference_tokens_per_s_median": 501974.5803746898,
+        "peak_alloc_bytes_forward_backward": 1142325760,
+        "peak_alloc_bytes_all_phases": 1142326784,
+        "ops_per_train_step": {
+          "aten_ops": 2152,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1312,
+          "kernels": 1166,
+          "memcpy_memset": 146,
+          "busy_union_us": 19235.44399999999,
+          "busy_sum_us": 19235.44399999999,
+          "overlap_us": 0.0,
+          "span_us": 30611.464,
+          "device_busy_ms": 19.235443999999987,
+          "wall_ms": 31.82579231262207,
+          "device_busy_fraction": 0.6043979615983114,
+          "device_span_utilization": 0.6283738667317573,
+          "kernel_launch_api_calls": 1166,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 4.471303999999944
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 1776711680,
+          "basis": [
+            "baseline",
+            8,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 45.52860641479492,
+        "forward_ms": {
+          "median": 12.031328201293945,
+          "min": 11.898752212524414,
+          "max": 12.25107192993164,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 21.588031768798828,
+          "min": 21.4453125,
+          "max": 21.787168502807617,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 33.56214427947998,
+          "min": 33.344064712524414,
+          "max": 33.88387107849121,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 10.957663536071777,
+          "min": 10.170720100402832,
+          "max": 11.046112060546875,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 244084.52367593863,
+        "supervised_tokens_per_s_median": 209640.95563768363,
+        "inference_tokens_per_s_median": 747604.630588681,
+        "peak_alloc_bytes_forward_backward": 2025202176,
+        "peak_alloc_bytes_all_phases": 2025203200,
+        "ops_per_train_step": {
+          "aten_ops": 2152,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1308,
+          "kernels": 1164,
+          "memcpy_memset": 144,
+          "busy_union_us": 30003.992000000224,
+          "busy_sum_us": 30003.992000000224,
+          "overlap_us": 0.0,
+          "span_us": 37118.573,
+          "device_busy_ms": 30.003992000000224,
+          "wall_ms": 38.13052749633789,
+          "device_busy_fraction": 0.7868758700723941,
+          "device_span_utilization": 0.8083282727490689,
+          "kernel_launch_api_calls": 1164,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 4.450513999999924
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 2284653568,
+          "basis": [
+            "optimized",
+            8,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 32,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 16384,
+        "supervised_tokens_per_step": 14156,
+        "cold_first_step_ms": 64.64822387695312,
+        "forward_ms": {
+          "median": 20.14646339416504,
+          "min": 20.11952018737793,
+          "max": 20.87424087524414,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 35.85228729248047,
+          "min": 35.78895950317383,
+          "max": 36.08153533935547,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 55.99794960021973,
+          "min": 55.927839279174805,
+          "max": 56.95577621459961,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 19.13817596435547,
+          "min": 18.814495086669922,
+          "max": 19.493663787841797,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 292582.14125639544,
+        "supervised_tokens_per_s_median": 252794.97019198813,
+        "inference_tokens_per_s_median": 856089.9445440844,
+        "peak_alloc_bytes_forward_backward": 3797621248,
+        "peak_alloc_bytes_all_phases": 3797621248,
+        "ops_per_train_step": {
+          "aten_ops": 2152,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1312,
+          "kernels": 1166,
+          "memcpy_memset": 146,
+          "busy_union_us": 54012.92100000006,
+          "busy_sum_us": 54012.92100000006,
+          "overlap_us": 0.0,
+          "span_us": 58210.223,
+          "device_busy_ms": 54.01292100000006,
+          "wall_ms": 59.56742477416992,
+          "device_busy_fraction": 0.9067526622944014,
+          "device_span_utilization": 0.9278940745511327,
+          "kernel_launch_api_calls": 1166,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 4.975804999999948
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 4050406400,
+          "basis": [
+            "optimized",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 64,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 32768,
+        "supervised_tokens_per_step": 28221,
+        "cold_first_step_ms": 116.6178207397461,
+        "forward_ms": {
+          "median": 37.57884979248047,
+          "min": 37.23926544189453,
+          "max": 37.822078704833984,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 65.6364517211914,
+          "min": 65.53823852539062,
+          "max": 66.00470733642578,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 103.24064254760742,
+          "min": 103.15724563598633,
+          "max": 103.5084114074707,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 35.815425872802734,
+          "min": 35.551937103271484,
+          "max": 36.027679443359375,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 317394.3825939447,
+        "supervised_tokens_per_s_median": 273351.6501215733,
+        "inference_tokens_per_s_median": 914913.0354159247,
+        "peak_alloc_bytes_forward_backward": 7328750080,
+        "peak_alloc_bytes_all_phases": 7328751104,
+        "ops_per_train_step": {
+          "aten_ops": 2152,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1314,
+          "kernels": 1166,
+          "memcpy_memset": 148,
+          "busy_union_us": 101670.25400000009,
+          "busy_sum_us": 101670.25400000009,
+          "overlap_us": 0.0,
+          "span_us": 105115.16900000001,
+          "device_busy_ms": 101.67025400000009,
+          "wall_ms": 105.89167785644531,
+          "device_busy_fraction": 0.9601345078111982,
+          "device_span_utilization": 0.9672272324463473,
+          "kernel_launch_api_calls": 1166,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 4.58251100000021
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 7595242496,
+          "basis": [
+            "optimized",
+            32,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 128,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 65536,
+        "supervised_tokens_per_step": 56504,
+        "cold_first_step_ms": 260.89227294921875,
+        "forward_ms": {
+          "median": 72.03699493408203,
+          "min": 71.6395492553711,
+          "max": 72.2791976928711,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 124.8938217163086,
+          "min": 124.64060974121094,
+          "max": 124.9747543334961,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 196.87638092041016,
+          "min": 196.5333709716797,
+          "max": 197.2417221069336,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 69.03263854980469,
+          "min": 68.66822052001953,
+          "max": 69.32073974609375,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 332878.9349622075,
+        "supervised_tokens_per_s_median": 287002.43135230365,
+        "inference_tokens_per_s_median": 949348.0385038162,
+        "peak_alloc_bytes_forward_backward": 14398315008,
+        "peak_alloc_bytes_all_phases": 14398315008,
+        "ops_per_train_step": {
+          "aten_ops": 2152,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1322,
+          "kernels": 1170,
+          "memcpy_memset": 152,
+          "busy_union_us": 195174.81000000032,
+          "busy_sum_us": 195174.81000000032,
+          "overlap_us": 0.0,
+          "span_us": 198051.204,
+          "device_busy_ms": 195.17481000000032,
+          "wall_ms": 198.8623046875,
+          "device_busy_fraction": 0.9814570453998592,
+          "device_span_utilization": 0.9854765134374054,
+          "kernel_launch_api_calls": 1170,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 4.8016860000003465
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 14657502208,
+          "basis": [
+            "optimized",
+            64,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 441.2282409667969,
+        "forward_ms": {
+          "median": 141.95680236816406,
+          "min": 141.64183044433594,
+          "max": 142.2197723388672,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 239.3912353515625,
+          "min": 238.75360107421875,
+          "max": 239.70469665527344,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 381.34803771972656,
+          "min": 380.60829162597656,
+          "max": 381.9006652832031,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 135.62594604492188,
+          "min": 135.32640075683594,
+          "max": 135.77850341796875,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 343707.0262213646,
+        "supervised_tokens_per_s_median": 295955.37104336283,
+        "inference_tokens_per_s_median": 966422.7518574247,
+        "peak_alloc_bytes_forward_backward": 28545047040,
+        "peak_alloc_bytes_all_phases": 28545048064,
+        "ops_per_train_step": {
+          "aten_ops": 2152,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1334,
+          "kernels": 1173,
+          "memcpy_memset": 161,
+          "busy_union_us": 380036.35300000076,
+          "busy_sum_us": 380036.35300000076,
+          "overlap_us": 0.0,
+          "span_us": 383203.963,
+          "device_busy_ms": 380.03635300000076,
+          "wall_ms": 384.2014465332031,
+          "device_busy_fraction": 0.9891590894027453,
+          "device_span_utilization": 0.9917338798502999,
+          "kernel_launch_api_calls": 1173,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 5.124001999999948
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 28796630016,
+          "basis": [
+            "optimized",
+            128,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 32,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 278.978271484375,
+        "forward_ms": {
+          "median": 31.590368270874023,
+          "min": 31.461759567260742,
+          "max": 31.782976150512695,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 82.85247802734375,
+          "min": 82.60002899169922,
+          "max": 83.09158325195312,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 114.45513725280762,
+          "min": 114.26201438903809,
+          "max": 114.67158317565918,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 27.845184326171875,
+          "min": 26.049823760986328,
+          "max": 27.893983840942383,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 71573.8952101868,
+        "supervised_tokens_per_s_median": 61473.86800523368,
+        "inference_tokens_per_s_median": 294198.08840339707,
+        "peak_alloc_bytes_forward_backward": 1722411520,
+        "peak_alloc_bytes_all_phases": 1722412544,
+        "ops_per_train_step": {
+          "aten_ops": 10633,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 80,
+        "launch_profile": {
+          "device_events": 7912,
+          "kernels": 7144,
+          "memcpy_memset": 768,
+          "busy_union_us": 48415.507999999216,
+          "busy_sum_us": 48415.507999999216,
+          "overlap_us": 0.0,
+          "span_us": 154535.562,
+          "device_busy_ms": 48.415507999999214,
+          "wall_ms": 155.67718505859375,
+          "device_busy_fraction": 0.3109993797856545,
+          "device_span_utilization": 0.31329687078757457,
+          "kernel_launch_api_calls": 7144,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 80,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 25.92934299999903
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 1761308160,
+          "basis": [
+            "baseline",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 128,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 71.9306869506836,
+        "forward_ms": {
+          "median": 15.733504295349121,
+          "min": 15.437248229980469,
+          "max": 16.532896041870117,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 32.13209533691406,
+          "min": 31.912832260131836,
+          "max": 33.996673583984375,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 47.936031341552734,
+          "min": 47.355648040771484,
+          "max": 49.89625549316406,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 13.464896202087402,
+          "min": 12.446016311645508,
+          "max": 13.484831809997559,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 170894.41430039433,
+        "supervised_tokens_per_s_median": 146778.94275116877,
+        "inference_tokens_per_s_median": 608396.8176991985,
+        "peak_alloc_bytes_forward_backward": 1865474560,
+        "peak_alloc_bytes_all_phases": 1865475584,
+        "ops_per_train_step": {
+          "aten_ops": 3841,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 32,
+        "launch_profile": {
+          "device_events": 3040,
+          "kernels": 2744,
+          "memcpy_memset": 296,
+          "busy_union_us": 32573.444000000243,
+          "busy_sum_us": 32573.444000000243,
+          "overlap_us": 0.0,
+          "span_us": 61189.405,
+          "device_busy_ms": 32.573444000000244,
+          "wall_ms": 61.973758697509766,
+          "device_busy_fraction": 0.5256005878066762,
+          "device_span_utilization": 0.5323379758309505,
+          "kernel_launch_api_calls": 2744,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 32,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 10.061553000000087
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 3522616320,
+          "basis": [
+            "baseline",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 32,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 446.8866882324219,
+        "forward_ms": {
+          "median": 102.79148864746094,
+          "min": 102.6810531616211,
+          "max": 102.89904022216797,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 259.0972595214844,
+          "min": 258.69085693359375,
+          "max": 259.81378173828125,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 361.8708267211914,
+          "min": 361.4482650756836,
+          "max": 362.59934997558594,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 90.85433959960938,
+          "min": 90.7721939086914,
+          "max": 90.8713607788086,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 362206.5950648912,
+        "supervised_tokens_per_s_median": 311884.7712113476,
+        "inference_tokens_per_s_median": 1442660.863285429,
+        "peak_alloc_bytes_forward_backward": 27072745472,
+        "peak_alloc_bytes_all_phases": 27072745472,
+        "ops_per_train_step": {
+          "aten_ops": 10633,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 80,
+        "launch_profile": {
+          "device_events": 8212,
+          "kernels": 7247,
+          "memcpy_memset": 965,
+          "busy_union_us": 343272.78699999716,
+          "busy_sum_us": 343272.78699999716,
+          "overlap_us": 0.0,
+          "span_us": 376124.039,
+          "device_busy_ms": 343.27278699999715,
+          "wall_ms": 376.88446044921875,
+          "device_busy_fraction": 0.9108170355202256,
+          "device_span_utilization": 0.9126584621197189,
+          "kernel_launch_api_calls": 7247,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 80,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 26.35276600000076
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 27696057344,
+          "basis": [
+            "baseline",
+            256,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 128,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 548.4105224609375,
+        "forward_ms": {
+          "median": 103.1513900756836,
+          "min": 102.780029296875,
+          "max": 103.20162963867188,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 227.3989715576172,
+          "min": 227.03929138183594,
+          "max": 227.49148559570312,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 330.2932434082031,
+          "min": 330.04419708251953,
+          "max": 330.60060119628906,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 91.01136016845703,
+          "min": 90.9784927368164,
+          "max": 91.16349029541016,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 396835.24448609626,
+        "supervised_tokens_per_s_median": 341702.41823722684,
+        "inference_tokens_per_s_median": 1440171.8615939035,
+        "peak_alloc_bytes_forward_backward": 29341382656,
+        "peak_alloc_bytes_all_phases": 29341383680,
+        "ops_per_train_step": {
+          "aten_ops": 3841,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 32,
+        "launch_profile": {
+          "device_events": 3316,
+          "kernels": 2847,
+          "memcpy_memset": 469,
+          "busy_union_us": 325255.842,
+          "busy_sum_us": 325255.842,
+          "overlap_us": 0.0,
+          "span_us": 333942.774,
+          "device_busy_ms": 325.25584200000003,
+          "wall_ms": 334.66046142578125,
+          "device_busy_fraction": 0.9718980264781983,
+          "device_span_utilization": 0.9739867645706268,
+          "kernel_launch_api_calls": 2847,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 32,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 10.296918000001172
+        },
+        "variant": "baseline",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 55392114688,
+          "basis": [
+            "baseline",
+            256,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 32,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 133.63699340820312,
+        "forward_ms": {
+          "median": 13.32908821105957,
+          "min": 13.12399959564209,
+          "max": 14.047295570373535,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 24.197471618652344,
+          "min": 24.124448776245117,
+          "max": 24.500703811645508,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 37.61180782318115,
+          "min": 37.24844837188721,
+          "max": 38.51651096343994,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 12.085599899291992,
+          "min": 10.795328140258789,
+          "max": 12.281184196472168,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 217803.94174382262,
+        "supervised_tokens_per_s_median": 187068.91285516796,
+        "inference_tokens_per_s_median": 677831.4745037943,
+        "peak_alloc_bytes_forward_backward": 2002115072,
+        "peak_alloc_bytes_all_phases": 2002116096,
+        "ops_per_train_step": {
+          "aten_ops": 3096,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1772,
+          "kernels": 1564,
+          "memcpy_memset": 208,
+          "busy_union_us": 32424.184999999834,
+          "busy_sum_us": 32424.184999999834,
+          "overlap_us": 0.0,
+          "span_us": 44588.068,
+          "device_busy_ms": 32.42418499999983,
+          "wall_ms": 45.68889617919922,
+          "device_busy_fraction": 0.7096731965864737,
+          "device_span_utilization": 0.7271942125861977,
+          "kernel_launch_api_calls": 1564,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 5.8481810000001
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 2025203200,
+          "basis": [
+            "optimized",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 128,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 41.75020980834961,
+        "forward_ms": {
+          "median": 11.609760284423828,
+          "min": 11.564543724060059,
+          "max": 11.754783630371094,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 20.92505645751953,
+          "min": 20.89151954650879,
+          "max": 20.978015899658203,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 32.55904006958008,
+          "min": 32.48313617706299,
+          "max": 32.66927909851074,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 10.996288299560547,
+          "min": 10.572768211364746,
+          "max": 11.020447731018066,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 251604.46937297113,
+        "supervised_tokens_per_s_median": 216099.73712258606,
+        "inference_tokens_per_s_median": 744978.6488707634,
+        "peak_alloc_bytes_forward_backward": 2123824640,
+        "peak_alloc_bytes_all_phases": 2123825664,
+        "ops_per_train_step": {
+          "aten_ops": 1680,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1092,
+          "kernels": 980,
+          "memcpy_memset": 112,
+          "busy_union_us": 30629.13800000005,
+          "busy_sum_us": 30629.13800000005,
+          "overlap_us": 0.0,
+          "span_us": 35700.006,
+          "device_busy_ms": 30.62913800000005,
+          "wall_ms": 36.895999908447266,
+          "device_busy_fraction": 0.8301479313747389,
+          "device_span_utilization": 0.8579589034242753,
+          "kernel_launch_api_calls": 980,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 3.878417999999988
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 4050406400,
+          "basis": [
+            "optimized",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 32,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 398.3001403808594,
+        "forward_ms": {
+          "median": 143.72979736328125,
+          "min": 143.312255859375,
+          "max": 143.8687286376953,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 252.86463928222656,
+          "min": 252.5946807861328,
+          "max": 253.02589416503906,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 396.46905517578125,
+          "min": 396.10508728027344,
+          "max": 396.8875732421875,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 137.2664031982422,
+          "min": 136.8744354248047,
+          "max": 137.4596405029297,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 330598.31098769367,
+        "supervised_tokens_per_s_median": 284667.86632303684,
+        "inference_tokens_per_s_median": 954873.1295210224,
+        "peak_alloc_bytes_forward_backward": 28175929856,
+        "peak_alloc_bytes_all_phases": 28175930880,
+        "ops_per_train_step": {
+          "aten_ops": 3096,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1798,
+          "kernels": 1573,
+          "memcpy_memset": 225,
+          "busy_union_us": 395106.4180000005,
+          "busy_sum_us": 395106.4180000005,
+          "overlap_us": 0.0,
+          "span_us": 399216.342,
+          "device_busy_ms": 395.10641800000053,
+          "wall_ms": 399.9797668457031,
+          "device_busy_fraction": 0.9878160115844496,
+          "device_span_utilization": 0.9897050206426683,
+          "kernel_launch_api_calls": 1573,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 6.1464699999998995
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 28545048064,
+          "basis": [
+            "optimized",
+            256,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 128,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 418.81488037109375,
+        "forward_ms": {
+          "median": 148.2637176513672,
+          "min": 147.96482849121094,
+          "max": 148.3943634033203,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 243.4181365966797,
+          "min": 242.90377807617188,
+          "max": 243.8109130859375,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 391.7208557128906,
+          "min": 391.13719177246094,
+          "max": 392.10252380371094,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 141.82713317871094,
+          "min": 141.4884796142578,
+          "max": 142.03750610351562,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 334605.62052909535,
+        "supervised_tokens_per_s_median": 288118.43524287996,
+        "inference_tokens_per_s_median": 924167.3089086642,
+        "peak_alloc_bytes_forward_backward": 30088624640,
+        "peak_alloc_bytes_all_phases": 30088625664,
+        "ops_per_train_step": {
+          "aten_ops": 1680,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 4,
+        "launch_profile": {
+          "device_events": 1118,
+          "kernels": 989,
+          "memcpy_memset": 129,
+          "busy_union_us": 391014.04500000126,
+          "busy_sum_us": 391014.04500000126,
+          "overlap_us": 0.0,
+          "span_us": 393896.154,
+          "device_busy_ms": 391.01404500000126,
+          "wall_ms": 394.64434814453125,
+          "device_busy_fraction": 0.9908010765602033,
+          "device_span_utilization": 0.9926830740266667,
+          "kernel_launch_api_calls": 989,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 4,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 3.8195309999996097
+        },
+        "variant": "optimized",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 57090096128,
+          "basis": [
+            "optimized",
+            256,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 248.49526977539062,
+        "forward_ms": {
+          "median": 18.988319396972656,
+          "min": 18.868928909301758,
+          "max": 19.126079559326172,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 46.5214729309082,
+          "min": 46.277374267578125,
+          "max": 47.014686584472656,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 65.51583862304688,
+          "min": 65.24637031555176,
+          "max": 65.88361549377441,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 16.709184646606445,
+          "min": 13.443360328674316,
+          "max": 16.813472747802734,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 125038.46660856532,
+        "supervised_tokens_per_s_median": 107393.87830296211,
+        "inference_tokens_per_s_median": 490269.28442398633,
+        "peak_alloc_bytes_forward_backward": 2008333824,
+        "peak_alloc_bytes_all_phases": 2008334848,
+        "ops_per_train_step": {
+          "aten_ops": 5235,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 32,
+        "launch_profile": {
+          "device_events": 3786,
+          "kernels": 3400,
+          "memcpy_memset": 386,
+          "busy_union_us": 39456.02000000015,
+          "busy_sum_us": 39456.02000000015,
+          "overlap_us": 0.0,
+          "span_us": 83943.84,
+          "device_busy_ms": 39.45602000000015,
+          "wall_ms": 84.94355010986328,
+          "device_busy_fraction": 0.46449695060977547,
+          "device_span_utilization": 0.47002877161683515,
+          "kernel_launch_api_calls": 3400,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 32,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 12.331433000000038
+        },
+        "variant": "grouped_only",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 3522616320,
+          "basis": [
+            "baseline",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "reference",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 74.24301147460938,
+        "forward_ms": {
+          "median": 13.004511833190918,
+          "min": 12.980640411376953,
+          "max": 13.152544021606445,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 24.29792022705078,
+          "min": 24.262176513671875,
+          "max": 24.379680633544922,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 37.297088623046875,
+          "min": 37.25385665893555,
+          "max": 37.42131233215332,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 11.253600120544434,
+          "min": 10.664352416992188,
+          "max": 11.272416114807129,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 219641.80858175462,
+        "supervised_tokens_per_s_median": 188647.43227309882,
+        "inference_tokens_per_s_median": 727944.8276329623,
+        "peak_alloc_bytes_forward_backward": 1781094912,
+        "peak_alloc_bytes_all_phases": 1781095936,
+        "ops_per_train_step": {
+          "aten_ops": 3027,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 20,
+        "launch_profile": {
+          "device_events": 2160,
+          "kernels": 1936,
+          "memcpy_memset": 224,
+          "busy_union_us": 28389.179999999877,
+          "busy_sum_us": 28389.179999999877,
+          "overlap_us": 0.0,
+          "span_us": 45631.795,
+          "device_busy_ms": 28.389179999999875,
+          "wall_ms": 46.31283187866211,
+          "device_busy_fraction": 0.6129873481798407,
+          "device_span_utilization": 0.6221359470956572,
+          "kernel_launch_api_calls": 1936,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 20,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 7.012948999999943
+        },
+        "variant": "chunk_wy_only",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 3522616320,
+          "basis": [
+            "baseline",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 16,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 8192,
+        "supervised_tokens_per_step": 7036,
+        "cold_first_step_ms": 102.89228820800781,
+        "forward_ms": {
+          "median": 20.511871337890625,
+          "min": 20.277759552001953,
+          "max": 20.66044807434082,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 47.934974670410156,
+          "min": 47.714622497558594,
+          "max": 48.925697326660156,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 68.38783836364746,
+          "min": 67.99238204956055,
+          "max": 69.58614540100098,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 18.08233642578125,
+          "min": 16.301536560058594,
+          "max": 18.126943588256836,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 119787.38027132285,
+        "supervised_tokens_per_s_median": 102883.78998889496,
+        "inference_tokens_per_s_median": 453038.8002470794,
+        "peak_alloc_bytes_forward_backward": 1761307136,
+        "peak_alloc_bytes_all_phases": 1761308160,
+        "ops_per_train_step": {
+          "aten_ops": 6100,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 48,
+        "launch_profile": {
+          "device_events": 4626,
+          "kernels": 4164,
+          "memcpy_memset": 462,
+          "busy_union_us": 36236.08799999971,
+          "busy_sum_us": 36236.08799999971,
+          "overlap_us": 0.0,
+          "span_us": 90544.61300000001,
+          "device_busy_ms": 36.23608799999971,
+          "wall_ms": 91.41497802734375,
+          "device_busy_fraction": 0.3963911470739608,
+          "device_span_utilization": 0.4002014785794016,
+          "kernel_launch_api_calls": 4164,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 48,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 15.060441000000106
+        },
+        "variant": "loss_only",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 3522616320,
+          "basis": [
+            "baseline",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk",
+        "loss_impl": "reference",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 416.643310546875,
+        "forward_ms": {
+          "median": 146.83045959472656,
+          "min": 146.45187377929688,
+          "max": 147.040283203125,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 253.00265502929688,
+          "min": 252.5312957763672,
+          "max": 253.5083770751953,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 399.80137634277344,
+          "min": 398.98316955566406,
+          "max": 400.42674255371094,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 135.3014678955078,
+          "min": 134.9608612060547,
+          "max": 135.47999572753906,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 327842.7933365197,
+        "supervised_tokens_per_s_median": 282295.17625081085,
+        "inference_tokens_per_s_median": 968740.413823343,
+        "peak_alloc_bytes_forward_backward": 28247554560,
+        "peak_alloc_bytes_all_phases": 28247554560,
+        "ops_per_train_step": {
+          "aten_ops": 5235,
+          "host_sync_ops": 0,
+          "host_sync_by_op": {}
+        },
+        "cuda_sync_events_per_train_step": 32,
+        "launch_profile": {
+          "device_events": 3814,
+          "kernels": 3411,
+          "memcpy_memset": 403,
+          "busy_union_us": 393803.28200000164,
+          "busy_sum_us": 393803.28200000164,
+          "overlap_us": 0.0,
+          "span_us": 407708.951,
+          "device_busy_ms": 393.8032820000016,
+          "wall_ms": 408.4589538574219,
+          "device_busy_fraction": 0.9641195970390307,
+          "device_span_utilization": 0.9658931476341358,
+          "kernel_launch_api_calls": 3411,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 32,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 13.180452999999648
+        },
+        "variant": "grouped_only",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 32133357568,
+          "basis": [
+            "grouped_only",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "loss_impl": "reference",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 471.991455078125,
+        "forward_ms": {
+          "median": 99.1310043334961,
+          "min": 98.95801544189453,
+          "max": 99.51119995117188,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 224.5380096435547,
+          "min": 224.1241912841797,
+          "max": 224.89144897460938,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 323.6311721801758,
+          "min": 323.1416015625,
+          "max": 324.40264892578125,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 87.2306900024414,
+          "min": 86.97216033935547,
+          "max": 87.48019409179688,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 405004.2494887607,
+        "supervised_tokens_per_s_median": 348736.4929641763,
+        "inference_tokens_per_s_median": 1502590.4300003997,
+        "peak_alloc_bytes_forward_backward": 27970403328,
+        "peak_alloc_bytes_all_phases": 27970404352,
+        "ops_per_train_step": {
+          "aten_ops": 3027,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 20,
+        "launch_profile": {
+          "device_events": 2430,
+          "kernels": 2039,
+          "memcpy_memset": 391,
+          "busy_union_us": 319751.3619999996,
+          "busy_sum_us": 319751.3619999996,
+          "overlap_us": 0.0,
+          "span_us": 326840.572,
+          "device_busy_ms": 319.75136199999963,
+          "wall_ms": 327.76751708984375,
+          "device_busy_fraction": 0.975543168032582,
+          "device_span_utilization": 0.9783098837558014,
+          "kernel_launch_api_calls": 2039,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 20,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 8.047475000000075
+        },
+        "variant": "chunk_wy_only",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 28497534976,
+          "basis": [
+            "chunk_wy_only",
+            16,
+            64
+          ]
+        }
+      },
+      {
+        "batch": 256,
+        "seq": 512,
+        "chunk_size": 64,
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "loss_impl": "ignore_index",
+        "tokens_per_step": 131072,
+        "supervised_tokens_per_step": 112862,
+        "cold_first_step_ms": 728.949462890625,
+        "forward_ms": {
+          "median": 93.96672058105469,
+          "min": 93.68473815917969,
+          "max": 94.28675079345703,
+          "n": 10
+        },
+        "backward_ms": {
+          "median": 223.26870727539062,
+          "min": 222.85186767578125,
+          "max": 223.84384155273438,
+          "n": 10
+        },
+        "forward_backward_ms": {
+          "median": 317.1968002319336,
+          "min": 316.84422302246094,
+          "max": 318.1305923461914,
+          "n": 10
+        },
+        "inference_forward_ms": {
+          "median": 87.06342315673828,
+          "min": 86.67549133300781,
+          "max": 87.37423706054688,
+          "n": 10
+        },
+        "train_tokens_per_s_median": 413219.80519400083,
+        "supervised_tokens_per_s_median": 355810.65104526764,
+        "inference_tokens_per_s_median": 1505477.217040204,
+        "peak_alloc_bytes_forward_backward": 27721222144,
+        "peak_alloc_bytes_all_phases": 27721223168,
+        "ops_per_train_step": {
+          "aten_ops": 6100,
+          "host_sync_ops": 16,
+          "host_sync_by_op": {
+            "aten.nonzero": 16
+          }
+        },
+        "cuda_sync_events_per_train_step": 48,
+        "launch_profile": {
+          "device_events": 4890,
+          "kernels": 4265,
+          "memcpy_memset": 625,
+          "busy_union_us": 307056.33800000104,
+          "busy_sum_us": 307056.33800000104,
+          "overlap_us": 0.0,
+          "span_us": 322596.583,
+          "device_busy_ms": 307.05633800000106,
+          "wall_ms": 323.3974914550781,
+          "device_busy_fraction": 0.9494703765896497,
+          "device_span_utilization": 0.9518276205672056,
+          "kernel_launch_api_calls": 4265,
+          "sync_api_calls_in_step": {
+            "cudaDeviceSynchronize": 1,
+            "cudaStreamSynchronize": 48,
+            "cudaEventSynchronize": 0
+          },
+          "launch_api_cpu_ms": 15.824860999999991
+        },
+        "variant": "loss_only",
+        "memory_prediction": {
+          "ok": true,
+          "predicted_bytes": 28180930560,
+          "basis": [
+            "loss_only",
+            16,
+            64
+          ]
+        }
+      }
+    ],
+    "skipped": [],
+    "summary": {
+      "speedup_vs_baseline_same_shape": {
+        "chunk_wy_only@b16c64": {
+          "forward_backward": 1.8499486254153537,
+          "forward": 1.5909137276249377,
+          "backward": 1.9891744382730723,
+          "inference": 1.6304571384262458
+        },
+        "chunk_wy_only@b256c64": {
+          "forward_backward": 1.0125634076345769,
+          "forward": 0.9922326885573863,
+          "backward": 1.0213685421651975,
+          "inference": 0.9923920066128477
+        },
+        "grouped_only@b16c64": {
+          "forward_backward": 1.0531453047130575,
+          "forward": 1.089567536966061,
+          "backward": 1.03893532972676,
+          "inference": 1.0981093953775074
+        },
+        "grouped_only@b256c64": {
+          "forward_backward": 0.8196497108568659,
+          "forward": 0.6698952194300113,
+          "backward": 0.9064571260872979,
+          "inference": 0.6398085758877434
+        },
+        "loss_only@b16c64": {
+          "forward_backward": 1.0089176596474632,
+          "forward": 1.0086381713143082,
+          "backward": 1.0082993086190797,
+          "inference": 1.0147202340166273
+        },
+        "loss_only@b256c64": {
+          "forward_backward": 1.033103367625146,
+          "forward": 1.046764453851229,
+          "backward": 1.0271751127552242,
+          "inference": 0.9942985969423858
+        },
+        "optimized@b8c64": {
+          "forward_backward": 2.0509370008868397,
+          "forward": 1.6302873423609339,
+          "backward": 2.30935534364223,
+          "inference": 1.63129189605833
+        },
+        "optimized@b16c32": {
+          "forward_backward": 3.0430639705190106,
+          "forward": 2.3700322010520183,
+          "backward": 3.4240138528968402,
+          "inference": 2.3039968688524204
+        },
+        "optimized@b16c64": {
+          "forward_backward": 2.055819117385347,
+          "forward": 1.7195987051753197,
+          "backward": 2.23887023775382,
+          "inference": 1.674491335596704
+        },
+        "optimized@b16c128": {
+          "forward_backward": 1.4722802404220567,
+          "forward": 1.3551963098202717,
+          "backward": 1.5355798634114186,
+          "inference": 1.2244946508564631
+        },
+        "optimized@b32c64": {
+          "forward_backward": 1.4492284883984508,
+          "forward": 1.222844883370482,
+          "backward": 1.5769093921962976,
+          "inference": 1.0566608291319162
+        },
+        "optimized@b64c64": {
+          "forward_backward": 1.0328109033744748,
+          "forward": 0.8264214445740412,
+          "backward": 1.1495744383333406,
+          "inference": 0.7404148283502501
+        },
+        "optimized@b128c64": {
+          "forward_backward": 0.899141448699381,
+          "forward": 0.7182958373477407,
+          "backward": 1.0028755504782718,
+          "inference": 0.6617048762820993
+        },
+        "optimized@b256c32": {
+          "forward_backward": 0.9127341011790943,
+          "forward": 0.7151717356676741,
+          "backward": 1.0246480498694857,
+          "inference": 0.6618832976077633
+        },
+        "optimized@b256c64": {
+          "forward_backward": 0.8593123606430452,
+          "forward": 0.6928940445849158,
+          "backward": 0.957996892549206,
+          "inference": 0.6382778665453398
+        },
+        "optimized@b256c128": {
+          "forward_backward": 0.8431852391599224,
+          "forward": 0.6957291487741971,
+          "backward": 0.9341907498634553,
+          "inference": 0.6417062668380746
+        }
+      },
+      "speedup_at_batch16_chunk64": 2.055819117385347,
+      "best_baseline": {
+        "batch": 256,
+        "chunk_size": 64,
+        "supervised_tokens_per_s_median": 344409.5355755059,
+        "train_tokens_per_s_median": 399979.14840205485,
+        "peak_alloc_bytes_all_phases": 27696057344
+      },
+      "best_chunk_wy_only": {
+        "batch": 256,
+        "chunk_size": 64,
+        "supervised_tokens_per_s_median": 348736.4929641763,
+        "train_tokens_per_s_median": 405004.2494887607,
+        "peak_alloc_bytes_all_phases": 27970404352
+      },
+      "best_grouped_only": {
+        "batch": 256,
+        "chunk_size": 64,
+        "supervised_tokens_per_s_median": 282295.17625081085,
+        "train_tokens_per_s_median": 327842.7933365197,
+        "peak_alloc_bytes_all_phases": 28247554560
+      },
+      "best_loss_only": {
+        "batch": 256,
+        "chunk_size": 64,
+        "supervised_tokens_per_s_median": 355810.65104526764,
+        "train_tokens_per_s_median": 413219.80519400083,
+        "peak_alloc_bytes_all_phases": 27721223168
+      },
+      "best_optimized": {
+        "batch": 256,
+        "chunk_size": 64,
+        "supervised_tokens_per_s_median": 295955.37104336283,
+        "train_tokens_per_s_median": 343707.0262213646,
+        "peak_alloc_bytes_all_phases": 28545048064
+      }
+    },
+    "exploratory_target_supervised_tokens_per_s": 700000
+  }
+}

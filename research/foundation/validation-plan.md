@@ -184,3 +184,11 @@ Source-tree digest of the tested tree (`checks.source_digest`, 70 files): **`d20
 2. Only if 1 passes: run `gpu_fp32_sweep` once under the same conditions.
 3. Cumulative cap **$1.00** (sum of worst cases $0.971; expected ≈ $0.46). Commit both raw result JSONs bound to the source-tree digest.
 Switching any default backend after the results is a separate owner decision.
+
+
+## 14. OPT-01..04 GPU acceptance (2026-12-02/03) — `gpu_opt_parity` **PASSED**, `gpu_fp32_sweep` completed
+Full record: `research/foundation/acceptance.md`. Raw: `gpu/gpu_opt_parity.json`, `gpu/gpu_fp32_sweep.json`. Source tree sha256 `43b6f427a5f29d8358eba4d693158a0c9ba389f123ed6d79e429f81ac7ed280f` (70 files, commit `a8fefdd`), recomputed in the container and equal; plans `44e8800f…022d` and `75e5b10c…a4ac` (unchanged). One execution each, A100-SXM4-80GB, torch 2.15.0+cu132, FP32 TF32 off, no optimizer, no data, no retries. Preflight fixed a real gradient-accumulation bug in `release_unrouted_expert_grads` (now `ExpertActivity`), added AdamW-equivalence tests, enforced the memory budget in every sweep phase (guard + allocator cap) and measured device busy time as an interval union.
+- Parity: every sub-gate passed; logits ≤1.8e-6, worst parameter-gradient rel-L2 1.2e-6, 0 route flips, sync-free dispatch under sync-debug "error".
+- Sweep: optimized 2.06× faster than baseline at B16 C64 (3.04× at C32), parity in throughput at B64, **slower at B≥128** (0.86× at B256) where the baseline is already ≥91% device-busy; `chunk_wy` (1.85× at B16, 1.01× at B256) and `ignore_index` (1.01–1.03×) never slower. Best measured: 355,811 supervised tokens/s (`loop`+`chunk`+`ignore_index`, B256 C64). 700k exploratory target not reached.
+- Cost (billing report, may lag): $0.00908 + $0.10285 = **$0.11193** of the $1.00 cap.
+- Not run: conforming Linux CPU suite on this tree (prepared; separate authorization, plan `42c8af15…cdef`). Defaults unchanged; switching them is an owner decision.

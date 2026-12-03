@@ -1,0 +1,72 @@
+{
+  "recorded": "2026-12-03",
+  "command": "modal run infra/modal/app.py::run_job --job <job> --authorization <approval file outside Git>",
+  "modal_client": "1.6.4",
+  "source_tree_sha256": "43b6f427a5f29d8358eba4d693158a0c9ba389f123ed6d79e429f81ac7ed280f",
+  "source_files": 70,
+  "commit": "a8fefdd",
+  "pricing": {
+    "source": "https://modal.com/pricing",
+    "read": "2026-12-02",
+    "A100-80GB_usd_per_s": 0.000747,
+    "cpu_usd_per_core_s": 1.31e-05,
+    "memory_usd_per_gib_s": 2.22e-06
+  },
+  "runs": {
+    "gpu_opt_parity": {
+      "approval": {
+        "plan_sha256": "44e8800f0e5ef4667027fa1b0d589f6f1de0b7275bcc1b68f1c8bba6284f022d",
+        "source_tree_sha256": "43b6f427a5f29d8358eba4d693158a0c9ba389f123ed6d79e429f81ac7ed280f",
+        "approver": "owner (ferxalbs), authorization message 2026-12-02 (GPU Optimization Acceptance brief)",
+        "base_commit": "a8fefddcc50c5a549316d7916c4a2eb4efbf22ee",
+        "job": "gpu_opt_parity",
+        "max_runs": 1,
+        "max_retries": 0,
+        "gpu": "A100-80GB",
+        "precision": "fp32, TF32 disabled",
+        "cumulative_cap_usd": 1.0,
+        "conditions": "no optimizer updates, no training, no corpus access; gpu_fp32_sweep only if gpu_opt_parity passes"
+      },
+      "client_start_utc": "2026-12-03T02:52:25Z",
+      "client_end_utc": "2026-12-03T02:52:51Z",
+      "app_id": "ap-WLOmIkr0ukXJTv2bts1gnO",
+      "exit_code": 0,
+      "result_ok": true,
+      "billing_usd": {
+        "A100-80GB": 0.00833353,
+        "Memory": 0.00042668,
+        "CPU": 0.00031534,
+        "total": 0.00907555
+      }
+    },
+    "gpu_fp32_sweep": {
+      "approval": {
+        "plan_sha256": "75e5b10cbba26361e87c896deb465d9f851aa1385cc771b8b089756c72f1a4ac",
+        "source_tree_sha256": "43b6f427a5f29d8358eba4d693158a0c9ba389f123ed6d79e429f81ac7ed280f",
+        "approver": "owner (ferxalbs), authorization message 2026-12-02 (GPU Optimization Acceptance brief)",
+        "base_commit": "a8fefddcc50c5a549316d7916c4a2eb4efbf22ee",
+        "job": "gpu_fp32_sweep",
+        "max_runs": 1,
+        "max_retries": 0,
+        "gpu": "A100-80GB",
+        "precision": "fp32, TF32 disabled",
+        "cumulative_cap_usd": 1.0,
+        "conditions": "no optimizer updates, no training, no corpus access; gpu_fp32_sweep only if gpu_opt_parity passes"
+      },
+      "client_start_utc": "2026-12-03T02:53:14Z",
+      "client_end_utc": "2026-12-03T02:55:39Z",
+      "app_id": "ap-3HtxNlvmXNUG7iLHWZ2wAC",
+      "exit_code": 0,
+      "internal_elapsed_s": 131.7,
+      "billing_usd": {
+        "A100-80GB": 0.09444458,
+        "Memory": 0.00483556,
+        "CPU": 0.00357378,
+        "total": 0.10285392
+      }
+    }
+  },
+  "billing_source": "modal billing report --start 2026-12-03 --end 2026-12-04 --show-resources (read 2026-12-03; may lag)",
+  "cumulative_usd": 0.11192947,
+  "cap_usd": 1.0
+}
