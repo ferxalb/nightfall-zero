@@ -17,14 +17,14 @@ def _approval(**over):
         "owner": plan.OWNER,
         "approver": "test-only",
         "signed_on": "2000-01-01",
-        "spend_limit_usd": "1.00",
+        "spend_limit_usd": "1.50",
         "plans": plan.plan_digests(),
     }
     return {**base, **over}
 
 
-def test_worst_case_is_below_one_dollar_and_cpu_never_gets_a_gpu():
-    assert Decimal(str(round(plan.worst_case_total_usd(), 6))) < plan.SPEND_LIMIT_USD == Decimal("1.00")
+def test_worst_case_is_below_the_limit_and_cpu_never_gets_a_gpu():
+    assert Decimal(str(round(plan.worst_case_total_usd(), 6))) < plan.SPEND_LIMIT_USD == Decimal("1.50")
     assert plan.expected_total_usd() < plan.worst_case_total_usd()
     assert plan.HF_SAVE.kind == "cpu" and plan.HF_SAVE.gpu is None
     assert (

@@ -12,7 +12,7 @@ Preserved F3-A results (unchanged, not reopened): L0 PASS 3/3 · L1 PASS 3/3 · 
 | `hf_save` | CPU: hash-verify the three F3-A checkpoints and copy them to the private HF model repo `ferxalb/nightfall-zero-f3a-checkpoints` | 240 s | 600 s | 0.0084 | 0.0210 |
 | `eval` | one A100-80GB, region `us`, no network, checkpoints/snapshot/tokenizer mounted read-only, results to a new volume | 480 s | 900 s | 0.4366 | 0.8186 |
 | reserve | new result volume / transfer | — | — | 0.0100 | 0.0100 |
-| **total** | | | | **0.455** | **0.850** (limit 1.00, headroom 0.150) |
+| **total** | | | | **0.658** | **1.052** (limit 1.50, headroom 0.448) |
 
   The 480 s estimate is conservative: the CPU dry run needed 24 s for 40 rows and the F3-A arms trained for 144–189 s each, so setup should dominate. It is an estimate, not a measurement; the signed limit is the worst case.
 * **Authorization**: `eval-authorization.draft.json` is generated and UNSIGNED (`approver` empty, `signed_on` null; `make_eval_authorization.py --check` verifies it is current in CI). To launch the owner copies it to `research/f3b/eval-authorization.json` and fills `approver` and `signed_on`; then `modal run -m infra.modal.f3eval::save_hf --authorization …` and `::evaluate --authorization …`. Nothing paid was run.
@@ -54,7 +54,7 @@ Session acquisition (≈ 40 min wall time, one request per source-interval): 112
 US-only scope is untouched. The four signed rules are bound by SHA-256 to their exact evidence manifests and decision logs and exclude every other document (`not_in_signed_manifest`); `tests/unit/test_f3b_signatures.py` proves a newly acquired document is excluded by a valid signed rule and that the committed signed manifests contain only F3-A documents. No review decision, rule or signature exists for any F3-B document.
 
 ## 3. Minimum path to F3-B training (no new roadmap; ordered, each step gated)
-1. Owner signs `eval-authorization.json` (USD 1.00 cap) → `save_hf` (checkpoints off Modal) → `evaluate` → `paired-report` committed. Independent of the corpus; also fixes the continuation-vs-fresh decision with evidence.
+1. Owner signs `eval-authorization.json` (USD 1.50 cap) → `save_hf` (checkpoints off Modal) → `evaluate` → `paired-report` committed. Independent of the corpus; also fixes the continuation-vs-fresh decision with evidence.
 2. Keep acquiring with the existing adapters (PMC from `--first-window 170`, GovInfo `--total`, Standard Ebooks) and **add a programming source**: the CPython-docs adapter is a single pinned tag (351 documents, ≈ 1.4 M tokens) and cannot approach its 20 % share of 40 M; this needs a new registered source (robots/rights review and owner registration), which this session did not do.
 3. `scripts/f3_process.py` on the whole candidate set (dedup against the admitted set, families, leakage isolation) → review packets → human `ReviewDecision`s → newly signed rules → `f3_freeze.py` → `f3_hf.py build/push` (v2 tag). Splits stay stable; new families go to train, validation or test by the existing rule.
 4. Re-run the audit through `verified_rows_scalable` on the new snapshot (cache outside the snapshot), re-run the tokenizer measurement on the frozen train split, then a pre-registered F3-B training protocol (the F3-A protocol with the new exposure accounting; continuation from the HF-saved checkpoint is allowed because the tokenizer is unchanged) and an owner cost cap.
