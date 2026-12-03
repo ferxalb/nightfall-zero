@@ -244,6 +244,12 @@ def test_repo_registry_is_exactly_the_reviewed_set():
     from pathlib import Path
 
     reg = SourceRegistry.load(Path("data/registry/sources.yaml"))
-    assert len(reg) == 1
+    reviewed = {  # F3 (ADR-0007) added four registrations on 2026-12-03; each permits acquisition into quarantine only
+        "govinfo-bills", "govinfo-bills-118-scale", "pmc-oa-cloud", "cpython-docs-v3-10-0", "standard-ebooks-github",
+    }  # fmt: skip
+    assert len(reg) == len(reviewed)
+    assert {reg.get(s).source_id for s in reviewed} == reviewed
     src = reg.get("govinfo-bills")
     assert src.allowed_hosts == ("www.govinfo.gov",) and src.rights_policy_url.startswith("https://")
+    for sid in reviewed:
+        assert reg.get(sid).robots_reviewed and reg.get(sid).min_interval_seconds >= 1.0
