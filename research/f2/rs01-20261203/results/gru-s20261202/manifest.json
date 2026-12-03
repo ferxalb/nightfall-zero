@@ -1,0 +1,97 @@
+{
+  "run_id": "1d19477ad34e098cf8569ec3fc9d6240f9984023f75a4c0247898f54304407d0",
+  "binding": {
+    "config_sha256": "39cc63a65f66e58a50fdf27a6874ccdf8750f7937433ee2c8e366c8efd1ee8eb",
+    "snapshot": "711252cc29045574b706f86d8a1df6052f6a1c4007901a328c82c3b3e947f1cf",
+    "snapshot_manifest_sha256": "25122dba7a6d883a804a0997ec97c58fc648cfa4dc0a83fc22f518366e22646a",
+    "tokenizer_manifest_sha256": "1dc41ea12dbf4124e320ca3bf617c6bed5e8e38dcc37d795ac49e8a229318e85"
+  },
+  "config": {
+    "accumulation": 1,
+    "balance_coef": 0.01,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "clip_norm": 1.0,
+    "control": {
+      "hidden": 926,
+      "kind": "recurrent",
+      "layers": 1,
+      "width": 252
+    },
+    "data_seed": 20261202,
+    "decomposition_steps": [],
+    "device": "cuda",
+    "diagnostic_eval_steps": [],
+    "eps": 1e-08,
+    "eval_steps": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "foundation": "F1",
+    "hourly_rate_usd": 2.847456,
+    "init_seed": 20261202,
+    "kind": "control",
+    "loss_impl": "ignore_index",
+    "lr": 0.001,
+    "max_cost_usd": 0.27,
+    "max_epochs": 1000,
+    "max_seconds": 340,
+    "max_steps": 100,
+    "max_supervised_tokens": 6500000,
+    "min_lr_ratio": 0.1,
+    "model": {
+      "chunk_size": 64,
+      "expert_backend": "grouped",
+      "grouped_layout": "v2",
+      "grouped_select": "index",
+      "temporal_backend": "chunk_wy",
+      "train_seq_len": 512,
+      "vocab": 8192
+    },
+    "name": "gru-s20261202",
+    "pair": "s20261202",
+    "parameter_tolerance": 0.01,
+    "precision": "fp32",
+    "role": "control-gru",
+    "router_lr": null,
+    "subset_seed": 20261202,
+    "target_parameters": 5575944,
+    "tf32": false,
+    "variant": "E",
+    "warmup_steps": 20,
+    "weight_decay": 0.1
+  },
+  "authorization_plans": {
+    "baselines": "cf0a8eae8f56ae78d783f60e56b9eb466e786095d39128668c7be38dd2725ce1",
+    "integrity": "a73a77a54f68ae07140245ae2439fc65db01af2bf191743a970fd887eabe6a5e",
+    "tier1": "b719b0f5d10065346436284c14e7bc1fb954cc7479969fbe09e8dac969d69a79",
+    "tier2": "7f1bfbb4480bda22f69871912bf83eafa6c185acd6a1cecae0aef757132ec2eb"
+  },
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "parameters": 5576028,
+  "determinism": {
+    "use_deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8",
+    "cuda_matmul_tf32": false,
+    "cudnn_tf32": false
+  },
+  "init_state_sha256": "2b63178c11bf8e9ce851cc90e27c231060a58b06fb27e0fde10309c044fa0779",
+  "data_order_sha256": "0de79270fc8bc58dae8cec07ca01a3f1d9d0476bcd925b60920f8fe56405d19b",
+  "isolation": {
+    "train_documents": 181,
+    "validation_documents": 8,
+    "id_overlap": 0,
+    "test_split_read": false
+  },
+  "exposure_basis": {
+    "unique_supervised_target_positions_per_epoch": 372047,
+    "distinct_supervised_token_ids": 7781,
+    "distinct_token_ids": 7781
+  }
+}

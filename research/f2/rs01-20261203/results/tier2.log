@@ -1,0 +1,59 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-c4gBKDHS0m2SOcXFRTZJdT
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/configs/f2/rs01-20261203
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/infra
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/src
+├── ✓ Created Function tier1_remote.
+├── ✓ Created Function tier2_remote.
+├── ✓ Created Function baselines_remote.
+└── ✓ Created Function integrity_remote.
+/.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{
+  "comparators": {
+    "f1ref-s20261202": {
+      "equals_tier1_init_report": true,
+      "init_report": {
+        "batch_ce": 9.055655479431152,
+        "grad_norm": 0.6287696957588196,
+        "init_state_sha256": "3eb00f4fa075f7774281ea5e08ae2c7e7891488016fcb07d61ce7b36c23762e2",
+        "logit_max_abs": 3.837331771850586,
+        "logit_rms": 0.32022953033447266,
+        "name": "f1ref-s20261202",
+        "validation_ce": 9.055167198181152
+      }
+    },
+    "f1ref-s20261203": {
+      "equals_tier1_init_report": true,
+      "init_report": {
+        "batch_ce": 9.057046890258789,
+        "grad_norm": 0.6837036609649658,
+        "init_state_sha256": "67b94fb65cc31728ff5a6bdc754e16ce0e6d71625336a663638f8111e0761e0d",
+        "logit_max_abs": 3.663106918334961,
+        "logit_rms": 0.3204452097415924,
+        "name": "f1ref-s20261203",
+        "validation_ce": 9.052051544189453
+      }
+    }
+  },
+  "cublas_workspace_config": ":4096:8",
+  "cuda": "13.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "gpu_memory_bytes": 85123137536,
+  "job_estimated_compute_usd_at_config_rate": 0.5230716350962152,
+  "job_wall_seconds": 661.3123736929999,
+  "protected_all_ok": true,
+  "tier": "tier2",
+  "torch": "2.15.0+cu132"
+}
+{
+  "dense-s20261202": "completed",
+  "dense-s20261203": "completed",
+  "gru-s20261202": "completed",
+  "gru-s20261203": "completed"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-c4gBKDHS0m2SOcXFRTZJdT

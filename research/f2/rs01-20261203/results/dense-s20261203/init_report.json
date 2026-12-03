@@ -1,0 +1,10 @@
+{
+  "name": "dense-s20261203",
+  "init_state_sha256": "cae30232e8b39a47b56dfcbc2125701b17948cef95ae620c0d0eeaba9ee29db9",
+  "validation_ce": 9.086387634277344,
+  "logit_rms": 0.3196619749069214,
+  "logit_max_abs": 1.8663386106491089,
+  "batch_ce": 9.088784217834473,
+  "grad_norm": 2.7108652591705322,
+  "embed_std": 0.018726583551380894
+}

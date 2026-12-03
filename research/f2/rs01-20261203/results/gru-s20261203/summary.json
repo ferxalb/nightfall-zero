@@ -1,0 +1,126 @@
+{
+  "data_order_sha256": "6d2b5bc7f54b462421f0d5a9c1f306a5e0039548d1473346cb17cb17e48e1582",
+  "diagnostic_points": {},
+  "exposure": {
+    "passes_over_training_data": 8.351399151182513,
+    "repeated_exposures": 2735066,
+    "supervised_target_exposures": 3107113,
+    "unique_supervised_target_positions_per_epoch": 372047
+  },
+  "init_report": {
+    "batch_ce": 9.0589599609375,
+    "embed_std": 0.020158105227158784,
+    "grad_norm": 2.566228151321411,
+    "init_state_sha256": "eb6bfb3e33637dccca2dbd9cbe5fba418358676726c3c8d73b419c695306227c",
+    "logit_max_abs": 1.3767602443695068,
+    "logit_rms": 0.31795620918273926,
+    "name": "gru-s20261203",
+    "validation_ce": 9.057626724243164
+  },
+  "init_seeds": {
+    "data": 20261203,
+    "init": 20261203
+  },
+  "init_state_sha256": "eb6bfb3e33637dccca2dbd9cbe5fba418358676726c3c8d73b419c695306227c",
+  "integrity": {
+    "all_loadable_finite": true,
+    "files": {
+      "checkpoint.pt": {
+        "bytes": 66930805,
+        "finite": true,
+        "sha256": "27027112b1114c511054a44cd7e3aa1ccfa977a4dc92ce9d9b90ca8cc97d76d1",
+        "step": 100
+      }
+    },
+    "final_model_matches_live_state": true,
+    "parameters": 5576028,
+    "run_id": "fdc33d8444f9940639724df2784ae15aed708f7009f66ba05e5e2f6a7e70ca8e"
+  },
+  "kind": "control",
+  "name": "gru-s20261203",
+  "original_schedule": {
+    "0": {
+      "train_full": {
+        "bits_per_byte": 2.192643137120455,
+        "ce": 9.062634265873934,
+        "perplexity": 8626.846154332565
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.286215520214773,
+        "ce": 9.059545516967773,
+        "perplexity": 8600.241102024698
+      },
+      "validation": {
+        "bits_per_byte": 2.3242207707115843,
+        "ce": 9.057626724243164,
+        "perplexity": 8583.754843882547
+      }
+    },
+    "10": {
+      "train_subset16": {
+        "bits_per_byte": 2.0970932099224795,
+        "ce": 8.310113906860352,
+        "perplexity": 4064.7759632048255
+      },
+      "validation": {
+        "bits_per_byte": 2.121545927781032,
+        "ce": 8.267790794372559,
+        "perplexity": 3896.3316790787326
+      }
+    },
+    "100": {
+      "train_full": {
+        "bits_per_byte": 1.392715454800521,
+        "ce": 5.756372566793123,
+        "perplexity": 316.1992544068921
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.4677911988557992,
+        "ce": 5.816390037536621,
+        "perplexity": 335.75779020662117
+      },
+      "validation": {
+        "bits_per_byte": 1.5265215897861002,
+        "ce": 5.94894552230835,
+        "perplexity": 383.34889300312443
+      }
+    },
+    "20": {
+      "train_subset16": {
+        "bits_per_byte": 1.880125130551066,
+        "ce": 7.450338363647461,
+        "perplexity": 1720.4451830075604
+      },
+      "validation": {
+        "bits_per_byte": 1.8923640179850727,
+        "ce": 7.374655246734619,
+        "perplexity": 1595.0418398162587
+      }
+    },
+    "50": {
+      "train_subset16": {
+        "bits_per_byte": 1.638077953618661,
+        "ce": 6.491182327270508,
+        "perplexity": 659.3024138014403
+      },
+      "validation": {
+        "bits_per_byte": 1.6653257013500298,
+        "ce": 6.48987340927124,
+        "perplexity": 658.4400055390316
+      }
+    }
+  },
+  "parameters": 5576028,
+  "run_id": "fdc33d8444f9940639724df2784ae15aed708f7009f66ba05e5e2f6a7e70ca8e",
+  "steps": 100,
+  "stop": "step_limit",
+  "throughput": {
+    "core_train_step_tokens_per_s_mean": 20144.410201399583,
+    "core_train_step_tokens_per_s_median": 20162.85703543212,
+    "diagnostic_seconds_outside_step": 0.0,
+    "estimated_compute_usd_at_config_rate": 0.14770600423527788,
+    "evaluation_seconds": 12.382157990999929,
+    "loop_wall_seconds": 186.74269777900003,
+    "note": "core = timed step minus in-step gradient statistics; diagnostics run outside the timed step"
+  }
+}

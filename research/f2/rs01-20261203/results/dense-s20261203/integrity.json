@@ -1,0 +1,14 @@
+{
+  "all_loadable_finite": true,
+  "files": {
+    "checkpoint.pt": {
+      "bytes": 66940085,
+      "finite": true,
+      "sha256": "a4f61c6688998e72403133e75eaeec04c1b5dede65c2cd829955952b7551f55f",
+      "step": 100
+    }
+  },
+  "final_model_matches_live_state": true,
+  "parameters": 5575959,
+  "run_id": "94684d39ef212711afc8c0782b26f7242e0d8d9b33afa5d13a29d7a11d802562"
+}
