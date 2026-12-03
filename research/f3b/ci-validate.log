@@ -11,7 +11,7 @@ yaml ok .github/workflows/f3a.yml
 yaml ok .github/workflows/f3b-validate.yml
 == ruff
 All checks passed!
-17 files already formatted
+18 files already formatted
 == imports
 import ok rina.training.f3_eval
 import ok rina.training.f3_eval_report
@@ -73,7 +73,7 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
     sch.step()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-806 passed, 4 warnings in 47.80s
+806 passed, 4 warnings in 61.80s (0:01:01)
 sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
 == authorization draft (unsigned) is current
 eval-authorization draft is current; unsigned: True
