@@ -1,0 +1,133 @@
+{
+  "run_id": "5c1e0e460129c0cd1a7e7cfd1d8b34aaa87de1abd3f262aa7f8c8469e68d755f",
+  "binding": {
+    "config_sha256": "95538f0288cacc2e720d57a159206732ef2ac01a0c135873373e962c4ca02de3",
+    "snapshot": "711252cc29045574b706f86d8a1df6052f6a1c4007901a328c82c3b3e947f1cf",
+    "snapshot_manifest_sha256": "25122dba7a6d883a804a0997ec97c58fc648cfa4dc0a83fc22f518366e22646a",
+    "tokenizer_manifest_sha256": "1dc41ea12dbf4124e320ca3bf617c6bed5e8e38dcc37d795ac49e8a229318e85"
+  },
+  "config": {
+    "accumulation": 1,
+    "balance_coef": 0.01,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "checkpoint_steps": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "clip_norm": 1.0,
+    "device": "cuda",
+    "eps": 1e-08,
+    "eval_steps": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "foundation": "F1",
+    "generation": {
+      "decoding": "greedy argmax; pad and unk masked; context truncated to 512",
+      "max_new_tokens": 48,
+      "prompts": [
+        "A BILL\nTo amend the Internal Revenue Code of 1986 to",
+        "SECTION 1. SHORT TITLE.\n\nThis Act may be cited as the",
+        "Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,",
+        "(a) IN GENERAL.\u2014Section 101 of title 38, United States Code, is amended",
+        "The Secretary shall",
+        "Once upon a time"
+      ]
+    },
+    "hourly_rate_usd": 2.847456,
+    "loss_impl": "ignore_index",
+    "lr": 0.001,
+    "max_cost_usd": 0.3,
+    "max_epochs": 1000,
+    "max_seconds": 420,
+    "max_steps": 100,
+    "max_supervised_tokens": 6500000,
+    "min_lr_ratio": 0.1,
+    "model": {
+      "chunk_size": 64,
+      "expert_backend": "grouped",
+      "grouped_layout": "v2",
+      "grouped_select": "index",
+      "temporal_backend": "chunk_wy",
+      "train_seq_len": 512,
+      "vocab": 8192
+    },
+    "name": "full-f1",
+    "parameter_tolerance": 0.01,
+    "precision": "fp32",
+    "seed": 20261202,
+    "target_parameters": 5575944,
+    "tf32": false,
+    "train_document_limit": null,
+    "variant": "E",
+    "warmup_steps": 20,
+    "weight_decay": 0.1
+  },
+  "authorization": {
+    "action": "f2-dynamics",
+    "approver": "Fernando Albornoz (explicit owner chat authorization, 2026-12-03)",
+    "authorization_text": "Bounded F2 learning-dynamics experiment up to 100 cumulative optimizer updates; additional spending limit USD 1.50 drawn from remaining F2 budget USD 4.05799982; includes startup, idle time, storage and execution; A100-80GB only; minor operations covered; no OPT-06, no architecture change, no corpus expansion. Total limit USD 1.50 includes all prior attempts (attempts 1-2 failed at workflow YAML parsing before any Modal call).",
+    "configs": {
+      "full-dense": "175b12725be5d3e900d82c658c5461d12264ff98076f658580c6b263394c8dbc",
+      "full-f1": "95538f0288cacc2e720d57a159206732ef2ac01a0c135873373e962c4ca02de3",
+      "full-recurrent": "59ad9ce26b341c25351c73d1ffd6aaee2bb97dff20c61387ffca1a9ba3d49d1f",
+      "subset16-f1": "e43a647896ab9fbc952b14b6f7b42799d00b6b10cfd7261eba6a6366820b9b16"
+    },
+    "execution_sources": {
+      "infra/modal/dynamics.py": "c11182fcf816d3c104ba74475e7b4407b5a78efa77f601b856691036aad2eb2b",
+      "infra/modal/plan.py": "15f6cc8022472f3296ae338874baac97e526fe46b53e2ec18292078a043e3d0d",
+      "src/rina/architecture/__init__.py": "190223428d7b88aed99906967c21fbe928d986287819bdeb99b06f1187001e9d",
+      "src/rina/architecture/cell.py": "c8b3f0370bc253c6ff5935bbb7ffdcda4015a6dd0948882d7cbba133ab0e9e92",
+      "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
+      "src/rina/architecture/dispatch.py": "ae3b7d34814c2df3f4eea30543f22304cff54bbc92a35f1745f1abbce289af1b",
+      "src/rina/architecture/foundation.py": "9559c89ee8576871f17fe285c30334bf043472c43748e93505f47a72b214a56b",
+      "src/rina/architecture/policy.py": "17bcf7d5a6bb34c93653ae0043cc53b3ebb60712b522c30fd693a3b0115e93d8",
+      "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",
+      "src/rina/data/learning/__init__.py": "8c15a8b866ebb8a266e01056778f46fe3891f521edde4fd6104e1e5cb4df3239",
+      "src/rina/data/learning/packing.py": "279ac8a4b6c1fc94cd91a4e693d0bc21f086eaa8e4219cc6e39bd27f7671606a",
+      "src/rina/data/learning/tokenizer.py": "db901001996b9b9d72123525eb567a1fca8c010c422b54788545b14639c2ac14",
+      "src/rina/training/__init__.py": "d0ede6be24152ae1aa28ff73292abb3a4e41960862b77c7b57c79919f07dd537",
+      "src/rina/training/controls.py": "13fb774c383577610e5d0a2837cdedd5e2fd610fae1756a75e6c7f94bf040874",
+      "src/rina/training/dynamics.py": "c8a38e11ba6cd5d8ecd6668d8afdba20eb21b8cdde25c7b044fee030662642b0",
+      "src/rina/training/engine.py": "9dd5ffb146eb4ebddc6389b03dd89889ef32f0eefd2875c28ae1cc0a86a74d62",
+      "src/rina/training/generation.py": "7a1155e89335a55ad000d9111e62d5cb08843d55300de933fed2a7175c6be6b1",
+      "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c"
+    },
+    "owner": "Fernando Albornoz",
+    "plan_sha256": "0456e62e79faa2212df61e5f6a4c49b6def871091ce09d5ce118b6c4657a6d44",
+    "signed_on": "2026-12-03",
+    "snapshot": "711252cc29045574b706f86d8a1df6052f6a1c4007901a328c82c3b3e947f1cf",
+    "snapshot_manifest_sha256": "25122dba7a6d883a804a0997ec97c58fc648cfa4dc0a83fc22f518366e22646a",
+    "spend_limit_usd": "1.50",
+    "tokenizer_manifest_sha256": "1dc41ea12dbf4124e320ca3bf617c6bed5e8e38dcc37d795ac49e8a229318e85"
+  },
+  "torch": "2.15.0+cu132",
+  "parameters": 5575944,
+  "determinism": {
+    "use_deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8",
+    "cuda_matmul_tf32": false,
+    "cudnn_tf32": false
+  },
+  "init_state_sha256": "3eb00f4fa075f7774281ea5e08ae2c7e7891488016fcb07d61ce7b36c23762e2",
+  "isolation": {
+    "train_documents_total": 181,
+    "train_documents_used": 181,
+    "validation_documents": 8,
+    "id_overlap": 0,
+    "test_split_read": false
+  },
+  "exposure_basis": {
+    "unique_supervised_target_positions_per_epoch": 372047,
+    "distinct_supervised_token_ids": 7781,
+    "distinct_token_ids": 7781
+  }
+}

@@ -1,0 +1,78 @@
+name: f2-dynamics
+# Runs ONLY when research/f2/dynamics-20261203/LAUNCH changes on this branch. Paid A100-80GB job, owner-authorized
+# in research/f2/dynamics-20261203/authorization.json (USD 1.50 total limit). Preflight runs first (no GPU).
+on:
+  push:
+    branches: ["claude/sharp-lovelace-jb43u8"]
+    paths: ["research/f2/dynamics-20261203/LAUNCH"]
+permissions:
+  contents: write
+concurrency:
+  group: f2-dynamics
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client and PyYAML (versions pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4" "pyyaml==6.0.4"
+      - name: Require Modal tokens
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "Modal token secrets missing or misnamed (expected MODAL_TOKEN_ID and MODAL_TOKEN_SECRET)"
+            exit 1
+          fi
+      - name: Validate workflow YAML syntax
+        run: |
+          python - <<'PY'
+          import glob, yaml
+          for path in sorted(glob.glob(".github/workflows/*.yml")):
+              yaml.safe_load(open(path, encoding="utf-8"))
+              print("yaml ok", path)
+          PY
+      - name: Launcher imports, authorization bindings, execution-source digests, config validity
+        run: python -c "from infra.modal import dynamics as d; d.preflight()"
+      - name: Verify no active duplicate experiment on Modal
+        run: |
+          python -m modal app list --json > modal-apps.json
+          python - <<'PY'
+          import json
+          apps = json.load(open("modal-apps.json"))
+          print(json.dumps(apps, indent=1)[:4000])
+          active = [a for a in apps if "nightfall-zero-dynamics" in json.dumps(a) and "stopped" not in json.dumps(a).lower()]
+          if active:
+              raise SystemExit("ACTIVE DUPLICATE EXPERIMENT: " + json.dumps(active))
+          print("no active nightfall-zero-dynamics app")
+          PY
+  run:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Launch bounded dynamics experiment
+        run: |
+          mkdir -p research/f2/dynamics-20261203/results
+          set -o pipefail
+          python -m modal run -m infra.modal.dynamics --authorization research/f2/dynamics-20261203/authorization.json 2>&1 | tee research/f2/dynamics-20261203/results/launcher.log
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f2-dynamics-ci"
+          git config user.email "f2-dynamics-ci@users.noreply.github.com"
+          git add research/f2/dynamics-20261203/results
+          git commit -m "test(f2): dynamics experiment evidence from CI (tests: not run locally)" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"

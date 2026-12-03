@@ -1,0 +1,203 @@
+{
+  "control": {
+    "hidden": 926,
+    "kind": "recurrent",
+    "layers": 1,
+    "width": 252
+  },
+  "displacement_from_init": {
+    "0": {
+      "shared": {
+        "l2_from_init": 0.0,
+        "relative_to_init_norm": 0.0
+      }
+    },
+    "10": {
+      "shared": {
+        "l2_from_init": 3.3053882122039795,
+        "relative_to_init_norm": 0.0023019330110400915
+      }
+    },
+    "100": {
+      "shared": {
+        "l2_from_init": 38.64078140258789,
+        "relative_to_init_norm": 0.026910150423645973
+      }
+    },
+    "20": {
+      "shared": {
+        "l2_from_init": 9.706085205078125,
+        "relative_to_init_norm": 0.0067594959400594234
+      }
+    },
+    "50": {
+      "shared": {
+        "l2_from_init": 25.902555465698242,
+        "relative_to_init_norm": 0.01803901605308056
+      }
+    }
+  },
+  "evaluation_curve": {
+    "0": {
+      "train_full": {
+        "bits_per_byte": 14.657980993595535,
+        "ce": 60.58437808331327,
+        "ce_reduction_vs_step0": 0.0,
+        "perplexity": 2.048618503956097e+26
+      },
+      "train_subset16": {
+        "bits_per_byte": 15.297792250906577,
+        "ce": 60.62028884887695,
+        "ce_reduction_vs_step0": 0.0,
+        "perplexity": 2.1235228495362677e+26
+      },
+      "validation": {
+        "bits_per_byte": 15.527609858712783,
+        "ce": 60.512020111083984,
+        "ce_reduction_vs_step0": 0.0,
+        "perplexity": 1.9056205303206704e+26
+      }
+    },
+    "10": {
+      "train_full": {
+        "bits_per_byte": 10.357086004683008,
+        "ce": 42.807915675649305,
+        "ce_reduction_vs_step0": 0.2934166029272177,
+        "perplexity": 3.9015893733934495e+18
+      },
+      "train_subset16": {
+        "bits_per_byte": 11.097032820231492,
+        "ce": 43.97401428222656,
+        "ce_reduction_vs_step0": 0.2745990638241371,
+        "perplexity": 1.2521943789001167e+19
+      },
+      "validation": {
+        "bits_per_byte": 11.238996350932295,
+        "ce": 43.79903793334961,
+        "ce_reduction_vs_step0": 0.27619276545476057,
+        "perplexity": 1.0511882242234743e+19
+      }
+    },
+    "100": {
+      "train_full": {
+        "bits_per_byte": 3.679429443208296,
+        "ce": 15.20782054606321,
+        "ce_reduction_vs_step0": 0.7489811560803676,
+        "perplexity": 4024135.0287986826
+      },
+      "train_subset16": {
+        "bits_per_byte": 3.9429485314819854,
+        "ce": 15.624651908874512,
+        "ce_reduction_vs_step0": 0.7422537535605297,
+        "perplexity": 6105202.954010329
+      },
+      "validation": {
+        "bits_per_byte": 3.878370962548487,
+        "ce": 15.114242553710938,
+        "ce_reduction_vs_step0": 0.7502274337236601,
+        "perplexity": 3664646.932402965
+      }
+    },
+    "20": {
+      "train_full": {
+        "bits_per_byte": 6.62260882354158,
+        "ce": 27.372571777698184,
+        "ce_reduction_vs_step0": 0.5481909257192259,
+        "perplexity": 772248153516.2247
+      },
+      "train_subset16": {
+        "bits_per_byte": 7.071158989660249,
+        "ce": 28.020755767822266,
+        "ce_reduction_vs_step0": 0.5377660466502152,
+        "perplexity": 1476588931818.1978
+      },
+      "validation": {
+        "bits_per_byte": 7.0361999845034875,
+        "ce": 27.420490264892578,
+        "ce_reduction_vs_step0": 0.5468587858320406,
+        "perplexity": 810154060675.7297
+      }
+    },
+    "50": {
+      "train_full": {
+        "bits_per_byte": 4.666213758258482,
+        "ce": 19.28639822028757,
+        "ce_reduction_vs_step0": 0.6816605397225393,
+        "perplexity": 237671070.80796516
+      },
+      "train_subset16": {
+        "bits_per_byte": 5.015571628441888,
+        "ce": 19.8751163482666,
+        "ce_reduction_vs_step0": 0.6721375512113745,
+        "perplexity": 428206600.38850576
+      },
+      "validation": {
+        "bits_per_byte": 4.937783915137925,
+        "ce": 19.24283790588379,
+        "ce_reduction_vs_step0": 0.6819997436780485,
+        "perplexity": 227540295.9860322
+      }
+    }
+  },
+  "exposure": {
+    "distinct_supervised_token_ids": 7781,
+    "passes_over_training_data": 8.351369585025548,
+    "repeated_exposures": 2735055,
+    "supervised_target_exposures": 3107102,
+    "unique_positions_seen": 372047,
+    "unique_supervised_target_positions_per_epoch": 372047
+  },
+  "init_state_sha256": "7fdb5087eda04df4721f7f38362871d746645b9f0d7875ce0b0941f21419cd67",
+  "integrity": {
+    "all_loadable_finite": true,
+    "files": {
+      "checkpoint.pt": {
+        "bytes": 66930805,
+        "finite": true,
+        "sha256": "82e1ab1d7751a59f64386e3aef611400b1e460c050d8889424b6d6f0d61e879d",
+        "step": 100
+      },
+      "model-step-0010.pt": {
+        "bytes": 22307117,
+        "finite": true,
+        "sha256": "6f5ffb6ae1e85e573394f9b88956a270f8c6888bb08fc6ff691123f215b9fc28",
+        "step": 10
+      },
+      "model-step-0020.pt": {
+        "bytes": 22307117,
+        "finite": true,
+        "sha256": "9759a2ae2ed4367c407ac710a6570bd24068f9bfd740fe65873963dee2d6c6ed",
+        "step": 20
+      },
+      "model-step-0050.pt": {
+        "bytes": 22307117,
+        "finite": true,
+        "sha256": "80e6ba0c10e29c37c0ee617fb1108575ffc40ad4e02a5ea83251ce3149f4fc3b",
+        "step": 50
+      },
+      "model-step-0100.pt": {
+        "bytes": 22307117,
+        "finite": true,
+        "sha256": "dac38657788f04e594456d9cabb7080a07e17eb4cae73db815e752c2e708a623",
+        "step": 100
+      }
+    },
+    "final_model_matches_live_state": true,
+    "parameters": 5576028,
+    "run_id": "934a219dc9e801c755511fcf21eb22f6cd57ee4e2abd1d6bb55d071a7e4e5760"
+  },
+  "name": "full-recurrent",
+  "parameters": 5576028,
+  "routing_by_step": null,
+  "run_id": "934a219dc9e801c755511fcf21eb22f6cd57ee4e2abd1d6bb55d071a7e4e5760",
+  "steps": 100,
+  "stop": "step_limit",
+  "throughput": {
+    "end_to_end_tokens_per_s_incl_diagnostics_eval_generation": 12308.346692471221,
+    "estimated_compute_usd_at_config_rate": 0.199668847435315,
+    "eval_and_generation_seconds": 48.12143125399999,
+    "loop_wall_seconds": 252.43861565100002,
+    "mean_train_step_tokens_per_s": 18147.5466427071,
+    "median_train_step_tokens_per_s": 18187.301296011505
+  }
+}

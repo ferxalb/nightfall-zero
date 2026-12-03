@@ -1,0 +1,71 @@
+{
+  "accumulation": 1,
+  "balance_coef": 0.01,
+  "batch_size": 64,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "checkpoint_steps": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "clip_norm": 1.0,
+  "control": {
+    "hidden": 926,
+    "kind": "recurrent",
+    "layers": 1,
+    "width": 252
+  },
+  "device": "cuda",
+  "eps": 1e-08,
+  "eval_steps": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "foundation": "F1",
+  "generation": {
+    "decoding": "greedy argmax; pad and unk masked; context truncated to 512",
+    "max_new_tokens": 48,
+    "prompts": [
+      "A BILL\nTo amend the Internal Revenue Code of 1986 to",
+      "SECTION 1. SHORT TITLE.\n\nThis Act may be cited as the",
+      "Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled,",
+      "(a) IN GENERAL.\u2014Section 101 of title 38, United States Code, is amended",
+      "The Secretary shall",
+      "Once upon a time"
+    ]
+  },
+  "hourly_rate_usd": 2.847456,
+  "loss_impl": "ignore_index",
+  "lr": 0.001,
+  "max_cost_usd": 0.3,
+  "max_epochs": 1000,
+  "max_seconds": 420,
+  "max_steps": 100,
+  "max_supervised_tokens": 6500000,
+  "min_lr_ratio": 0.1,
+  "model": {
+    "chunk_size": 64,
+    "expert_backend": "grouped",
+    "grouped_layout": "v2",
+    "grouped_select": "index",
+    "temporal_backend": "chunk_wy",
+    "train_seq_len": 512,
+    "vocab": 8192
+  },
+  "name": "full-recurrent",
+  "parameter_tolerance": 0.01,
+  "precision": "fp32",
+  "seed": 20261202,
+  "target_parameters": 5575944,
+  "tf32": false,
+  "train_document_limit": null,
+  "variant": "E",
+  "warmup_steps": 20,
+  "weight_decay": 0.1
+}
