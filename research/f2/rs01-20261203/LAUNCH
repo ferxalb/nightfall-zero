@@ -1,0 +1,3 @@
+F2-RS01 launch 1 — owner-authorized (authorization.json, USD 2.00 total limit, A100-80GB only).
+Triggers .github/workflows/f2-rs01.yml: preflight (no GPU) -> tier 1 -> tier 2 (only if tier 1 verified complete) + CPU baselines -> finalize.
+Never rerun a completed arm: re-launching only fills missing arms.
