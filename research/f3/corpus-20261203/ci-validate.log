@@ -29,26 +29,10 @@ import ok rina.data.scale.report
 import ok rina.data.scale.review
 == unit tests (CPU, test-only fixtures)
 ..........                                                               [100%]
-10 passed in 1.29s
+10 passed in 0.45s
 == existing data tests (regression)
-.............................................F.......................... [ 30%]
+........................................................................ [ 30%]
 ....................................s..s................................ [ 61%]
 ........................................................................ [ 92%]
 .................                                                        [100%]
-=================================== FAILURES ===================================
-________________ test_repo_registry_is_exactly_the_reviewed_set ________________
-
-    def test_repo_registry_is_exactly_the_reviewed_set():
-        """Registration is a deliberate, reviewed change: adding a source must also change this test (ADR-0006)."""
-        from pathlib import Path
-    
-        reg = SourceRegistry.load(Path("data/registry/sources.yaml"))
->       assert len(reg) == 1
-E       assert 5 == 1
-E        +  where 5 = len(<rina.data.acquisition.sources.SourceRegistry object at 0x7cf8f50c7e50>)
-
-tests/unit/test_acquisition.py:247: AssertionError
-=========================== short test summary info ============================
-FAILED tests/unit/test_acquisition.py::test_repo_registry_is_exactly_the_reviewed_set - assert 5 == 1
- +  where 5 = len(<rina.data.acquisition.sources.SourceRegistry object at 0x7cf8f50c7e50>)
-1 failed, 230 passed, 9 skipped in 4.30s
+231 passed, 9 skipped in 4.17s
