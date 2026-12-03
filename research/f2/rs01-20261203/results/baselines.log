@@ -1,0 +1,87 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-VbtEKl8HFcab2d18zJVlNd
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/configs/f2/rs01-20261203
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/infra
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/src
+├── ✓ Created Function tier1_remote.
+├── ✓ Created Function tier2_remote.
+├── ✓ Created Function baselines_remote.
+└── ✓ Created Function integrity_remote.
+{
+  "baselines": {
+    "chosen_alpha": {
+      "bigram": 1.0,
+      "unigram": 1.0
+    },
+    "distinct_bigrams": 126141,
+    "distinct_target_types": 7781,
+    "fit_documents": 162,
+    "protocol": "unigram add-a and Witten-Bell bigram; a tuned on held-out TRAIN documents; fitted on TRAIN only",
+    "test_split_read": false,
+    "train_documents": 181,
+    "train_in_sample": {
+      "bigram": {
+        "bits_per_byte": 0.8290842217759038,
+        "ce": 3.426771529921313,
+        "perplexity": 30.777119173318265,
+        "target_bytes": 2218497,
+        "targets": 372047
+      },
+      "unigram": {
+        "bits_per_byte": 1.7639659339084668,
+        "ce": 7.290825326672833,
+        "perplexity": 1466.780771075742,
+        "target_bytes": 2218497,
+        "targets": 372047
+      }
+    },
+    "tune_documents": 19,
+    "tuning_ce_by_alpha": {
+      "bigram": {
+        "0.001": 5.454475100038172,
+        "0.01": 5.439309234692486,
+        "0.1": 5.423201513014507,
+        "0.5": 5.408530419641586,
+        "1.0": 5.399677674034653
+      },
+      "unigram": {
+        "0.001": 7.51689500722957,
+        "0.01": 7.501742696096488,
+        "0.1": 7.485776823003172,
+        "0.5": 7.471859220680621,
+        "1.0": 7.464179064229095
+      }
+    },
+    "validation": {
+      "bigram": {
+        "bits_per_byte": 1.3320511384858593,
+        "ce": 5.191082595098812,
+        "perplexity": 179.6629499152517,
+        "target_bytes": 54030,
+        "targets": 9610
+      },
+      "uniform": {
+        "bits_per_byte": 2.312233944105127,
+        "ce": 9.010913347279288,
+        "target_bytes": 54030,
+        "targets": 9610
+      },
+      "unigram": {
+        "bits_per_byte": 1.884425824956664,
+        "ce": 7.343719635874253,
+        "perplexity": 1546.4536733519171,
+        "target_bytes": 54030,
+        "targets": 9610
+      }
+    },
+    "validation_documents": 8,
+    "validation_unseen_bigram_fraction": 0.2985431841831426,
+    "validation_unseen_context_fraction": 0.0003121748178980229
+  }
+}
+{}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-VbtEKl8HFcab2d18zJVlNd
