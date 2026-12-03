@@ -27,6 +27,16 @@ jobs:
           python-version: "3.11"
       - name: Install Modal client
         run: python -m pip install "modal==1.6.4"
+      - name: Probe Modal (names only, free)
+        continue-on-error: true
+        run: |
+          mkdir -p research/f3a/results
+          {
+            echo "== modal secrets (names)"; python -m modal secret list || true
+            echo "== modal volumes"; python -m modal volume list || true
+            echo "== snapshots volume"; python -m modal volume ls nz-snapshots / || true
+            echo "== tokenizers volume"; python -m modal volume ls nz-tokenizers / || true
+          } 2>&1 | tee research/f3a/results/probe.log
       - name: Stage inputs
         run: |
           mkdir -p research/f3a/results
@@ -70,6 +80,6 @@ jobs:
         run: |
           git config user.name "f3a-ci"
           git config user.email "f3a-ci@users.noreply.github.com"
-          git add research/f3a/results/stage.log
+          git add research/f3a/results/stage.log research/f3a/results/probe.log
           git commit -m "test(f3a): staging log from CI (tests: not run locally)" || exit 0
           for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
