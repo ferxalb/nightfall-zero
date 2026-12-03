@@ -1,0 +1,610 @@
+{
+  "source_tree": {
+    "sha256": "9522ad360ebc1ada3f5b8cceb007bb3731850a3621df473104ee4b868fa1328b",
+    "files": 85
+  },
+  "hardware": {
+    "name": "NVIDIA A100 80GB PCIe",
+    "memory_bytes": 85123137536,
+    "compute_capability": "8.0",
+    "device_count": 1,
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "nvidia_smi": "NVIDIA A100 80GB PCIe, 81920 MiB, 620.70.06",
+    "is_a100_80gb": true,
+    "kernel_smoke": {
+      "torch.float32": true,
+      "torch.bfloat16": true
+    }
+  },
+  "result": {
+    "precision": "fp32 (TF32 off)",
+    "optimizer": "AdamW(lr=0.001, weight_decay=0.1) on throwaway random-init models",
+    "device": "NVIDIA A100 80GB PCIe",
+    "torch": "2.15.0+cu132",
+    "timing": [
+      {
+        "variant": "A",
+        "label": "loop + chunk + reference loss (canonical)",
+        "microbatches": 1,
+        "microbatch_size": 64,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 125.5230053216219,
+          "min": 124.36191867291927,
+          "max": 125.92454594373703,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 124.98930931091309,
+          "min": 123.87075066566467,
+          "max": 125.36844992637634,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.15836800634860992,
+          "forward": 36.594207763671875,
+          "loss": 3.0300159454345703,
+          "backward": 84.70118713378906,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 0.3420160114765167
+        },
+        "effective_supervised_tokens_per_s": 224827.31295104523,
+        "forward_backward_only_supervised_tokens_per_s": 225787.31057549707,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 6999765504
+      },
+      {
+        "variant": "A",
+        "label": "loop + chunk + reference loss (canonical)",
+        "microbatches": 2,
+        "microbatch_size": 32,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 200.46911714971066,
+          "min": 189.5056317895651,
+          "max": 206.2950358390808,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 199.74662113189697,
+          "min": 188.98351979255676,
+          "max": 205.4492118358612,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.1502079963684082,
+          "forward": 62.41539192199707,
+          "loss": 3.097599983215332,
+          "backward": 134.2197723388672,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 0.35123199224472046
+        },
+        "effective_supervised_tokens_per_s": 140774.80063387775,
+        "forward_backward_only_supervised_tokens_per_s": 141283.99188973047,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 3568968192
+      },
+      {
+        "variant": "A",
+        "label": "loop + chunk + reference loss (canonical)",
+        "microbatches": 4,
+        "microbatch_size": 16,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 441.32601925730705,
+          "min": 418.051235973835,
+          "max": 470.1419497728348,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 439.33590722084045,
+          "min": 415.2307879328728,
+          "max": 468.3294697403908,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.2324800044298172,
+          "forward": 142.85353469848633,
+          "loss": 3.299328029155731,
+          "backward": 291.01158905029297,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 1.5779839754104614
+        },
+        "effective_supervised_tokens_per_s": 63945.92380365922,
+        "forward_backward_only_supervised_tokens_per_s": 64235.5872492211,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 1842923520
+      },
+      {
+        "variant": "C",
+        "label": "loop + chunk_wy + ignore_index",
+        "microbatches": 1,
+        "microbatch_size": 64,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 94.81437048316002,
+          "min": 93.31545495986938,
+          "max": 95.30531245470047,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 94.19584250450134,
+          "min": 92.68831896781921,
+          "max": 94.90329444408417,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.2789759933948517,
+          "forward": 28.549535751342773,
+          "loss": 1.686527967453003,
+          "backward": 63.0722541809082,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 0.3481599986553192
+        },
+        "effective_supervised_tokens_per_s": 297644.7542307137,
+        "forward_backward_only_supervised_tokens_per_s": 299599.21000389586,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 7066329088
+      },
+      {
+        "variant": "C",
+        "label": "loop + chunk_wy + ignore_index",
+        "microbatches": 2,
+        "microbatch_size": 32,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 126.87808255851269,
+          "min": 123.46700793504715,
+          "max": 131.6318694204092,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 125.25689852237701,
+          "min": 122.84950393438339,
+          "max": 130.25484538078308,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.2455040067434311,
+          "forward": 43.73347282409668,
+          "loss": 1.7623039484024048,
+          "backward": 81.46841812133789,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 1.0024960041046143
+        },
+        "effective_supervised_tokens_per_s": 222426.123022353,
+        "forward_backward_only_supervised_tokens_per_s": 225304.95591792374,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 3599993344
+      },
+      {
+        "variant": "C",
+        "label": "loop + chunk_wy + ignore_index",
+        "microbatches": 4,
+        "microbatch_size": 16,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 197.07990449666977,
+          "min": 190.09107133746147,
+          "max": 204.36160257458687,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 195.11856055259705,
+          "min": 187.93286338448524,
+          "max": 202.5584666132927,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.211776003241539,
+          "forward": 73.61174392700195,
+          "loss": 1.9793919622898102,
+          "backward": 116.1840648651123,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 1.7612799406051636
+        },
+        "effective_supervised_tokens_per_s": 143195.72597761673,
+        "forward_backward_only_supervised_tokens_per_s": 144635.13834908913,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 1867285504
+      },
+      {
+        "variant": "D",
+        "label": "grouped(onehot,v1) + chunk_wy + ignore_index",
+        "microbatches": 1,
+        "microbatch_size": 64,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 105.75577685236931,
+          "min": 105.16275362297893,
+          "max": 106.77903937082738,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 104.46173000335693,
+          "min": 104.1817616224289,
+          "max": 105.25609540939331,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.12636800110340118,
+          "forward": 36.197566986083984,
+          "loss": 1.6803840398788452,
+          "backward": 66.71769714355469,
+          "activity": 0.01228800043463707,
+          "release": 0.06339199841022491,
+          "optimizer": 1.0824639797210693
+        },
+        "effective_supervised_tokens_per_s": 266850.67085645214,
+        "forward_backward_only_supervised_tokens_per_s": 270156.35294469184,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 7373369856
+      },
+      {
+        "variant": "D",
+        "label": "grouped(onehot,v1) + chunk_wy + ignore_index",
+        "microbatches": 2,
+        "microbatch_size": 32,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 115.55522934813052,
+          "min": 114.70470420084894,
+          "max": 117.41852475889027,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 114.39634937047958,
+          "min": 113.68831843137741,
+          "max": 115.96130871772766,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.13318400084972382,
+          "forward": 40.48300743103027,
+          "loss": 1.7592320442199707,
+          "backward": 72.23807907104492,
+          "activity": 0.02867199946194887,
+          "release": 0.06313599646091461,
+          "optimizer": 1.132863998413086
+        },
+        "effective_supervised_tokens_per_s": 244220.88173075454,
+        "forward_backward_only_supervised_tokens_per_s": 246694.9352431218,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 3863811584
+      },
+      {
+        "variant": "D",
+        "label": "grouped(onehot,v1) + chunk_wy + ignore_index",
+        "microbatches": 4,
+        "microbatch_size": 16,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 148.06726603209972,
+          "min": 143.31612695753574,
+          "max": 151.34307122975588,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 145.31404995918274,
+          "min": 141.3962869644165,
+          "max": 149.09302324056625,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.14028799533843994,
+          "forward": 55.20614528656006,
+          "loss": 1.977344036102295,
+          "backward": 88.13363265991211,
+          "activity": 0.46694399416446686,
+          "release": 0.13065600395202637,
+          "optimizer": 1.1493439674377441
+        },
+        "effective_supervised_tokens_per_s": 190595.80659699577,
+        "forward_backward_only_supervised_tokens_per_s": 194206.960771701,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 2092376576
+      },
+      {
+        "variant": "E",
+        "label": "grouped(index,v2) + chunk_wy + ignore_index  [OPT-05]",
+        "microbatches": 1,
+        "microbatch_size": 64,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 88.4070087922737,
+          "min": 87.56838280241936,
+          "max": 88.73654407542199,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 87.07411313056946,
+          "min": 86.62323081493378,
+          "max": 87.18528032302856,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.11158400028944016,
+          "forward": 24.669504165649414,
+          "loss": 1.686527967453003,
+          "backward": 60.468223571777344,
+          "activity": 0.013311999849975109,
+          "release": 0.06646399945020676,
+          "optimizer": 1.0814399719238281
+        },
+        "effective_supervised_tokens_per_s": 319216.7723524016,
+        "forward_backward_only_supervised_tokens_per_s": 324103.2148978884,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 7360582144
+      },
+      {
+        "variant": "E",
+        "label": "grouped(index,v2) + chunk_wy + ignore_index  [OPT-05]",
+        "microbatches": 2,
+        "microbatch_size": 32,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 99.78188710473478,
+          "min": 98.55791938863695,
+          "max": 100.99609278608114,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 98.40614312887192,
+          "min": 97.52441537380219,
+          "max": 99.44166076183319,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.15718400478363037,
+          "forward": 31.136512756347656,
+          "loss": 1.764352023601532,
+          "backward": 65.71622467041016,
+          "activity": 0.029695999808609486,
+          "release": 0.06883200258016586,
+          "optimizer": 1.1220799684524536
+        },
+        "effective_supervised_tokens_per_s": 282826.88190070196,
+        "forward_backward_only_supervised_tokens_per_s": 286780.8767084998,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 3850007040
+      },
+      {
+        "variant": "E",
+        "label": "grouped(index,v2) + chunk_wy + ignore_index  [OPT-05]",
+        "microbatches": 4,
+        "microbatch_size": 16,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 142.16697721928358,
+          "min": 139.66416087001562,
+          "max": 143.42963276803493,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 140.27804923057556,
+          "min": 137.51046484708786,
+          "max": 141.60076877474785,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.14473600685596466,
+          "forward": 52.73628807067871,
+          "loss": 1.9773440062999725,
+          "backward": 85.5654411315918,
+          "activity": 0.5017599910497665,
+          "release": 0.12601600587368011,
+          "optimizer": 1.0956159830093384
+        },
+        "effective_supervised_tokens_per_s": 198506.01420941018,
+        "forward_backward_only_supervised_tokens_per_s": 201179.01663725756,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 2082945536
+      },
+      {
+        "variant": "F",
+        "label": "loop_fused + chunk_wy + ignore_index  [OPT-05]",
+        "microbatches": 1,
+        "microbatch_size": 64,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 91.06975923478603,
+          "min": 90.26867128070444,
+          "max": 91.68259401619434,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 90.52860724925995,
+          "min": 89.92563128471375,
+          "max": 91.14528203010559,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.1942719966173172,
+          "forward": 26.867551803588867,
+          "loss": 1.6844799518585205,
+          "backward": 61.98271942138672,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 0.3420160114765167
+        },
+        "effective_supervised_tokens_per_s": 309883.3272112175,
+        "forward_backward_only_supervised_tokens_per_s": 311735.7137981453,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 7088862208
+      },
+      {
+        "variant": "F",
+        "label": "loop_fused + chunk_wy + ignore_index  [OPT-05]",
+        "microbatches": 2,
+        "microbatch_size": 32,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 113.34547291696072,
+          "min": 109.31200099736452,
+          "max": 119.07193844020367,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 112.83625692129135,
+          "min": 108.88396900892258,
+          "max": 118.41997045278549,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.13792000710964203,
+          "forward": 38.14569664001465,
+          "loss": 1.7571839690208435,
+          "backward": 72.93337631225586,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 0.35839998722076416
+        },
+        "effective_supervised_tokens_per_s": 248982.1540616386,
+        "forward_backward_only_supervised_tokens_per_s": 250105.7795606025,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 3616337408
+      },
+      {
+        "variant": "F",
+        "label": "loop_fused + chunk_wy + ignore_index  [OPT-05]",
+        "microbatches": 4,
+        "microbatch_size": 16,
+        "effective_batch": 64,
+        "seq": 512,
+        "supervised_tokens_per_step": 28221,
+        "full_step_ms": {
+          "median": 174.3779179751873,
+          "min": 171.74976037442684,
+          "max": 176.95743864774704,
+          "n": 5
+        },
+        "forward_loss_backward_ms": {
+          "median": 172.75619000196457,
+          "min": 170.81296035647392,
+          "max": 175.8853106200695,
+          "n": 5
+        },
+        "phase_ms_median": {
+          "zero_grad": 0.15433600544929504,
+          "forward": 66.54416084289551,
+          "loss": 1.9804159998893738,
+          "backward": 104.52889442443848,
+          "activity": 0.0,
+          "release": 0.0,
+          "optimizer": 0.8007680177688599
+        },
+        "effective_supervised_tokens_per_s": 161838.15203032552,
+        "forward_backward_only_supervised_tokens_per_s": 163357.3882341297,
+        "optimizer_state_bytes": 44607752,
+        "param_bytes": 22303776,
+        "peak_alloc_bytes": 1883296256
+      }
+    ],
+    "equivalence": {
+      "accumulation_ce_only": {
+        "A": {
+          "none_set_mismatch": [],
+          "worst_rel_l2": 1.5053183233249001e-06,
+          "param": "embedding.weight",
+          "ok": true
+        },
+        "E": {
+          "none_set_mismatch": [],
+          "worst_rel_l2": 1.4909185210854048e-06,
+          "param": "embedding.weight",
+          "ok": true
+        }
+      },
+      "backend_vs_A": {
+        "C": {
+          "none_set_mismatch": [],
+          "worst_rel_l2": 8.168395311258791e-07,
+          "param": "temporal_norm.weight",
+          "ok": true
+        },
+        "D": {
+          "none_set_mismatch": [],
+          "worst_rel_l2": 1.2769462500727968e-06,
+          "param": "depth",
+          "ok": true
+        },
+        "E": {
+          "none_set_mismatch": [],
+          "worst_rel_l2": 1.2769462500727968e-06,
+          "param": "depth",
+          "ok": true
+        },
+        "F": {
+          "none_set_mismatch": [],
+          "worst_rel_l2": 9.793308208827511e-07,
+          "param": "temporal_norm.weight",
+          "ok": true
+        }
+      },
+      "checkpoint_resume": {
+        "A": {
+          "run_to_run_max_abs": 0.0,
+          "resume_vs_uninterrupted_max_abs": 0.0,
+          "bitwise_resume": true,
+          "ok": true
+        },
+        "E": {
+          "run_to_run_max_abs": 0.0,
+          "resume_vs_uninterrupted_max_abs": 0.0,
+          "bitwise_resume": true,
+          "ok": true
+        }
+      },
+      "ok": true
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "directory": "/var/folders/mx/fbwcfv714zgbpsfgq7_zj9l80000gn/T/nz-opt05-gpu-3usd-w_ywc_cc",
+  "source_tree": {
+    "sha256": "9522ad360ebc1ada3f5b8cceb007bb3731850a3621df473104ee4b868fa1328b",
+    "files": 85
+  },
+  "cap_usd": 3.0,
+  "exposure_usd": 1.84873392,
+  "order": [
+    "gpu_opt05_parity",
+    "gpu_exec_matrix",
+    "gpu_train_step"
+  ]
+}

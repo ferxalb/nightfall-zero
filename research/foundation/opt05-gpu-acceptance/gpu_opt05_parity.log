@@ -1,0 +1,619 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-E8HREXaDQTQ0IiNQg1r458
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/bf16_thresholds.json
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/init_report.py
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/gpu/gpu_fp32_sweep.js
+│   on
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/accounting.py
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/configs/models/foundation.yaml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/data/registry/sources.yaml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/uv.lock
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/pyproject.toml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/scripts
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/infra
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/tests
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/src
+├── ✓ Created Function storage_inventory_remote.
+├── ✓ Created Function gpu_hardware_check.
+├── ✓ Created Function cpu_env_verify_remote.
+├── ✓ Created Function cpu_test_suite_remote.
+├── ✓ Created Function volume_write_remote.
+├── ✓ Created Function volume_verify_remote.
+├── ✓ Created Function gpu_hardware_remote.
+├── ✓ Created Function gpu_bf16_remote.
+├── ✓ Created Function gpu_cell_remote.
+├── ✓ Created Function gpu_foundation_parity_remote.
+├── ✓ Created Function gpu_bf16_calibration_remote.
+├── ✓ Created Function gpu_bf16_acceptance_remote.
+├── ✓ Created Function gpu_fp32_profile_remote.
+├── ✓ Created Function gpu_fp32_optimizer_step_remote.
+├── ✓ Created Function gpu_opt_parity_remote.
+├── ✓ Created Function gpu_fp32_sweep_remote.
+├── ✓ Created Function gpu_opt05_parity_remote.
+├── ✓ Created Function gpu_exec_matrix_remote.
+└── ✓ Created Function gpu_train_step_remote.
+2026-12-02 23:08:14-05:00 /.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+2026-12-02 23:08:14-05:00   cpu = _conversion_method_template(device=torch.device("cpu"))
+2026-12-02 23:08:16-05:00 /.uv/.venv/lib/python3.11/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+2026-12-02 23:08:16-05:00   warn_once(FP_FUSION_DEFAULT_WARNING)
+2026-12-02 23:08:22-05:00 /.uv/.venv/lib/python3.11/site-packages/torch/cuda/__init__.py:1502: UserWarning: Synchronization debug mode is a prototype feature and does not yet detect all synchronizing operations (Triggered internally at /__w/pytorch/pytorch/torch/csrc/cuda/Module.cpp:1081.)
+2026-12-02 23:08:22-05:00   torch._C._cuda_set_sync_debug_mode(debug_mode)
+2026-12-02 23:08:23-05:00 USDT:2026-12-03 04:08:23 2:2 SyncActivityProfilerHandler.cpp:39] profiler_start
+2026-12-02 23:08:23-05:00 USDT:2026-12-03 04:08:23 2:2 SyncActivityProfilerHandler.cpp:46] profiler_stop
+2026-12-02 23:08:23-05:00 USDT:2026-12-03 04:08:23 2:2 SyncActivityProfilerHandler.cpp:39] profiler_start
+2026-12-02 23:08:23-05:00 USDT:2026-12-03 04:08:23 2:2 SyncActivityProfilerHandler.cpp:46] profiler_stop
+2026-12-02 23:08:24-05:00 USDT:2026-12-03 04:08:24 2:2 SyncActivityProfilerHandler.cpp:39] profiler_start
+2026-12-02 23:08:24-05:00 USDT:2026-12-03 04:08:24 2:2 SyncActivityProfilerHandler.cpp:46] profiler_stop
+RESULT_JSON_BEGIN
+{
+  "source_tree": {
+    "sha256": "9522ad360ebc1ada3f5b8cceb007bb3731850a3621df473104ee4b868fa1328b",
+    "files": 85
+  },
+  "hardware": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "memory_bytes": 85123137536,
+    "compute_capability": "8.0",
+    "device_count": 1,
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "nvidia_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 620.70.06",
+    "is_a100_80gb": true,
+    "kernel_smoke": {
+      "torch.float32": true,
+      "torch.bfloat16": true
+    }
+  },
+  "result": {
+    "executions": {
+      "B": {
+        "logits": {
+          "max_abs": 1.817941665649414e-06,
+          "max_rel": 59.08021545410156,
+          "ok": true
+        },
+        "state": {
+          "max_abs": 9.5367431640625e-07,
+          "max_rel": 0.046371836215257645,
+          "ok": true
+        },
+        "balance": {
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "ok": true
+        },
+        "route_flips_per_loop": [
+          0,
+          0
+        ],
+        "grad_param_sets": {
+          "ok": true,
+          "mismatched": []
+        },
+        "grad_rel_l2_worst": {
+          "value": 9.222525250152103e-07,
+          "param": "loop_norm.weight",
+          "ok": true
+        },
+        "ok": true
+      },
+      "C": {
+        "logits": {
+          "max_abs": 1.7881393432617188e-06,
+          "max_rel": 59.08021545410156,
+          "ok": true
+        },
+        "state": {
+          "max_abs": 9.5367431640625e-07,
+          "max_rel": 0.01936330832540989,
+          "ok": true
+        },
+        "balance": {
+          "max_abs": 1.1920928955078125e-07,
+          "max_rel": 1.190219549584981e-07,
+          "ok": true
+        },
+        "route_flips_per_loop": [
+          0,
+          0
+        ],
+        "grad_param_sets": {
+          "ok": true,
+          "mismatched": []
+        },
+        "grad_rel_l2_worst": {
+          "value": 9.315656370745273e-07,
+          "param": "loop_norm.weight",
+          "ok": true
+        },
+        "ok": true
+      },
+      "D": {
+        "logits": {
+          "max_abs": 1.7583370208740234e-06,
+          "max_rel": 60.680721282958984,
+          "ok": true
+        },
+        "state": {
+          "max_abs": 1.0728836059570312e-06,
+          "max_rel": 0.020860884338617325,
+          "ok": true
+        },
+        "balance": {
+          "max_abs": 1.1920928955078125e-07,
+          "max_rel": 1.190219549584981e-07,
+          "ok": true
+        },
+        "route_flips_per_loop": [
+          0,
+          0
+        ],
+        "grad_param_sets": {
+          "ok": true,
+          "mismatched": []
+        },
+        "grad_rel_l2_worst": {
+          "value": 1.1961604968746542e-06,
+          "param": "loop_norm.weight",
+          "ok": true
+        },
+        "ok": true
+      },
+      "E": {
+        "logits": {
+          "max_abs": 1.7583370208740234e-06,
+          "max_rel": 60.680721282958984,
+          "ok": true
+        },
+        "state": {
+          "max_abs": 1.0728836059570312e-06,
+          "max_rel": 0.020860884338617325,
+          "ok": true
+        },
+        "balance": {
+          "max_abs": 1.1920928955078125e-07,
+          "max_rel": 1.190219549584981e-07,
+          "ok": true
+        },
+        "route_flips_per_loop": [
+          0,
+          0
+        ],
+        "grad_param_sets": {
+          "ok": true,
+          "mismatched": []
+        },
+        "grad_rel_l2_worst": {
+          "value": 1.1961604968746542e-06,
+          "param": "loop_norm.weight",
+          "ok": true
+        },
+        "ok": true
+      },
+      "F": {
+        "logits": {
+          "max_abs": 1.7881393432617188e-06,
+          "max_rel": 59.08021545410156,
+          "ok": true
+        },
+        "state": {
+          "max_abs": 9.5367431640625e-07,
+          "max_rel": 0.01936330832540989,
+          "ok": true
+        },
+        "balance": {
+          "max_abs": 1.1920928955078125e-07,
+          "max_rel": 1.190219549584981e-07,
+          "ok": true
+        },
+        "route_flips_per_loop": [
+          0,
+          0
+        ],
+        "grad_param_sets": {
+          "ok": true,
+          "mismatched": []
+        },
+        "grad_rel_l2_worst": {
+          "value": 9.13044061690016e-07,
+          "param": "loop_norm.weight",
+          "ok": true
+        },
+        "ok": true
+      }
+    },
+    "determinism": {
+      "v1_onehot": {
+        "bitwise_identical": true
+      },
+      "v2_index": {
+        "bitwise_identical": true
+      },
+      "ok": true
+    },
+    "grouped_v2_sync_free": {
+      "aten_ops": 239,
+      "host_sync_ops": 0,
+      "host_sync_by_op": {},
+      "cuda_sync_error": null,
+      "ok": true
+    },
+    "ok": true,
+    "sync_trace": {
+      "C": {
+        "execution": {
+          "expert_backend": "loop",
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "ignore_index",
+        "batch": 16,
+        "seq": 512,
+        "sync_debug_events": 20,
+        "sync_debug_locations": {
+          "src/rina/architecture/dispatch.py:191": 16,
+          "/.uv/.venv/lib/python3.11/site-packages/torch/autograd/graph.py:1113": 4
+        },
+        "sync_debug_messages": [
+          "called a synchronizing CUDA operation (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:162.)"
+        ],
+        "sync_api_by_parent": {
+          "cudaStreamSynchronize < aten::nonzero < aten::nonzero_numpy": {
+            "count": 16,
+            "host_us": 158.57400000000143
+          },
+          "cudaStreamSynchronize < aten::_local_scalar_dense < aten::item < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 4,
+            "host_us": 390.6729999999952
+          },
+          "cudaDeviceSynchronize": {
+            "count": 1,
+            "host_us": 10.794999999998254
+          }
+        },
+        "memcpy_api_by_parent": {
+          "cudaMemcpyAsync < aten::nonzero < aten::nonzero_numpy": {
+            "count": 16,
+            "host_us": 112.66599999999653
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::index_copy": {
+            "count": 16,
+            "host_us": 127.89199999999892
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::index_fill < IndexCopyBackward0 < autograd::engine::evaluate_function: IndexCopyBackward0": {
+            "count": 14,
+            "host_us": 142.05600000000777
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 8,
+            "host_us": 62.89200000000346
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill < MaskedFillBackward0 < autograd::engine::evaluate_function: MaskedFillBackward0": {
+            "count": 4,
+            "host_us": 57.60800000000381
+          },
+          "cudaMemcpyAsync < aten::_local_scalar_dense < aten::item < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 4,
+            "host_us": 36.99300000000221
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill": {
+            "count": 2,
+            "host_us": 34.72100000000046
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::select_backward < SelectBackward0 < autograd::engine::evaluate_function: SelectBackward0": {
+            "count": 2,
+            "host_us": 25.48699999999735
+          }
+        },
+        "isolated_solve_triangular_fwd_bwd_sync_events": 0,
+        "chunk_wy_operator_fwd_bwd_sync_events": 2
+      },
+      "D": {
+        "execution": {
+          "expert_backend": "grouped",
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "ignore_index",
+        "batch": 16,
+        "seq": 512,
+        "sync_debug_events": 4,
+        "sync_debug_locations": {
+          "/.uv/.venv/lib/python3.11/site-packages/torch/autograd/graph.py:1113": 4
+        },
+        "sync_debug_messages": [
+          "called a synchronizing CUDA operation (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:162.)"
+        ],
+        "sync_api_by_parent": {
+          "cudaStreamSynchronize < aten::_local_scalar_dense < aten::item < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 4,
+            "host_us": 6623.012999999999
+          },
+          "cudaDeviceSynchronize": {
+            "count": 1,
+            "host_us": 8.548999999999069
+          }
+        },
+        "memcpy_api_by_parent": {
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 8,
+            "host_us": 59.626000000000204
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill < MaskedFillBackward0 < autograd::engine::evaluate_function: MaskedFillBackward0": {
+            "count": 4,
+            "host_us": 51.388999999999214
+          },
+          "cudaMemcpyAsync < aten::_local_scalar_dense < aten::item < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 4,
+            "host_us": 31.936000000001513
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill": {
+            "count": 2,
+            "host_us": 34.263000000000375
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::scatter": {
+            "count": 2,
+            "host_us": 31.71900000000096
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::select_backward < SelectBackward0 < autograd::engine::evaluate_function: SelectBackward0": {
+            "count": 2,
+            "host_us": 30.6050000000032
+          }
+        },
+        "isolated_solve_triangular_fwd_bwd_sync_events": 0,
+        "chunk_wy_operator_fwd_bwd_sync_events": 2
+      },
+      "E": {
+        "execution": {
+          "expert_backend": "grouped",
+          "grouped_select": "index",
+          "grouped_layout": "v2",
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "ignore_index",
+        "batch": 16,
+        "seq": 512,
+        "sync_debug_events": 4,
+        "sync_debug_locations": {
+          "/.uv/.venv/lib/python3.11/site-packages/torch/autograd/graph.py:1113": 4
+        },
+        "sync_debug_messages": [
+          "called a synchronizing CUDA operation (Triggered internally at /__w/pytorch/pytorch/c10/cuda/CUDAFunctions.cpp:162.)"
+        ],
+        "sync_api_by_parent": {
+          "cudaStreamSynchronize < aten::_local_scalar_dense < aten::item < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 4,
+            "host_us": 5302.380000000001
+          },
+          "cudaDeviceSynchronize": {
+            "count": 1,
+            "host_us": 9.188999999998487
+          }
+        },
+        "memcpy_api_by_parent": {
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 8,
+            "host_us": 59.22399999999834
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill < MaskedFillBackward0 < autograd::engine::evaluate_function: MaskedFillBackward0": {
+            "count": 4,
+            "host_us": 52.05400000000009
+          },
+          "cudaMemcpyAsync < aten::_local_scalar_dense < aten::item < aten::cumprod_backward < CumprodBackward0 < autograd::engine::evaluate_function: CumprodBackward0": {
+            "count": 4,
+            "host_us": 36.41800000000512
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::clone < aten::masked_fill": {
+            "count": 2,
+            "host_us": 33.091000000000804
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::index_copy": {
+            "count": 2,
+            "host_us": 30.13000000000011
+          },
+          "cudaMemcpyAsync < aten::copy_ < aten::select_backward < SelectBackward0 < autograd::engine::evaluate_function: SelectBackward0": {
+            "count": 2,
+            "host_us": 30.054000000001906
+          }
+        },
+        "isolated_solve_triangular_fwd_bwd_sync_events": 0,
+        "chunk_wy_operator_fwd_bwd_sync_events": 2
+      }
+    },
+    "grouped_components": {
+      "n8192": {
+        "block": 128,
+        "blocks_v1": 72,
+        "blocks_v2": 71,
+        "slots_equal": true,
+        "padded_rows_v1": 1024,
+        "padded_rows_v2": 896,
+        "ms": {
+          "slots_v1_column_scan": {
+            "median": 1.4489279985427856,
+            "min": 1.41811203956604,
+            "max": 1.452895998954773,
+            "n": 20
+          },
+          "slots_v2_flat_scan": {
+            "median": 0.27001601457595825,
+            "min": 0.26531198620796204,
+            "max": 0.2809920012950897,
+            "n": 20
+          },
+          "gather_v1_repeated_index_fwd_bwd": {
+            "median": 0.8272320032119751,
+            "min": 0.6963520050048828,
+            "max": 0.8456000089645386,
+            "n": 20
+          },
+          "scatter_v2_unique_slots_fwd_bwd": {
+            "median": 0.14854399859905243,
+            "min": 0.14236800372600555,
+            "max": 0.1563200056552887,
+            "n": 20
+          },
+          "select_onehot_fwd_bwd": {
+            "median": 0.3611840009689331,
+            "min": 0.31491199135780334,
+            "max": 0.6183040142059326,
+            "n": 20
+          },
+          "select_index_fwd_bwd": {
+            "median": 0.3089919984340668,
+            "min": 0.29020801186561584,
+            "max": 0.32259199023246765,
+            "n": 20
+          },
+          "expert_update_loop_fwd_bwd": {
+            "median": 7.379360198974609,
+            "min": 6.926176071166992,
+            "max": 8.183263778686523,
+            "n": 10
+          },
+          "expert_update_loop_fused_fwd_bwd": {
+            "median": 6.131711959838867,
+            "min": 5.984255790710449,
+            "max": 6.217088222503662,
+            "n": 10
+          },
+          "expert_update_grouped_v1_fwd_bwd": {
+            "median": 5.554336071014404,
+            "min": 5.1711039543151855,
+            "max": 5.572800159454346,
+            "n": 10
+          },
+          "expert_update_grouped_v2_fwd_bwd": {
+            "median": 3.630784034729004,
+            "min": 2.922528028488159,
+            "max": 3.638688087463379,
+            "n": 10
+          }
+        }
+      },
+      "n131072": {
+        "block": 2048,
+        "blocks_v1": 72,
+        "blocks_v2": 71,
+        "slots_equal": true,
+        "padded_rows_v1": 16384,
+        "padded_rows_v2": 14336,
+        "ms": {
+          "slots_v1_column_scan": {
+            "median": 22.932992935180664,
+            "min": 22.804767608642578,
+            "max": 23.014848709106445,
+            "n": 20
+          },
+          "slots_v2_flat_scan": {
+            "median": 0.24854399263858795,
+            "min": 0.2449280023574829,
+            "max": 0.2656959891319275,
+            "n": 20
+          },
+          "gather_v1_repeated_index_fwd_bwd": {
+            "median": 14.057855606079102,
+            "min": 13.93280029296875,
+            "max": 14.497568130493164,
+            "n": 20
+          },
+          "scatter_v2_unique_slots_fwd_bwd": {
+            "median": 0.9424639940261841,
+            "min": 0.9379839897155762,
+            "max": 0.9457600116729736,
+            "n": 20
+          },
+          "select_onehot_fwd_bwd": {
+            "median": 0.35977599024772644,
+            "min": 0.3142400085926056,
+            "max": 0.3681600093841553,
+            "n": 20
+          },
+          "select_index_fwd_bwd": {
+            "median": 0.3084160089492798,
+            "min": 0.28726398944854736,
+            "max": 0.3200640082359314,
+            "n": 20
+          },
+          "expert_update_loop_fwd_bwd": {
+            "median": 30.71785545349121,
+            "min": 30.507232666015625,
+            "max": 30.82713508605957,
+            "n": 10
+          },
+          "expert_update_loop_fused_fwd_bwd": {
+            "median": 30.599231719970703,
+            "min": 30.42470359802246,
+            "max": 30.70911979675293,
+            "n": 10
+          },
+          "expert_update_grouped_v1_fwd_bwd": {
+            "median": 64.8463363647461,
+            "min": 64.37602996826172,
+            "max": 65.27820587158203,
+            "n": 10
+          },
+          "expert_update_grouped_v2_fwd_bwd": {
+            "median": 29.122207641601562,
+            "min": 28.48080062866211,
+            "max": 29.50067138671875,
+            "n": 10
+          }
+        }
+      }
+    },
+    "validated_executions": {
+      "A": {
+        "overrides": {
+          "expert_backend": "loop",
+          "temporal_backend": "chunk"
+        },
+        "loss_impl": "reference"
+      },
+      "B": {
+        "overrides": {
+          "expert_backend": "loop",
+          "temporal_backend": "chunk"
+        },
+        "loss_impl": "ignore_index"
+      },
+      "C": {
+        "overrides": {
+          "expert_backend": "loop",
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "ignore_index"
+      },
+      "D": {
+        "overrides": {
+          "expert_backend": "grouped",
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "ignore_index"
+      },
+      "E": {
+        "overrides": {
+          "expert_backend": "grouped",
+          "grouped_select": "index",
+          "grouped_layout": "v2",
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "ignore_index"
+      },
+      "F": {
+        "overrides": {
+          "expert_backend": "loop_fused",
+          "temporal_backend": "chunk_wy"
+        },
+        "loss_impl": "ignore_index"
+      }
+    }
+  }
+}
+RESULT_JSON_END
+2026-12-02 23:08:28-05:00 Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-E8HREXaDQTQ0IiNQg1r458

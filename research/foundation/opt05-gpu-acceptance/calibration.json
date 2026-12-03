@@ -1,0 +1,1282 @@
+{
+  "schema": "rina.exec_calibration/1",
+  "device": "NVIDIA A100-SXM4-80GB",
+  "precision": "fp32 (TF32 off)",
+  "torch": "2.15.0+cu132",
+  "validated": [
+    {
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "reference"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "reference"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    },
+    {
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "parity_evidence": "research/foundation/opt05-gpu-acceptance/gpu_opt05_parity.json"
+    }
+  ],
+  "rows": [
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "reference"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        328.3072789999998,
+        327.992064,
+        327.9078081999998,
+        327.863493000001,
+        328.61910660000007
+      ],
+      "peak_bytes": 27807577600
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        315.3717596,
+        314.8813479999994,
+        315.09506999999957,
+        315.33118480000013,
+        315.4672011999992
+      ],
+      "peak_bytes": 27854153728
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        310.54943000000003,
+        309.75314540000056,
+        310.07286160000046,
+        310.24261019999955,
+        310.5055098000008
+      ],
+      "peak_bytes": 28150105600
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        381.5490011999998,
+        380.93012120000014,
+        381.1455402000007,
+        381.0783704000002,
+        381.14486639999967
+      ],
+      "peak_bytes": 28719292928
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        307.98307179999966,
+        307.55742159999994,
+        307.7587022000003,
+        307.59334079999974,
+        307.8006934000001
+      ],
+      "peak_bytes": 28696171520
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        309.6567575999998,
+        309.7498526000003,
+        309.8184242000002,
+        309.6872898000001,
+        309.86834180000074
+      ],
+      "peak_bytes": 28248341504
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "reference"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        178.78852699999896,
+        178.24169539999843,
+        179.8587777999984,
+        178.59591719999912,
+        178.6114494000003
+      ],
+      "peak_bytes": 13976610304
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        172.38181599999933,
+        172.28115700000046,
+        171.99503220000167,
+        171.9902521999984,
+        172.8492555999992
+      ],
+      "peak_bytes": 14005881856
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        164.69212520000127,
+        164.22525179999923,
+        164.72609559999967,
+        164.57400719999953,
+        164.32068519999916
+      ],
+      "peak_bytes": 14163877376
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        197.7178084000002,
+        197.91754979999894,
+        197.46488780000107,
+        197.5148499999989,
+        197.54778180000017
+      ],
+      "peak_bytes": 14574920192
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        160.85298360000024,
+        161.74019540000018,
+        161.0566724000023,
+        160.79669679999995,
+        160.82114319999903
+      ],
+      "peak_bytes": 14574244864
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        163.9340584000024,
+        164.28458979999903,
+        163.6792028000002,
+        164.11750160000054,
+        163.58891520000043
+      ],
+      "peak_bytes": 14253901824
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "reference"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        109.99811239999815,
+        111.13991959999794,
+        115.70246180000083,
+        115.1649701999986,
+        113.83105239999907
+      ],
+      "peak_bytes": 7062452736
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        110.25887119999993,
+        106.70130960000108,
+        109.27684300000067,
+        110.17129499999783,
+        107.67258000000197
+      ],
+      "peak_bytes": 7092597760
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        89.05858619999947,
+        88.62986940000042,
+        88.82394739999881,
+        89.10701879999863,
+        88.76281240000026
+      ],
+      "peak_bytes": 7175211520
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        103.06191640000009,
+        103.01200739999956,
+        103.0091973999987,
+        103.06023759999903,
+        103.11928100000216
+      ],
+      "peak_bytes": 7503521280
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        84.5146332000013,
+        84.46206400000165,
+        84.50862139999913,
+        84.50472060000038,
+        84.56413419999933
+      ],
+      "peak_bytes": 7512577024
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        88.03249620000031,
+        88.26318819999983,
+        87.95006360000173,
+        88.4512409999985,
+        88.06812079999986
+      ],
+      "peak_bytes": 7268070912
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "reference"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        85.46271820000015,
+        85.64616679999801,
+        89.3668085999991,
+        85.72755780000136,
+        88.86064299999816
+      ],
+      "peak_bytes": 3614460416
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        83.27257800000041,
+        83.96085740000103,
+        85.33924240000204,
+        82.71498819999863,
+        91.01166660000217
+      ],
+      "peak_bytes": 3637868544
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        51.11928179999836,
+        51.44984020000152,
+        51.683464799998546,
+        51.204879200000164,
+        52.044512199998394
+      ],
+      "peak_bytes": 3691023872
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        55.804079000000684,
+        55.79646079999918,
+        56.480529600000295,
+        55.6703457999987,
+        56.10299199999815
+      ],
+      "peak_bytes": 3967819264
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        46.49739440000076,
+        46.527518999999984,
+        47.01799759999972,
+        46.5662334000001,
+        46.42127479999942
+      ],
+      "peak_bytes": 3982087168
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        50.31206259999976,
+        49.74670500000116,
+        50.23651339999731,
+        49.64769960000126,
+        49.781243799998265
+      ],
+      "peak_bytes": 3771605504
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "reference"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        76.79157940000039,
+        81.2316702000004,
+        77.23709500000098,
+        77.69308280000189,
+        82.65097340000125
+      ],
+      "peak_bytes": 1875410944
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        74.71802419999847,
+        80.9603347999996,
+        74.52506819999769,
+        83.12574960000063,
+        83.2088070000026
+      ],
+      "peak_bytes": 1894680064
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        41.22801999999979,
+        40.58332380000138,
+        41.49106020000204,
+        41.911621599999194,
+        39.24793240000213
+      ],
+      "peak_bytes": 1936311296
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        34.912900199998376,
+        34.41949760000114,
+        33.862668800000506,
+        33.75241920000178,
+        33.885321599998974
+      ],
+      "peak_bytes": 2199971328
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        30.881292200001553,
+        31.787473800000043,
+        30.89858800000229,
+        31.52818439999976,
+        32.98904979999975
+      ],
+      "peak_bytes": 2217432064
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 64,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        36.66656339999861,
+        38.957830199998966,
+        38.20513699999992,
+        37.39808519999883,
+        39.84364819999939
+      ],
+      "peak_bytes": 2019096064
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "reference"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        340.07663959999945,
+        333.0419757999948,
+        333.6428414000011,
+        332.4999984000044,
+        332.43196039999816
+      ],
+      "peak_bytes": 29452903936
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        319.9925905999976,
+        320.1839714000016,
+        321.4421406000042,
+        319.2123668000022,
+        319.3303618000016
+      ],
+      "peak_bytes": 29499682816
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        321.6243676000033,
+        321.8133347999981,
+        322.0853439999985,
+        321.69076939999854,
+        321.53726659999506
+      ],
+      "peak_bytes": 29694873088
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        392.3077296000031,
+        392.18395520000513,
+        392.65344240000104,
+        392.33099679999555,
+        391.90008060000423
+      ],
+      "peak_bytes": 30262214144
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        318.94212500000094,
+        319.2435074000002,
+        319.5996636000018,
+        319.3573021999953,
+        319.07526640000015
+      ],
+      "peak_bytes": 30239749120
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 256,
+      "seq": 512,
+      "step_ms_repeats": [
+        321.70234399999913,
+        321.7493176000005,
+        321.8405882000013,
+        322.04954540000017,
+        321.190418599997
+      ],
+      "peak_bytes": 29792692736
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "reference"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        178.7680039999998,
+        179.26341840000077,
+        178.88819159999798,
+        178.7638596000022,
+        178.9016715999992
+      ],
+      "peak_bytes": 14791570944
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        172.2469263999983,
+        172.40063839999493,
+        173.0900092000013,
+        172.35314519999747,
+        172.29985260000262
+      ],
+      "peak_bytes": 14828806144
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        170.03688579999903,
+        169.9441820000004,
+        170.08693999999878,
+        169.82610860000023,
+        170.0690322000014
+      ],
+      "peak_bytes": 14946746880
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        202.7946915999962,
+        202.94831440000394,
+        203.41790719999722,
+        202.72591799999873,
+        202.489512599999
+      ],
+      "peak_bytes": 15346744832
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        166.2104193999994,
+        166.53086079999753,
+        166.36180560000184,
+        166.26027400000112,
+        166.2878601999978
+      ],
+      "peak_bytes": 15345513472
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 128,
+      "seq": 512,
+      "step_ms_repeats": [
+        169.50378200000387,
+        170.83584140000312,
+        169.70219680000014,
+        169.29153159999828,
+        169.22011839999982
+      ],
+      "peak_bytes": 15032561664
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "reference"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        99.97944320000443,
+        100.82523919999744,
+        101.2109148000036,
+        100.13592779999954,
+        100.43456820000074
+      ],
+      "peak_bytes": 7477674496
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        97.15195499999822,
+        97.61384019999468,
+        97.17803319999803,
+        96.99043999999617,
+        97.64769039999805
+      ],
+      "peak_bytes": 7507401728
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        92.37920040000063,
+        92.39361879999706,
+        92.58425699999862,
+        91.93850839999982,
+        92.23852580000198
+      ],
+      "peak_bytes": 7570140672
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        105.94425419999993,
+        105.87002540000299,
+        106.05750600000192,
+        105.89465679999535,
+        105.79639759999964
+      ],
+      "peak_bytes": 7889468928
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        87.29196199999478,
+        87.30792360000237,
+        87.62321680000014,
+        87.20658039999876,
+        87.23460759999853
+      ],
+      "peak_bytes": 7898395648
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 64,
+      "seq": 512,
+      "step_ms_repeats": [
+        91.71511860000123,
+        91.50932640000065,
+        91.64655800000219,
+        91.15300459999958,
+        91.35998400000176
+      ],
+      "peak_bytes": 7655443968
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "reference"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        72.5771629999997,
+        73.55357559999902,
+        74.14325160000317,
+        72.90943599999764,
+        72.37898539999605
+      ],
+      "peak_bytes": 3820831232
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        74.04045119999978,
+        71.38102060000051,
+        72.88898179999705,
+        71.56044899999756,
+        71.90338419999875
+      ],
+      "peak_bytes": 3844658176
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        56.0591488,
+        55.84351040000115,
+        55.79615520000516,
+        56.264719999995805,
+        55.98904619999985
+      ],
+      "peak_bytes": 3880582656
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        57.21766820000198,
+        57.267113599999675,
+        57.191505800000186,
+        57.24701280000204,
+        57.36819960000048
+      ],
+      "peak_bytes": 4160830976
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        47.74251320000076,
+        47.764405800000986,
+        47.81528460000004,
+        47.76697760000275,
+        47.86759360000019
+      ],
+      "peak_bytes": 4175098880
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 32,
+      "seq": 512,
+      "step_ms_repeats": [
+        53.09556079999993,
+        53.282797800000026,
+        53.15046819999907,
+        53.25445099999797,
+        53.063842400001704
+      ],
+      "peak_bytes": 3963924992
+    },
+    {
+      "variant": "A",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "reference"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        62.91917959999864,
+        62.88509199999908,
+        63.21480159999737,
+        63.821506800002226,
+        62.933930600001986
+      ],
+      "peak_bytes": 1976995840
+    },
+    {
+      "variant": "B",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        61.84465219999993,
+        62.74428039999975,
+        62.76587980000272,
+        62.8681762000042,
+        62.31330119999825
+      ],
+      "peak_bytes": 1998089728
+    },
+    {
+      "variant": "C",
+      "execution": {
+        "expert_backend": "loop",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        43.793584000002284,
+        42.61666959999957,
+        42.888807599996426,
+        42.82563419999974,
+        42.57042500000239
+      ],
+      "peak_bytes": 2033767424
+    },
+    {
+      "variant": "D",
+      "execution": {
+        "expert_backend": "grouped",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        34.87346359999606,
+        34.491971799997145,
+        34.5133637999993,
+        34.58290620000071,
+        34.54105659999982
+      ],
+      "peak_bytes": 2296514048
+    },
+    {
+      "variant": "E",
+      "execution": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        31.82463119999852,
+        31.618729199999507,
+        31.67944900000066,
+        32.10699320000003,
+        32.64544819999742
+      ],
+      "peak_bytes": 2316325888
+    },
+    {
+      "variant": "F",
+      "execution": {
+        "expert_backend": "loop_fused",
+        "temporal_backend": "chunk_wy",
+        "chunk_size": 128,
+        "loss_impl": "ignore_index"
+      },
+      "batch": 16,
+      "seq": 512,
+      "step_ms_repeats": [
+        40.36504040000182,
+        39.51522159999854,
+        39.92270339999777,
+        40.07235519999881,
+        40.425837200001524
+      ],
+      "peak_bytes": 2116560384
+    }
+  ]
+}
