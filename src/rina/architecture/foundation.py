@@ -8,7 +8,15 @@ from rina.architecture.config import FoundationConfig
 from rina.architecture.dispatch import grouped_expert_update, loop_expert_update, route_onehot, stacked_expert_weights
 from rina.architecture.temporal import gated_delta
 
-__all__ = ["Foundation", "FoundationConfig", "foundation_loss", "multiscale_half_lives", "target_mask"]
+__all__ = [
+    "ExpertActivity",
+    "Foundation",
+    "FoundationConfig",
+    "foundation_loss",
+    "multiscale_half_lives",
+    "release_unrouted_expert_grads",
+    "target_mask",
+]
 
 HALF_LIFE_MIN, HALF_LIFE_MAX = 8.0, 512.0
 
@@ -75,6 +83,50 @@ class RinaExpert(nn.Module):
         return stable + self.plastic_b(self.plastic_a(x))
 
 
+class ExpertActivity:
+    """Which experts received >= 1 valid token in any loop of any microbatch of ONE effective optimizer step.
+
+    Accumulates on the device (no host synchronisation per microbatch); :func:`release_unrouted_expert_grads`
+    reads it once. Created right after ``zero_grad``, it also snapshots which experts had ``grad is None`` at the
+    start of the step, so the release reproduces the oracle under either ``zero_grad`` mode: with
+    ``set_to_none=True`` an unrouted expert ends at ``None`` (AdamW skips it: no moment update, no weight decay, no
+    step count), with ``set_to_none=False`` it keeps its zero tensor (exactly what the oracle leaves).
+    """
+
+    def __init__(self, experts):
+        self.experts = experts
+        self.grad_was_none = [all(p.grad is None for p in e.parameters()) for e in experts]
+        self.active = None
+
+    def add(self, load):
+        """Record one forward call's ``load`` ([L,E] or any [..., E] of non-negative per-expert loads)."""
+        a = (load.detach() != 0).reshape(-1, load.shape[-1]).any(0)
+        self.active = a if self.active is None else self.active | a
+        return self
+
+
+def release_unrouted_expert_grads(experts, activity):
+    """Set ``grad = None`` on every parameter of experts with no routed valid token in the step (see Foundation).
+
+    The loop oracle never puts such an expert in the graph, so its gradients are never created and AdamW skips it.
+    The grouped backend touches every expert's weights and adds exact zeros instead; this undoes that. One host
+    read per optimizer step, outside the dispatch. No-op for experts that received tokens and for the loop backend.
+    """
+    if isinstance(activity, ExpertActivity):
+        if activity.active is None:
+            raise ValueError("ExpertActivity has no recorded forward call; add() every microbatch's load")
+        active, was_none = activity.active.tolist(), activity.grad_was_none
+    else:
+        active = (activity.detach() != 0).reshape(-1, activity.shape[-1]).any(0).tolist()
+        was_none = [True] * len(active)
+    if len(active) != len(experts):
+        raise ValueError(f"activity covers {len(active)} experts, model has {len(experts)}")
+    for expert, routed, none_at_start in zip(experts, active, was_none, strict=True):
+        if not routed and none_at_start:
+            for p in expert.parameters():
+                p.grad = None
+
+
 class Foundation(nn.Module):
     def __init__(self, cfg=None):
         super().__init__()
@@ -102,19 +154,21 @@ class Foundation(nn.Module):
                 g.bias[: cfg.heads] = torch.log(retention / (1 - retention))  # alpha = 2^(-1/half_life)
                 g.bias[cfg.heads :] = 0.0  # beta = 0.5
 
-    def release_unrouted_expert_grads(self, load):
-        """Call after backward, before the optimizer step, with the `load` [L,E] returned by forward.
+    def release_unrouted_expert_grads(self, activity):
+        """Restore the loop oracle's ``grad=None`` for experts that received no valid token in the WHOLE effective
+        optimizer step. Call once, after the last backward and before ``optimizer.step()``.
 
-        The loop oracle never puts an expert that received no valid token (in any loop) into the graph, so its
-        gradients stay None and optimizers such as AdamW skip it (no moment decay, no weight decay). The grouped
-        backend touches every expert's weights and produces exact zeros instead; this restores the oracle's None.
-        One host read of `load` per step, outside the dispatch. No-op for experts that received tokens.
+        ``activity``: an :class:`ExpertActivity` that was ``add``-ed the ``load`` of EVERY forward call
+        (microbatch) of the step — required with gradient accumulation — or, for a step made of exactly one forward
+        call, that call's ``load`` [L,E] (any tensor [..., E] of non-negative loads is reduced over leading dims).
+        Passing only the last microbatch's load under accumulation is wrong: it would drop the gradients of experts
+        routed only in earlier microbatches. See :func:`release_unrouted_expert_grads`.
         """
-        unrouted = (load.detach().sum(0) == 0).tolist()
-        for expert, empty in zip(self.experts, unrouted, strict=True):
-            if empty:
-                for p in expert.parameters():
-                    p.grad = None
+        release_unrouted_expert_grads(self.experts, activity)
+
+    def expert_activity(self):
+        """A fresh :class:`ExpertActivity` for one optimizer step. Create it right after ``zero_grad``."""
+        return ExpertActivity(self.experts)
 
     def initial_state(self, batch, device=None):
         c = self.cfg

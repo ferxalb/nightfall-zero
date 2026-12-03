@@ -135,7 +135,8 @@ def test_fp32_sweep_logic_on_cpu_records_every_shape_and_no_optimizer():
     base = [x for x in r["rows"] if x["variant"] == "baseline"]
     assert all(x["ops_per_train_step"]["host_sync_ops"] == 0 for x in opt)
     assert all(x["ops_per_train_step"]["host_sync_ops"] > 0 for x in base)  # nonzero/one_hot in the oracle loop
-    assert {(x["batch"], x["chunk_size"]) for x in opt} >= {(1, 8), (2, 8), (2, 4)}
+    best = r["summary"]["best_optimized"]["batch"]  # CPU timing decides it; the chunk sweep must cover it
+    assert {(x["batch"], x["chunk_size"]) for x in opt} >= {(1, 8), (2, 8), (best, 4)}
     json.dumps(checks.plain(r))
 
 
@@ -176,3 +177,108 @@ def test_optimized_parity_failure_raises(monkeypatch):
             model={"batch": 2, "seq": 16},
             dispatch={"n_tokens": 32},
         )
+
+
+# ---- Preflight 2026-12-02: memory guard in every phase, busy time without double counting -----------------------
+class _Ev:
+    def __init__(self, name, start, end):
+        self.name = name
+        self.time_range = type("R", (), {"start": start, "end": end})()
+
+
+def test_device_busy_is_the_union_of_intervals_not_the_sum():
+    evs = [
+        _Ev("ampere_sgemm", 0, 10),
+        _Ev("Memcpy DtoD (Device -> Device)", 5, 12),  # overlaps the kernel: counted once
+        _Ev("elementwise_kernel", 12, 15),  # touches the previous interval
+        _Ev("elementwise_kernel", 2, 4),  # nested inside the first
+        _Ev("reduce_kernel", 20, 25),  # after a 5 us gap
+    ]
+    s = checks.device_interval_stats(evs)
+    assert s["busy_union_us"] == 20.0 and s["busy_sum_us"] == 27.0 and s["overlap_us"] == 7.0
+    assert s["span_us"] == 25.0 and s["device_events"] == 5 and s["kernels"] == 4 and s["memcpy_memset"] == 1
+    assert checks.device_interval_stats([])["busy_union_us"] == 0.0
+    nested = checks.device_interval_stats([_Ev("k", 0, 100), _Ev("k", 10, 20), _Ev("k", 30, 40)])
+    assert nested["span_us"] == 100.0 and nested["busy_union_us"] == 100.0  # the latest START is not the last END
+
+
+def _row(variant, batch, chunk, peak):
+    return {"variant": variant, "batch": batch, "chunk_size": chunk, "peak_alloc_bytes_all_phases": peak}
+
+
+def test_memory_guard_covers_batch_chunk_and_cross_variant_phases():
+    budget = 1000
+    rows = [_row("baseline", 8, 64, 100), _row("baseline", 16, 64, 190)]
+    g = checks.memory_guard(rows, "baseline", 64, 64, 8, budget)  # batch ascent: 190 * 4 = 760
+    assert g["ok"] and g["predicted_bytes"] == 760 and g["basis"] == ("baseline", 16, 64)
+    assert not checks.memory_guard(rows, "baseline", 128, 64, 8, budget)["ok"]  # 1520 > 1000
+    g = checks.memory_guard(rows, "baseline", 64, 128, 8, budget)  # chunk sweep: x2 for the larger chunk
+    assert g["predicted_bytes"] == 1520 and not g["ok"]
+    g = checks.memory_guard(rows, "loss_only", 16, 64, 8, budget)  # ablation: other variant's row x2
+    assert g["predicted_bytes"] == 380 and g["ok"]
+    assert not checks.memory_guard(rows, "loss_only", 64, 64, 8, budget)["ok"]  # 190*4*2
+    assert checks.memory_guard([], "baseline", 8, 64, 8, budget)["ok"]  # first row at the smallest batch
+    g = checks.memory_guard(rows, "baseline", 4, 64, 2, budget)  # nothing measured at <= 4 and 4 is not the smallest
+    assert checks.memory_guard(rows, "baseline", 4, 64, 4, budget)["ok"] and not g["ok"]
+    assert checks.memory_guard([_row("baseline", 8, 64, None)], "x", 256, 64, 8, budget)["ok"]  # CPU: no peaks
+
+
+def test_fp32_sweep_applies_the_memory_guard_to_every_phase(monkeypatch):
+    """Fake rows whose all-phase peak grows with batch x chunk; budget admits batch<=32 at chunk 64 only."""
+    calls = []
+
+    def fake(device, cfg, impl, batch, seq, warmup, iters, seed):
+        calls.append((cfg.expert_backend, cfg.temporal_backend, impl, batch, cfg.chunk_size))
+        ms = 10.0 + batch / 16
+        stat = {"median": ms, "min": ms, "max": ms, "n": 1}
+        return {
+            "batch": batch,
+            "chunk_size": cfg.chunk_size,
+            "supervised_tokens_per_s_median": batch * 1000 / ms,
+            "train_tokens_per_s_median": batch * 1000 / ms,
+            "forward_ms": stat,
+            "backward_ms": stat,
+            "forward_backward_ms": stat,
+            "inference_forward_ms": stat,
+            "peak_alloc_bytes_forward_backward": batch * cfg.chunk_size,
+            "peak_alloc_bytes_all_phases": batch * cfg.chunk_size,
+        }
+
+    monkeypatch.setattr(checks, "sweep_one", fake)
+    budget = 32 * 64
+    import dataclasses
+
+    cfg = dataclasses.replace(CFG, chunk_size=64)
+    r = checks.fp32_sweep("cpu", cfg=cfg, batches=(8, 16, 32, 64), chunks=(32, 64, 128), memory_budget_bytes=budget)
+    assert all(b * c <= budget for *_, b, c in calls)  # nothing over budget was ever started
+    reasons = {(s["variant"], s["batch"], s["chunk"]): s["reason"] for s in r["skipped"]}
+    assert reasons[("baseline", 64, 64)].startswith("predicted peak")  # phase A stops the ascent
+    assert ("optimized", 32, 128) in reasons  # phase B (chunk sweep at the best batch) is guarded
+    assert all(r_["peak_alloc_bytes_all_phases"] <= budget for r_ in r["rows"])
+    s = r["summary"]["speedup_vs_baseline_same_shape"]
+    assert s and all(k.split("@")[1] in {f"b{x['batch']}c{x['chunk_size']}" for x in r["rows"]} for k in s)
+    assert {"grouped_only", "chunk_wy_only", "loss_only"} <= {x["variant"] for x in r["rows"]}
+
+
+def test_sweep_summary_reports_speedups_only_at_identical_shapes():
+    def row(v, b, c, ms):
+        st = {"median": ms}
+        return {
+            "variant": v,
+            "batch": b,
+            "chunk_size": c,
+            "forward_ms": st,
+            "backward_ms": st,
+            "forward_backward_ms": st,
+            "inference_forward_ms": st,
+            "supervised_tokens_per_s_median": b / ms,
+            "train_tokens_per_s_median": b / ms,
+            "peak_alloc_bytes_all_phases": 1,
+        }
+
+    rows = [row("baseline", 16, 64, 50.0), row("optimized", 16, 64, 25.0), row("optimized", 64, 64, 40.0)]
+    s = checks.sweep_summary(rows, 64)
+    assert s["speedup_vs_baseline_same_shape"] == {
+        "optimized@b16c64": {"forward_backward": 2.0, "forward": 2.0, "backward": 2.0, "inference": 2.0}
+    }
+    assert s["speedup_at_batch16_chunk64"] == 2.0 and s["best_optimized"]["batch"] == 64

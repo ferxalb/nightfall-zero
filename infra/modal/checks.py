@@ -202,8 +202,8 @@ MIN_EXECUTED = {
     "test_config": 10,
     "test_temporal": 40,
     "test_foundation": 55,
-    "test_gpu_checks": 15,
-    "test_optimized": 69,
+    "test_gpu_checks": 19,
+    "test_optimized": 74,
 }
 
 
@@ -881,6 +881,36 @@ def predicted_peak_bytes(prev_batch: int, prev_peak: int, batch: int) -> int:
     return int(prev_peak * batch / prev_batch)
 
 
+# A configuration with no measured row of its own variant is predicted from another variant's row times this factor.
+CROSS_VARIANT_MEMORY_FACTOR = 2.0
+
+
+def memory_guard(rows: list, variant: str, batch: int, chunk: int, min_batch: int, budget: int) -> dict:
+    """Decide BEFORE running (variant, batch, chunk) whether its predicted peak fits the budget. Applies to every
+    phase of the sweep (batch ascent, chunk sweep, ablations). Basis: the measured all-phase peak of the closest row
+    at a batch <= this one (same variant preferred; else any variant x CROSS_VARIANT_MEMORY_FACTOR), scaled linearly
+    in batch and by max(1, chunk / basis chunk) (the WY chunk terms grow linearly with the chunk). With no basis the
+    configuration may run only at the smallest sweep batch. Rows without a recorded peak (CPU) give no basis."""
+    measured = [r for r in rows if r.get("peak_alloc_bytes_all_phases") and r["batch"] <= batch]
+    same = [r for r in measured if r["variant"] == variant]
+    pool = same or measured
+    if not pool:
+        if batch <= min_batch or not rows or not any(r.get("peak_alloc_bytes_all_phases") for r in rows):
+            return {"ok": True, "predicted_bytes": None, "basis": None}
+        return {"ok": False, "predicted_bytes": None, "basis": None, "reason": "no measured basis for memory"}
+    basis = max(pool, key=lambda r: (r["batch"], r["chunk_size"] == chunk, -abs(r["chunk_size"] - chunk)))
+    scale = max(1.0, chunk / basis["chunk_size"]) * (1.0 if same else CROSS_VARIANT_MEMORY_FACTOR)
+    pred = int(predicted_peak_bytes(basis["batch"], basis["peak_alloc_bytes_all_phases"], batch) * scale)
+    out = {
+        "ok": pred <= budget,
+        "predicted_bytes": pred,
+        "basis": (basis["variant"], basis["batch"], basis["chunk_size"]),
+    }
+    if not out["ok"]:
+        out["reason"] = f"predicted peak {pred} B > budget {budget} B"
+    return out
+
+
 def aten_op_counts(step) -> dict:
     """Run `step()` once under a dispatch-mode logger: aten ops dispatched (a device-independent proxy for kernel
     launches) and how many of them are host-synchronising. Counts, not time."""
@@ -918,56 +948,101 @@ def _cuda_sync_events(step) -> int:
     return sum("synchroniz" in str(w.message).lower() for w in caught)
 
 
+def device_interval_stats(events) -> dict:
+    """Device activity from profiler device events (duck-typed: `.name`, `.time_range.start/.end` in us).
+
+    Busy time is the length of the UNION of the event intervals, so overlapping events (concurrent streams,
+    a memcpy under a kernel, duplicate records) are never counted twice; `overlap_us` = sum - union exposes any.
+    `span_us` runs from the first device start to the last device end."""
+    iv = sorted((float(e.time_range.start), float(e.time_range.end)) for e in events)
+    union = 0.0
+    cur_s = cur_e = None
+    for s, e in iv:
+        if cur_e is None or s > cur_e:
+            if cur_e is not None:
+                union += cur_e - cur_s
+            cur_s, cur_e = s, e
+        else:
+            cur_e = max(cur_e, e)
+    if cur_e is not None:
+        union += cur_e - cur_s
+    total = sum(e - s for s, e in iv)
+    names = [str(e.name) for e in events]
+    copies = sum(n.startswith(("Memcpy", "Memset")) or "memcpy" in n.lower() or "memset" in n.lower() for n in names)
+    return {
+        "device_events": len(iv),
+        "kernels": len(iv) - copies,
+        "memcpy_memset": copies,
+        "busy_union_us": union,
+        "busy_sum_us": total,
+        "overlap_us": total - union,
+        "span_us": (max(e for _, e in iv) - iv[0][0]) if iv else 0.0,  # last END, not the last start
+    }
+
+
+LAUNCH_APIS = ("cudaLaunchKernel", "cuLaunchKernel", "cudaLaunchKernelExC", "cuLaunchKernelEx")
+SYNC_APIS = ("cudaDeviceSynchronize", "cudaStreamSynchronize", "cudaEventSynchronize")
+
+
 def _launch_profile(device: str, step) -> dict:
-    """One profiled step: device kernels launched, device busy time vs wall time (gap = launch/host overhead)."""
+    """One profiled training step: kernels launched, runtime launch and synchronisation calls, device busy time as
+    the union of device intervals (no double counting) vs wall time and vs the device's own active span."""
     import torch
     from torch.profiler import ProfilerActivity, profile
 
     if device != "cuda":
         return {"device_events": None, "device_busy_ms": None, "wall_ms": None, "device_busy_fraction": None}
     t = _Timer(device)
+    torch.cuda.synchronize()
     with profile(activities=[ProfilerActivity.CPU, ProfilerActivity.CUDA]) as prof:
         a = t.mark()
         step()
         b = t.mark()
-        torch.cuda.synchronize()
+        torch.cuda.synchronize()  # the harness's own sync: exactly one cudaDeviceSynchronize, subtracted below
     wall = t.ms(a, b)
-    # Device-type events only (kernels, memcpy, memset). Summing self device time over key_averages() instead counts
-    # each kernel twice (its own row and its launching aten op's row), as _operator_table does.
-    kernels = [e for e in prof.events() if str(getattr(e, "device_type", "")).endswith("CUDA")]
-    busy_us = sum(getattr(e, "self_device_time_total", getattr(e, "self_cuda_time_total", 0)) for e in kernels)
+    events = list(prof.events())
+    device_events = [e for e in events if str(getattr(e, "device_type", "")).endswith("CUDA")]
+    dev = device_interval_stats(device_events)
+    host = [str(e.name) for e in events if not str(getattr(e, "device_type", "")).endswith("CUDA")]
+    sync_calls = {k: host.count(k) for k in SYNC_APIS}
+    sync_calls["cudaDeviceSynchronize"] = max(0, sync_calls["cudaDeviceSynchronize"] - 1)
     launch_cpu_us = sum(e.self_cpu_time_total for e in prof.key_averages() if "LaunchKernel" in e.key)
     return {
-        "device_events": len(kernels),
-        "device_busy_ms": busy_us / 1000.0,
+        **dev,
+        "device_busy_ms": dev["busy_union_us"] / 1000.0,
         "wall_ms": wall,
-        "device_busy_fraction": busy_us / 1000.0 / wall if wall else None,
+        "device_busy_fraction": dev["busy_union_us"] / 1000.0 / wall if wall else None,
+        "device_span_utilization": dev["busy_union_us"] / dev["span_us"] if dev["span_us"] else None,
+        "kernel_launch_api_calls": sum(host.count(k) for k in LAUNCH_APIS),
+        "sync_api_calls_in_step": sync_calls,
         "launch_api_cpu_ms": launch_cpu_us / 1000.0,
     }
 
 
 def sweep_one(device, cfg, loss_impl, batch, seq, warmup=3, iters=10, seed=0) -> dict:
     """One configuration. Cold first step (allocator / cuBLAS initialisation; no compilation is used anywhere) is
-    reported separately from the warm medians. Supervised tokens = target_mask count (padding/resets excluded)."""
+    reported separately from the warm medians. Supervised tokens = target_mask count (padding/resets excluded).
+    `peak_alloc_bytes_all_phases` is the peak over EVERY phase of this row (timing, inference, op count, sync count,
+    profiler); the memory guard and the cap check use it."""
     import torch
 
     from rina.architecture.foundation import Foundation, foundation_loss, target_mask
 
     t = _Timer(device)
     torch.manual_seed(seed)
+    cuda = device == "cuda"
+    if cuda:
+        torch.cuda.synchronize()
+        torch.cuda.reset_peak_memory_stats()
     m = Foundation(cfg).to(device)
     ids, valid, reset = (x.to(device) for x in _fixture(seed, batch, seq, cfg.vocab))
     supervised = int(target_mask(ids, valid, reset).sum())
-    cuda = device == "cuda"
 
     def step():
         m.zero_grad(set_to_none=True)
         logits, _, bal, _ = m(ids, reset=reset, valid=valid)
         foundation_loss(logits, bal, ids, valid, reset, impl=loss_impl)[0].backward()
 
-    if cuda:
-        torch.cuda.synchronize()
-        torch.cuda.reset_peak_memory_stats()
     a = t.mark()
     step()
     cold = t.ms(a, t.mark())
@@ -984,7 +1059,7 @@ def sweep_one(device, cfg, loss_impl, batch, seq, warmup=3, iters=10, seed=0) ->
             fwd.append(t.ms(a, b))
             bwd.append(t.ms(b, c))
     del logits, total
-    peak = torch.cuda.max_memory_allocated() if cuda else None
+    peak_train = torch.cuda.max_memory_allocated() if cuda else None
     with torch.no_grad():
         for i in range(warmup + iters):
             a = t.mark()
@@ -993,6 +1068,9 @@ def sweep_one(device, cfg, loss_impl, batch, seq, warmup=3, iters=10, seed=0) ->
             if i >= warmup:
                 inf.append(t.ms(a, b))
     step_ms = _stats([f + g for f, g in zip(fwd, bwd, strict=True)])
+    ops = aten_op_counts(step)
+    sync_events = _cuda_sync_events(step) if cuda else None
+    launch = _launch_profile(device, step)
     out = {
         "batch": batch,
         "seq": seq,
@@ -1010,10 +1088,11 @@ def sweep_one(device, cfg, loss_impl, batch, seq, warmup=3, iters=10, seed=0) ->
         "train_tokens_per_s_median": batch * seq / (step_ms["median"] / 1000.0),
         "supervised_tokens_per_s_median": supervised / (step_ms["median"] / 1000.0),
         "inference_tokens_per_s_median": batch * seq / (_stats(inf)["median"] / 1000.0),
-        "peak_alloc_bytes_forward_backward": peak,
-        "ops_per_train_step": aten_op_counts(step),
-        "cuda_sync_events_per_train_step": _cuda_sync_events(step) if cuda else None,
-        "launch_profile": _launch_profile(device, step),
+        "peak_alloc_bytes_forward_backward": peak_train,
+        "peak_alloc_bytes_all_phases": torch.cuda.max_memory_allocated() if cuda else None,
+        "ops_per_train_step": ops,
+        "cuda_sync_events_per_train_step": sync_events,
+        "launch_profile": launch,
     }
     return out
 
@@ -1030,12 +1109,17 @@ def fp32_sweep(
     memory_budget_bytes=SWEEP_MEMORY_BUDGET_BYTES,
     time_budget_s=SWEEP_TIME_BUDGET_S,
 ) -> dict:
-    """OPT-01 controlled sweep, FP32 (TF32 off), NO optimizer. Not every combination is run:
-    A) batch sweep at the configured chunk for baseline and optimized, ascending; a batch is skipped when its
-       linearly predicted peak exceeds the memory budget, and ascent stops on OOM;
+    """OPT-01 controlled sweep, FP32 (TF32 off), NO optimizer. Not every combination is run. Order (baseline and
+    optimized comparisons first, ablations last, so the time budget cuts optional work first):
+    A) batch sweep at the configured chunk for baseline and optimized, ascending; ascent stops at the first batch
+       refused by the memory guard or hitting OOM;
     B) chunk sweep for both variants at batch 16 (the recorded baseline shape) and at each variant's best batch;
-    C) single-backend ablations at batch 16 and at the optimized best batch.
-    Anything not run (memory, OOM, time budget) is listed under `skipped` with the reason."""
+    C) single-backend ablations at batch 16, then at the optimized best batch.
+    Memory is enforced in EVERY phase twice: `memory_guard` refuses any configuration whose predicted peak exceeds
+    the budget, and on CUDA the caching allocator is capped at the budget (set_per_process_memory_fraction), so an
+    unpredicted excess raises OOM (recorded as skipped) instead of using more; each row's all-phase peak is
+    checked against the budget. Anything not run (memory, OOM, time budget) is listed under `skipped` with the
+    reason."""
     import dataclasses
     import time
 
@@ -1045,12 +1129,17 @@ def fp32_sweep(
 
     cfg = cfg or FoundationConfig()
     cuda = device == "cuda"
+    cap = None
     if cuda:
         _no_tf32()
+        total_mem = torch.cuda.get_device_properties(0).total_memory
+        cap = min(1.0, memory_budget_bytes / total_mem)
+        torch.cuda.set_per_process_memory_fraction(cap)
     oom_types = (torch.cuda.OutOfMemoryError,) if cuda else (MemoryError,)
     t0 = time.monotonic()
     rows, skipped = [], []
     done: dict = {}
+    min_batch = min(batches)
 
     def measure(variant, overrides, impl, batch, chunk):
         key = (variant, batch, chunk)
@@ -1058,7 +1147,13 @@ def fp32_sweep(
             return done[key]
         if time.monotonic() - t0 > time_budget_s:
             skipped.append({"variant": variant, "batch": batch, "chunk": chunk, "reason": "time budget"})
+            done[key] = None
             return None
+        guard = memory_guard(rows, variant, batch, chunk, min_batch, memory_budget_bytes)
+        if not guard["ok"]:
+            skipped.append({"variant": variant, "batch": batch, "chunk": chunk, "reason": guard["reason"]})
+            done[key] = "memory"
+            return "memory"
         c = dataclasses.replace(cfg, **overrides, chunk_size=chunk)
         try:
             r = sweep_one(device, c, impl, batch, seq, warmup, iters, seed)
@@ -1066,67 +1161,40 @@ def fp32_sweep(
             if cuda:
                 torch.cuda.empty_cache()
             skipped.append({"variant": variant, "batch": batch, "chunk": chunk, "reason": f"OOM: {exc}"[:300]})
+            done[key] = "oom"
             return "oom"
+        finally:
+            if cuda:
+                torch.cuda.empty_cache()
+        peak = r["peak_alloc_bytes_all_phases"]
+        if peak is not None and peak > memory_budget_bytes:  # cannot happen under the allocator cap; checked anyway
+            raise RuntimeError(f"{key}: all-phase peak {peak} B exceeded the memory budget {memory_budget_bytes} B")
         r["variant"] = variant
+        r["memory_prediction"] = guard
         rows.append(r)
         done[key] = r
         return r
 
-    best = {}
-    for variant, (overrides, impl) in SWEEP_VARIANTS.items():
-        prev = None
-        for batch in sorted(batches):
-            if prev is not None and prev["peak_alloc_bytes_forward_backward"]:
-                pred = predicted_peak_bytes(prev["batch"], prev["peak_alloc_bytes_forward_backward"], batch)
-                if pred > memory_budget_bytes:
-                    skipped.append(
-                        {
-                            "variant": variant,
-                            "batch": batch,
-                            "chunk": cfg.chunk_size,
-                            "reason": f"predicted peak {pred} B > budget {memory_budget_bytes} B",
-                        }
-                    )
+    try:
+        best = {}
+        for variant, (overrides, impl) in SWEEP_VARIANTS.items():
+            for batch in sorted(batches):
+                r = measure(variant, overrides, impl, batch, cfg.chunk_size)
+                if r in ("oom", "memory"):
                     break
-            r = measure(variant, overrides, impl, batch, cfg.chunk_size)
-            if r == "oom":
-                break
-            if r is not None:
-                prev = r
-        runs = [r for r in rows if r["variant"] == variant]
-        if runs:
-            best[variant] = max(runs, key=lambda r: r["supervised_tokens_per_s_median"])["batch"]
-    for variant, (overrides, impl) in SWEEP_VARIANTS.items():
-        for batch in sorted({b for b in (16, best.get(variant)) if b in batches}):
-            for chunk in chunks:
-                measure(variant, overrides, impl, batch, chunk)
-    for variant, (overrides, impl) in SWEEP_ABLATIONS.items():
+            runs = [r for r in rows if r["variant"] == variant]
+            if runs:
+                best[variant] = max(runs, key=lambda r: r["supervised_tokens_per_s_median"])["batch"]
+        for variant, (overrides, impl) in SWEEP_VARIANTS.items():
+            for batch in sorted({b for b in (16, best.get(variant)) if b in batches}):
+                for chunk in chunks:
+                    measure(variant, overrides, impl, batch, chunk)
         for batch in sorted({b for b in (16, best.get("optimized")) if b in batches}):
-            measure(variant, overrides, impl, batch, cfg.chunk_size)
-
-    def pick(variant, batch, chunk):
-        return done.get((variant, batch, chunk)) if isinstance(done.get((variant, batch, chunk)), dict) else None
-
-    summary = {}
-    b16 = (pick("baseline", 16, cfg.chunk_size), pick("optimized", 16, cfg.chunk_size))
-    if all(b16):
-        summary[f"speedup_at_batch16_chunk{cfg.chunk_size}"] = (
-            b16[0]["forward_backward_ms"]["median"] / b16[1]["forward_backward_ms"]["median"]
-        )
-    for variant in SWEEP_VARIANTS:
-        runs = [r for r in rows if r["variant"] == variant]
-        if runs:
-            top = max(runs, key=lambda r: r["supervised_tokens_per_s_median"])
-            summary[f"best_{variant}"] = {
-                k: top[k]
-                for k in (
-                    "batch",
-                    "chunk_size",
-                    "supervised_tokens_per_s_median",
-                    "train_tokens_per_s_median",
-                    "peak_alloc_bytes_forward_backward",
-                )
-            }
+            for variant, (overrides, impl) in SWEEP_ABLATIONS.items():
+                measure(variant, overrides, impl, batch, cfg.chunk_size)
+    finally:
+        if cuda:
+            torch.cuda.set_per_process_memory_fraction(1.0)
     return {
         "precision": "fp32 (TF32 off)",
         "optimizer": None,
@@ -1137,13 +1205,47 @@ def fp32_sweep(
             k: {"overrides": o, "loss_impl": i} for k, (o, i) in {**SWEEP_VARIANTS, **SWEEP_ABLATIONS}.items()
         },
         "memory_budget_bytes": memory_budget_bytes,
+        "allocator_memory_fraction_cap": cap,
         "time_budget_s": time_budget_s,
         "elapsed_s": time.monotonic() - t0,
         "rows": rows,
         "skipped": skipped,
-        "summary": summary,
+        "summary": sweep_summary(rows, cfg.chunk_size),
         "exploratory_target_supervised_tokens_per_s": 700_000,  # NOT an acceptance threshold
     }
+
+
+def sweep_summary(rows: list, default_chunk: int) -> dict:
+    """Speedups only at IDENTICAL (batch, chunk) shapes, plus each variant's best measured configuration."""
+    by = {(r["variant"], r["batch"], r["chunk_size"]): r for r in rows}
+    speedups = {}
+    for (variant, batch, chunk), r in sorted(by.items()):
+        base = by.get(("baseline", batch, chunk))
+        if variant != "baseline" and base:
+            speedups[f"{variant}@b{batch}c{chunk}"] = {
+                "forward_backward": base["forward_backward_ms"]["median"] / r["forward_backward_ms"]["median"],
+                "forward": base["forward_ms"]["median"] / r["forward_ms"]["median"],
+                "backward": base["backward_ms"]["median"] / r["backward_ms"]["median"],
+                "inference": base["inference_forward_ms"]["median"] / r["inference_forward_ms"]["median"],
+            }
+    out = {"speedup_vs_baseline_same_shape": speedups}
+    key16 = f"optimized@b16c{default_chunk}"
+    if key16 in speedups:
+        out[f"speedup_at_batch16_chunk{default_chunk}"] = speedups[key16]["forward_backward"]
+    for variant in sorted({r["variant"] for r in rows}):
+        runs = [r for r in rows if r["variant"] == variant]
+        top = max(runs, key=lambda r: r["supervised_tokens_per_s_median"])
+        out[f"best_{variant}"] = {
+            k: top[k]
+            for k in (
+                "batch",
+                "chunk_size",
+                "supervised_tokens_per_s_median",
+                "train_tokens_per_s_median",
+                "peak_alloc_bytes_all_phases",
+            )
+        }
+    return out
 
 
 def dispatch_sync_free(device: str, n_tokens=8192, seed=0) -> dict:

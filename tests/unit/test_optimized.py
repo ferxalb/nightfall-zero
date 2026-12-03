@@ -330,3 +330,157 @@ def test_optimized_config_round_trip():
     c = FoundationConfig(expert_backend="grouped", temporal_backend="chunk_wy")
     assert dataclasses.replace(c, expert_backend="loop").expert_backend == "loop"
     assert FoundationConfig().expert_backend == "loop"  # the oracle stays the default until A100 parity passes
+
+
+# ---- Preflight 2026-12-02: gradient accumulation + AdamW equivalence of the unrouted-expert release ----------------
+from rina.architecture.dispatch import route_onehot  # noqa: E402
+from rina.architecture.foundation import ExpertActivity, release_unrouted_expert_grads  # noqa: E402
+
+N_TOK = 29
+# step -> microbatches -> per-loop expert sets (tokens are routed uniformly within each set). E = 4.
+ACCUM_SCHEDULE = (
+    (({0, 1, 2, 3}, {0, 1, 2, 3}),),  # step 1: every expert active -> AdamW moments exist for all
+    (({0}, {1}), ({2}, {2})),  # step 2: 0,1 only in microbatch 1, 2 only in the LAST one, 3 never (has moments)
+    (({3}, {3}), ({0}, {0})),  # step 3: 1 and 2 inactive with existing moments, 3 only in the first microbatch
+)
+
+
+def _accum_data(seed=11):
+    g = torch.Generator().manual_seed(seed)
+    out = []
+    for step in ACCUM_SCHEDULE:
+        mbs = []
+        for loops in step:
+            z = torch.randn(N_TOK, SMALL["width"], generator=g, dtype=torch.float64)
+            w = torch.rand(N_TOK, generator=g, dtype=torch.float64)
+            valid = torch.rand(N_TOK, generator=g) > 0.2
+            valid[0] = True
+            idx = []
+            for allowed in loops:
+                a = torch.tensor(sorted(allowed))
+                idx.append(a[torch.randint(0, len(a), (N_TOK,), generator=g)])
+            cot = torch.randn(N_TOK, SMALL["width"], generator=g, dtype=torch.float64)
+            mbs.append((z, w, valid, idx, cot))
+        out.append(mbs)
+    return out
+
+
+def _adamw_accumulate(backend, set_to_none=True, release="accumulated"):
+    """Several AdamW steps with gradient accumulation over microbatches and two 'loops' per microbatch (FP64)."""
+    cfg = FoundationConfig(**SMALL)
+    ex = experts_(cfg)
+    opt = torch.optim.AdamW(ex.parameters(), lr=1e-2, weight_decay=0.1)
+    grads_seen = []
+    for step in _accum_data():
+        opt.zero_grad(set_to_none=set_to_none)
+        act = ExpertActivity(ex)
+        last = None
+        for z, w, valid, idx, cot in step:
+            total, loads = 0, []
+            for index in idx:  # two loops share the expert weights, as in the Foundation
+                if backend == "loop":
+                    y = loop_expert_update(z, index, w, valid, ex)
+                else:
+                    y = grouped_expert_update(z, index, w, valid, *stacked_expert_weights(ex), cfg.hidden)
+                total = total + (y * cot).sum()
+                loads.append((route_onehot(index, cfg.experts, torch.float64) * valid[:, None]).sum(0))
+            total.backward()
+            last = torch.stack(loads)
+            act.add(last)
+        if backend == "grouped":
+            release_unrouted_expert_grads(ex, act if release == "accumulated" else last)
+        grads_seen.append({n: p.grad is None for n, p in ex.named_parameters()})
+        opt.step()
+    return ex, opt, grads_seen
+
+
+def _opt_state(ex, opt):
+    return {n: opt.state.get(p, {}) for n, p in ex.named_parameters()}
+
+
+@pytest.mark.parametrize("set_to_none", [True, False])
+def test_adamw_equivalence_with_accumulation_inactive_experts_and_existing_moments(set_to_none):
+    ref, ropt, rnone = _adamw_accumulate("loop", set_to_none)
+    opt, oopt, onone = _adamw_accumulate("grouped", set_to_none)
+    assert onone == rnone  # identical grad=None sets before every optimizer step
+    if set_to_none:  # the schedule really exercises the skip path: expert 3 skipped in step 2, 1 and 2 in step 3
+        assert rnone[1]["3.gate.weight"] and rnone[2]["1.up.weight"] and rnone[2]["2.down.weight"]
+    for p, q in zip(ref.parameters(), opt.parameters(), strict=True):
+        close(q, p, 1e-12)
+    rs, os_ = _opt_state(ref, ropt), _opt_state(opt, oopt)
+    for n in rs:
+        assert rs[n].keys() == os_[n].keys(), n
+        if rs[n]:
+            assert float(rs[n]["step"]) == float(os_[n]["step"]), n  # skipped steps are not counted
+            close(os_[n]["exp_avg"], rs[n]["exp_avg"], 1e-12)
+            close(os_[n]["exp_avg_sq"], rs[n]["exp_avg_sq"], 1e-12)
+    if set_to_none:
+        # expert 1: active in steps 1-2 only -> its AdamW step count stays 2 (oracle semantics), not 3
+        assert float(rs["1.gate.weight"]["step"]) == 2.0
+
+
+def test_release_with_only_last_microbatch_load_is_detected_as_wrong():
+    """Negative control: the pre-fix usage (last microbatch's load) drops experts 0 and 1 in step 2."""
+    ref, _, rnone = _adamw_accumulate("loop")
+    bad, _, bnone = _adamw_accumulate("grouped", release="last")
+    assert rnone[1]["0.gate.weight"] is False and bnone[1]["0.gate.weight"] is True
+    assert not torch.allclose(bad[0].gate.weight, ref[0].gate.weight, atol=1e-6)
+
+
+def test_expert_activity_validation():
+    cfg = FoundationConfig(**SMALL)
+    ex = experts_(cfg)
+    with pytest.raises(ValueError):
+        release_unrouted_expert_grads(ex, ExpertActivity(ex))  # nothing recorded
+    with pytest.raises(ValueError):
+        release_unrouted_expert_grads(ex, torch.ones(2, cfg.experts + 1))  # wrong expert count
+    act = ExpertActivity(ex).add(torch.tensor([[0.0, 0.5, 0, 0], [0, 0, 0, 0]]))
+    act.add(torch.tensor([[[0.0, 0, 0, 0.25]]]))  # any leading dims
+    assert act.active.tolist() == [False, True, False, True]
+
+
+def test_full_model_gradient_accumulation_matches_oracle_fp32():
+    """Two microbatches; expert 3 can never win (its router row equals expert 0's and argmax takes the first);
+    microbatch 2 has two valid tokens, so its own load misses experts that microbatch 1 used."""
+    ref, opt = pair("grouped+chunk_wy")
+    with torch.no_grad():
+        for m in (ref, opt):
+            m.router.weight[3] = m.router.weight[0]
+    x1, reset1, valid1 = fixture(seed=1)
+    x2, reset2, _ = fixture(seed=2)
+    valid2 = torch.zeros_like(valid1)
+    valid2[0, 3:5] = True
+    out = {}
+    for name, m in (("ref", ref), ("opt", opt)):
+        m.zero_grad(set_to_none=True)
+        act = m.expert_activity()
+        loads = []
+        for x, reset, valid in ((x1, reset1, valid1), (x2, reset2, valid2)):
+            logits, _, bal, load = m(x, reset=reset, valid=valid)
+            foundation_loss(logits, bal, x, valid, reset, impl="ignore_index")[0].backward()
+            act.add(load)
+            loads.append(load)
+        out[name + "_last"] = {n: (p.grad is None) for n, p in m.named_parameters()}
+        m.release_unrouted_expert_grads(act)
+        out[name] = {n: (None if p.grad is None else p.grad.clone()) for n, p in m.named_parameters()}
+        out[name + "_loads"] = loads
+    assert torch.equal(out["opt_loads"][0], out["ref_loads"][0]) and torch.equal(
+        out["opt_loads"][1], out["ref_loads"][1]
+    )
+    first, second = ((ld.sum(0) > 0) for ld in out["ref_loads"])
+    assert not first[3] and not second[3] and (first & ~second).any()  # the fixture exercises the hazard
+    for n in out["ref"]:
+        assert (out["ref"][n] is None) == (out["opt"][n] is None), n
+        if out["ref"][n] is not None:
+            close(out["opt"][n], out["ref"][n], 5e-4)
+    assert all(out["opt"][f"experts.3.{p}"] is None for p in ("gate.weight", "up.weight", "down.weight"))
+    # one AdamW step on each: identical state structure, and the never-routed expert is untouched bit for bit
+    snap = {n: p.detach().clone() for n, p in opt.named_parameters()}
+    states = []
+    for m in (ref, opt):
+        o = torch.optim.AdamW(m.parameters(), lr=1e-3, weight_decay=0.1)
+        o.step()
+        states.append({n for n, p in m.named_parameters() if p in o.state})
+    assert states[0] == states[1]
+    assert all(torch.equal(p, snap[n]) for n, p in opt.named_parameters() if n.startswith("experts.3."))
+    assert not torch.equal(opt.experts[0].gate.weight, snap["experts.0.gate.weight"])
