@@ -212,7 +212,7 @@ def test_small_or_foreign_sample_refused():
     [
         ("author", "unknown", "missing_author"),
         ("rights_evidence", ["pmc_json_license_code:CC-BY-4.0"], "missing_attribution"),
-        ("rights_evidence", ["attribution:x"], "required_rights_marker_missing"),
+        ("rights_evidence", ["other:x", "attribution:x"], "required_rights_marker_missing"),
         ("split", Split.UNASSIGNED, "split_unassigned"),
         ("language", "fr", "domain_or_language_mismatch"),
         ("authorship_evidence", [], "missing_rights_or_authorship_evidence"),
