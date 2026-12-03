@@ -116,12 +116,19 @@ def measure_recall(
     report: dict = {"documents": len(docs), "natural_documents": len(base_texts), "test_only_variants": len(docs) - len(base_texts), "by_threshold": {}}  # fmt: skip
     base_pairs = brute_force_pairs(sh, min(thresholds))  # the existing exact quadratic reference (computed once)
     exact = {p: jaccard(sh[p[0]], sh[p[1]]) for p in base_pairs}
+    cand_j: dict[str, tuple[dict[tuple[str, str], float], int]] = {}
+    for cfg in configs:  # index once per configuration; every candidate pair is verified with the exact Jaccard once
+        idx = NearDupIndex(cfg, 0.0)
+        for d in sorted(sh):
+            idx.add(d, sh[d])
+        cands = idx.candidates()
+        cand_j[f"bands{cfg.bands}x{cfg.rows}"] = ({p: jaccard(sh[p[0]], sh[p[1]]) for p in cands}, len(cands))
     for t in thresholds:
         truth = {p for p, j in exact.items() if j >= t}
         row: dict = {"exact_pairs": len(truth)}
-        for cfg in configs:
-            got, ncand = scalable_pairs(sh, t, cfg)
-            row[f"bands{cfg.bands}x{cfg.rows}"] = {
+        for name, (jac, ncand) in cand_j.items():
+            got = {p for p, j in jac.items() if j >= t}
+            row[name] = {
                 "found": len(got & truth), "recall": 1.0 if not truth else len(got & truth) / len(truth),
                 "false_pairs": len(got - truth), "candidates_verified": ncand,
             }  # fmt: skip
