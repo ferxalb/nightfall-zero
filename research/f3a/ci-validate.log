@@ -26,7 +26,7 @@ import ok infra.modal.f3a
     cpu = _conversion_method_template(device=torch.device("cpu"))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-10 passed, 1 warning in 8.29s
+10 passed, 1 warning in 9.34s
 == initialization check on CPU
 /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
   cpu = _conversion_method_template(device=torch.device("cpu"))
@@ -65,4 +65,4 @@ import ok infra.modal.f3a
 }
 INIT CHECK OK: parameter count, reproducibility, distinct seeds, initial CE near ln(vocab)
 == bindings
-authorization.json not present yet (bindings checked at launch preflight)
+PREFLIGHT OK: plans {"after": "02b634314093037b289fe1ea566ecece57f728e3e3c90bbf4e8201a44e09fe0c", "before": "1cb30e703505edd8eea5381f49537b80b22e082c6a45176b4f666e57e3e9527a", "stage": "ecef79f922f900c52e29d12406ac45965bb333d756a9297e943b4503b885e6a4", "train": "29ab29362987a056b456686c53a6bf61c944181ec13c8a67f5b8c84707aa4eac"} | worst-case USD 2.5507 | expected USD 1.6536 | limit 3.00
