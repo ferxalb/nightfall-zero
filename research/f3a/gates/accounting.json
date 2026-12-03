@@ -1,0 +1,172 @@
+{
+  "batch_size": 64,
+  "by_seed": {
+    "20261210": {
+      "epochs": [
+        {
+          "complete": true,
+          "epoch": 0,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 1,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 2,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 3,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": false,
+          "epoch": 4,
+          "rows": 13035,
+          "supervised": 6016654,
+          "updates": 184
+        }
+      ],
+      "padding_tokens_processed": 1298,
+      "passes_over_training_data": 4.903455763108895,
+      "repeated_supervised_exposures": 25995454,
+      "rows_processed": 63916,
+      "seed": 20261210,
+      "supervised_by_domain": {
+        "legal": 4036809,
+        "narrative_essays": 13201495,
+        "natural_sciences": 8733410,
+        "programming": 6683340
+      },
+      "supervised_target_exposures": 32655054,
+      "unique_supervised_exposures": 6659600,
+      "unique_supervised_positions_per_epoch": 6659600,
+      "updates": 1000,
+      "valid_tokens_processed": 32723694
+    },
+    "20261211": {
+      "epochs": [
+        {
+          "complete": true,
+          "epoch": 0,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 1,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 2,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 3,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": false,
+          "epoch": 4,
+          "rows": 13035,
+          "supervised": 6016711,
+          "updates": 184
+        }
+      ],
+      "padding_tokens_processed": 1286,
+      "passes_over_training_data": 4.903464322181512,
+      "repeated_supervised_exposures": 25995511,
+      "rows_processed": 63916,
+      "seed": 20261211,
+      "supervised_by_domain": {
+        "legal": 3998558,
+        "narrative_essays": 13405023,
+        "natural_sciences": 8672626,
+        "programming": 6578904
+      },
+      "supervised_target_exposures": 32655111,
+      "unique_supervised_exposures": 6659600,
+      "unique_supervised_positions_per_epoch": 6659600,
+      "updates": 1000,
+      "valid_tokens_processed": 32723706
+    },
+    "20261212": {
+      "epochs": [
+        {
+          "complete": true,
+          "epoch": 0,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 1,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 2,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": true,
+          "epoch": 3,
+          "rows": 13035,
+          "supervised": 6659600,
+          "updates": 204
+        },
+        {
+          "complete": false,
+          "epoch": 4,
+          "rows": 13035,
+          "supervised": 6016715,
+          "updates": 184
+        }
+      ],
+      "padding_tokens_processed": 1288,
+      "passes_over_training_data": 4.903464922818188,
+      "repeated_supervised_exposures": 25995515,
+      "rows_processed": 63916,
+      "seed": 20261212,
+      "supervised_by_domain": {
+        "legal": 3977062,
+        "narrative_essays": 13425503,
+        "natural_sciences": 8653980,
+        "programming": 6598570
+      },
+      "supervised_target_exposures": 32655115,
+      "unique_supervised_exposures": 6659600,
+      "unique_supervised_positions_per_epoch": 6659600,
+      "updates": 1000,
+      "valid_tokens_processed": 32723704
+    }
+  },
+  "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "updates": 1000
+}

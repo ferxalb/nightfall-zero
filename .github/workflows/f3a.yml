@@ -1,0 +1,162 @@
+name: f3a
+# Paid A100-80GB job (region us), owner-authorized in research/f3a/authorization.json (USD 3.00 total limit).
+# Runs ONLY when research/f3a/LAUNCH changes on this branch. The GPU job is behind a no-GPU preflight and a CPU gate.
+# Evidence is fetched from the Modal volume (primary source) whatever the launcher's exit status was, and committed.
+on:
+  push:
+    branches: ["claude/bold-volta-ktzq01"]
+    paths: ["research/f3a/LAUNCH"]
+permissions:
+  contents: write
+concurrency:
+  group: f3a
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  AUTH: research/f3a/authorization.json
+  RES: research/f3a/results
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Require Modal tokens
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "Modal token secrets missing or misnamed (expected MODAL_TOKEN_ID and MODAL_TOKEN_SECRET)"
+            exit 1
+          fi
+      - name: "Install uv, then the environment pinned by uv.lock"
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer
+      - name: Preflight without any GPU
+        run: |
+          set -e
+          FILES="src/rina/training/f3a.py src/rina/data/learning/fast.py infra/modal/f3a.py infra/modal/f3a_plan.py tests/unit/test_f3a.py tests/unit/test_f3a_data.py research/f3a"
+          uv run --frozen ruff check $FILES
+          uv run --frozen ruff format --check $FILES
+          RINA_REQUIRE_TORCH=1 uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_f3a.py tests/unit/test_f3a_data.py
+          uv run --frozen python research/f3a/ci_init_report.py > /dev/null
+          uv run --frozen python -c "from infra.modal import f3a; f3a.preflight()"
+          uv run --frozen python - <<'PY'
+          import hashlib, json
+          a = json.load(open("research/f3a/authorization.json"))
+          for name, digest in a["gate_evidence"].items():
+              actual = hashlib.sha256(open(f"research/f3a/gates/{name}", "rb").read()).hexdigest()
+              assert actual == digest, f"gate evidence {name} changed after signing"
+          print("gate evidence digests match the authorization")
+          PY
+      - name: Verify no active duplicate experiment on Modal
+        run: |
+          uv run --frozen python -m modal app list --json > modal-apps.json
+          uv run --frozen python - <<'PY'
+          import json
+          apps = json.load(open("modal-apps.json"))
+          active = [a for a in apps if "nightfall-zero-f3a" in json.dumps(a) and "stopped" not in json.dumps(a).lower()]
+          if active:
+              raise SystemExit("ACTIVE DUPLICATE EXPERIMENT: " + json.dumps(active))
+          print("no active nightfall-zero-f3a app")
+          PY
+  before:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: CPU gate - staged inputs and protected checkpoints (never a GPU)
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          python -m modal run -m infra.modal.f3a::before --authorization "$AUTH" 2>&1 | tee "$RES/before.log"
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f3a-ci"
+          git config user.email "f3a-ci@users.noreply.github.com"
+          git add "$RES"
+          git commit -m "test(f3a): CPU input and protected-checkpoint gate from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+  train:
+    needs: before
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    outputs:
+      complete: ${{ steps.verify.outputs.complete }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Launch the three F1 arms (one A100-80GB job, region us, no retries)
+        continue-on-error: true
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          python -m modal run -m infra.modal.f3a::train --authorization "$AUTH" 2>&1 | tee "$RES/train.log"
+      - name: Fetch evidence from the volume (always, never reruns an arm)
+        if: always()
+        run: bash research/f3a/fetch.sh f1-s20261210 f1-s20261211 f1-s20261212 2>&1 | tee "$RES/fetch-train.log"
+      - name: Verify completeness
+        id: verify
+        if: always()
+        run: python research/f3a/verify_matrix.py "$RES"
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f3a-ci"
+          git config user.email "f3a-ci@users.noreply.github.com"
+          git add "$RES"
+          git commit -m "test(f3a): F1 arms evidence from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+  after:
+    needs: [before, train]
+    if: ${{ always() && needs.before.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Checkpoint integrity pass (CPU, read-only)
+        continue-on-error: true
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          python -m modal run -m infra.modal.f3a::after --authorization "$AUTH" 2>&1 | tee "$RES/after.log"
+      - name: Provider billing view and app status
+        if: always()
+        run: |
+          {
+            echo "== app list"
+            python -m modal app list --json || true
+            echo "== billing report (today)"
+            python -m modal billing report --for today --json || true
+          } 2>&1 | tee "$RES/billing-and-apps.log"
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f3a-ci"
+          git config user.email "f3a-ci@users.noreply.github.com"
+          git add "$RES"
+          git commit -m "test(f3a): integrity and billing view from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+      - name: Final matrix gate (explicit failure for any incomplete required arm)
+        run: python research/f3a/verify_matrix.py "$RES"

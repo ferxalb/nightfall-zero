@@ -1,0 +1,75 @@
+name: f3a-stage
+# Free (no GPU, no Modal compute). Copies the frozen snapshot and tokenizer from the PRIVATE Hugging Face dataset to the Modal
+# volumes nz-snapshots / nz-tokenizers (new paths only; nothing existing is touched), after verifying every hash against the
+# committed evidence. Runs ONLY when research/f3a/STAGE changes on this branch. Corpus text never enters Git.
+on:
+  push:
+    branches: ["claude/bold-volta-ktzq01"]
+    paths: ["research/f3a/STAGE"]
+permissions:
+  contents: write
+concurrency:
+  group: f3a-stage
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  SNAP: 1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Modal client
+        run: python -m pip install "modal==1.6.4"
+      - name: Stage inputs
+        run: |
+          mkdir -p research/f3a/results
+          set -o pipefail
+          {
+            [ -n "$MODAL_TOKEN_ID" ] && [ -n "$MODAL_TOKEN_SECRET" ] || { echo "MISSING Modal token secrets"; exit 1; }
+            [ -n "$HF_TOKEN" ] || { echo "MISSING GitHub secret HF_TOKEN (read access to the private dataset ferxalb/nightfall-zero-f3-corpus)"; exit 1; }
+            W=$RUNNER_TEMP/stage; mkdir -p $W
+            for i in 00 01 02 03 04 05; do
+              curl -fsS -H "Authorization: Bearer $HF_TOKEN" -o $W/part$i.txt "https://huggingface.co/datasets/ferxalb/nightfall-zero-f3-corpus/resolve/main/frozen/f3-frozen-b64.part$i.txt"
+            done
+            cat $W/part*.txt > $W/f3-frozen-b64.txt
+            echo "f4034e085cbacbf42db857bb17d3c73c32d7a5a68a5d651a6fd27a11bf2b585a  $W/f3-frozen-b64.txt" | sha256sum -c -
+            base64 -d $W/f3-frozen-b64.txt > $W/f3-frozen.tar.xz
+            echo "d6d8e4e1b516f96b7c35f39640ff4bc8a217a8d55698474bc88bdcb818e6c029  $W/f3-frozen.tar.xz" | sha256sum -c -
+            mkdir $W/data && tar -C $W/data -xJf $W/f3-frozen.tar.xz
+            python - <<'PY'
+          import hashlib, json, os, sys
+          g = json.load(open("research/f3a/gates/data-gates.json"))["hashes"]
+          w = os.environ["RUNNER_TEMP"] + "/stage/data"
+          sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+          got = {
+              "snapshot_manifest_sha256": sha(f"{w}/snapshots/{g['snapshot_id']}/manifest.json"),
+              "snapshot_parquet_sha256": sha(f"{w}/snapshots/{g['snapshot_id']}/corpus.parquet"),
+              "tokenizer_manifest_sha256": sha(f"{w}/tokenizer-bpe8192/manifest.json"),
+              "tokenizer_model_sha256": sha(f"{w}/tokenizer-bpe8192/tokenizer.model"),
+          }
+          bad = {k: (v, g[k]) for k, v in got.items() if v != g[k]}
+          print("hashes", json.dumps(got, indent=1))
+          sys.exit("HASH MISMATCH " + json.dumps(bad) if bad else 0)
+          PY
+            if python -m modal volume ls nz-snapshots "/$SNAP" >/dev/null 2>&1; then echo "snapshot already on volume (not overwritten)"; else python -m modal volume put nz-snapshots "$W/data/snapshots/$SNAP" "/$SNAP"; fi
+            if python -m modal volume ls nz-tokenizers /tokenizer-bpe8192-f3 >/dev/null 2>&1; then echo "tokenizer already on volume (not overwritten)"; else python -m modal volume put nz-tokenizers "$W/data/tokenizer-bpe8192" /tokenizer-bpe8192-f3; fi
+            python -m modal volume ls nz-snapshots "/$SNAP"
+            python -m modal volume ls nz-tokenizers /tokenizer-bpe8192-f3
+            python -m modal volume ls nz-checkpoints / || true
+            echo "STAGE OK"
+          } 2>&1 | tee research/f3a/results/stage.log
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f3a-ci"
+          git config user.email "f3a-ci@users.noreply.github.com"
+          git add research/f3a/results/stage.log
+          git commit -m "test(f3a): staging log from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

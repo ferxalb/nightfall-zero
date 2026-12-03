@@ -1,0 +1,71 @@
+name: f3a-validate
+# No GPU, no Modal call. Validates workflow YAML, lint, unit tests (CPU, test-only tensors), imports, the CPU initialization
+# check and, once research/f3a/authorization.json exists, the plan/config/source/gate bindings. Commits the log.
+on:
+  push:
+    branches: ["claude/bold-volta-ktzq01"]
+    paths:
+      - ".github/workflows/f3a*.yml"
+      - "infra/modal/f3a*.py"
+      - "src/rina/training/f3a.py"
+      - "src/rina/data/learning/fast.py"
+      - "tests/unit/test_f3a*.py"
+      - "configs/f3/f3a-20261210/**"
+      - "research/f3a/authorization.json"
+      - "research/f3a/ci_init_report.py"
+      - "research/f3a/gates/*.json"
+permissions:
+  contents: write
+concurrency:
+  group: f3a-validate
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install uv, then the environment pinned by uv.lock"
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer
+      - name: Validate
+        run: |
+          mkdir -p research/f3a
+          set -o pipefail
+          {
+            echo "== workflow YAML"
+            uv run --frozen python - <<'PY'
+          import glob, yaml
+          for path in sorted(glob.glob(".github/workflows/*.yml")):
+              yaml.safe_load(open(path, encoding="utf-8"))
+              print("yaml ok", path)
+          PY
+            echo "== ruff (F3-A files)"
+            FILES="src/rina/training/f3a.py src/rina/data/learning/fast.py infra/modal/f3a.py infra/modal/f3a_plan.py tests/unit/test_f3a.py tests/unit/test_f3a_data.py research/f3a"
+            uv run --frozen ruff check $FILES
+            uv run --frozen ruff format --check $FILES
+            echo "== imports"
+            uv run --frozen python -c "import importlib; [print('import ok', importlib.import_module(m).__name__) for m in ('rina.data.learning.fast', 'rina.training.f3a', 'infra.modal.f3a_plan', 'infra.modal.f3a')]"
+            echo "== unit tests (CPU, test-only tensors)"
+            RINA_REQUIRE_TORCH=1 uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_f3a.py tests/unit/test_f3a_data.py
+            echo "== initialization check on CPU"
+            uv run --frozen python research/f3a/ci_init_report.py
+            echo "== bindings"
+            if [ -f research/f3a/authorization.json ]; then
+              uv run --frozen python -c "from infra.modal import f3a; f3a.preflight()"
+            else
+              echo "authorization.json not present yet (bindings checked at launch preflight)"
+            fi
+          } 2>&1 | tee research/f3a/ci-validate.log
+      - name: Preserve validation log
+        if: always()
+        run: |
+          git config user.name "f3a-ci"
+          git config user.email "f3a-ci@users.noreply.github.com"
+          git add research/f3a/ci-validate.log
+          git commit -m "test(f3a): CI validation log (tests: see log)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

@@ -1,0 +1,60 @@
+{
+  "accumulation": 1,
+  "balance_coef": 0.01,
+  "batch_size": 64,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "clip_norm": 1.0,
+  "data_seed": 20261210,
+  "device": "cuda",
+  "eps": 1e-08,
+  "eval_steps_extended": [
+    200,
+    300,
+    400,
+    500,
+    650,
+    800,
+    1000
+  ],
+  "eval_steps_original": [
+    10,
+    20,
+    50,
+    100
+  ],
+  "foundation": "F1",
+  "hourly_rate_usd": 3.274574,
+  "init_seed": 20261210,
+  "kind": "f1",
+  "loss_impl": "ignore_index",
+  "lr": 0.001,
+  "max_cost_usd": 0.75,
+  "max_epochs": 10,
+  "max_seconds": 800,
+  "max_steps": 1000,
+  "max_supervised_tokens": 40000000,
+  "min_lr_ratio": 0.1,
+  "model": {
+    "chunk_size": 64,
+    "expert_backend": "grouped",
+    "grouped_layout": "v2",
+    "grouped_select": "index",
+    "temporal_backend": "chunk_wy",
+    "train_seq_len": 512,
+    "vocab": 8192
+  },
+  "name": "f1-s20261210",
+  "precision": "fp32",
+  "router_diag_every": 10,
+  "router_diag_until": 100,
+  "router_lr": 0.001,
+  "subset_seed": 20261202,
+  "target_parameters": 5575944,
+  "tf32": false,
+  "variant": "E",
+  "warmup_steps": 50,
+  "weight_decay": 0.1
+}
