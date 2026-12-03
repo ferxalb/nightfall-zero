@@ -10,7 +10,7 @@ yaml ok .github/workflows/f3a-validate.yml
 yaml ok .github/workflows/f3a.yml
 == ruff (F3-A files)
 All checks passed!
-12 files already formatted
+13 files already formatted
 == imports
 /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
   cpu = _conversion_method_template(device=torch.device("cpu"))
@@ -26,7 +26,7 @@ import ok infra.modal.f3a
     cpu = _conversion_method_template(device=torch.device("cpu"))
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-10 passed, 1 warning in 7.77s
+10 passed, 1 warning in 8.29s
 == initialization check on CPU
 /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
   cpu = _conversion_method_template(device=torch.device("cpu"))
