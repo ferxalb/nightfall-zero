@@ -22,3 +22,75 @@ sources:
       primary pages read by Claude Code on the owner's behalf; confirmed by the owner as the pilot source
       2026-12-01 (ADR-0006 D4)
     registered_on: "2026-12-02"
+
+  # ---- F3 sources (registered 2026-12-03 under the F3 Corpus Scaling directive; permit ACQUISITION into quarantine only) ----
+  - source_id: pmc-oa-cloud
+    description: >-
+      PubMed Central Open Access cloud dataset (S3 bucket pmc-oa-opendata), the official PMC Cloud Service. Per-article JSON
+      metadata is fetched first; the full-text JATS XML is fetched only when the article's machine-readable license is CC BY
+      or CC0, it is not retracted/historical OCR/author manuscript, and it was published on or before 2022-11-30.
+    allowed_hosts: [pmc-oa-opendata.s3.amazonaws.com]
+    allowed_content_types: [binary/octet-stream, application/xml, application/json]
+    license_hint: >-
+      Per article. PMC Cloud Service terms: "license terms vary"; only CC BY / CC0 license_code values are eligible here, and the
+      license statement inside each article XML must agree with the JSON license_code.
+    rights_policy_url: https://pmc.ncbi.nlm.nih.gov/tools/openftlist/
+    # PMC states the Cloud Service, OAI-PMH, E-Utilities and BioC are the only services allowed for automated retrieval
+    # (read 2026-12-03). The bucket serves no robots.txt (404) and is the documented Cloud endpoint. E-Utilities' own robots.txt
+    # reads "Disallow: /" (API host), so it is NOT used.
+    robots_reviewed: true
+    max_bytes: 32000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by F3 directive 2026-12-03 ("PMC Open Access articles with individually verified CC BY or CC0 licenses");
+      PMC pages https://pmc.ncbi.nlm.nih.gov/tools/openftlist/, /tools/cloud/, /about/copyright/ read by Claude Code on the owner's behalf
+    registered_on: "2026-12-03"
+  - source_id: cpython-docs-v3-10-0
+    description: >-
+      CPython repository documentation sources (Doc/**/*.rst) pinned to the immutable commit b494f5935c92951e75597bfe1c8b1f3112fec270
+      (annotated tag v3.10.0, 2021-10-04, before widespread generative-AI use). Frame = pages reachable from Doc/contents.rst
+      toctrees, minus license/copyright/whatsnew pages.
+    allowed_hosts: [raw.githubusercontent.com]
+    allowed_content_types: [text/plain]
+    license_hint: >-
+      Python documentation: Python Software Foundation License (SPDX PSF-2.0) per Doc/license.rst and repository LICENSE at the pinned
+      commit; code examples may carry additional terms (Zero-Clause BSD in later versions). Per-page review required.
+    rights_policy_url: https://docs.python.org/3.12/license.html
+    robots_reviewed: true  # raw.githubusercontent.com/robots.txt returns 404 (read 2026-12-03); pinned-commit raw file URLs only
+    max_bytes: 4000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by F3 directive 2026-12-03 ("Versioned Python documentation with verified licensing"); license page read by
+      Claude Code on the owner's behalf
+    registered_on: "2026-12-03"
+  - source_id: standard-ebooks-github
+    description: >-
+      Standard Ebooks public-domain editions published as git repositories under github.com/standardebooks (accessed through
+      raw.githubusercontent.com) with the project's sitemap used as the frame. Documents are whole works (one family per work).
+    allowed_hosts: [raw.githubusercontent.com, standardebooks.org]
+    allowed_content_types: [text/plain, application/xml]
+    license_hint: >-
+      Standard Ebooks dedicates its own contributions to the public domain via CC0 1.0; the source text is "believed to be in the United
+      States public domain" (dc:rights in each content.opf). US-only rights evidence: first-publication year <= 1930 is verified per work
+      from its colophon; non-US status is NOT established. Translations need translator-rights review.
+    rights_policy_url: https://standardebooks.org/about
+    robots_reviewed: true  # standardebooks.org/robots.txt read 2026-12-03 (no Disallow for /sitemap or /ebooks); raw.githubusercontent.com 404
+    max_bytes: 8000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by F3 directive 2026-12-03 ("Public-domain narrative and essays with jurisdiction-specific rights evidence");
+      https://standardebooks.org/about and a content.opf read by Claude Code on the owner's behalf. Project Gutenberg was unreachable
+      (HTTP 503) on 2026-12-03 and remains blocked.
+    registered_on: "2026-12-03"
+  - source_id: govinfo-bills-118-scale
+    description: >-
+      Same frame as govinfo-bills (ADR-0006, BILLS 118th Congress introduced versions) with a larger bounded sample for F3 (<=450 documents).
+    allowed_hosts: [www.govinfo.gov]
+    allowed_content_types: [text/html, text/xml]
+    license_hint: US Government work, 17 U.S.C. 105; per-document third-party-rights markers quarantine documents (unchanged from govinfo-bills).
+    rights_policy_url: https://www.govinfo.gov/about/policies
+    robots_reviewed: true  # robots.txt read 2026-12-02 and enforced per request
+    max_bytes: 8000000
+    min_interval_seconds: 2.0
+    registered_by: ferxalbs (owner) by F3 directive 2026-12-03 ("Existing GovInfo sources with applicable document-level exclusions")
+    registered_on: "2026-12-03"

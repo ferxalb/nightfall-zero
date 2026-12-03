@@ -20,3 +20,4 @@ artifacts/*
 !data/registry/*.yaml
 !data/manifests/.gitkeep
 data/pilot/*
+data/f3/*
