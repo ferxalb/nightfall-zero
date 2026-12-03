@@ -25,7 +25,13 @@ def cmd_acquire(a: argparse.Namespace) -> int:
     extracted = work / "extracted"
     if a.source == "pmc":
         stats = pmc.run(
-            fetcher, cands, extracted, windows=a.windows, per_window=a.per_window, target_chars=a.target_chars
+            fetcher,
+            cands,
+            extracted,
+            windows=a.windows,
+            per_window=a.per_window,
+            target_chars=a.target_chars,
+            first_window=a.first_window,
         )
     elif a.source == "pydocs":
         stats = pydocs.run(fetcher, cands, extracted, raw_byte_budget=a.target_chars)
@@ -46,6 +52,7 @@ def main() -> int:
     q = sub.add_parser("acquire")
     q.add_argument("source", choices=["pmc", "pydocs", "se", "gov"])
     q.add_argument("--windows", type=int, default=60)
+    q.add_argument("--first-window", type=int, default=0, help="PMC: skip windows already acquired (F3-B: 60)")
     q.add_argument("--per-window", type=int, default=6)
     q.add_argument("--target-chars", type=int, default=7_000_000)
     q.add_argument("--works", type=int, default=24)

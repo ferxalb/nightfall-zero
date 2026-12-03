@@ -43,8 +43,9 @@ _SKIP = {
 }  # fmt: skip
 
 
-def window_starts(n: int, seed: int = SEED) -> list[str]:
-    return [f"PMC{1_000_000 + int(rank(seed, f'pmcwin:{i}')[:8], 16) % 12_000_000}" for i in range(n)]
+def window_starts(n: int, seed: int = SEED, first: int = 0) -> list[str]:
+    """Windows ``first`` .. ``first + n - 1`` of the seeded sequence (window i never depends on n or first)."""
+    return [f"PMC{1_000_000 + int(rank(seed, f'pmcwin:{i}')[:8], 16) % 12_000_000}" for i in range(first, first + n)]
 
 
 def list_url(start_after: str, max_keys: int = 1000) -> str:
@@ -173,7 +174,14 @@ def spdx_from_license(licenses: list[str]) -> str | None:
 
 
 def run(
-    fetcher: CachedFetcher, cands: CandidateLog, extracted, *, windows: int, per_window: int, target_chars: int
+    fetcher: CachedFetcher,
+    cands: CandidateLog,
+    extracted,
+    *,
+    windows: int,
+    per_window: int,
+    target_chars: int,
+    first_window: int = 0,
 ) -> dict:
     """Inspect windows until ``target_chars`` of eligible article text were acquired (or windows are exhausted)."""
     got_chars = 0
@@ -181,7 +189,7 @@ def run(
     for c in cands.read():
         if c["stage"] == "acquired":
             got_chars += c["text_chars"]
-    for w, start in enumerate(window_starts(windows)):
+    for w, start in enumerate(window_starts(windows, first=first_window), first_window):
         if got_chars >= target_chars:
             break
         try:

@@ -1,0 +1,71 @@
+name: f3b-validate
+# No GPU, no Modal call, no acquisition. Validates workflow YAML, lint of the F3-B/evaluation files, the full unit suite on CPU (test-only
+# tensors), imports of the Modal modules, the evaluation plan (USD 1.00 bound) and that the unsigned authorization draft is current.
+on:
+  push:
+    branches: ["claude/bold-gauss-eu26wq"]
+    paths:
+      - ".github/workflows/f3b-validate.yml"
+      - "infra/modal/f3eval*.py"
+      - "src/rina/training/f3_eval*.py"
+      - "src/rina/data/scale/**"
+      - "src/rina/data/learning/scalable.py"
+      - "tests/unit/test_f3_eval.py"
+      - "tests/unit/test_f3eval_plan.py"
+      - "tests/unit/test_f3b_audit.py"
+      - "scripts/f3_corpus.py"
+      - "scripts/f3_audit_validate.py"
+      - "scripts/f3b_tokenizer_eval.py"
+      - "research/f3b/**"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: f3b-validate
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install uv, then the environment pinned by uv.lock (+ NumPy for the audit, outside the lock)"
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer
+          uv pip install "numpy>=1.26,<3"
+      - name: Validate
+        run: |
+          set -o pipefail
+          {
+            echo "== workflow YAML"
+            uv run --frozen --no-sync python - <<'PY'
+          import glob, yaml
+          for path in sorted(glob.glob(".github/workflows/*.yml")):
+              yaml.safe_load(open(path, encoding="utf-8"))
+              print("yaml ok", path)
+          PY
+            FILES="src/rina/training/f3_eval.py src/rina/training/f3_eval_report.py src/rina/data/scale/audit.py src/rina/data/scale/pmc.py src/rina/data/learning/scalable.py infra/modal/f3eval.py infra/modal/f3eval_plan.py tests/unit/test_f3_eval.py tests/unit/test_f3eval_plan.py tests/unit/test_f3b_audit.py scripts/f3_corpus.py scripts/f3_audit_validate.py scripts/f3b_tokenizer_eval.py research/f3b/make_eval_authorization.py"
+            echo "== ruff"
+            uv run --frozen --no-sync ruff check $FILES
+            uv run --frozen --no-sync ruff format --check $FILES
+            echo "== imports"
+            uv run --frozen --no-sync python -c "import importlib; [print('import ok', importlib.import_module(m).__name__) for m in ('rina.training.f3_eval', 'rina.training.f3_eval_report', 'rina.data.scale.audit', 'rina.data.learning.scalable', 'infra.modal.f3eval_plan', 'infra.modal.f3eval')]"
+            echo "== evaluation budget"
+            uv run --frozen --no-sync python -c "import json; from infra.modal import f3eval_plan as p; print(json.dumps(p.budget_report(), indent=1))"
+            echo "== unit tests (CPU, test-only tensors; full suite)"
+            RINA_REQUIRE_TORCH=1 uv run --frozen --no-sync pytest -q -p no:cacheprovider
+            echo "== authorization draft (unsigned) is current"
+            uv run --frozen --no-sync python research/f3b/make_eval_authorization.py --check
+          } 2>&1 | tee research/f3b/ci-validate.log
+      - name: Preserve validation log
+        if: always()
+        run: |
+          git config user.name "f3b-ci"
+          git config user.email "f3b-ci@users.noreply.github.com"
+          git add research/f3b/ci-validate.log
+          git commit -m "test(f3b): CI validation log (tests: see log)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
