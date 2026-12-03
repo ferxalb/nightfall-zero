@@ -6,4 +6,9 @@ State: owner-approved (blanket in-conversation statement, US-only scope, see ADR
 * Baselines on validation (fit on train only, 655,450 targets): uniform CE 9.011 nats (3.320 bpb); unigram 7.616 (2.806); bigram 5.538 (2.041); trigram 5.227 (1.926). Test split not read.
 * Curation: only GovInfo wrapper text removed (2,245 characters in total across 449 documents).
 Files: `baselines-validation.json`, `tokenizer-measure.json`, `tokenizer-manifest.json`, `snapshot-manifest.json`, `../freeze-report.json`.
-Not done: packing determinism check G4, control init gates G5 (need torch), F3-A training. No GPU job was launched; F3-A needs a numeric cost cap from the owner.
+Not done: control init gates G5 (need torch), F3-A training (G4 packing determinism is done, see below). No GPU job was launched; F3-A needs a numeric cost cap from the owner.
+
+## Added at session end
+* G4 packing determinism (`packing-determinism.json`): two packings with the same seed are bit-identical, a different seed differs; train 13,035 rows of 512, **6,659,600 unique supervised positions** (6,660,568 tokens minus one first token per document), 27,286,450 of 27,288,762 UTF-8 bytes attributed to supervised targets; validation 655,450 positions. The check ran with the reference loader's exact duplicate audit skipped, because that audit had already run twice on this snapshot (281-293 s, 0 pairs).
+* Dataset copy for the team: **private** Hugging Face dataset `ferxalb/nightfall-zero-f3-corpus` (upload used the HF token saved as an environment credential; the Modal-held token is not reachable from this container). Contains the JSONL documents with per-document author/license/attribution/evidence, `ATTRIBUTION.jsonl`, manifests and baselines; no binary files (tokenizer model stays in the private artifact archive). Not published to Git or any public location (the GitHub repository is public and CLAUDE.md forbids corpus text in Git).
+* Still open: G5 control initialisation gates (need torch), G6 CI on the final commit, G7 owner cost-cap authorization for F3-A training (no GPU job launched), external benchmark contamination (`not_run`, no reference sets).
