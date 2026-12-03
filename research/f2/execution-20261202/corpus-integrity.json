@@ -1,0 +1,12 @@
+{
+  "documents": 200,
+  "raw_and_extracted_hash_issues": [],
+  "distinct_families": 200,
+  "record_status_counts": {
+    "pending_review": 200
+  },
+  "existing_provenance_check_problems": [],
+  "rights_status": "Pending document-specific owner review; automated provenance checks do not establish absence of unmarked third-party content.",
+  "snapshot_frozen": false,
+  "external_benchmark_contamination": "not_run: no reference set"
+}

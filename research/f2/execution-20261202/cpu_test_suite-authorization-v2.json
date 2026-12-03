@@ -1,0 +1,7 @@
+{
+  "approver": "owner authorization in conversation 2026-12-02",
+  "authorization_basis": "Explicit CPU/A100 F2 validation authorization; combined additional cap USD 5; no local tests.",
+  "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+  "source_tree_sha256": "ec455f62acf2e98fd621a8e33341d69ecb335e8d88564e5a75527afb62408390",
+  "cap_usd": 5
+}

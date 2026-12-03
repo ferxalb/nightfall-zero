@@ -1,0 +1,7 @@
+{
+  "approver": "owner authorization in conversation 2026-12-02",
+  "authorization_basis": "User expressly authorizes canonical Linux CPU and A100-80GB F2 validation within USD 5 total; no local tests.",
+  "plan_sha256": "1f7aa63a6aeaceaf6da1bd367a7ae7f9ba283ae56db371b810dd52e3db47672a",
+  "source_tree_sha256": "b7b97f7dd46bfb81c72a45414c2087a905ca89391c5d57f621046ee4c793391d",
+  "cap_usd": 5
+}

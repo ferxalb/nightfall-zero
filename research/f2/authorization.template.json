@@ -1,0 +1,10 @@
+{
+  "action": "f2-training",
+  "owner": "",
+  "signed_on": "",
+  "config_sha256": "",
+  "snapshot": "",
+  "snapshot_manifest_sha256": "",
+  "tokenizer_manifest_sha256": "",
+  "scope": "ONE bounded smoke run only; pilot and controls require separately bound configurations"
+}

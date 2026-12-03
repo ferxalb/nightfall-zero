@@ -1,0 +1,45 @@
+{
+  "source_tree": {
+    "sha256": "ec455f62acf2e98fd621a8e33341d69ecb335e8d88564e5a75527afb62408390",
+    "files": 95
+  },
+  "hardware": {
+    "name": "NVIDIA A100-SXM4-80GB",
+    "memory_bytes": 85123137536,
+    "compute_capability": "8.0",
+    "device_count": 1,
+    "torch": "2.15.0+cu132",
+    "cuda_runtime": "13.2",
+    "nvidia_smi": "NVIDIA A100-SXM4-80GB, 81920 MiB, 620.70.06",
+    "is_a100_80gb": true,
+    "kernel_smoke": {
+      "torch.float32": true,
+      "torch.bfloat16": true
+    }
+  },
+  "parameters": 5575944,
+  "pytest_stdout": "........                                                                 [100%]\n=============================== warnings summary ===============================\n../.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377\n  /.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n    cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n\ntests/unit/test_f2_learning.py::test_pinned_sentencepiece_runtime_and_training_split_only\n  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute\n\ntests/unit/test_f2_learning.py::test_pinned_sentencepiece_runtime_and_training_split_only\n  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n8 passed, 3 warnings in 5.09s\n",
+  "pytest_stderr": "sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute\n",
+  "summary": {
+    "per_module": {
+      "test_f2_learning": {
+        "executed": 8,
+        "skipped": 0,
+        "failed": 0
+      }
+    },
+    "skipped": [],
+    "failed": []
+  },
+  "canonical_step": {
+    "ce": 9.059592247009277,
+    "balance": 1.0011487007141113,
+    "loss": 9.06960391998291,
+    "supervised_tokens": 32628.0
+  },
+  "gradient_norms": [
+    0.2627282738685608
+  ],
+  "tf32": false,
+  "precision": "fp32"
+}

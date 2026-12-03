@@ -18,7 +18,7 @@ from infra.modal.plan import GPU_ID_A100_80GB, JobPlan, require_authorization
 from infra.modal.storage import VOLUME_CATEGORIES, inventory
 
 APP_NAME = "nightfall-zero"
-IMAGE_VERSION = "2026-12-03.2"  # bump on any image change; recorded in experiment manifests
+IMAGE_VERSION = "2026-12-02.f2.1"  # pinned SentencePiece acceptance image
 
 STARTUP_TIMEOUT_S = 180
 THRESHOLDS_REL = "research/foundation/bf16_thresholds.json"
@@ -31,7 +31,7 @@ _REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo
 if modal.is_local():
     image = (
         modal.Image.debian_slim(python_version="3.11")
-        .uv_sync(str(_REPO), extras=["neural", "dev"], frozen=True, extra_options="--no-install-project")
+        .uv_sync(str(_REPO), extras=["neural", "dev", "tokenizer"], frozen=True, extra_options="--no-install-project")
         .run_commands("rm -f /.uv/pyproject.toml /.uv/uv.lock")  # build inputs; runtime copies live only in /repo
         .env({"NZ_IMAGE_VERSION": IMAGE_VERSION, "PYTHONHASHSEED": "0", "PYTHONPATH": "/repo/src:/repo",
               "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"})
@@ -350,3 +350,58 @@ def run_job(job: str, authorization: str) -> None:
         print(gpu_bf16_remote.remote())
     elif job == "gpu_cell_fwd_bwd":
         print(gpu_cell_remote.remote())
+
+
+@_fn('gpu_f2_acceptance')
+def gpu_f2_acceptance_remote(expected_source_sha256: str) -> dict:
+    import os
+    import subprocess
+    import sys
+    import tempfile
+    import torch
+    src = checks.verify_source(Path('/repo'), expected_source_sha256)
+    hardware = checks.gpu_hardware(allow_bf16=False)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    env = {**os.environ, 'F2_TEST_DEVICE': 'cuda', 'RINA_REQUIRE_TORCH': '1',
+           'CUBLAS_WORKSPACE_CONFIG': ':4096:8'}
+    xml = Path(tempfile.gettempdir()) / 'f2-gpu-junit.xml'
+    proc = subprocess.run([sys.executable, '-m', 'pytest', '-q', '-p', 'no:cacheprovider',
+                           '-rs', f'--junitxml={xml}', 'tests/unit/test_f2_learning.py'],
+                          capture_output=True, text=True, env=env, timeout=240)
+    summary = checks.summarize_junit(xml.read_text())
+    if proc.returncode or summary['skipped'] or summary['failed']:
+        raise RuntimeError(proc.stdout + proc.stderr)
+    from rina.architecture.config import FoundationConfig
+    from rina.training.step import build, train_step
+    cfg = FoundationConfig(expert_backend='grouped', grouped_select='index', grouped_layout='v2',
+                           temporal_backend='chunk_wy', chunk_size=64, train_seq_len=512)
+    model, opt = build(cfg, device='cuda')
+    parameters = sum(p.numel() for p in model.parameters())
+    assert parameters == 5575944
+    ids = torch.randint(2, 8192, (64, 512), device='cuda')  # test tensors only
+    valid = torch.ones_like(ids, dtype=torch.bool)
+    reset = torch.zeros_like(valid); reset[:, 0] = True; reset[:, 257] = True
+    valid[-1, 500:] = False
+    norms = []
+    def guard(m):
+        norms.append(float(torch.nn.utils.clip_grad_norm_(m.parameters(), 1., error_if_nonfinite=True)))
+    result = train_step(model, opt, [(ids,valid,reset)], loss_impl='ignore_index', before_optimizer=guard)
+    assert all(torch.isfinite(p).all() for p in model.parameters())
+    return checks.plain(dict(source_tree=src, hardware=hardware, parameters=parameters,
+        pytest_stdout=proc.stdout, pytest_stderr=proc.stderr, summary=summary,
+        canonical_step={k:float(result[k]) for k in ('ce','balance','loss','supervised_tokens')},
+        gradient_norms=norms, tf32=False, precision='fp32'))
+
+
+@app.local_entrypoint()
+def f2_acceptance(job: str, authorization: str, output: str) -> None:
+    import json
+    if job not in ('cpu_test_suite','gpu_f2_acceptance'):
+        raise ValueError('F2 acceptance job only')
+    require_authorization(JOBS[job], Path(authorization))
+    approved = json.loads(Path(authorization).read_text())
+    source = checks.verify_source(_REPO, approved['source_tree_sha256'])
+    fn = cpu_test_suite_remote if job == 'cpu_test_suite' else gpu_f2_acceptance_remote
+    result = fn.remote(source['sha256'])
+    Path(output).write_text(json.dumps(result, indent=2) + '\n')

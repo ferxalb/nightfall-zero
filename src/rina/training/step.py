@@ -32,8 +32,13 @@ from rina.architecture.foundation import foundation_loss, target_mask
 CHECKPOINT_FORMAT = 1
 
 
-def train_step(model, optimizer, microbatches, *, loss_impl="reference", balance_coef=0.01, clock=None) -> dict:
+def train_step(
+    model, optimizer, microbatches, *, loss_impl="reference", balance_coef=0.01, clock=None, before_optimizer=None
+) -> dict:
     """zero_grad -> (forward, loss, backward, activity) per microbatch -> release -> optimizer.step().
+
+    ``before_optimizer`` optionally checks/clips gradients after ExpertActivity release.
+    The default path is unchanged.
 
     ``microbatches``: sequence of (ids [B,T], valid [B,T] bool or None, reset [B,T] bool or None) on the model's
     device. ``clock`` (optional) has ``mark()``; boundaries are returned as (label, mark) for the caller to time.
@@ -75,6 +80,8 @@ def train_step(model, optimizer, microbatches, *, loss_impl="reference", balance
     if activity is not None:
         model.release_unrouted_expert_grads(activity)
         mark("release")
+    if before_optimizer is not None:
+        before_optimizer(model)
     optimizer.step()
     mark("optimizer")
     return {

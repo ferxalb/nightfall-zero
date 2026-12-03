@@ -261,3 +261,11 @@ JOBS: dict[str, JobPlan] = {
         "nothing trained or kept; no data; no retries",
     ),
 }
+
+# F2 acceptance is data-independent; random-token/test-only fixtures are deleted.
+JOBS['gpu_f2_acceptance'] = JobPlan(
+    'f2-gpu-acceptance', 'gpu', GPU_ID_A100_80GB, 1, 2.0, 16.0,
+    120, 420, 0, 0.0, 0.0,
+    'A100-80GB FP32 TF32-off: F2 engine exact resume and canonical B64 T512 AdamW validation; '
+    'isolated test fixtures only, no corpus admission or learning checkpoint; no retries',
+)

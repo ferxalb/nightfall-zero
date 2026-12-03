@@ -27,6 +27,8 @@ SOURCE_FILES = (
     "uv.lock",
     "data/registry/sources.yaml",
     "configs/models/foundation.yaml",
+    "configs/f2/first-learning.json",
+    "configs/f2/pilot.json",
     "research/foundation/accounting.py",
     "research/foundation/init_report.py",
     "research/foundation/gpu/gpu_fp32_sweep.json",
@@ -125,7 +127,7 @@ def volume_verify(root: Path, run_id: str, expected_sha256: str) -> dict:
     return {"exists": path.exists(), "match": actual == expected_sha256, "sha256": actual}
 
 
-def gpu_hardware() -> dict:
+def gpu_hardware(*, allow_bf16: bool = True) -> dict:
     import torch
 
     if not torch.cuda.is_available():
@@ -151,7 +153,7 @@ def gpu_hardware() -> dict:
         raise RuntimeError(f"expected A100 80GB, got {info}")
     # Kernel smoke test: an available device is not proof that the locked CUDA wheels can launch kernels.
     smoke = {}
-    for dtype in (torch.float32, torch.bfloat16):
+    for dtype in ((torch.float32, torch.bfloat16) if allow_bf16 else (torch.float32,)):
         x = torch.randn(256, 256, device="cuda", dtype=dtype)
         y = (x @ x).float().sum().item()
         torch.cuda.synchronize()

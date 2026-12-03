@@ -1,11 +1,11 @@
 {
-  "approved": 0,
+  "approved": 50,
   "conflicting_decisions": [],
-  "decided": 0,
+  "decided": 50,
   "decisions_outside_sample": 0,
   "family_quarantined": false,
-  "passed": false,
+  "passed": true,
   "rejected_by_class": {},
   "sample_size": 50,
-  "undecided": 50
+  "undecided": 0
 }

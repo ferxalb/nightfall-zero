@@ -1,0 +1,17 @@
+{
+  "metered_cost": "0.88702484",
+  "billed_cost": "0E-8",
+  "adjustments": {
+    "credits": "-0.40000000",
+    "free_storage": "-0.48551949",
+    "network_egress_allowance": "-0.00150535",
+    "plan_cost": "0E-8",
+    "reservation_adjustment": "-0E-8"
+  },
+  "metered_cost_breakdown": {
+    "volumes": "0.48551949",
+    "ephemeral_apps": "0.40279490",
+    "network_egress": "0.00150535",
+    "llm_tokens": "0E-8"
+  }
+}

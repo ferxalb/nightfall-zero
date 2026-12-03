@@ -28,6 +28,7 @@ def test_registered_jobs_each_valid_bounded_and_gpu_only_where_needed():
         "gpu_opt05_parity",
         "gpu_exec_matrix",
         "gpu_train_step",
+        "gpu_f2_acceptance",
     }
     for key, plan in JOBS.items():
         plan.validate()

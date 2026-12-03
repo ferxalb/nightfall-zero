@@ -20,6 +20,7 @@ dependencies = [
 neural = ["torch>=2.5,<3"]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 cloud = ["modal>=1.6,<2"]
+tokenizer = ["sentencepiece==0.2.1"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

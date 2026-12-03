@@ -1,0 +1,58 @@
+{
+  "source_tree": {
+    "sha256": "b7b97f7dd46bfb81c72a45414c2087a905ca89391c5d57f621046ee4c793391d",
+    "files": 95
+  },
+  "jobs": {
+    "cpu_test_suite": {
+      "name": "cpu-test-suite",
+      "kind": "cpu",
+      "gpu": null,
+      "gpu_count": 0,
+      "cpu_cores": 2.0,
+      "memory_gib": 8.0,
+      "est_duration_s": 240,
+      "timeout_s": 900,
+      "max_retries": 0,
+      "est_extra_infra_usd": 0.0,
+      "est_storage_gib": 0.0,
+      "termination": "full pytest suite with RINA_REQUIRE_TORCH=1 (any neural skip, failure, error, shrinkage or torch outside >=2.5,<3 fails the job), then init_report and the 5,575,944 parameter check; hard timeout 900 s; no retries",
+      "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+      "expected_usd": 0.0106,
+      "worst_case_usd": 0.0396,
+      "pricing_source": "https://modal.com/pricing",
+      "pricing_verified_on": "2026-12-02",
+      "note": "estimate only; not a spending cap; re-verify pricing",
+      "dry_run": true
+    },
+    "f2_gpu_acceptance": {
+      "name": "f2-gpu-acceptance",
+      "kind": "gpu",
+      "gpu": "A100-80GB",
+      "gpu_count": 1,
+      "cpu_cores": 2.0,
+      "memory_gib": 16.0,
+      "est_duration_s": 120,
+      "timeout_s": 420,
+      "max_retries": 0,
+      "est_extra_infra_usd": 0.0,
+      "est_storage_gib": 0.0,
+      "termination": "A100-80GB FP32 TF32-off: F2 engine exact resume and canonical B64 T512 AdamW validation; isolated test fixtures only, no corpus admission or learning checkpoint; no retries",
+      "plan_sha256": "1f7aa63a6aeaceaf6da1bd367a7ae7f9ba283ae56db371b810dd52e3db47672a",
+      "expected_usd": 0.097,
+      "worst_case_usd": 0.3397,
+      "pricing_source": "https://modal.com/pricing",
+      "pricing_verified_on": "2026-12-02",
+      "note": "estimate only; not a spending cap; re-verify pricing",
+      "dry_run": true
+    }
+  },
+  "cap_usd": 5,
+  "reserve_usd": 2,
+  "maximum_validation_exposure_usd": 1.034414,
+  "launch_order": "CPU then A100 if CPU passes",
+  "startup_timeout_s": 180,
+  "scaledown_s": 2,
+  "retries": 0,
+  "real_learning": "blocked pending document-specific decisions, signed rule, freeze and tokenizer gates"
+}

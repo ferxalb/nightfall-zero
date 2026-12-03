@@ -1,0 +1,47 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-b3BChnWBXaJEnV4CAVIFXs
+✓ Created objects.
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/bf16_thresholds.json
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/init_report.py
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/gpu/gpu_fp32_sweep.js
+│   on
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/accounting.py
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/configs/f2/pilot.json
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/configs/f2/first-learning.json
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/configs/models/foundation.yaml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/data/registry/sources.yaml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/pyproject.toml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/uv.lock
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/scripts
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/infra
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/tests
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/src
+├── ✓ Created Function storage_inventory_remote.
+├── ✓ Created Function gpu_hardware_check.
+├── ✓ Created Function cpu_env_verify_remote.
+├── ✓ Created Function cpu_test_suite_remote.
+├── ✓ Created Function volume_write_remote.
+├── ✓ Created Function volume_verify_remote.
+├── ✓ Created Function gpu_hardware_remote.
+├── ✓ Created Function gpu_bf16_remote.
+├── ✓ Created Function gpu_cell_remote.
+├── ✓ Created Function gpu_foundation_parity_remote.
+├── ✓ Created Function gpu_bf16_calibration_remote.
+├── ✓ Created Function gpu_bf16_acceptance_remote.
+├── ✓ Created Function gpu_fp32_profile_remote.
+├── ✓ Created Function gpu_fp32_optimizer_step_remote.
+├── ✓ Created Function gpu_opt_parity_remote.
+├── ✓ Created Function gpu_fp32_sweep_remote.
+├── ✓ Created Function gpu_opt05_parity_remote.
+├── ✓ Created Function gpu_exec_matrix_remote.
+├── ✓ Created Function gpu_train_step_remote.
+└── ✓ Created Function gpu_f2_acceptance_remote.
+/.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-b3BChnWBXaJEnV4CAVIFXs

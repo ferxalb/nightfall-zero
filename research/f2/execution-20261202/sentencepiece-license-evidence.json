@@ -1,0 +1,9 @@
+{
+  "wheel": {
+    "url": "https://files.pythonhosted.org/packages/ef/66/fb191403ade791ad2c3c1e72fe8413e63781b08cfa3aa4c9dfc536d6e795/sentencepiece-0.2.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+    "hash": "sha256:4f5a3e0d9f445ed9d66c0fec47d4b23d12cfc858b407a03c194c1b26c2ac2a63",
+    "size": 1387785,
+    "upload-time": "2025-08-12T06:59:32.491Z"
+  },
+  "license_files": {}
+}
