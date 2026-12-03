@@ -1,0 +1,5 @@
+{
+  "key": "eval",
+  "error": "FileNotFoundError: [Errno 2] No such file or directory: '/repo/research/f3b/eval-protocol.md'",
+  "instruction": "results of finished checkpoints are on volume nz-eval; do not rerun blindly"
+}

@@ -1,0 +1,96 @@
+name: f3eval
+# Paid A100-80GB inference-only evaluation of the three F3-A checkpoints (region us), owner-authorized in
+# research/f3b/eval-authorization.json (USD 1.50 combined limit). HF backup skipped by owner decision; checkpoints stay on Modal.
+# Runs ONLY when research/f3b/EVAL_LAUNCH changes on this branch. The GPU job sits behind a no-GPU preflight.
+on:
+  push:
+    branches: ["claude/inspiring-knuth-pe5zq8"]
+    paths: ["research/f3b/EVAL_LAUNCH"]
+permissions:
+  contents: write
+concurrency:
+  group: f3eval
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  AUTH: research/f3b/eval-authorization.json
+  RES: research/f3b/eval-results
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Require Modal tokens
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "Modal token secrets missing or misnamed"; exit 1
+          fi
+      - name: "Install uv, then the environment pinned by uv.lock"
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer
+      - name: Preflight without any GPU (lint, existing eval tests, authorization bindings)
+        run: |
+          set -e
+          uv run --frozen python -c "import yaml,sys; yaml.safe_load(open('.github/workflows/f3eval.yml'))"
+          FILES="infra/modal/f3eval.py infra/modal/f3eval_plan.py src/rina/training/f3_eval.py tests/unit/test_f3_eval.py tests/unit/test_f3eval_plan.py"
+          uv run --frozen ruff check $FILES
+          uv run --frozen ruff format --check $FILES
+          RINA_REQUIRE_TORCH=1 uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_f3_eval.py tests/unit/test_f3eval_plan.py
+          uv run --frozen python -c "from infra.modal import f3eval; f3eval.preflight()"
+      - name: Verify no active duplicate evaluation on Modal
+        run: |
+          uv run --frozen python -m modal app list --json > modal-apps.json
+          uv run --frozen python - <<'PY'
+          import json
+          apps = json.load(open("modal-apps.json"))
+          active = [a for a in apps if "nightfall-zero-f3eval" in json.dumps(a) and "stopped" not in json.dumps(a).lower()]
+          if active:
+              raise SystemExit("ACTIVE DUPLICATE EVALUATION: " + json.dumps(active))
+          print("no active nightfall-zero-f3eval app")
+          PY
+  evaluate:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Launch the evaluation (one A100-80GB job, region us, no retries, no Hugging Face)
+        continue-on-error: true
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          python -m modal run -m infra.modal.f3eval::evaluate --authorization "$AUTH" 2>&1 | tee "$RES/evaluate.log"
+      - name: Fetch per-arm evidence from the nz-eval volume (primary source; full text stays on the volume)
+        if: always()
+        run: |
+          python -m modal volume ls nz-eval rina-f3-eval-20261204 2>&1 | tee "$RES/volume-ls.log" || true
+      - name: Provider billing view and app status
+        if: always()
+        run: |
+          {
+            echo "== app list"
+            python -m modal app list --json || true
+            echo "== billing report (today)"
+            python -m modal billing report --for today --json || true
+          } 2>&1 | tee "$RES/billing-and-apps.log"
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f3eval-ci"
+          git config user.email "f3eval-ci@users.noreply.github.com"
+          git add "$RES"
+          git commit -m "test(f3b): capability evaluation evidence from CI (tests: see workflow log)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+      - name: Final gate
+        run: test -f "$RES/eval.json"

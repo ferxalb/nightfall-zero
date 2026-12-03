@@ -1,0 +1,22 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-yOKXtPk15GLYPnJFEYl3o3
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/research/f3b/eval-protocol.m
+│   d
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/configs/f3/f3a-20261210
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/infra
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/src
+├── ✓ Created Function hf_save_remote.
+└── ✓ Created Function eval_remote.
+/.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{
+  "f1-s20261210": "completed",
+  "f1-s20261211": "completed",
+  "f1-s20261212": "completed"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-yOKXtPk15GLYPnJFEYl3o3

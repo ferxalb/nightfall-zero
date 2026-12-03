@@ -1,7 +1,7 @@
 {
   "action": "f3-eval",
   "approver": "",
-  "authorization_text": "DRAFT, NOT SIGNED. If signed: I authorize ONE additional infrastructure exposure of at most USD 1.00 (startup, idle time, storage and execution included) for (1) a CPU job copying the three F3-A checkpoints to the private Hugging Face repo and (2) one A100-80GB inference-only evaluation of those three checkpoints under research/f3b/eval-protocol.md. No training, no weight update, no architecture change, no new data, no synthetic training data, no pretrained weights or distillation, no tools, no test split, no retries, no automatic merge into main. Historical checkpoints are mounted read-only.",
+  "authorization_text": "DRAFT, NOT SIGNED. If signed: I authorize ONE additional infrastructure exposure of at most USD 1.50 (startup, idle time, storage and execution included) for (1) a CPU job copying the three F3-A checkpoints to the private Hugging Face repo and (2) one A100-80GB inference-only evaluation of those three checkpoints under research/f3b/eval-protocol.md. No training, no weight update, no architecture change, no new data, no synthetic training data, no pretrained weights or distillation, no tools, no test split, no retries, no automatic merge into main. Historical checkpoints are mounted read-only.",
   "checkpoints": {
     "f1-s20261210": {
       "checkpoint_sha256": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
@@ -27,9 +27,9 @@
   "execution_sources": {
     "infra/modal/f3a_plan.py": "ad84db31e42ad48a6bf136f204e82042370720d3ae10ca294eedd3a4815bc5ec",
     "infra/modal/f3eval.py": "50dc91cef0c28b534f8108e8c69b9c5397937f3e9d7b299d5210e912b2c9d177",
-    "infra/modal/f3eval_plan.py": "11ddc5199a0beead2fde72ae46962208cb5ecc6f46ae4a36c4bb99a6453b1183",
+    "infra/modal/f3eval_plan.py": "9b8c0ebf6c85dbbb1cff0a97aad6e20699361b9c2d473a981d93282671c5f290",
     "infra/modal/plan.py": "15f6cc8022472f3296ae338874baac97e526fe46b53e2ec18292078a043e3d0d",
-    "research/f3b/eval-protocol.md": "888d67acb4983cf9d1d8e9fdf71db9faa746da561359787bf8cc362259562c72",
+    "research/f3b/eval-protocol.md": "4d764e2a1bf651269a943cfa95cd02c8ea55caa1f96263d9ef6c70db510bf12d",
     "src/rina/architecture/__init__.py": "190223428d7b88aed99906967c21fbe928d986287819bdeb99b06f1187001e9d",
     "src/rina/architecture/cell.py": "c8b3f0370bc253c6ff5935bbb7ffdcda4015a6dd0948882d7cbba133ab0e9e92",
     "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
@@ -56,17 +56,17 @@
     "src/rina/training/rs01_ngram.py": "6c1429ad2dcbd4d5f8225496a5cf84b3c9e3533e0c0b70772b485bfb0d1514c4",
     "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c"
   },
-  "expected_total_usd": 0.455,
+  "expected_total_usd": 0.6575,
   "owner": "Fernando Albornoz",
   "plans": {
-    "eval": "390dc42276ac2fd4d3230fd206e43cb08c269204ab42c8f1961b0e85d94329e6",
-    "hf_save": "3ec6e201cfe96225121f74fe53e3cfcf88f489b6a8e2319523e5663f06202eae"
+    "eval": "25988d50958f09b0420366cfd585f77d03bb255bc145e4b0fae7900ab29e58a0",
+    "hf_save": "78964a94a8e5a9201cff3fe1af8a8b255b13ee8b435edb17357bf661ced54270"
   },
   "signed_on": null,
   "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
   "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
-  "spend_limit_usd": "1.00",
+  "spend_limit_usd": "1.50",
   "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
   "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
-  "worst_case_total_usd": 0.8497
+  "worst_case_total_usd": 1.0522
 }

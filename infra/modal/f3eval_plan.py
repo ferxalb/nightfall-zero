@@ -1,5 +1,5 @@
 # ruff: noqa: E501
-"""F3 Genesis capability evaluation: job plans, the USD 1.00 exposure bound and authorization binding. No cloud SDK, no torch.
+"""F3 Genesis capability evaluation: job plans, the USD 1.50 exposure bound and authorization binding. No cloud SDK, no torch.
 
 Two jobs only, both bounded and both unable to write to a historical checkpoint:
 
@@ -8,7 +8,7 @@ Two jobs only, both bounded and both unable to write to a historical checkpoint:
 * ``eval``     one A100-80GB (region ``us``), network OFF, ``nz-checkpoints``/``nz-snapshots``/``nz-tokenizers`` READ-ONLY, results to a NEW volume.
   Inference only: no optimizer, no backward, weights hashed before and after.
 
-``require_plan_approval`` accepts only an owner approval that binds these exact plan digests and a limit of exactly USD 1.00, and refuses
+``require_plan_approval`` accepts only an owner approval that binds these exact plan digests and a limit of exactly USD 1.50, and refuses
 when the worst case of both plans (GPU at the broad-US-region multiplier, CPU, storage reserve) exceeds that limit.
 """
 
@@ -23,13 +23,13 @@ from infra.modal.plan import GPU_ID_A100_80GB, JobPlan
 
 APP_NAME = "nightfall-zero-f3eval"
 ACTION = "f3-eval"
-SPEND_LIMIT_USD = Decimal("1.00")
+SPEND_LIMIT_USD = Decimal("1.50")
 EVAL_VOLUME = "nz-eval"
 EVAL_ROOT = "rina-f3-eval-20261204"
 HF_CHECKPOINT_REPO = "ferxalb/nightfall-zero-f3a-checkpoints"
 PROTOCOL = "research/f3b/eval-protocol.md"
 STORAGE_USD = (
-    0.01  # reserve for the new result volume (a few MB) and transfer; Modal volume storage is not itemised at this size
+    0.02  # reserve for the new result volume (a few MB) and transfer; Modal volume storage is not itemised at this size
 )
 
 HF_SAVE = JobPlan(
@@ -42,7 +42,7 @@ HF_SAVE = JobPlan(
     est_duration_s=240,
     timeout_s=600,
     max_retries=0,
-    est_extra_infra_usd=0.0,
+    est_extra_infra_usd=0.02,  # container startup, idle scaledown and HF transfer reserve (CPU, 2 cores/4 GiB for ~600 s more)
     est_storage_gib=0.0,
     termination=(
         "provider timeout 600 s; CPU only, never a GPU; nz-checkpoints mounted read-only; uploads exactly the three F3-A checkpoint.pt "
@@ -59,7 +59,7 @@ EVAL = JobPlan(
     est_duration_s=480,
     timeout_s=900,
     max_retries=0,
-    est_extra_infra_usd=0.0,
+    est_extra_infra_usd=0.15,  # GPU container startup + image pull + idle scaledown reserve (~120 s of A100-80GB at the broad-region rate)
     est_storage_gib=0.0,
     termination=(
         "region us (broad, 1.15x); internal deadline 780 s (no checkpoint starts unless 250 s remain), per-checkpoint budget 250 s, "
@@ -114,7 +114,7 @@ def require_plan_approval(key: str, approval: dict) -> None:
     if (approval.get("plans") or {}).get(key) != plan.digest():
         raise PermissionError(f"authorization does not bind plan {key}")
     if Decimal(str(approval.get("spend_limit_usd"))) != SPEND_LIMIT_USD:
-        raise PermissionError("authorization spend limit differs from the registered USD 1.00")
+        raise PermissionError("authorization spend limit differs from the registered USD 1.50")
     if Decimal(str(round(worst_case_total_usd(), 6))) > SPEND_LIMIT_USD:
         raise PermissionError("the worst case of the registered evaluation exceeds the authorized limit")
 
