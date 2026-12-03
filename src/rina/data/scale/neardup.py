@@ -47,7 +47,10 @@ class NearDupIndex:
         self.oversize_buckets = 0
 
     def add(self, doc_id: str, sh: frozenset[int]) -> None:
-        for key in self.hasher.band_keys(self.hasher.signature(sh)):
+        self.add_signature(doc_id, self.hasher.signature(sh))
+
+    def add_signature(self, doc_id: str, sig: tuple[int, ...]) -> None:
+        for key in self.hasher.band_keys(sig):
             self.buckets[key].append(doc_id)  # key = (band index, band values): memory O(documents x bands)
 
     def candidates(self) -> set[tuple[str, str]]:

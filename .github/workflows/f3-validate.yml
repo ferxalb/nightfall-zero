@@ -39,7 +39,7 @@ jobs:
             echo "== workflow YAML"
             uv run --frozen python -c "import glob, yaml; [print('yaml ok', p, bool(yaml.safe_load(open(p, encoding='utf-8')))) for p in sorted(glob.glob('.github/workflows/*.yml'))]"
             echo "== ruff (F3 files)"
-            FILES="src/rina/data/scale scripts/f3_corpus.py scripts/f3_process.py scripts/f3_review.py tests/unit/test_f3_scale.py"
+            FILES="src/rina/data/scale scripts/f3_corpus.py scripts/f3_process.py scripts/f3_review.py scripts/f3_summary.py tests/unit/test_f3_scale.py"
             ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sed 's/^/present: /'
             uv run --frozen ruff check $FILES $(ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sort -u)
             uv run --frozen ruff format --check $FILES $(ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sort -u)

@@ -18,7 +18,8 @@ from rina.data.quality.checks import QualityConfig, assess
 from rina.data.scale.common import rank
 from rina.data.scale.neardup import LSHConfig, NearDupIndex
 
-NEAR_DUP_THRESHOLD = 0.8
+NEAR_DUP_THRESHOLD = 0.8  # exclusion: a later near-duplicate is not review-eligible
+FAMILY_JACCARD = 0.25  # grouping: companion/related documents share a split (13-gram containment ~ 0.4 at J ~ 0.25)
 SPLIT_SHARES = (
     0.07,
     0.07,
@@ -99,6 +100,7 @@ def process(work_root: Path, log=lambda m: None) -> tuple[list[dict], dict]:
     acquired = [c for c in rows if c["stage"] == "acquired"]
     qcfg = QualityConfig()
     idx = NearDupIndex(LSHConfig(), NEAR_DUP_THRESHOLD)
+    fam_idx = NearDupIndex(LSHConfig(num_perm=128, bands=64), FAMILY_JACCARD)  # same signature, 64 bands x 2 rows
     seen_text: dict[str, str] = {}
     seen_norm: dict[str, str] = {}
     by_id = {doc_id(c): c for c in rows}
@@ -113,13 +115,17 @@ def process(work_root: Path, log=lambda m: None) -> tuple[list[dict], dict]:
         nd = seen_norm.setdefault(normalized_key(text), d)
         c["exact_duplicate_of"] = dup if dup != d else None
         c["normalized_duplicate_of"] = nd if nd != d and dup == d else None
-        idx.add(d, shingles(text))
+        sig = idx.hasher.signature(shingles(text))
+        idx.add_signature(d, sig)
+        fam_idx.add_signature(d, sig)
         if n % 200 == 0:
             log(f"processed {n}/{len(acquired)}")
-    pairs, ncand = idx.pairs(lambda d: shingles(text_path(work_root, by_id[d]).read_text(encoding="utf-8")))
+    load = lambda d: shingles(text_path(work_root, by_id[d]).read_text(encoding="utf-8"))  # noqa: E731
+    pairs, ncand = idx.pairs(load)
+    fam_pairs, fam_ncand = fam_idx.pairs(load)
     ids = sorted(doc_id(c) for c in acquired)
     manual = {doc_id(c): c["family_key"] for c in acquired}
-    fam = build_families(ids, pairs, manual)
+    fam = build_families(ids, fam_pairs | pairs, manual)
     near_members = {x for p in pairs for x in p}
     keep_of: dict[str, str] = {}
     for d in ids:
@@ -177,6 +183,14 @@ def process(work_root: Path, log=lambda m: None) -> tuple[list[dict], dict]:
         "rejection_reasons": {f"{s}|{r}": n for (s, r), n in sorted(reasons.items())},
         "leakage_suspects_over_5pct_13gram": leak,
         "benchmark_contamination": "not_run: no evaluation reference sets exist (never fabricated)",
+        "family_grouping": {
+            "jaccard_threshold": FAMILY_JACCARD,
+            "candidate_pairs_verified": fam_ncand,
+            "verified_pairs": len(fam_pairs),
+            "family_size_distribution": dict(
+                sorted(Counter(Counter(c["family_id"] for c in acquired).values()).items())
+            ),
+        },  # fmt: skip
         "families": len({c["family_id"] for c in acquired}),
     }
     return rows, stats

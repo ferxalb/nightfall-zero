@@ -1,0 +1,9 @@
+{
+ "acquired": 285,
+ "excluded_by_rule": 37,
+ "failed": 0,
+ "frame_pages": 418,
+ "network_requests_this_run": 314,
+ "raw_bytes": 8002733,
+ "store_problems": []
+}

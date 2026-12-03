@@ -49,7 +49,9 @@ def summarize(rows: list[dict]) -> dict:
             "quality_flags_on_eligible": _dist(f.split("(")[0] for c in ok for f in c["quality_flags"]),
             "license_distribution_acquired": _dist(c["license_id"] for c in acq),
             "license_distribution_eligible": _dist(c["license_id"] for c in ok),
-            "publication_year_acquired": _dist(str(c["publication_date"])[:4] for c in acq),
+            "publication_year_acquired": _dist(
+                str(c["publication_date"])[:4] if str(c["publication_date"])[:4].isdigit() else "unknown" for c in acq
+            ),
             "distinct_authors_acquired": len({c["author"] for c in acq}),
             "families_acquired": len({c["family_id"] for c in acq}),
             "families_eligible": len({c["family_id"] for c in ok}),
