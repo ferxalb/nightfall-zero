@@ -1,0 +1,68 @@
+== workflow YAML
+yaml ok .github/workflows/f2-dynamics-fetch.yml
+yaml ok .github/workflows/f2-dynamics-validate.yml
+yaml ok .github/workflows/f2-dynamics.yml
+yaml ok .github/workflows/f2-rs01-validate.yml
+yaml ok .github/workflows/f2-rs01.yml
+yaml ok .github/workflows/f3-validate.yml
+yaml ok .github/workflows/f3a-stage.yml
+yaml ok .github/workflows/f3a-validate.yml
+yaml ok .github/workflows/f3a.yml
+== ruff (F3-A files)
+All checks passed!
+12 files already formatted
+== imports
+/home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+import ok rina.data.learning.fast
+import ok rina.training.f3a
+import ok infra.modal.f3a_plan
+import ok infra.modal.f3a
+== unit tests (CPU, test-only tensors)
+..........                                                               [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377
+  /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+10 passed, 1 warning in 7.77s
+== initialization check on CPU
+/home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{
+  "ln_vocab": 9.010913347279288,
+  "seeds": {
+    "20261210": {
+      "batch_ce": 9.076363563537598,
+      "grad_norm": 2.1729023456573486,
+      "init_state_sha256": "13f57ae300a98d69d24b9b53acbad6e4b96f0598a39b0c2624fe87abe84f75b2",
+      "logit_max_abs": 3.268369197845459,
+      "logit_rms": 0.32028427720069885,
+      "parameters": 5575944,
+      "reproducible": true
+    },
+    "20261211": {
+      "batch_ce": 9.061139106750488,
+      "grad_norm": 2.157921075820923,
+      "init_state_sha256": "5f08c7e5f9beebcfa0c1d034c0b6a1a902363eef67c12754051a1db065bd5685",
+      "logit_max_abs": 3.1461710929870605,
+      "logit_rms": 0.32008451223373413,
+      "parameters": 5575944,
+      "reproducible": true
+    },
+    "20261212": {
+      "batch_ce": 9.073535919189453,
+      "grad_norm": 2.221196174621582,
+      "init_state_sha256": "5925978b5c51b37513a2e11d91df5a3617a99edce3dcca38b233a5b7e1244221",
+      "logit_max_abs": 3.7316935062408447,
+      "logit_rms": 0.32086166739463806,
+      "parameters": 5575944,
+      "reproducible": true
+    }
+  },
+  "target_parameters": 5575944
+}
+INIT CHECK OK: parameter count, reproducibility, distinct seeds, initial CE near ln(vocab)
+== bindings
+authorization.json not present yet (bindings checked at launch preflight)
