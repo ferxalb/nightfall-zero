@@ -16,6 +16,7 @@ on:
       - "tests/unit/test_f3b_signatures.py"
       - "scripts/f3_hf_ckpt.py"
       - "scripts/f3b_novelty.py"
+      - "scripts/f3b_quarantine_push.py"
       - "scripts/f3_corpus.py"
       - "scripts/f3_audit_validate.py"
       - "scripts/f3b_tokenizer_eval.py"
@@ -51,7 +52,7 @@ jobs:
               yaml.safe_load(open(path, encoding="utf-8"))
               print("yaml ok", path)
           PY
-            FILES="src/rina/training/f3_eval.py src/rina/training/f3_eval_report.py src/rina/data/scale/audit.py src/rina/data/scale/pmc.py src/rina/data/learning/scalable.py infra/modal/f3eval.py infra/modal/f3eval_plan.py tests/unit/test_f3_eval.py tests/unit/test_f3eval_plan.py tests/unit/test_f3b_audit.py tests/unit/test_f3b_signatures.py scripts/f3_hf_ckpt.py scripts/f3b_novelty.py scripts/f3_corpus.py scripts/f3_audit_validate.py scripts/f3b_tokenizer_eval.py research/f3b/make_eval_authorization.py"
+            FILES="src/rina/training/f3_eval.py src/rina/training/f3_eval_report.py src/rina/data/scale/audit.py src/rina/data/scale/pmc.py src/rina/data/learning/scalable.py infra/modal/f3eval.py infra/modal/f3eval_plan.py tests/unit/test_f3_eval.py tests/unit/test_f3eval_plan.py tests/unit/test_f3b_audit.py tests/unit/test_f3b_signatures.py scripts/f3_hf_ckpt.py scripts/f3b_novelty.py scripts/f3b_quarantine_push.py scripts/f3_corpus.py scripts/f3_audit_validate.py scripts/f3b_tokenizer_eval.py research/f3b/make_eval_authorization.py"
             echo "== ruff"
             uv run --frozen --no-sync ruff check $FILES
             uv run --frozen --no-sync ruff format --check $FILES

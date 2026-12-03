@@ -52,7 +52,12 @@ def main() -> int:
     q = sub.add_parser("acquire")
     q.add_argument("source", choices=["pmc", "pydocs", "se", "gov"])
     q.add_argument("--windows", type=int, default=60)
-    q.add_argument("--first-window", type=int, default=0, help="PMC: skip windows already acquired (F3-B: 60)")
+    q.add_argument(
+        "--first-window",
+        type=int,
+        default=0,
+        help="PMC: first window index; F3-A used windows 0..169 (listed 170,000), so F3-B starts at 170",
+    )
     q.add_argument("--per-window", type=int, default=6)
     q.add_argument("--target-chars", type=int, default=7_000_000)
     q.add_argument("--works", type=int, default=24)

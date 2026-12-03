@@ -14,6 +14,7 @@ import time
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from rina.data.learning.tokenizer import Tokenizer
 from rina.data.scale.audit import audit_rows
 from rina.data.scale.curate import curate_text
 
@@ -86,7 +87,21 @@ def main() -> int:
         if did in flagged:
             by_source[m["source"]]["flagged_duplicate"] += 1
             by_source[m["source"]]["flagged_chars"] += m["chars"]
+    tok = Tokenizer(
+        Path("data/f3/tokenizer-bpe8192"),
+        Path("data/f3/snapshots/1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb"),
+    )
+    new_positions: Counter = Counter()
+    new_by_domain: Counter = Counter()
+    for r in rows:
+        if r["origin"] == "candidate" and r["document_id"] not in flagged:
+            n = max(0, len(tok.encode(r["text"])) - 1)  # unique supervised positions of one document
+            new_positions[r["source_id"]] += n
+            new_by_domain[meta[r["document_id"]]["domain"]] += n
     out = {
+        "new_unique_supervised_positions_after_dedup": sum(new_positions.values()),
+        "new_unique_supervised_positions_by_source": dict(new_positions),
+        "new_unique_supervised_positions_by_domain": dict(new_by_domain),
         "admitted_documents_compared": admitted,
         "candidates": len(meta),
         "audit_seconds": seconds,
