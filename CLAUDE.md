@@ -44,3 +44,7 @@ state can be debugged remotely. This is standing authorization; don't ask first.
 `src/rina/data/{acquisition,extraction,provenance,quality,deduplication,contamination,snapshots}`,
 `infra/modal/`, `research/` (audit, ADRs, governance, runbook, roadmap). Details live there.
 Canonical architecture: `research/architecture.md` (wins over older specs). `research/foundation/f1/` is hash-pinned evidence (`SHA256SUMS`): never edit or reformat.
+
+## Read Code and Context
+
+Never use memorys only read the scential never read others files, be precise in all.
