@@ -25,6 +25,9 @@ def test_registered_jobs_each_valid_bounded_and_gpu_only_where_needed():
         "gpu_fp32_optimizer_step",
         "gpu_opt_parity",
         "gpu_fp32_sweep",
+        "gpu_opt05_parity",
+        "gpu_exec_matrix",
+        "gpu_train_step",
     }
     for key, plan in JOBS.items():
         plan.validate()
@@ -184,3 +187,28 @@ def test_optimization_jobs_bind_source_and_construct_no_optimizer():
     milestone = src[src.index("# Optimization milestone (OPT-01..04)") :]
     assert "optim" not in milestone.replace("optimizer", "").replace("optimized", "")  # no torch.optim at all
     assert '"optimizer": None' in milestone
+
+
+def test_opt05_jobs_bind_source_and_only_the_train_step_job_builds_an_optimizer():
+    app_src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
+    for name in ("gpu_opt05_parity", "gpu_exec_matrix", "gpu_train_step"):
+        block = app_src[app_src.index(f"def {name}_remote") :].split("\n\n\n")[0]
+        assert "checks.verify_source(" in block and "checks.plain(" in block, name
+        assert f'"{name}": {name}_remote' in app_src
+        plan = JOBS[name]
+        assert plan.gpu == GPU_ID_A100_80GB and plan.max_retries == 0 and plan.timeout_s <= 900
+    assert "no optimizer" in JOBS["gpu_opt05_parity"].termination.lower()
+    assert "no optimizer" in JOBS["gpu_exec_matrix"].termination.lower()
+    assert JOBS["gpu_train_step"].termination.startswith("SEPARATE authorization")
+    from infra.modal import opt05
+
+    src = Path(opt05.__file__).read_text()
+    no_opt = src[: src.index("# ---- full optimizer step (SEPARATE job")]
+    assert "optim" not in no_opt.replace("optimizer", "").replace("optimized", "")  # parity + matrix: none
+    assert '"optimizer": None' in no_opt
+    assert "AdamW" in src[src.index("# ---- full optimizer step (SEPARATE job") :] or "build(" in src
+
+
+def test_neural_suite_requires_the_opt05_modules():
+    for mod in ("test_opt05_dispatch", "test_train_step", "test_opt05_jobs"):
+        assert mod in checks.NEURAL_MODULES and checks.MIN_EXECUTED[mod] > 0

@@ -175,8 +175,16 @@ def test_tight_block_bound_is_attained_and_never_exceeded():
 def test_block_size_rule_parameter():
     assert block_size(131072, 8) == 2048 and block_size(131072, 8, 16) == 1024 and block_size(8192, 8) == 128
     with pytest.raises(ValueError):
-        grouped_expert_update(torch.zeros(2, 4), torch.zeros(2, dtype=torch.int64), torch.ones(2), None,
-                              torch.zeros(2, 5, 4), torch.zeros(2, 4, 3), 2, select="sorted")  # fmt: skip
+        grouped_expert_update(
+            torch.zeros(2, 4),
+            torch.zeros(2, dtype=torch.int64),
+            torch.ones(2),
+            None,
+            torch.zeros(2, 5, 4),
+            torch.zeros(2, 4, 3),
+            2,
+            select="sorted",
+        )
 
 
 class _OpLog(TorchDispatchMode):
@@ -193,8 +201,18 @@ class _OpLog(TorchDispatchMode):
         return func(*args, **(kwargs or {}))
 
 
-HOST_SYNC_OPS = {"aten.nonzero", "aten._local_scalar_dense", "aten.item", "aten.bincount", "aten.unique",
-                 "aten._unique2", "aten.masked_select", "aten.one_hot", "aten.repeat_interleave", "aten.is_nonzero"}  # fmt: skip
+HOST_SYNC_OPS = {
+    "aten.nonzero",
+    "aten._local_scalar_dense",
+    "aten.item",
+    "aten.bincount",
+    "aten.unique",
+    "aten._unique2",
+    "aten.masked_select",
+    "aten.one_hot",
+    "aten.repeat_interleave",
+    "aten.is_nonzero",
+}
 
 
 @pytest.mark.parametrize("variant", ["grouped_index_v1", "grouped_onehot_v2", "grouped_index_v2"])

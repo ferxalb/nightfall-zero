@@ -195,15 +195,28 @@ def cell_check(device: str, dtype: str, width: int = 256, rank: int = 16, steps:
 
 
 # ---- Linux CPU neural suite: fails on any failure, error, or skipped neural test -------------------------------
-NEURAL_MODULES = ("test_cell", "test_config", "test_temporal", "test_foundation", "test_gpu_checks", "test_optimized")
+NEURAL_MODULES = (
+    "test_cell",
+    "test_config",
+    "test_temporal",
+    "test_foundation",
+    "test_gpu_checks",
+    "test_optimized",
+    "test_opt05_dispatch",
+    "test_train_step",
+    "test_opt05_jobs",
+)
 # Minimum executed tests per neural module (observed locally at registration time); guards against silent shrinkage.
 MIN_EXECUTED = {
     "test_cell": 1,
     "test_config": 10,
     "test_temporal": 40,
-    "test_foundation": 55,
+    "test_foundation": 71,
     "test_gpu_checks": 19,
-    "test_optimized": 74,
+    "test_optimized": 102,
+    "test_opt05_dispatch": 223,
+    "test_train_step": 20,
+    "test_opt05_jobs": 7,
 }
 
 

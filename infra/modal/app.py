@@ -12,7 +12,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import modal
-from infra.modal import checks
+from infra.modal import checks, opt05
 from infra.modal.jobs import JOBS
 from infra.modal.plan import GPU_ID_A100_80GB, JobPlan, require_authorization
 from infra.modal.storage import VOLUME_CATEGORIES, inventory
@@ -260,6 +260,27 @@ def gpu_fp32_sweep_remote(expected_source_sha256: str | None = None) -> dict:
     return {"source_tree": src, "hardware": hw, "result": checks.plain(checks.fp32_sweep("cuda"))}
 
 
+@_fn("gpu_opt05_parity")
+def gpu_opt05_parity_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(opt05.opt05_parity("cuda"))}
+
+
+@_fn("gpu_exec_matrix")
+def gpu_exec_matrix_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(opt05.exec_matrix("cuda"))}
+
+
+@_fn("gpu_train_step")
+def gpu_train_step_remote(expected_source_sha256: str | None = None) -> dict:
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    hw = checks.plain(checks.gpu_hardware())
+    return {"source_tree": src, "hardware": hw, "result": checks.plain(opt05.train_step_validation("cuda"))}
+
+
 @app.local_entrypoint()
 def plan_all() -> None:
     """Dry run: prints every job plan and cost; performs no remote computation."""
@@ -299,6 +320,9 @@ def run_job(job: str, authorization: str) -> None:
         "gpu_fp32_optimizer_step",
         "gpu_opt_parity",
         "gpu_fp32_sweep",
+        "gpu_opt05_parity",
+        "gpu_exec_matrix",
+        "gpu_train_step",
     ):
         import json
 
@@ -315,6 +339,9 @@ def run_job(job: str, authorization: str) -> None:
             "gpu_fp32_optimizer_step": gpu_fp32_optimizer_step_remote,
             "gpu_opt_parity": gpu_opt_parity_remote,
             "gpu_fp32_sweep": gpu_fp32_sweep_remote,
+            "gpu_opt05_parity": gpu_opt05_parity_remote,
+            "gpu_exec_matrix": gpu_exec_matrix_remote,
+            "gpu_train_step": gpu_train_step_remote,
         }[job]
         out = fn.remote(local["sha256"])
         assert out["source_tree"]["sha256"] == local["sha256"]  # noqa: S101

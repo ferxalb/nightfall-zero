@@ -209,4 +209,55 @@ JOBS: dict[str, JobPlan] = {
         "predicted peak, stops on OOM, 420 s internal time budget) for baseline vs optimized backends plus "
         "ablations; NO optimizer; random-token test tensors only; no data; no retries",
     ),
+    # ---- OPT-05 (prepared 2026-12-02; NOT launched). Bodies in infra/modal/opt05.py. ----
+    "gpu_opt05_parity": JobPlan(
+        "gpu-opt05-parity",
+        "gpu",
+        GPU_ID_A100_80GB,
+        1,
+        2.0,
+        16.0,
+        120,
+        420,
+        0,
+        0.0,
+        0.0,
+        "PARITY + DIAGNOSTICS ONLY: execution matrix B-F (loop_fused, grouped index/v2, chunk_wy, ignore_index) vs "
+        "the full oracle at B8 T512, thresholds of gpu_foundation_parity; repeated-index determinism; grouped v2 "
+        "under CUDA sync-debug 'error'; then sync trace and component timings; raises on any violation; no "
+        "optimizer; random-token test tensors; no data; no retries",
+    ),
+    "gpu_exec_matrix": JobPlan(
+        "gpu-exec-matrix",
+        "gpu",
+        GPU_ID_A100_80GB,
+        1,
+        2.0,
+        16.0,
+        540,
+        900,
+        0,
+        0.0,
+        0.0,
+        "MEASUREMENT ONLY: FP32 (TF32 off) executions A-F x batch 256..16 x chunk 64 then 128, T512, 5 rotated "
+        "repeats on identical inputs, per-operator attribution at B256; 450 s internal budget, 60 GiB allocator "
+        "cap, OOM/time skips recorded; NO optimizer; random-token test tensors; no data; no retries",
+    ),
+    "gpu_train_step": JobPlan(
+        "gpu-train-step",
+        "gpu",
+        GPU_ID_A100_80GB,
+        1,
+        2.0,
+        16.0,
+        120,
+        420,
+        0,
+        0.0,
+        0.0,
+        "SEPARATE authorization: full AdamW optimizer steps (forward, loss, backward, ExpertActivity, release, "
+        "update, gradient reset) on throwaway random-init models with random-token test tensors; accumulation "
+        "1/2/4 at a fixed effective batch of 64; checkpoint/resume round-trip in a temp dir that is deleted; "
+        "nothing trained or kept; no data; no retries",
+    ),
 }

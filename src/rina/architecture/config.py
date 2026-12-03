@@ -61,7 +61,9 @@ class FoundationConfig:
         if self.expert_backend not in EXPERT_BACKENDS:
             raise ValueError(f"expert_backend must be one of {EXPERT_BACKENDS}")
         if self.grouped_select not in GROUPED_SELECTS or self.grouped_layout not in GROUPED_LAYOUTS:
-            raise ValueError(f"grouped_select must be one of {GROUPED_SELECTS}, grouped_layout one of {GROUPED_LAYOUTS}")
+            raise ValueError(
+                f"grouped_select must be one of {GROUPED_SELECTS}, grouped_layout one of {GROUPED_LAYOUTS}"
+            )
         if self.gate_init not in GATE_INITS:
             raise ValueError(f"gate_init must be one of {GATE_INITS}")
         if self.embed_std is not None and self.embed_std <= 0:
