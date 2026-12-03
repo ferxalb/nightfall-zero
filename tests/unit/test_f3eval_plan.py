@@ -76,3 +76,28 @@ def test_committed_f3a_evidence_binds_three_completed_checkpoints():
     assert sorted(recorded) == ["f1-s20261210", "f1-s20261211", "f1-s20261212"]
     assert all(len(v["checkpoint_sha256"]) == 64 and 5.0 < v["validation_ce_at_1000"] < 5.5 for v in recorded.values())
     assert json.loads((ROOT / "research/f3a/results/f1-s20261210/status.json").read_text())["status"] == "completed"
+
+
+def test_git_bound_result_never_contains_corpus_derived_text():
+    from infra.modal.f3eval import git_safe
+
+    item = {
+        "domain": "legal",
+        "prompt_ids": [5, 6],
+        "generated_ids": [7],
+        "prompt_text": "secret corpus words",
+        "generated_text": "more words",
+        "distinct_bigram_fraction": 1.0,
+    }
+    out = git_safe({"arms": {"a": {"generation": {"items": [item]}}}})
+    kept = out["arms"]["a"]["generation"]["items"][0]
+    assert (
+        "prompt_text" not in kept
+        and "generated_text" not in kept
+        and "prompt_ids" not in kept
+        and "generated_ids" not in kept
+    )
+    assert (
+        kept["distinct_bigram_fraction"] == 1.0 and len(kept["prompt_sha256"]) == 64 and "secret" not in json.dumps(out)
+    )
+    assert item["prompt_text"] == "secret corpus words"  # the original (volume) copy is untouched

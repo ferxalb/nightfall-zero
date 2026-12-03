@@ -179,3 +179,15 @@ def test_paired_report_across_three_checkpoints():
     assert len(zero["per_seed"]) == 3 and zero["sign"] in "+-mixed"
     lo, hi = rep["ablation_vs_intact"]["zero"]["overall_ce_diff"]["bootstrap_ci95_per_seed"]["1"]
     assert lo <= hi
+
+
+def test_a_failing_stage_is_recorded_and_the_other_stages_still_run(monkeypatch):
+    def boom(*_a, **_k):
+        raise RuntimeError("simulated CUDA failure in one measurement")
+
+    monkeypatch.setattr(ev, "latency_study", boom)
+    model, rows = _model(), _rows(2)
+    docs = [{"document_id": f"v{i}", "source_id": s, "text": "x" * 400} for i, s in enumerate("abab")]
+    out = ev.evaluate_checkpoint(model, _eval_set(rows), _Tok(), docs, {"a": "alpha", "b": "beta"}, "cpu")
+    assert not out["gates_ok"] and "latency" in out["stage_errors"] and out["latency"] is None
+    assert out["ablation"] and out["routing"] and out["generation"]["reproducible_two_runs"]

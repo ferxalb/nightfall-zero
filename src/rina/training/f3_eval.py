@@ -580,16 +580,26 @@ def evaluate_checkpoint(
     domain_names = rd.names
     result: dict = {"eval_id": EVAL_ID, "weights_sha256": before, "domains": domain_names, "rows": len(batches), "target_positions": list(TARGET_POSITIONS)}  # fmt: skip
     timings: dict = {}
+    errors: dict = {}
 
-    def stage(name, fn):
+    def stage(name, fn, required=False):
+        """Run one measurement. A failure is recorded and the other stages still run (``required`` stages re-raise)."""
         t0 = time.monotonic()
-        value = fn()
+        try:
+            value = fn()
+        except TimeoutError:
+            raise
+        except Exception as exc:  # noqa: BLE001 - recorded, never masked: gates_ok turns false
+            if required:
+                raise
+            errors[name] = f"{type(exc).__name__}: {exc}"
+            value = None
         timings[name] = time.monotonic() - t0
         if budget_s is not None and time.monotonic() - started > budget_s:
             raise TimeoutError(f"checkpoint budget {budget_s} s exceeded after {name}")
         return value
 
-    full, fixed = stage("full_row", lambda: full_row_logits_ce(model, batches, rd, device))
+    full, fixed = stage("full_row", lambda: full_row_logits_ce(model, batches, rd, device), required=True)
     result["validation_full"] = full.summary(domain_names, rows_out=False)
     result["reproduction"] = {"recorded_f3a_ce": recorded_final_ce, "evaluated_ce": result["validation_full"]["ce"], "abs_diff": None if recorded_final_ce is None else abs(result["validation_full"]["ce"] - recorded_final_ce), "tolerance": REPRODUCTION_TOLERANCE_NATS}  # fmt: skip
     result["reproduction"]["ok"] = (
@@ -597,9 +607,11 @@ def evaluate_checkpoint(
     )
     contexts = {"512": fixed.summary(domain_names)}
     for L in CONTEXTS[:-1]:
-        contexts[str(L)] = stage(
+        value = stage(
             f"context_{L}", lambda L=L: context_ce(model, batches, rd, device, L, batch_size=128).summary(domain_names)
         )
+        if value is not None:
+            contexts[str(L)] = value
     result["contexts"] = contexts
     result["resets"] = stage("resets", lambda: reset_study(model, batches, rd, device))
     result["ablation"] = stage("ablation", lambda: ablation_study(model, batches, rd, device))
@@ -608,19 +620,23 @@ def evaluate_checkpoint(
     result["routing"] = stage("routing", lambda: routing_study(model, batches, domains_tok, category_table(tokenizer, model.cfg.vocab), device, len(domain_names)))  # fmt: skip
     prompts = generation_prompts(validation_docs, tokenizer, domains)
     result["generation"] = stage("generation", lambda: generation_study(model, prompts, tokenizer, device))
-    result["incremental_equals_full"] = incremental_matches_full(model, batches, device)
+    result["incremental_equals_full"] = stage(
+        "incremental_equals_full", lambda: incremental_matches_full(model, batches, device)
+    )
     result["latency"] = stage("latency", lambda: latency_study(model, device))
     after = weights_sha256(model)
     result["weights_unchanged"] = before == after
     result["stage_seconds"] = timings
+    result["stage_errors"] = errors
     result["wall_seconds"] = time.monotonic() - started
     result["gates"] = {
         "weights_unchanged": result["weights_unchanged"],
         "reproduction_ok": result["reproduction"]["ok"],
-        "reset_equivalence_ok": result["resets"]["equivalence_ok"],
-        "incremental_equals_full": result["incremental_equals_full"]["ok"],
-        "generation_reproducible": result["generation"]["reproducible_two_runs"],
+        "reset_equivalence_ok": bool(result["resets"] and result["resets"]["equivalence_ok"]),
+        "incremental_equals_full": bool(result["incremental_equals_full"] and result["incremental_equals_full"]["ok"]),
+        "generation_reproducible": bool(result["generation"] and result["generation"]["reproducible_two_runs"]),
         "all_finite": all(math.isfinite(v["ce"]) for v in contexts.values()),
+        "all_stages_completed": not errors and len(contexts) == len(CONTEXTS),
         "test_split_read": False,
     }
     result["gates_ok"] = (

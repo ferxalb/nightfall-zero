@@ -8,6 +8,7 @@ Code: `src/rina/training/f3_eval.py` (measurements), `f3_eval_report.py` (paired
 ## 0. Data rules
 * **Validation only.** Inputs are the F3-A validation pack (same loader, same fixed packing, 105 documents, 655,450 supervised targets, four domains). The test split is never packed, tokenized or evaluated (the loader reads the parquet to verify the content address, then filters it out, exactly as F3-A did; `test_split_read` is reported `false`).
 * Prompts, truncated windows, reset copies, ablated models and generated text exist only in memory and in result files under `research/f3b/eval-results/` and the `nz-eval` volume. They carry `corpus_eligible: false`; nothing is written to `data/`, a snapshot, or any corpus path, and generated text is never training data.
+* Result files committed to Git contain metrics and hashes only: prompt text, generated text and their token ids stay on the private `nz-eval` volume (`git_safe` in `infra/modal/f3eval.py`); corpus-derived text is never committed.
 * The tiny CPU tests use random test-only tensors/strings; they never enter a corpus.
 
 ## 1. Integrity gates (all must hold per checkpoint, else the checkpoint's results are reported as invalid)

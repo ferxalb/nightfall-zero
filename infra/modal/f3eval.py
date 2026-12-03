@@ -120,6 +120,23 @@ def _sha(path) -> str:
     return h.hexdigest()
 
 
+TEXT_KEYS = ("prompt_text", "generated_text", "prompt_ids", "generated_ids")
+
+
+def git_safe(result: dict) -> dict:
+    """Copy of a job result without any prompt/generated text or token ids (corpus-derived text never goes to Git).
+
+    The full items stay on the private ``nz-eval`` volume; Git gets hashes and metrics only."""
+    out = json.loads(json.dumps(result))
+    for entry in out.get("arms", {}).values():
+        for item in (entry.get("generation") or {}).get("items", []):
+            item["prompt_sha256"] = hashlib.sha256(json.dumps(item.get("prompt_ids")).encode()).hexdigest()
+            item["generated_text_sha256"] = hashlib.sha256(str(item.get("generated_text")).encode()).hexdigest()
+            for key in TEXT_KEYS:
+                item.pop(key, None)
+    return out
+
+
 def check_bindings(approval: dict, root: Path) -> list[str]:
     problems = []
     if approval.get("plans") != plan_digests():
@@ -341,7 +358,9 @@ def _launch(key: str, remote_fn, authorization: str) -> None:
         (out_dir / f"{key}-transfer-failure.json").write_text(json.dumps(note, indent=2) + "\n", encoding="utf-8")
         print("REMOTE FAILURE:", json.dumps(note))
         raise SystemExit(3) from exc
-    (out_dir / f"{key}.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (out_dir / f"{key}.json").write_text(
+        json.dumps(git_safe(result), indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     statuses = {n: e.get("status") for n, e in result.get("arms", {}).items()}
     print(json.dumps(statuses, indent=2))
     if key == "hf_save" and not result.get("all_ok"):
