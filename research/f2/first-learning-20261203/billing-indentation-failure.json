@@ -1,0 +1,10 @@
+{
+  "a100_resource_rows": 0,
+  "app_id": "ap-wmcwFye3vfHYmLseHvdq38",
+  "attempt": "engine import rejected due syntax error before training initialization",
+  "billing_may_lag": true,
+  "metered_cost_reported_usd": "0",
+  "observed_on": "2026-12-03",
+  "provider": "Modal billing report --show-resources --json",
+  "resource_items": []
+}

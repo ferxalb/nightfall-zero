@@ -1,15 +1,26 @@
 {
   "app": "nightfall-zero-first-learning",
-  "auth_file_sha256": "89da6e5bffe3b9be6484371e83948386afa641d4123dd6b71618a42af5d60507",
+  "auth_file_sha256": "e14d04af43c018b6ab89bf0335f02f6b6c7065508dd384cc0a59426dc365ab35",
   "budget": {
+    "billing_may_lag": true,
+    "cumulative_metered_usd": "0.91950018",
+    "effective_remaining_after_lag_reserve_usd": 4.08901214,
     "engine_compute_cap_usd": 1.423728,
+    "first_failed_attempt_usd": 0.00396302,
     "one_month_storage_reserve_usd": 0.0225,
-    "prior_metered_usd": 0.89702484,
+    "previous_metered_usd": 0.89702484,
+    "prior_metered_reported_usd": 0.90098786,
     "provider_worst_compute_exposure_usd": 1.661016,
-    "remaining_after_worst_compute_and_storage_usd": 2.4194591599999997,
-    "remaining_before_run_usd": 4.10297516,
+    "remaining_after_actual_run_and_storage_reserve_usd": "4.05799982",
+    "remaining_after_actual_run_before_storage_reserve_usd": "4.08049982",
+    "remaining_after_worst_compute_storage_and_lag_reserve_usd": 2.40549614,
+    "remaining_before_run_usd": 4.09901214,
     "reserved_storage_gib": 0.25,
-    "total_usd": 5.0
+    "second_failed_attempt_reported_usd": "0.00374201",
+    "successful_run_reported_usd": "0.01477031",
+    "this_first_learning_task_metered_usd": "0.02247534",
+    "total_usd": 5.0,
+    "unitemized_startup_reserve_usd": 0.01
   },
   "expected_fields": {
     "accumulation": 1,

@@ -1,0 +1,36 @@
+{
+  "a100_resource_rows": 0,
+  "app_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+  "app_name": "nightfall-zero-first-learning",
+  "attempt": "module import failed before train_remote started",
+  "billing_may_lag": true,
+  "metered_cost_usd": "0.00396302",
+  "observed_on": "2026-12-03",
+  "provider": "Modal billing report --show-resources --json",
+  "resource_items": [
+    {
+      "cost": "0.00336189",
+      "description": "nightfall-zero-first-learning",
+      "environment": "main",
+      "interval_start": "2026-12-03T00:00:00",
+      "object_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+      "resource": "CPU"
+    },
+    {
+      "cost": "0.00055043",
+      "description": "nightfall-zero-first-learning",
+      "environment": "main",
+      "interval_start": "2026-12-03T00:00:00",
+      "object_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+      "resource": "Network Egress"
+    },
+    {
+      "cost": "0.00005070",
+      "description": "nightfall-zero-first-learning",
+      "environment": "main",
+      "interval_start": "2026-12-03T00:00:00",
+      "object_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+      "resource": "Memory"
+    }
+  ]
+}

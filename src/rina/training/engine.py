@@ -277,5 +277,5 @@ def run(config_path, snapshot, tokenizer_dir, output, authorization, resume=None
                     0, supervised - token_frequency["distinct_supervised_token_ids"]
                 ),
             }})
-        log({"stopped": stop, "elapsed_seconds": elapsed()})
+            log({"stopped": stop, "elapsed_seconds": elapsed()})
             save()

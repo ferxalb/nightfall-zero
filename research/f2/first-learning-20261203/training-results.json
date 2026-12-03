@@ -1,0 +1,912 @@
+{
+  "actual_costs": {
+    "cumulative_metered_usd": "0.91950018",
+    "one_month_storage_reserve_usd": "0.0225",
+    "prior_metered_usd": "0.89702484",
+    "remaining_after_storage_reserve_usd": "4.05799982",
+    "remaining_before_storage_reserve_usd": "4.08049982",
+    "reserved_storage_gib": "0.25",
+    "this_first_learning_task_metered_usd": "0.02247534",
+    "total_authorized_usd": "5.00000000"
+  },
+  "checkpoint_integrity": {
+    "best_validation_bytes": 22333429,
+    "best_validation_sha256": "6350d15e244900324b4de66a53531235fed0eeb650ce4df01576512139c0060f",
+    "checkpoint_bytes": 66983387,
+    "checkpoint_loadable": true,
+    "checkpoint_model_finite": true,
+    "checkpoint_sha256": "9379d0cadf994904f627b559fdb334429f8c0f3e93288d56d1a5a3e33ce4d818",
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_memory_bytes": 85123137536,
+    "last_step": 10,
+    "local_copy_matches_remote_sha256": true,
+    "metrics_sha256": "e89468854369353dd9dfaff6cc65f7b9983afd3335dd675721aba548bc5010fa",
+    "parameters": 5575944,
+    "run_identity_matches": true,
+    "run_manifest_sha256": "de010a8d910d0fb9d4093b651f04d790b3c9c3c877630266d6c050ce1fcb5626"
+  },
+  "data": {
+    "approved_documents": 199,
+    "domain": "legal",
+    "partial_batch_rows_per_update": [
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39,
+      39
+    ],
+    "smoke_training_documents": 16,
+    "source_families": 1,
+    "test_documents": 10,
+    "test_evaluated": false,
+    "train_bytes": 2218678,
+    "train_documents": 181,
+    "validation_bytes": 54038,
+    "validation_documents": 8
+  },
+  "elapsed_engine_seconds_including_final_eval": 3.490752853,
+  "end_to_end_supervised_tokens_per_second_from_final_stop_record": 56543.67648238659,
+  "epochs_completed": 10,
+  "expert_gradient_summary": [
+    {
+      "expert": 0,
+      "max_norm": 0.018018625997559837,
+      "mean_norm": 0.01511428661068585,
+      "min_norm": 0.011681463974848842,
+      "updates_with_none_gradient": 0
+    },
+    {
+      "expert": 1,
+      "max_norm": 0.014462300859916297,
+      "mean_norm": 0.013130050250157827,
+      "min_norm": 0.012266564361752485,
+      "updates_with_none_gradient": 0
+    },
+    {
+      "expert": 2,
+      "max_norm": 0.014343957193772279,
+      "mean_norm": 0.013721906173752225,
+      "min_norm": 0.01328943723368818,
+      "updates_with_none_gradient": 0
+    },
+    {
+      "expert": 3,
+      "max_norm": 0.03509701317346861,
+      "mean_norm": 0.026975531297013376,
+      "min_norm": 0.02119442608132646,
+      "updates_with_none_gradient": 0
+    },
+    {
+      "expert": 4,
+      "max_norm": 0.01843557838272203,
+      "mean_norm": 0.01758106246106838,
+      "min_norm": 0.016659783672248286,
+      "updates_with_none_gradient": 0
+    },
+    {
+      "expert": 5,
+      "max_norm": 0.017348314323085624,
+      "mean_norm": 0.015254604286091827,
+      "min_norm": 0.013823138367230342,
+      "updates_with_none_gradient": 0
+    },
+    {
+      "expert": 6,
+      "max_norm": 0.019244289526741915,
+      "mean_norm": 0.017533892080522785,
+      "min_norm": 0.015249923649863557,
+      "updates_with_none_gradient": 0
+    },
+    {
+      "expert": 7,
+      "max_norm": 0.022804961220875712,
+      "mean_norm": 0.014683100986766713,
+      "min_norm": 0.011155147061807811,
+      "updates_with_none_gradient": 0
+    }
+  ],
+  "expert_utilization_last_update_by_loop": [
+    [
+      0.11797696352005005,
+      0.11595594137907028,
+      0.11150970309972763,
+      0.20573969185352325,
+      0.08619644492864609,
+      0.12803152203559875,
+      0.13177041709423065,
+      0.10281932353973389
+    ],
+    [
+      0.12373686581850052,
+      0.11499595642089844,
+      0.13783346116542816,
+      0.17592966556549072,
+      0.08927849680185318,
+      0.11934114992618561,
+      0.14490702748298645,
+      0.09397736191749573
+    ]
+  ],
+  "expert_utilization_validation_final_by_loop": [
+    [
+      0.12858031690120697,
+      0.10004150867462158,
+      0.09848484396934509,
+      0.21959319710731506,
+      0.08810710161924362,
+      0.12079700827598572,
+      0.15120382606983185,
+      0.0931921973824501
+    ],
+    [
+      0.12442922592163086,
+      0.10336238890886307,
+      0.11892901360988617,
+      0.2046492099761963,
+      0.08322955667972565,
+      0.10792859643697739,
+      0.16594022512435913,
+      0.09153175354003906
+    ]
+  ],
+  "fixed_training_evaluation": {
+    "bits_per_byte_relative_reduction": 0.08221550809296124,
+    "ce_relative_reduction": 0.0822155080929613,
+    "final": {
+      "bits_per_byte": 2.095931284897295,
+      "ce": 8.305509567260742,
+      "perplexity": 4046.1033747313086,
+      "router_load": [
+        [
+          0.11787591129541397,
+          0.11322756856679916,
+          0.11024656146764755,
+          0.22635407745838165,
+          0.08437752723693848,
+          0.12449474632740021,
+          0.13020412623882294,
+          0.09321948140859604
+        ],
+        [
+          0.12035165727138519,
+          0.1149454340338707,
+          0.1373787373304367,
+          0.2017987072467804,
+          0.08503435552120209,
+          0.11176232993602753,
+          0.14349232614040375,
+          0.08523645997047424
+        ]
+      ],
+      "supervised_tokens": 19738,
+      "target_bytes": 112841
+    },
+    "initial": {
+      "bits_per_byte": 2.283685661916359,
+      "ce": 9.049520492553711,
+      "perplexity": 8514.454201368875,
+      "router_load": [
+        [
+          0.12722311913967133,
+          0.12444421648979187,
+          0.1266673356294632,
+          0.14263339340686798,
+          0.08902586996555328,
+          0.12727364897727966,
+          0.1278294324874878,
+          0.1349029839038849
+        ],
+        [
+          0.11438965052366257,
+          0.12515157461166382,
+          0.14687752723693848,
+          0.1210084855556488,
+          0.0971604660153389,
+          0.1200990304350853,
+          0.14081446826457977,
+          0.13449878990650177
+        ]
+      ],
+      "supervised_tokens": 19738,
+      "target_bytes": 112841
+    }
+  },
+  "gradient_norm_summary": {
+    "first": 0.6115560531616211,
+    "last": 0.6829639673233032,
+    "max": 0.6829639673233032,
+    "mean": 0.6146983802318573,
+    "min": 0.5799177885055542
+  },
+  "learning_curve": [
+    {
+      "balance_loss": 1.0016729831695557,
+      "combined_loss": 9.059536933898926,
+      "cumulative_end_to_end_supervised_tokens_per_second": 15562.319553463913,
+      "epoch": 0,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.014131813366009067,
+        0.013045287304794085,
+        0.013682531629799693,
+        0.02119442608132646,
+        0.018342161106132893,
+        0.013823138367230342,
+        0.016214633796369816,
+        0.022804961220875712
+      ],
+      "gradient_norm_before_clip": 0.6115560531616211,
+      "learning_rate": 5e-05,
+      "router_load_by_loop": [
+        [
+          0.12722311913967133,
+          0.12444421648979187,
+          0.1266673356294632,
+          0.14263339340686798,
+          0.08902586996555328,
+          0.12727364897727966,
+          0.1278294324874878,
+          0.1349029839038849
+        ],
+        [
+          0.11438965052366257,
+          0.12515157461166382,
+          0.14687752723693848,
+          0.1210084855556488,
+          0.0971604660153389,
+          0.1200990304350853,
+          0.14081446826457977,
+          0.13449878990650177
+        ]
+      ],
+      "step": 1,
+      "step_supervised_tokens_per_second": 71032.41812247918,
+      "supervised_tokens_cumulative": 19738,
+      "train_ce": 9.049520492553711
+    },
+    {
+      "balance_loss": 1.0019960403442383,
+      "combined_loss": 9.042318344116211,
+      "cumulative_end_to_end_supervised_tokens_per_second": 26293.41298851177,
+      "epoch": 1,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.011681463974848842,
+        0.012737254559952395,
+        0.013750627039188642,
+        0.022120452602969017,
+        0.01843557838272203,
+        0.01402405951723594,
+        0.01650835155431509,
+        0.022047643929965124
+      ],
+      "gradient_norm_before_clip": 0.6133630275726318,
+      "learning_rate": 0.0001,
+      "router_load_by_loop": [
+        [
+          0.12454526871442795,
+          0.12621261179447174,
+          0.12656629085540771,
+          0.14687752723693848,
+          0.08493330329656601,
+          0.1255052536725998,
+          0.13091148436069489,
+          0.13444826006889343
+        ],
+        [
+          0.11277283728122711,
+          0.12995149195194244,
+          0.14657437801361084,
+          0.12570735812187195,
+          0.0948362946510315,
+          0.11883589625358582,
+          0.14035974442958832,
+          0.13096199929714203
+        ]
+      ],
+      "step": 2,
+      "step_supervised_tokens_per_second": 212385.06425762255,
+      "supervised_tokens_cumulative": 39476,
+      "train_ce": 9.03229808807373
+    },
+    {
+      "balance_loss": 1.001856803894043,
+      "combined_loss": 9.007340431213379,
+      "cumulative_end_to_end_supervised_tokens_per_second": 34521.152996529294,
+      "epoch": 2,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.012066046072363352,
+        0.013646978117291765,
+        0.013950840205860564,
+        0.0225186846625196,
+        0.01826514698009346,
+        0.014286039016322518,
+        0.015249923649863557,
+        0.02035034683723268
+      ],
+      "gradient_norm_before_clip": 0.60652756690979,
+      "learning_rate": 0.00015,
+      "router_load_by_loop": [
+        [
+          0.12363581359386444,
+          0.12484842538833618,
+          0.13111357390880585,
+          0.1475343555212021,
+          0.0856911912560463,
+          0.12646523118019104,
+          0.12777890264987946,
+          0.13293249905109406
+        ],
+        [
+          0.11459175497293472,
+          0.12434317171573639,
+          0.14889854192733765,
+          0.12201900035142899,
+          0.09635206311941147,
+          0.12262530624866486,
+          0.1397029161453247,
+          0.13146725296974182
+        ]
+      ],
+      "step": 3,
+      "step_supervised_tokens_per_second": 230207.7225232041,
+      "supervised_tokens_cumulative": 59214,
+      "train_ce": 8.997322082519531
+    },
+    {
+      "balance_loss": 1.0019550323486328,
+      "combined_loss": 8.963659286499023,
+      "cumulative_end_to_end_supervised_tokens_per_second": 40529.89563377339,
+      "epoch": 3,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.018018625997559837,
+        0.012266564361752485,
+        0.013627665215704958,
+        0.02508689358936848,
+        0.01763430997898898,
+        0.014187454035051249,
+        0.018265605312149713,
+        0.012576507417513745
+      ],
+      "gradient_norm_before_clip": 0.5960320830345154,
+      "learning_rate": 0.0002,
+      "router_load_by_loop": [
+        [
+          0.12338318675756454,
+          0.12388844043016434,
+          0.12752626836299896,
+          0.15031325817108154,
+          0.08821745961904526,
+          0.12636418640613556,
+          0.13045674562454224,
+          0.12985044717788696
+        ],
+        [
+          0.11449070274829865,
+          0.12328213453292847,
+          0.14692805707454681,
+          0.12318108230829239,
+          0.09604890644550323,
+          0.11994745582342148,
+          0.14313864707946777,
+          0.1329830288887024
+        ]
+      ],
+      "step": 4,
+      "step_supervised_tokens_per_second": 234567.93336559608,
+      "supervised_tokens_cumulative": 78952,
+      "train_ce": 8.95363998413086
+    },
+    {
+      "balance_loss": 1.0022222995758057,
+      "combined_loss": 8.901203155517578,
+      "cumulative_end_to_end_supervised_tokens_per_second": 45288.77545358248,
+      "epoch": 4,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.016395893889230757,
+        0.012717349309919008,
+        0.013528310150043766,
+        0.02459503652504562,
+        0.016659783672248286,
+        0.014453423037573932,
+        0.01795564516865172,
+        0.012074425162369694
+      ],
+      "gradient_norm_before_clip": 0.5799177885055542,
+      "learning_rate": 0.00025,
+      "router_load_by_loop": [
+        [
+          0.12520210444927216,
+          0.12429264187812805,
+          0.12646523118019104,
+          0.15481002628803253,
+          0.08523645997047424,
+          0.12676839530467987,
+          0.1289915144443512,
+          0.1282336264848709
+        ],
+        [
+          0.1184316873550415,
+          0.12141269445419312,
+          0.14243128895759583,
+          0.127172589302063,
+          0.09508892148733139,
+          0.12742522358894348,
+          0.1416228711605072,
+          0.1264147162437439
+        ]
+      ],
+      "step": 5,
+      "step_supervised_tokens_per_second": 228508.9465918156,
+      "supervised_tokens_cumulative": 98690,
+      "train_ce": 8.891180992126465
+    },
+    {
+      "balance_loss": 1.0025408267974854,
+      "combined_loss": 8.827530860900879,
+      "cumulative_end_to_end_supervised_tokens_per_second": 49219.281997594226,
+      "epoch": 5,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.014827809296806186,
+        0.012833717244991051,
+        0.013791755103708128,
+        0.026138612097295667,
+        0.016704060355685075,
+        0.015189267587048983,
+        0.01755996955440631,
+        0.011428747740187713
+      ],
+      "gradient_norm_before_clip": 0.5868434906005859,
+      "learning_rate": 0.0003,
+      "router_load_by_loop": [
+        [
+          0.11989692598581314,
+          0.12121059000492096,
+          0.12702101469039917,
+          0.16304567456245422,
+          0.08761115372180939,
+          0.12919361889362335,
+          0.13000202178955078,
+          0.12201900035142899
+        ],
+        [
+          0.11590541899204254,
+          0.11989692598581314,
+          0.14475545287132263,
+          0.12222109735012054,
+          0.09998989850282669,
+          0.1278294324874878,
+          0.14293654263019562,
+          0.12646523118019104
+        ]
+      ],
+      "step": 6,
+      "step_supervised_tokens_per_second": 232385.17599209395,
+      "supervised_tokens_cumulative": 118428,
+      "train_ce": 8.817505836486816
+    },
+    {
+      "balance_loss": 1.0038204193115234,
+      "combined_loss": 8.744513511657715,
+      "cumulative_end_to_end_supervised_tokens_per_second": 52739.914580843986,
+      "epoch": 6,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.015454174452223201,
+        0.012830853902471687,
+        0.01328943723368818,
+        0.02805960625851291,
+        0.01667907088237317,
+        0.015436070513420871,
+        0.017411151193370274,
+        0.011217390153202646
+      ],
+      "gradient_norm_before_clip": 0.6000581383705139,
+      "learning_rate": 0.00035,
+      "router_load_by_loop": [
+        [
+          0.12262530624866486,
+          0.12166532129049301,
+          0.12201900035142899,
+          0.17057396471500397,
+          0.08862166851758957,
+          0.13010306656360626,
+          0.12818311154842377,
+          0.11620856821537018
+        ],
+        [
+          0.12060428410768509,
+          0.1172696053981781,
+          0.1397029161453247,
+          0.13864187896251678,
+          0.09660468995571136,
+          0.13060832023620605,
+          0.14399757981300354,
+          0.11257073283195496
+        ]
+      ],
+      "step": 7,
+      "step_supervised_tokens_per_second": 234043.77123652346,
+      "supervised_tokens_cumulative": 138166,
+      "train_ce": 8.734475135803223
+    },
+    {
+      "balance_loss": 1.004960536956787,
+      "combined_loss": 8.660246849060059,
+      "cumulative_end_to_end_supervised_tokens_per_second": 55752.73485270393,
+      "epoch": 7,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.015296297204205634,
+        0.01304814992303212,
+        0.013569204504077389,
+        0.03173108479233586,
+        0.01734870822608065,
+        0.01654305070553482,
+        0.018187885222431983,
+        0.011155147061807811
+      ],
+      "gradient_norm_before_clip": 0.6214718222618103,
+      "learning_rate": 0.0004,
+      "router_load_by_loop": [
+        [
+          0.1224232017993927,
+          0.11924009770154953,
+          0.11792643368244171,
+          0.17663702368736267,
+          0.08953112363815308,
+          0.12919361889362335,
+          0.13187146186828613,
+          0.11317703872919083
+        ],
+        [
+          0.11939167231321335,
+          0.11181285232305527,
+          0.13576191663742065,
+          0.14404809474945068,
+          0.09564470499753952,
+          0.13096199929714203,
+          0.14940379559993744,
+          0.11297494173049927
+        ]
+      ],
+      "step": 8,
+      "step_supervised_tokens_per_second": 233201.63706651345,
+      "supervised_tokens_cumulative": 157904,
+      "train_ce": 8.65019702911377
+    },
+    {
+      "balance_loss": 1.0085846185684204,
+      "combined_loss": 8.55452823638916,
+      "cumulative_end_to_end_supervised_tokens_per_second": 58286.559000258465,
+      "epoch": 8,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.015862346725316622,
+        0.013712046917457378,
+        0.013684733461678662,
+        0.03321350318729155,
+        0.018255343221141584,
+        0.017348314323085624,
+        0.018741465826927456,
+        0.011197427719040294
+      ],
+      "gradient_norm_before_clip": 0.6482498645782471,
+      "learning_rate": 0.00045000000000000004,
+      "router_load_by_loop": [
+        [
+          0.1172696053981781,
+          0.12110953778028488,
+          0.11620856821537018,
+          0.18926839530467987,
+          0.08998585492372513,
+          0.12979991734027863,
+          0.13111357390880585,
+          0.10524453967809677
+        ],
+        [
+          0.11949272453784943,
+          0.11732012778520584,
+          0.1364692747592926,
+          0.1591552197933197,
+          0.09529102593660355,
+          0.12454526871442795,
+          0.14915117621421814,
+          0.0985751822590828
+        ]
+      ],
+      "step": 9,
+      "step_supervised_tokens_per_second": 234960.5823803624,
+      "supervised_tokens_cumulative": 177642,
+      "train_ce": 8.544442176818848
+    },
+    {
+      "balance_loss": 1.0147743225097656,
+      "combined_loss": 8.449000358581543,
+      "cumulative_end_to_end_supervised_tokens_per_second": 60536.272355104884,
+      "epoch": 9,
+      "expert_grad_none": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expert_gradient_norms": [
+        0.01740839512829501,
+        0.014462300859916297,
+        0.014343957193772279,
+        0.03509701317346861,
+        0.017486461805217665,
+        0.017255225758413994,
+        0.019244289526741915,
+        0.011978412625471708
+      ],
+      "gradient_norm_before_clip": 0.6829639673233032,
+      "learning_rate": 0.0005,
+      "router_load_by_loop": [
+        [
+          0.11797696352005005,
+          0.11595594137907028,
+          0.11150970309972763,
+          0.20573969185352325,
+          0.08619644492864609,
+          0.12803152203559875,
+          0.13177041709423065,
+          0.10281932353973389
+        ],
+        [
+          0.12373686581850052,
+          0.11499595642089844,
+          0.13783346116542816,
+          0.17592966556549072,
+          0.08927849680185318,
+          0.11934114992618561,
+          0.14490702748298645,
+          0.09397736191749573
+        ]
+      ],
+      "step": 10,
+      "step_supervised_tokens_per_second": 236728.9797517083,
+      "supervised_tokens_cumulative": 197380,
+      "train_ce": 8.438852310180664
+    }
+  ],
+  "mean_router_load_by_loop_over_updates": [
+    [
+      0.12241814956068993,
+      0.1222867824137211,
+      0.12330234199762345,
+      0.16474333107471464,
+      0.08750505298376084,
+      0.12786984592676165,
+      0.12989086657762527,
+      0.1219836287200451
+    ],
+    [
+      0.11738075986504555,
+      0.1205436535179615,
+      0.14262328147888184,
+      0.13590844720602038,
+      0.09562954679131508,
+      0.12422190830111503,
+      0.1436034768819809,
+      0.12008892372250557
+    ]
+  ],
+  "model": {
+    "accumulation": 1,
+    "batch_size": 64,
+    "chunk_size": 64,
+    "foundation": "F1",
+    "parameters": 5575944,
+    "precision": "fp32",
+    "pretrained_weights": false,
+    "sequence_length": 512,
+    "tf32": false,
+    "variant": "E"
+  },
+  "run_id": "a0cdfc0056592a82ea740d5542d31e8ec604939461311b50efe426f489cd2d6b",
+  "runtime": {
+    "gpu": "NVIDIA A100-SXM4-80GB",
+    "gpu_memory_bytes": 85123137536,
+    "torch": "2.15.0+cu132"
+  },
+  "smoke_criteria": {
+    "healthy_checkpoint": true,
+    "observed_fixed_subset_ce_reduction": 0.0822155080929613,
+    "proposed_training_ce_reduction_threshold": 0.2,
+    "stop_limit": "max_epochs=10; one optimizer update per epoch for this subset",
+    "threshold_met": false,
+    "validation_ce_improved": true
+  },
+  "snapshot": "711252cc29045574b706f86d8a1df6052f6a1c4007901a328c82c3b3e947f1cf",
+  "steps": 10,
+  "stop": "epoch_limit",
+  "supervised_target_exposures": 197380,
+  "throughput": {
+    "complete_run_supervised_tokens_per_a100_billed_second": 10615.663415694808,
+    "engine_supervised_tokens_per_second_including_final_eval": 56543.67648238659,
+    "last_optimizer_step_supervised_tokens_per_second": 236728.9797517083,
+    "mean_optimizer_step_supervised_tokens_per_second": 214802.2231287919,
+    "median_optimizer_step_supervised_tokens_per_second": 232793.4065293037,
+    "provider_billed_a100_seconds": "18.59327978580990629183400268",
+    "provider_interval_includes_initialization_checkpointing_and_integrity_checks": true
+  },
+  "token_frequency": {
+    "actual_repeated_target_exposures_after_first_per_type": 193633,
+    "actual_supervised_target_exposures": 197380,
+    "distinct_supervised_token_ids": 3747,
+    "distinct_token_ids": 3748,
+    "repeated_occurrences_after_first_per_id": 16006,
+    "repeated_supervised_target_occurrences_after_first_per_id": 15991,
+    "supervised_target_occurrences": 19738,
+    "token_occurrences_including_initial_context": 19754,
+    "training_documents": 16
+  },
+  "tokenizer_model_sha256": "1dc41ea12dbf4124e320ca3bf617c6bed5e8e38dcc37d795ac49e8a229318e85",
+  "tokenizer_selection": {
+    "model_sha256": "e75f560c95e24410ff69b96b18a8b8a0c5f61bdc008b65aa7758ebc6a62b57c4",
+    "round_trip_failures": 0,
+    "selected": "BPE",
+    "sentencepiece": "0.2.1",
+    "unigram_validation_bytes_per_token": 5.329191321499014,
+    "unknowns": 0,
+    "validation_bytes_per_token": 5.618423788729466
+  },
+  "validation_evaluation": {
+    "bits_per_byte_relative_reduction": 0.03675269727923992,
+    "ce_relative_reduction": 0.036752697279240056,
+    "final": {
+      "bits_per_byte": 2.238191460255444,
+      "ce": 8.722365379333496,
+      "perplexity": 6138.682240728946,
+      "router_load": [
+        [
+          0.12858031690120697,
+          0.10004150867462158,
+          0.09848484396934509,
+          0.21959319710731506,
+          0.08810710161924362,
+          0.12079700827598572,
+          0.15120382606983185,
+          0.0931921973824501
+        ],
+        [
+          0.12442922592163086,
+          0.10336238890886307,
+          0.11892901360988617,
+          0.2046492099761963,
+          0.08322955667972565,
+          0.10792859643697739,
+          0.16594022512435913,
+          0.09153175354003906
+        ]
+      ],
+      "supervised_tokens": 9610,
+      "target_bytes": 54030
+    },
+    "initial": {
+      "bits_per_byte": 2.3235896471586415,
+      "ce": 9.055167198181152,
+      "perplexity": 8562.668816580532,
+      "router_load": [
+        [
+          0.14020340144634247,
+          0.1142590269446373,
+          0.12640099227428436,
+          0.13636364042758942,
+          0.08810710161924362,
+          0.12619343400001526,
+          0.1370900720357895,
+          0.1313823163509369
+        ],
+        [
+          0.12505188584327698,
+          0.12297634035348892,
+          0.15691158175468445,
+          0.11467413604259491,
+          0.08468244224786758,
+          0.11560813337564468,
+          0.14601494371891022,
+          0.13408052921295166
+        ]
+      ],
+      "supervised_tokens": 9610,
+      "target_bytes": 54030
+    }
+  }
+}

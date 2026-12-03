@@ -1,0 +1,123 @@
+{
+  "apps": {
+    "engine_syntax_failure": {
+      "app_id": "ap-wmcwFye3vfHYmLseHvdq38",
+      "metered_cost_usd": "0.00374201",
+      "resource_costs_usd": {
+        "A100-80GB": "0.00351878",
+        "CPU": "0.00013315",
+        "Memory": "0.00009008"
+      },
+      "resource_items": [
+        {
+          "cost": "0.00351878",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-wmcwFye3vfHYmLseHvdq38",
+          "resource": "A100-80GB"
+        },
+        {
+          "cost": "0.00013315",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-wmcwFye3vfHYmLseHvdq38",
+          "resource": "CPU"
+        },
+        {
+          "cost": "0.00009008",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-wmcwFye3vfHYmLseHvdq38",
+          "resource": "Memory"
+        }
+      ]
+    },
+    "first_import_failure": {
+      "app_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+      "metered_cost_usd": "0.00396302",
+      "resource_costs_usd": {
+        "CPU": "0.00336189",
+        "Memory": "0.00005070",
+        "Network Egress": "0.00055043"
+      },
+      "resource_items": [
+        {
+          "cost": "0.00336189",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+          "resource": "CPU"
+        },
+        {
+          "cost": "0.00055043",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+          "resource": "Network Egress"
+        },
+        {
+          "cost": "0.00005070",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+          "resource": "Memory"
+        }
+      ]
+    },
+    "successful_training": {
+      "app_id": "ap-YKDoQ051b5ghQD5WHpvIWN",
+      "metered_cost_usd": "0.01477031",
+      "resource_costs_usd": {
+        "A100-80GB": "0.01388918",
+        "CPU": "0.00052557",
+        "Memory": "0.00035556"
+      },
+      "resource_items": [
+        {
+          "cost": "0.01388918",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-YKDoQ051b5ghQD5WHpvIWN",
+          "resource": "A100-80GB"
+        },
+        {
+          "cost": "0.00052557",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-YKDoQ051b5ghQD5WHpvIWN",
+          "resource": "CPU"
+        },
+        {
+          "cost": "0.00035556",
+          "description": "nightfall-zero-first-learning",
+          "environment": "main",
+          "interval_start": "2026-12-03T00:00:00",
+          "object_id": "ap-YKDoQ051b5ghQD5WHpvIWN",
+          "resource": "Memory"
+        }
+      ]
+    }
+  },
+  "billing_may_lag": true,
+  "budget_ledger": {
+    "cumulative_metered_usd": "0.91950018",
+    "one_month_storage_reserve_usd": "0.0225",
+    "prior_metered_usd": "0.89702484",
+    "remaining_after_storage_reserve_usd": "4.05799982",
+    "remaining_before_storage_reserve_usd": "4.08049982",
+    "reserved_storage_gib": "0.25",
+    "this_first_learning_task_metered_usd": "0.02247534",
+    "total_authorized_usd": "5.00000000"
+  },
+  "observed_on": "2026-12-03",
+  "provider": "Modal billing report --start 2026-12-03 --end 2026-12-04 --show-resources --json",
+  "successful_gpu_billed_seconds_derived_from_itemized_cost": "18.59327978580990629183400268"
+}
