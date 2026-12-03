@@ -29,7 +29,6 @@ from collections import Counter
 from pathlib import Path
 
 import torch
-from torch.nn import functional as F
 
 from rina.architecture.config import FoundationConfig
 from rina.architecture.foundation import foundation_loss
@@ -104,7 +103,7 @@ def loop_router_stats(logits, flat_valid):
     top_l = lg.topk(2, -1).values
     margin_p = top_p[:, 0] - top_p[:, 1]
     entropy = -(p * p.clamp_min(1e-30).log()).sum(-1)
-    hard = F.one_hot(top_i[:, 0], experts).float().mean(0)
+    hard = (top_i[:, :1] == torch.arange(experts, device=top_i.device)).float().mean(0)  # comparison one-hot
     hard_entropy = -(hard * hard.clamp_min(1e-30).log()).sum()
     mean_p = p.mean(0)
     scalars = {
