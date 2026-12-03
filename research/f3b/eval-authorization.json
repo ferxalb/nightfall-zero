@@ -1,7 +1,7 @@
 {
   "action": "f3-eval",
   "approver": "owner (fer), authorization given in session message",
-  "authorization_text": "I authorize a combined additional infrastructure exposure of USD 1.50 (startup, idle time, execution, transfer and storage included) for (1) CPU backup of the three F3-A checkpoints to the private Hugging Face repo and (2) one A100-80GB inference-only evaluation of those checkpoints under research/f3b/eval-protocol.md. Supersedes the USD 1.00 draft. If HF backup cannot proceed, checkpoints stay on Modal and the evaluation runs under this cap. No retries of completed measurements, no training, no backward pass, no weight update, no architecture change, no automatic merge into main. Historical checkpoints mounted read-only; US-only rights scope unchanged.",
+  "authorization_text": "I authorize a combined additional infrastructure exposure of USD 1.50 (startup, idle time, execution, transfer and storage included) for (1) [owner decision 2026-12-03: Hugging Face backup SKIPPED, checkpoints stay on Modal volumes; the CPU plan stays in the bound budget as a conservative reserve] and (2) one A100-80GB inference-only evaluation of those checkpoints under research/f3b/eval-protocol.md. Supersedes the USD 1.00 draft. If HF backup cannot proceed, checkpoints stay on Modal and the evaluation runs under this cap. No retries of completed measurements, no training, no backward pass, no weight update, no architecture change, no automatic merge into main. Historical checkpoints mounted read-only; US-only rights scope unchanged.",
   "checkpoints": {
     "f1-s20261210": {
       "checkpoint_sha256": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
