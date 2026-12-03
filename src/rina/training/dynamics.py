@@ -9,6 +9,7 @@ diagnostics, exposure accounting, fixed-prompt greedy generations and an integri
 import hashlib
 import json
 import math
+import os
 import random
 import re
 import statistics
@@ -67,11 +68,12 @@ def routing_stats(load):
 
 
 def state_sha256(state):
+    """Deterministic hash of raw tensor bytes (no NumPy): name, dtype, shape, then little-endian element bytes."""
     h = hashlib.sha256()
     for k in sorted(state):
-        t = state[k].detach().cpu().contiguous()
-        h.update(k.encode())
-        h.update(t.numpy().tobytes() if t.dtype != torch.bfloat16 else t.float().numpy().tobytes())
+        t = state[k].detach().cpu().contiguous().reshape(-1)
+        h.update(f"{k}|{state[k].dtype}|{tuple(state[k].shape)}|".encode())
+        h.update(bytes(t.view(torch.uint8).tolist()) if t.numel() else b"")
     return h.hexdigest()
 
 
@@ -122,7 +124,17 @@ def run_dynamics(config_path, snapshot, tokenizer_dir, output, authorization):
     model_cfg = FoundationConfig(**cfg["model"])
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
+    if os.environ.get("CUBLAS_WORKSPACE_CONFIG") not in {":4096:8", ":16:8"}:
+        raise RuntimeError("CUBLAS_WORKSPACE_CONFIG must be :4096:8 or :16:8 for deterministic CUDA matmul")
     torch.use_deterministic_algorithms(True)
+    determinism = {
+        "use_deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+        "cublas_workspace_config": os.environ["CUBLAS_WORKSPACE_CONFIG"],
+        "cuda_matmul_tf32": torch.backends.cuda.matmul.allow_tf32,
+        "cudnn_tf32": torch.backends.cudnn.allow_tf32,
+    }
+    if not determinism["use_deterministic_algorithms"] or determinism["cuda_matmul_tf32"] or determinism["cudnn_tf32"]:
+        raise RuntimeError(f"deterministic FP32 requirements not met: {determinism}")
     random.seed(cfg["seed"])
     model, _ = build(model_cfg, device=cfg["device"], seed=cfg["seed"])
     if cfg.get("control"):
@@ -177,6 +189,7 @@ def run_dynamics(config_path, snapshot, tokenizer_dir, output, authorization):
                 "authorization": auth,
                 "torch": torch.__version__,
                 "parameters": n_params,
+                "determinism": determinism,
                 "init_state_sha256": init_sha,
                 "isolation": {
                     "train_documents_total": len(train_all),

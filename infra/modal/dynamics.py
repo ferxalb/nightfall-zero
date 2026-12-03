@@ -34,6 +34,19 @@ FIRST_CHECKPOINT_SHA256 = "9379d0cadf994904f627b559fdb334429f8c0f3e93288d56d1a5a
 OUTPUT_ROOT = "rina-dynamics-20261203"
 RESULT_FILES = ("manifest.json", "metrics.jsonl", "generations.jsonl", "summary.json", "integrity.json")
 
+# torch.use_deterministic_algorithms(True) on CUDA requires CUBLAS_WORKSPACE_CONFIG (same value as app.py).
+IMAGE_ENV = {
+    "NZ_IMAGE_VERSION": "2026-12-03.first-learning",
+    "PYTHONHASHSEED": "0",
+    "PYTHONPATH": "/repo/src:/repo",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "2",
+    "MKL_NUM_THREADS": "2",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+}
+DETERMINISTIC_CUBLAS = {":4096:8", ":16:8"}
+RESULT_DIR = "research/f2/dynamics-20261203/results"
+
 app = modal.App(APP_NAME, include_source=False)
 _REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo")
 
@@ -42,16 +55,7 @@ if modal.is_local():
         modal.Image.debian_slim(python_version="3.11")
         .uv_sync(str(_REPO), extras=["neural", "tokenizer"], frozen=True, extra_options="--no-install-project")
         .run_commands("rm -f /.uv/pyproject.toml /.uv/uv.lock")
-        .env(
-            {
-                "NZ_IMAGE_VERSION": "2026-12-03.first-learning",
-                "PYTHONHASHSEED": "0",
-                "PYTHONPATH": "/repo/src:/repo",
-                "PYTHONDONTWRITEBYTECODE": "1",
-                "OMP_NUM_THREADS": "2",
-                "MKL_NUM_THREADS": "2",
-            }
-        )
+        .env(IMAGE_ENV)
         .workdir("/repo")
     )
     for directory in ("src", "infra"):
@@ -88,6 +92,48 @@ def _sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def execution_sources(root: Path) -> dict[str, str]:
+    """SHA-256 of every source file that determines the experiment (bound by the authorization)."""
+    files = sorted((root / "src/rina/architecture").glob("*.py"))
+    files += sorted((root / "src/rina/training").glob("*.py"))
+    files += sorted((root / "src/rina/data/learning").glob("*.py"))
+    files += [root / "infra/modal/dynamics.py", root / "infra/modal/plan.py"]
+    return {str(f.relative_to(root)): _sha(f) for f in files}
+
+
+def check_bindings(approval: dict, root: Path) -> list[str]:
+    """Pure checks (no cloud call): owner, config digests, execution-source digests, per-arm config validity."""
+    problems = []
+    if approval.get("action") != "f2-dynamics" or approval.get("owner") != "Fernando Albornoz":
+        problems.append("authorization is not an owner f2-dynamics approval")
+    for name in RUNS:
+        path = root / CONFIG_DIR / f"{name}.json"
+        if approval["configs"].get(name) != _sha(path):
+            problems.append(f"authorization does not bind config {name}")
+        cfg = json.loads(path.read_text(encoding="utf-8"))
+        if cfg["precision"] != "fp32" or cfg["tf32"] or cfg["accumulation"] != 1 or cfg["max_steps"] != 100:
+            problems.append(f"config {name} violates the registered protocol")
+    if approval.get("execution_sources") != execution_sources(root):
+        problems.append("execution-source digests differ from the authorization")
+    if IMAGE_ENV.get("CUBLAS_WORKSPACE_CONFIG") not in DETERMINISTIC_CUBLAS:
+        problems.append("image does not set a deterministic CUBLAS_WORKSPACE_CONFIG")
+    return problems
+
+
+def preflight(authorization: str = "research/f2/dynamics-20261203/authorization.json") -> None:
+    """CI preflight, no A100: plan/authorization binding, digests, config validity, syntax. Raises on any problem."""
+    path = Path(authorization)
+    require_authorization(PLAN, path)
+    approval = json.loads(path.read_text(encoding="utf-8"))
+    problems = check_bindings(approval, _REPO)
+    for rel in execution_sources(_REPO):
+        if rel.endswith(".py"):
+            py_compile.compile(str(_REPO / rel), doraise=True, cfile=None)
+    if problems:
+        raise SystemExit("PREFLIGHT FAILED: " + "; ".join(problems))
+    print("PREFLIGHT OK: plan", PLAN.digest(), "| arms", ", ".join(RUNS))
+
+
 @app.function(
     image=image,
     gpu=GPU_ID_A100_80GB,
@@ -110,6 +156,13 @@ def dynamics_remote(authorization: dict) -> dict:
     device = torch.cuda.get_device_properties(0)
     if "A100" not in device.name or device.total_memory < 75 * 2**30:
         raise RuntimeError(f"expected A100-80GB, got {device.name} with {device.total_memory} bytes")
+
+    import os
+
+    if os.environ.get("CUBLAS_WORKSPACE_CONFIG") not in DETERMINISTIC_CUBLAS:
+        raise RuntimeError("CUBLAS_WORKSPACE_CONFIG missing or not deterministic; refusing to run")
+    if authorization.get("execution_sources") != execution_sources(Path("/repo")):
+        raise PermissionError("remote execution sources differ from the signed binding")
 
     # Narrow canonical checks of the paths touched since the earlier validation (module import, syntax).
     for rel in ("training/engine.py", "training/step.py", "training/dynamics.py", "training/controls.py"):
@@ -142,6 +195,8 @@ def dynamics_remote(authorization: dict) -> dict:
         "gpu": device.name,
         "gpu_memory_bytes": device.total_memory,
         "torch": torch.__version__,
+        "cuda": torch.version.cuda,
+        "cublas_workspace_config": os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
         "first_checkpoint_sha256_before": FIRST_CHECKPOINT_SHA256,
     }
     for name in RUNS:
@@ -156,12 +211,19 @@ def dynamics_remote(authorization: dict) -> dict:
                 Path("/repo") / CONFIG_DIR / f"{name}.json", snapshot, tokenizer, out_root / name, auth_path
             )
             entry["status"] = "completed"
-            entry["files"] = {f: (out_root / name / f).read_text(encoding="utf-8") for f in RESULT_FILES}
             entry["parameters"] = summary["parameters"]
+            integrity = summary["integrity"]
+            if not integrity["all_loadable_finite"] or not integrity["final_model_matches_live_state"]:
+                entry["status"] = "integrity_violation"
         except BaseException as exc:  # record and continue; never mask
             entry["status"] = "failed"
             entry["error"] = f"{type(exc).__name__}: {exc}"
             entry["traceback"] = traceback.format_exc()
+        entry["files"] = {
+            f: (out_root / name / f).read_text(encoding="utf-8")
+            for f in RESULT_FILES
+            if (out_root / name / f).is_file()
+        }
         entry["wall_seconds"] = time.monotonic() - started
         results["runs"][name] = entry
         torch.cuda.empty_cache()
@@ -180,13 +242,11 @@ def launch(authorization: str) -> None:
     approval_path = Path(authorization)
     approval = json.loads(approval_path.read_text(encoding="utf-8"))
     require_authorization(PLAN, approval_path)
-    if approval.get("action") != "f2-dynamics" or approval.get("owner") != "Fernando Albornoz":
-        raise PermissionError("authorization is not an owner f2-dynamics approval")
-    for name in RUNS:
-        if approval["configs"].get(name) != _sha(_REPO / CONFIG_DIR / f"{name}.json"):
-            raise PermissionError(f"authorization does not bind config {name}")
+    problems = check_bindings(approval, _REPO)
+    if problems:
+        raise PermissionError("; ".join(problems))
     result = dynamics_remote.remote(approval)
-    out_dir = _REPO / "research/f2/dynamics-20261203/results"
+    out_dir = _REPO / RESULT_DIR
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, entry in result["runs"].items():
         run_dir = out_dir / name
@@ -198,4 +258,12 @@ def launch(authorization: str) -> None:
         json.dumps({k: v for k, v in result.items() if k != "runs"}, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     print(json.dumps({k: v for k, v in result.items() if k != "runs"}, indent=2, sort_keys=True))
-    print(json.dumps({n: e.get("status") for n, e in result["runs"].items()}, indent=2))
+    statuses = {n: e.get("status") for n, e in result["runs"].items()}
+    print(json.dumps(statuses, indent=2))
+    # Evidence is already written above; now fail the workflow if anything required is not clean.
+    bad = [n for n, st in statuses.items() if st != "completed"]
+    if bad or result.get("first_checkpoint_integrity_violation"):
+        raise SystemExit(
+            f"EXPERIMENT NOT CLEAN: non-completed arms {bad}; "
+            f"first-checkpoint violation={bool(result.get('first_checkpoint_integrity_violation'))}"
+        )
