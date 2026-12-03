@@ -1,0 +1,298 @@
+{
+  "data_order_sha256": "6d2b5bc7f54b462421f0d5a9c1f306a5e0039548d1473346cb17cb17e48e1582",
+  "diagnostic_points": {
+    "15": {
+      "validation": {
+        "bits_per_byte": 2.1587066000421684,
+        "ce": 8.41260814666748
+      }
+    },
+    "25": {
+      "validation": {
+        "bits_per_byte": 1.8788636269005545,
+        "ce": 7.322043418884277
+      }
+    },
+    "30": {
+      "validation": {
+        "bits_per_byte": 1.7746127345319975,
+        "ce": 6.915771484375
+      }
+    },
+    "35": {
+      "validation": {
+        "bits_per_byte": 1.7104905570813695,
+        "ce": 6.665883541107178
+      }
+    },
+    "40": {
+      "validation": {
+        "bits_per_byte": 1.6671698840157827,
+        "ce": 6.497060298919678
+      }
+    },
+    "5": {
+      "validation": {
+        "bits_per_byte": 2.292323458425901,
+        "ce": 8.933320999145508
+      }
+    },
+    "60": {
+      "validation": {
+        "bits_per_byte": 1.5557757204140346,
+        "ce": 6.062950611114502
+      }
+    },
+    "75": {
+      "validation": {
+        "bits_per_byte": 1.5114047246306384,
+        "ce": 5.890034198760986
+      }
+    }
+  },
+  "esa100": {
+    "ESA100_PASS": false,
+    "a_finite_and_every_expert_received_gradient_every_update": true,
+    "b_no_collapse_indicator_at_any_original_evaluation_point": false,
+    "c_fixed_subset_ce_reduction_at_least_20pct": true,
+    "collapse_indicators": [
+      {
+        "loop": 1,
+        "max_load": 0.7034038986491511,
+        "min_load": 0.010066417167767345,
+        "normalized_entropy": 0.5254735005276276,
+        "set": "validation",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.701950292048502,
+        "min_load": 0.010964025436974351,
+        "normalized_entropy": 0.5298639747432907,
+        "set": "train_subset16",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.7126757992405325,
+        "min_load": 0.008614980487302236,
+        "normalized_entropy": 0.5121045718791373,
+        "set": "train_full",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.2517642155815427,
+        "min_load": 0.013698630443174554,
+        "normalized_entropy": 0.9090236491918896,
+        "set": "validation",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.24267381226265403,
+        "min_load": 0.011267178597483218,
+        "normalized_entropy": 0.9078999157722679,
+        "set": "train_subset16",
+        "step": 50
+      },
+      {
+        "loop": 0,
+        "max_load": 0.18377819999639317,
+        "min_load": 0.018393639817715433,
+        "normalized_entropy": 0.9488256696930105,
+        "set": "train_full",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.24275583367919318,
+        "min_load": 0.01126141209986171,
+        "normalized_entropy": 0.9020870057354153,
+        "set": "train_full",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.2223951824843704,
+        "min_load": 0.015774179308765304,
+        "normalized_entropy": 0.939858480186235,
+        "set": "validation",
+        "step": 100
+      },
+      {
+        "loop": 0,
+        "max_load": 0.20488076026484794,
+        "min_load": 0.01995755929476149,
+        "normalized_entropy": 0.9494077516531886,
+        "set": "train_subset16",
+        "step": 100
+      },
+      {
+        "loop": 1,
+        "max_load": 0.20851859411500656,
+        "min_load": 0.01091350054198224,
+        "normalized_entropy": 0.9380693973894573,
+        "set": "train_subset16",
+        "step": 100
+      },
+      {
+        "loop": 0,
+        "max_load": 0.20548054729015042,
+        "min_load": 0.017015457280095347,
+        "normalized_entropy": 0.9450433037439442,
+        "set": "train_full",
+        "step": 100
+      },
+      {
+        "loop": 1,
+        "max_load": 0.23322384385239114,
+        "min_load": 0.011065677894265548,
+        "normalized_entropy": 0.9318457886374744,
+        "set": "train_full",
+        "step": 100
+      }
+    ],
+    "d_validation_reduction_at_least_10pct_and_nonincreasing": true,
+    "fixed_subset_ce_reduction": 0.3985194585581997,
+    "validation_ce_reduction": 0.36092469218577283
+  },
+  "exposure": {
+    "passes_over_training_data": 8.351399151182513,
+    "repeated_exposures": 2735066,
+    "supervised_target_exposures": 3107113,
+    "unique_supervised_target_positions_per_epoch": 372047
+  },
+  "init_report": {
+    "batch_ce": 9.057046890258789,
+    "grad_norm": 0.6837036609649658,
+    "init_state_sha256": "67b94fb65cc31728ff5a6bdc754e16ce0e6d71625336a663638f8111e0761e0d",
+    "logit_max_abs": 3.663106918334961,
+    "logit_rms": 0.3204452097415924,
+    "name": "f1rs01-s20261203",
+    "validation_ce": 9.052051544189453
+  },
+  "init_seeds": {
+    "data": 20261203,
+    "init": 20261203
+  },
+  "init_state_sha256": "67b94fb65cc31728ff5a6bdc754e16ce0e6d71625336a663638f8111e0761e0d",
+  "integrity": {
+    "all_loadable_finite": true,
+    "files": {
+      "checkpoint.pt": {
+        "bytes": 66983451,
+        "finite": true,
+        "sha256": "817dd4bf68bb057536d850ec0242ebef002096a60da42ec391fd857c726eae93",
+        "step": 100
+      }
+    },
+    "final_model_matches_live_state": true,
+    "parameters": 5575944,
+    "run_id": "c71793e6092727ad18d4a082ee089e9f84eed2352d49042a2d5561286c462582"
+  },
+  "kind": "f1",
+  "name": "f1rs01-s20261203",
+  "original_schedule": {
+    "0": {
+      "train_full": {
+        "bits_per_byte": 2.191779147187903,
+        "ce": 9.059063222033942,
+        "perplexity": 8596.09424939485
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.2859255202861593,
+        "ce": 9.058396339416504,
+        "perplexity": 8590.363574618154
+      },
+      "validation": {
+        "bits_per_byte": 2.3227901587338784,
+        "ce": 9.052051544189453,
+        "perplexity": 8536.032020370383
+      }
+    },
+    "10": {
+      "train_full": {
+        "bits_per_byte": 2.0963194533397447,
+        "ce": 8.664509143519236,
+        "perplexity": 5793.6000261167355
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.200412362912765,
+        "ce": 8.719534873962402,
+        "perplexity": 6121.331235316472
+      },
+      "validation": {
+        "bits_per_byte": 2.236308857117488,
+        "ce": 8.715028762817383,
+        "perplexity": 6093.809890103332
+      }
+    },
+    "100": {
+      "train_full": {
+        "bits_per_byte": 1.313817904957496,
+        "ce": 5.43027315435526,
+        "perplexity": 228.21157389630008
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.3749397196373478,
+        "ce": 5.44844913482666,
+        "perplexity": 232.397469142666
+      },
+      "validation": {
+        "bits_per_byte": 1.4844378356807109,
+        "ce": 5.784942626953125,
+        "perplexity": 325.36337248910667
+      }
+    },
+    "20": {
+      "train_full": {
+        "bits_per_byte": 1.8825535584605793,
+        "ce": 7.780971785793383,
+        "perplexity": 2394.60072918129
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.9884218134364193,
+        "ce": 7.879483699798584,
+        "perplexity": 2642.50788008995
+      },
+      "validation": {
+        "bits_per_byte": 2.0214379614262574,
+        "ce": 7.877664089202881,
+        "perplexity": 2637.7039167488942
+      }
+    },
+    "50": {
+      "train_full": {
+        "bits_per_byte": 1.463512806361318,
+        "ce": 6.048992233589707,
+        "perplexity": 423.6858384697319
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.5438424166496219,
+        "ce": 6.1177568435668945,
+        "perplexity": 453.8455053615603
+      },
+      "validation": {
+        "bits_per_byte": 1.6037170058739174,
+        "ce": 6.249780654907227,
+        "perplexity": 517.8992135577327
+      }
+    }
+  },
+  "parameters": 5575944,
+  "routing_train_collapse_loop_steps": 123,
+  "routing_train_collapse_loop_steps_10_35": 20,
+  "run_id": "c71793e6092727ad18d4a082ee089e9f84eed2352d49042a2d5561286c462582",
+  "steps": 100,
+  "stop": "step_limit",
+  "throughput": {
+    "core_train_step_tokens_per_s_mean": 315281.3990867238,
+    "core_train_step_tokens_per_s_median": 326067.00312844745,
+    "diagnostic_seconds_outside_step": 4.103582960999887,
+    "estimated_compute_usd_at_config_rate": 0.03317861149038713,
+    "evaluation_seconds": 2.0333773140000346,
+    "loop_wall_seconds": 41.94726849700001,
+    "note": "core = timed step minus in-step gradient statistics; diagnostics run outside the timed step"
+  }
+}

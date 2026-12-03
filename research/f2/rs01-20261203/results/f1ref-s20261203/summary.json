@@ -1,0 +1,322 @@
+{
+  "data_order_sha256": "6d2b5bc7f54b462421f0d5a9c1f306a5e0039548d1473346cb17cb17e48e1582",
+  "diagnostic_points": {
+    "15": {
+      "validation": {
+        "bits_per_byte": 2.15723903589056,
+        "ce": 8.406888961791992
+      }
+    },
+    "25": {
+      "validation": {
+        "bits_per_byte": 1.8750533928100854,
+        "ce": 7.307194709777832
+      }
+    },
+    "30": {
+      "validation": {
+        "bits_per_byte": 1.7732959156726005,
+        "ce": 6.910639762878418
+      }
+    },
+    "35": {
+      "validation": {
+        "bits_per_byte": 1.709679934061159,
+        "ce": 6.662724494934082
+      }
+    },
+    "40": {
+      "validation": {
+        "bits_per_byte": 1.6658668916320511,
+        "ce": 6.491982460021973
+      }
+    },
+    "5": {
+      "validation": {
+        "bits_per_byte": 2.2922630134791864,
+        "ce": 8.933085441589355
+      }
+    },
+    "60": {
+      "validation": {
+        "bits_per_byte": 1.5538316934638299,
+        "ce": 6.055374622344971
+      }
+    },
+    "75": {
+      "validation": {
+        "bits_per_byte": 1.5103323774383175,
+        "ce": 5.885855197906494
+      }
+    }
+  },
+  "esa100": {
+    "ESA100_PASS": false,
+    "a_finite_and_every_expert_received_gradient_every_update": true,
+    "b_no_collapse_indicator_at_any_original_evaluation_point": false,
+    "c_fixed_subset_ce_reduction_at_least_20pct": true,
+    "collapse_indicators": [
+      {
+        "loop": 1,
+        "max_load": 0.6780821971518742,
+        "min_load": 0.009443752872210585,
+        "normalized_entropy": 0.5487031835839056,
+        "set": "validation",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.6832053237096813,
+        "min_load": 0.008185125161892156,
+        "normalized_entropy": 0.5488234784014456,
+        "set": "train_subset16",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.6910485135412779,
+        "min_load": 0.00715367832969473,
+        "normalized_entropy": 0.5334064263773625,
+        "set": "train_full",
+        "step": 20
+      },
+      {
+        "loop": 0,
+        "max_load": 0.1860730649773712,
+        "min_load": 0.014217517351934238,
+        "normalized_entropy": 0.9483690253701103,
+        "set": "validation",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.2488584541609367,
+        "min_load": 0.009547529831039996,
+        "normalized_entropy": 0.9200608927939917,
+        "set": "validation",
+        "step": 50
+      },
+      {
+        "loop": 0,
+        "max_load": 0.18568108751079612,
+        "min_load": 0.013288196946730316,
+        "normalized_entropy": 0.9487065030477267,
+        "set": "train_subset16",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.24333063918169626,
+        "min_load": 0.005002020788350783,
+        "normalized_entropy": 0.9171212249897985,
+        "set": "train_subset16",
+        "step": 50
+      },
+      {
+        "loop": 0,
+        "max_load": 0.1831320099353009,
+        "min_load": 0.011993403691718587,
+        "normalized_entropy": 0.9459740691504082,
+        "set": "train_full",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.25636068404308704,
+        "min_load": 0.006016811919672609,
+        "normalized_entropy": 0.9133766846454764,
+        "set": "train_full",
+        "step": 50
+      },
+      {
+        "loop": 0,
+        "max_load": 0.1827521815444871,
+        "min_load": 0.0119344129322979,
+        "normalized_entropy": 0.9476915065441465,
+        "set": "validation",
+        "step": 100
+      },
+      {
+        "loop": 1,
+        "max_load": 0.21616853370948633,
+        "min_load": 0.015877958091386445,
+        "normalized_entropy": 0.9440199564032778,
+        "set": "validation",
+        "step": 100
+      },
+      {
+        "loop": 0,
+        "max_load": 0.18921786546707153,
+        "min_load": 0.013338722288608551,
+        "normalized_entropy": 0.9495602247897068,
+        "set": "train_subset16",
+        "step": 100
+      },
+      {
+        "loop": 1,
+        "max_load": 0.20402182657646187,
+        "min_load": 0.011974534962302573,
+        "normalized_entropy": 0.9407858395892972,
+        "set": "train_subset16",
+        "step": 100
+      },
+      {
+        "loop": 0,
+        "max_load": 0.18441635043927407,
+        "min_load": 0.010301510621114911,
+        "normalized_entropy": 0.9455106917005169,
+        "set": "train_full",
+        "step": 100
+      },
+      {
+        "loop": 1,
+        "max_load": 0.2240457954699217,
+        "min_load": 0.01320534649149561,
+        "normalized_entropy": 0.9378965461114378,
+        "set": "train_full",
+        "step": 100
+      }
+    ],
+    "d_validation_reduction_at_least_10pct_and_nonincreasing": true,
+    "fixed_subset_ce_reduction": 0.397832501984278,
+    "validation_ce_reduction": 0.36171047868446793
+  },
+  "exposure": {
+    "passes_over_training_data": 8.351399151182513,
+    "repeated_exposures": 2735066,
+    "supervised_target_exposures": 3107113,
+    "unique_supervised_target_positions_per_epoch": 372047
+  },
+  "init_report": {
+    "batch_ce": 9.057046890258789,
+    "grad_norm": 0.6837036609649658,
+    "init_state_sha256": "67b94fb65cc31728ff5a6bdc754e16ce0e6d71625336a663638f8111e0761e0d",
+    "logit_max_abs": 3.663106918334961,
+    "logit_rms": 0.3204452097415924,
+    "name": "f1ref-s20261203",
+    "validation_ce": 9.052051544189453
+  },
+  "init_seeds": {
+    "data": 20261203,
+    "init": 20261203
+  },
+  "init_state_sha256": "67b94fb65cc31728ff5a6bdc754e16ce0e6d71625336a663638f8111e0761e0d",
+  "integrity": {
+    "all_loadable_finite": true,
+    "files": {
+      "checkpoint.pt": {
+        "bytes": 66983451,
+        "finite": true,
+        "sha256": "25869ba998fa01cdf07b14c2debad3e12cb6df5cda01e2f238c2d6849e311917",
+        "step": 100
+      }
+    },
+    "final_model_matches_live_state": true,
+    "parameters": 5575944,
+    "run_id": "bb3d812e11aa8a9f40b0a3b249c86b09ea1bd1c5d157308fbc5e4a0450645dcc"
+  },
+  "kind": "f1",
+  "name": "f1ref-s20261203",
+  "original_schedule": {
+    "0": {
+      "train_full": {
+        "bits_per_byte": 2.191779147187903,
+        "ce": 9.059063222033942,
+        "perplexity": 8596.09424939485
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.2859255202861593,
+        "ce": 9.058396339416504,
+        "perplexity": 8590.363574618154
+      },
+      "validation": {
+        "bits_per_byte": 2.3227901587338784,
+        "ce": 9.052051544189453,
+        "perplexity": 8536.032020370383
+      }
+    },
+    "10": {
+      "train_full": {
+        "bits_per_byte": 2.0960160993667847,
+        "ce": 8.663255320649705,
+        "perplexity": 5786.340429981954
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.2001278982524983,
+        "ce": 8.71840763092041,
+        "perplexity": 6114.434894929842
+      },
+      "validation": {
+        "bits_per_byte": 2.235974085104915,
+        "ce": 8.713724136352539,
+        "perplexity": 6085.864928179664
+      }
+    },
+    "100": {
+      "train_full": {
+        "bits_per_byte": 1.3150949569733479,
+        "ce": 5.435551466709072,
+        "perplexity": 229.41933052036887
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.376510051201004,
+        "ce": 5.454671859741211,
+        "perplexity": 233.84812349441344
+      },
+      "validation": {
+        "bits_per_byte": 1.482612618534676,
+        "ce": 5.777829647064209,
+        "perplexity": 323.0572806792864
+      }
+    },
+    "20": {
+      "train_full": {
+        "bits_per_byte": 1.8795446706984154,
+        "ce": 7.768535448628474,
+        "perplexity": 2365.0050793217265
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.984894884844024,
+        "ce": 7.86550760269165,
+        "perplexity": 2605.832817450732
+      },
+      "validation": {
+        "bits_per_byte": 2.016829584851134,
+        "ce": 7.859704971313477,
+        "perplexity": 2590.755915334488
+      }
+    },
+    "50": {
+      "train_full": {
+        "bits_per_byte": 1.4629717913272478,
+        "ce": 6.046756109843388,
+        "perplexity": 422.7394829836726
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.5435322009583494,
+        "ce": 6.116527557373047,
+        "perplexity": 453.28794212029004
+      },
+      "validation": {
+        "bits_per_byte": 1.6026817332136907,
+        "ce": 6.24574613571167,
+        "perplexity": 515.8139485885905
+      }
+    }
+  },
+  "parameters": 5575944,
+  "routing_train_collapse_loop_steps": 127,
+  "routing_train_collapse_loop_steps_10_35": 19,
+  "run_id": "bb3d812e11aa8a9f40b0a3b249c86b09ea1bd1c5d157308fbc5e4a0450645dcc",
+  "steps": 100,
+  "stop": "step_limit",
+  "throughput": {
+    "core_train_step_tokens_per_s_mean": 315341.19253668113,
+    "core_train_step_tokens_per_s_median": 328274.2302876598,
+    "diagnostic_seconds_outside_step": 4.092619102000043,
+    "estimated_compute_usd_at_config_rate": 0.032415422239941837,
+    "evaluation_seconds": 2.0450217759999987,
+    "loop_wall_seconds": 40.98237867899999,
+    "note": "core = timed step minus in-step gradient statistics; diagnostics run outside the timed step"
+  }
+}

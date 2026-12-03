@@ -1,0 +1,55 @@
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+MISSING f1ref-s20261202/init_gate.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+MISSING f1rs01-s20261202/init_gate.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+MISSING f1ref-s20261203/init_gate.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+MISSING f1rs01-s20261203/init_gate.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+MISSING f1ref-s20261204/init_gate.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+MISSING f1rs01-s20261204/init_gate.json
+MISSING comparators/f1ref-s20261202/init_report.json
+MISSING comparators/f1ref-s20261203/init_report.json
+✓ Finished downloading files to local!
+MISSING job-tier2.json
+MISSING baselines.json
+== volume listing
+rina-rs01-20261203/f1ref-s20261202
+rina-rs01-20261203/f1rs01-s20261202
+rina-rs01-20261203/f1ref-s20261203
+rina-rs01-20261203/f1rs01-s20261203
+rina-rs01-20261203/f1ref-s20261204
+rina-rs01-20261203/f1rs01-s20261204
+rina-rs01-20261203/job-tier1.json
