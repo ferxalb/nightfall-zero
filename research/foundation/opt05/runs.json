@@ -1,0 +1,31 @@
+{
+  "recorded": "2026-12-02",
+  "command": "modal run infra/modal/app.py::run_job --job cpu_test_suite --authorization <approval file outside Git>",
+  "modal_client": "1.6.3",
+  "source_tree_sha256": "86294d9933d3a3b83015e9b5ba77164a6107acebb5a114b09eeb447dde80e7b8",
+  "source_files": 78,
+  "commit": "05666be",
+  "pricing": {"source": "https://modal.com/pricing", "read": "2026-12-02", "A100-80GB_usd_per_s": 0.000747, "cpu_usd_per_core_s": 1.31e-05, "memory_usd_per_gib_s": 2.22e-06},
+  "plans": {
+    "cpu_test_suite": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+    "gpu_opt05_parity": "11ad622228dbbd410230627dc00b7d0d3c14ccb62bd08ea499f0109766171faf",
+    "gpu_exec_matrix": "321d76f6cbf4f0d12eac48de571129208e8463e3c286fce7884223666b8cd430",
+    "gpu_train_step": "9d4d01480693297ec74334c288ceb2ad9e6c3f7179707bf08fdf8d28c64dbbd7"
+  },
+  "worst_case_total_usd": 1.4467,
+  "cap_usd": 1.5,
+  "runs": {
+    "cpu_test_suite": {
+      "client_start_utc": "2026-12-03T03:41:08Z",
+      "client_end_utc": "2026-12-03T03:41:33Z",
+      "exit_code": 1,
+      "result_ok": false,
+      "failure": "pytest collection error: tests/unit/test_f2_review.py imports scripts.f2_review; scripts/ is not added to the Modal image (ModuleNotFoundError: No module named 'scripts'); pytest returncode 2, 0 tests executed",
+      "torch": "2.15.0+cu132",
+      "parameters": 5575944,
+      "billing_usd": "not read"
+    }
+  },
+  "not_run": ["gpu_opt05_parity", "gpu_exec_matrix", "gpu_train_step"],
+  "reason_not_run": "gate 1 (cpu_test_suite) failed; brief requires stopping at the first failed gate"
+}

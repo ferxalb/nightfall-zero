@@ -154,3 +154,17 @@ ignore_index at B8–32 (chunk 128 at B16) and canonical at B ≥ 48. The crosso
 threshold [D, `test_policy.py`]. The real calibration is built from `gpu_exec_matrix` with `calibration_from_matrix`.
 Expected recommendation once measured: C (or F/E if they beat it beyond uncertainty) for B ≥ 64, D/E for B ≤ 32;
 **to be decided by the measurements, not by this text.** Promotion to a canonical default requires owner approval.
+
+## 7. Acceptance attempt 2026-12-02 — STOPPED at gate 1
+
+Pre-flight was verified. The source tree sha256 equals `86294d99…80e7b8` (78 files). All 4 plan digests matched §4.
+Modal list prices were re-read and are unchanged. The worst case is $1.4467, within the $1.50 cap. Approval files
+were written outside Git.
+
+`cpu_test_suite` **FAILED** (exit 1). 0 tests ran because pytest collection errored: `tests/unit/test_f2_review.py`
+imports `scripts.f2_review`, but `infra/modal/app.py` does not add `scripts/` to the image. The model itself was
+not at fault: `init_report` ran and the parameter count is 5,575,944 [M, Modal, torch 2.15.0+cu132]. The 3 GPU jobs were **not run**. Billed cost was
+not read yet (`modal billing report`). Raw output: `opt05/cpu_test_suite.log`, `opt05/runs.json`.
+
+Fix needed (owner decision; it changes the source digest, so all four plans need new approval files): add
+`scripts/` to the image, or make the test importable without it. Then rerun from gate 1.

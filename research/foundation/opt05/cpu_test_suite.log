@@ -1,0 +1,212 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-gkYubf7lEqo9ay5zf2WOWp
+✓ Created objects.
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/infra/modal/app.py
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/bf16_thresholds.json
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/init_report.py
+├── ✓ Uploaded 
+│   /Users/fer/Projects/nightfall-zero/research/foundation/accounting.py
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/uv.lock
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/configs/models/foundation.yaml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/data/registry/sources.yaml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/pyproject.toml
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/infra
+├── ✓ Uploaded PythonPackage:rina, PythonPackage:infra
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/tests
+├── ✓ Uploaded /Users/fer/Projects/nightfall-zero/src
+├── ✓ Created Function storage_inventory_remote.
+├── ✓ Created Function gpu_hardware_check.
+├── ✓ Created Function cpu_env_verify_remote.
+├── ✓ Created Function cpu_test_suite_remote.
+├── ✓ Created Function volume_write_remote.
+├── ✓ Created Function volume_verify_remote.
+├── ✓ Created Function gpu_hardware_remote.
+├── ✓ Created Function gpu_bf16_remote.
+├── ✓ Created Function gpu_cell_remote.
+├── ✓ Created Function gpu_foundation_parity_remote.
+├── ✓ Created Function gpu_bf16_calibration_remote.
+├── ✓ Created Function gpu_bf16_acceptance_remote.
+├── ✓ Created Function gpu_fp32_profile_remote.
+├── ✓ Created Function gpu_fp32_optimizer_step_remote.
+├── ✓ Created Function gpu_opt_parity_remote.
+├── ✓ Created Function gpu_fp32_sweep_remote.
+├── ✓ Created Function gpu_opt05_parity_remote.
+├── ✓ Created Function gpu_exec_matrix_remote.
+└── ✓ Created Function gpu_train_step_remote.
+/.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+Traceback (most recent call last):
+Stopping app - uncaught exception raised locally: RuntimeError('{\n  "ok": false,\n  "problems": [\n    "test_cell: not collected",\n    "test_config: not collected",\n    "test_temporal: not collected",\n    "test_foundation: not collected",\n    "test_gpu_checks: not collected",\n    "test_optimized: not collected",\n    "test_opt05_dispatch: not collected",\n    "test_train_step: not collected",\n    "test_opt05_jobs: not collected",\n    "failed/errored: [\\"::tests.unit.test_f2_review -> collection failure ImportError while importing test module \'/repo/tests/unit/test_f2_review.py\'. Hint: make sure your test modules/packages have valid Python names. Traceback: /usr/local/lib/python3.11/importlib/__init__.py:126: in import_module return _bootstrap._gcd_import(name[level:], package, level) ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ tests/unit/test_f2_review.py:10: in <module> import scripts.f2_review as rv E ModuleNotFoundError: No module named \'scripts\'\\"]",\n    "pytest returncode 2"\n  ],\n  "torch": "2.15.0+cu132.
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/app.py", line 181, in cpu_test_suite_remote
+    return checks.plain(checks.neural_suite(Path("/repo"), expected_source_sha256))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/infra/modal/checks.py", line 315, in neural_suite
+    raise RuntimeError(json.dumps(out, indent=2))
+RuntimeError: {
+  "ok": false,
+  "problems": [
+    "test_cell: not collected",
+    "test_config: not collected",
+    "test_temporal: not collected",
+    "test_foundation: not collected",
+    "test_gpu_checks: not collected",
+    "test_optimized: not collected",
+    "test_opt05_dispatch: not collected",
+    "test_train_step: not collected",
+    "test_opt05_jobs: not collected",
+    "failed/errored: [\"::tests.unit.test_f2_review -> collection failure ImportError while importing test module '/repo/tests/unit/test_f2_review.py'. Hint: make sure your test modules/packages have valid Python names. Traceback: /usr/local/lib/python3.11/importlib/__init__.py:126: in import_module return _bootstrap._gcd_import(name[level:], package, level) ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ tests/unit/test_f2_review.py:10: in <module> import scripts.f2_review as rv E ModuleNotFoundError: No module named 'scripts'\"]",
+    "pytest returncode 2"
+  ],
+  "torch": "2.15.0+cu132",
+  "parameters": 5575944,
+  "source_tree": {
+    "sha256": "86294d9933d3a3b83015e9b5ba77164a6107acebb5a114b09eeb447dde80e7b8",
+    "files": 78
+  },
+  "totals": {
+    "executed": 0,
+    "skipped": 0,
+    "failed": 1
+  },
+  "summary": {
+    "": {
+      "executed": 0,
+      "skipped": 0,
+      "failed": 1
+    }
+  },
+  "non_neural_skips": [],
+  "pytest_tail": "=============================== warnings summary ===============================\n../.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377\n  /.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n    cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 error in 3.27s",
+  "init_report": "canonical params 5575944 | CE 9.0648 (lnV 9.0109) | balance 1.003 | state fro-norm max 34.077 min 31.093 | logits std 0.320\n   alpha per head mean [0.917, 0.9786, 0.9946, 0.9986] std [0.0, 0.0, 0.0, 0.0] | beta mean [0.5, 0.5, 0.5, 0.5] std [0.0, 0.0, 0.0, 0.0]\n   grad norms: total 1.437 | emb 1.142 qkv 0.739 gates.w 0.0963 router 0.0239 plastic_b 0.1224 plastic_a 0.0\n   load per loop (expert fractions): [[0.11, 0.14, 0.12, 0.12, 0.14, 0.15, 0.09, 0.12], [0.12, 0.15, 0.12, 0.11, 0.13, 0.16, 0.12, 0.09]]\nf0-control params 5575944 | CE 255.4006 (lnV 9.0109) | balance 1.001 | state fro-norm max 6.017 min 4.793 | logits std 16.255\n   alpha per head mean [0.5115, 0.4956, 0.5021, 0.4899] std [0.1334, 0.1309, 0.1368, 0.1385] | beta mean [0.492, 0.503, 0.482, 0.499] std [0.1302, 0.1307, 0.1348, 0.1325]\n   grad norms: total 16.050 | emb 0.883 qkv 0.607 gates.w 0.1098 router 0.2156 plastic_b 0.8466 plastic_a 0.0\n   load per loop (expert fractions): [[0.14, 0.1, 0.12, 0.12, 0.14, 0.12, 0.13, 0.12], [0.14, 0.1, 0.12, 0.12, 0.14, 0.12, 0.13, 0.12]]\n"
+}
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /Users/fer/Projects/nightfall-zero/infra/modal/app.py:305 in run_job         │
+│                                                                              │
+│   304 │   │   │   raise PermissionError(f"source tree {local['sha256']} diff │
+│ ❱ 305 │   │   result = cpu_test_suite_remote.remote(local["sha256"])         │
+│   306 │   │   assert result["source_tree"]["sha256"] == local["sha256"]  # n │
+│                                                                              │
+│ /Users/fer/Projects/nightfall-zero/.venv/lib/python3.12/site-packages/modal/ │
+│ _object.py:49 in wrapped                                                     │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /Users/fer/Projects/nightfall-zero/.venv/lib/python3.12/site-packages/modal/ │
+│ _functions.py:2115 in remote                                                 │
+│                                                                              │
+│   2114 │   │                                                                 │
+│ ❱ 2115 │   │   return await self._call_function(args, kwargs)                │
+│   2116                                                                       │
+│                                                                              │
+│ /Users/fer/Projects/nightfall-zero/.venv/lib/python3.12/site-packages/modal/ │
+│ _functions.py:2050 in _call_function                                         │
+│                                                                              │
+│   2049 │   │                                                                 │
+│ ❱ 2050 │   │   return await invocation.run_function()                        │
+│   2051                                                                       │
+│                                                                              │
+│ /Users/fer/Projects/nightfall-zero/.venv/lib/python3.12/site-packages/modal/ │
+│ _functions.py:527 in run_function                                            │
+│                                                                              │
+│    526 │   │   │   # No more retries left.                                   │
+│ ❱  527 │   │   │   return await _process_result(                             │
+│    528 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ /Users/fer/Projects/nightfall-zero/.venv/lib/python3.12/site-packages/modal/ │
+│ _utils/function_utils.py:572 in _process_result                              │
+│                                                                              │
+│   571 │   │   │                                                              │
+│ ❱ 572 │   │   │   raise exc_with_hints(exc)                                  │
+│   573                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M8WZVXXXJ2K2JXM4467TQVFR)...      │
+│                                                                              │
+│ /root/app.py:181 in cpu_test_suite_remote                                    │
+│                                                                              │
+│ ❱ 181 return checks.plain(checks.neural_suite(Path("/repo"), expected_source │
+│                                                                              │
+│                                                                              │
+│ /root/infra/modal/checks.py:315 in neural_suite                              │
+│                                                                              │
+│ ❱ 315 raise RuntimeError(json.dumps(out, indent=2))                          │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: {
+  "ok": false,
+  "problems": [
+    "test_cell: not collected",
+    "test_config: not collected",
+    "test_temporal: not collected",
+    "test_foundation: not collected",
+    "test_gpu_checks: not collected",
+    "test_optimized: not collected",
+    "test_opt05_dispatch: not collected",
+    "test_train_step: not collected",
+    "test_opt05_jobs: not collected",
+    "failed/errored: [\"::tests.unit.test_f2_review -> collection failure 
+ImportError while importing test module '/repo/tests/unit/test_f2_review.py'. 
+Hint: make sure your test modules/packages have valid Python names. Traceback: 
+/usr/local/lib/python3.11/importlib/__init__.py:126: in import_module return 
+_bootstrap._gcd_import(name[level:], package, level) 
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ 
+tests/unit/test_f2_review.py:10: in <module> import scripts.f2_review as rv E 
+ModuleNotFoundError: No module named 'scripts'\"]",
+    "pytest returncode 2"
+  ],
+  "torch": "2.15.0+cu132",
+  "parameters": 5575944,
+  "source_tree": {
+    "sha256": 
+"86294d9933d3a3b83015e9b5ba77164a6107acebb5a114b09eeb447dde80e7b8",
+    "files": 78
+  },
+  "totals": {
+    "executed": 0,
+    "skipped": 0,
+    "failed": 1
+  },
+  "summary": {
+    "": {
+      "executed": 0,
+      "skipped": 0,
+      "failed": 1
+    }
+  },
+  "non_neural_skips": [],
+  "pytest_tail": "=============================== warnings summary 
+===============================\n../.uv/.venv/lib/python3.11/site-packages/torch
+/_subclasses/functional_tensor.py:377\n  
+/.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:3
+77: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered 
+internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n    
+cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n\n-- Docs: 
+https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n!!!!!!!!!!!!!!!!
+!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 warning, 1 
+error in 3.27s",
+  "init_report": "canonical params 5575944 | CE 9.0648 (lnV 9.0109) | balance 
+1.003 | state fro-norm max 34.077 min 31.093 | logits std 0.320\n   alpha per 
+head mean [0.917, 0.9786, 0.9946, 0.9986] std [0.0, 0.0, 0.0, 0.0] | beta mean 
+[0.5, 0.5, 0.5, 0.5] std [0.0, 0.0, 0.0, 0.0]\n   grad norms: total 1.437 | emb 
+1.142 qkv 0.739 gates.w 0.0963 router 0.0239 plastic_b 0.1224 plastic_a 0.0\n   
+load per loop (expert fractions): [[0.11, 0.14, 0.12, 0.12, 0.14, 0.15, 0.09, 
+0.12], [0.12, 0.15, 0.12, 0.11, 0.13, 0.16, 0.12, 0.09]]\nf0-control params 
+5575944 | CE 255.4006 (lnV 9.0109) | balance 1.001 | state fro-norm max 6.017 
+min 4.793 | logits std 16.255\n   alpha per head mean [0.5115, 0.4956, 0.5021, 
+0.4899] std [0.1334, 0.1309, 0.1368, 0.1385] | beta mean [0.492, 0.503, 0.482, 
+0.499] std [0.1302, 0.1307, 0.1348, 0.1325]\n   grad norms: total 16.050 | emb 
+0.883 qkv 0.607 gates.w 0.1098 router 0.2156 plastic_b 0.8466 plastic_a 0.0\n   
+load per loop (expert fractions): [[0.14, 0.1, 0.12, 0.12, 0.14, 0.12, 0.13, 
+0.12], [0.14, 0.1, 0.12, 0.12, 0.14, 0.12, 0.13, 0.12]]\n"
+}
