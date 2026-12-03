@@ -1,0 +1,9 @@
+{
+  "approved": 199,
+  "excluded": {
+    "heuristic_quality_flags_not_human_reviewed": 1
+  },
+  "rule_id": "govinfo-bills-118-introduced.v1",
+  "snapshot": "data/snapshots/711252cc29045574b706f86d8a1df6052f6a1c4007901a328c82c3b3e947f1cf",
+  "verify_problems": []
+}

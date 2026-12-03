@@ -1,0 +1,57 @@
+{
+  "app": "nightfall-zero-first-learning",
+  "auth_file_sha256": "89da6e5bffe3b9be6484371e83948386afa641d4123dd6b71618a42af5d60507",
+  "budget": {
+    "engine_compute_cap_usd": 1.423728,
+    "one_month_storage_reserve_usd": 0.0225,
+    "prior_metered_usd": 0.89702484,
+    "provider_worst_compute_exposure_usd": 1.661016,
+    "remaining_after_worst_compute_and_storage_usd": 2.4194591599999997,
+    "remaining_before_run_usd": 4.10297516,
+    "reserved_storage_gib": 0.25,
+    "total_usd": 5.0
+  },
+  "expected_fields": {
+    "accumulation": 1,
+    "batch_size": 64,
+    "chunk_size": 64,
+    "foundation": "F1",
+    "gpu": "A100-80GB",
+    "precision": "fp32",
+    "sequence_length": 512,
+    "tf32": false,
+    "variant": "E"
+  },
+  "input_hashes": {
+    "admission_rule_sha256": "13f7986b67e5cf7d8958feb0f7cc7f77e82a1fa370ed667a338ce3bc7afa2bc7",
+    "config_sha256": "744a24c29dfac831d89c596de7c284852cef4811b8802ff14b0e4776184d9609",
+    "decision_log_sha256": "62df7ba7d0bc7975447529024296b515dc703e955965f541d42a9c7d8ac85f0f",
+    "snapshot_manifest_sha256": "25122dba7a6d883a804a0997ec97c58fc648cfa4dc0a83fc22f518366e22646a",
+    "tokenizer_manifest_sha256": "1dc41ea12dbf4124e320ca3bf617c6bed5e8e38dcc37d795ac49e8a229318e85"
+  },
+  "plan": {
+    "cpu_cores": 2.0,
+    "dry_run": true,
+    "est_duration_s": 1800,
+    "est_extra_infra_usd": 0.0,
+    "est_storage_gib": 0.25,
+    "expected_usd": 1.4237,
+    "gpu": "A100-80GB",
+    "gpu_count": 1,
+    "kind": "gpu",
+    "max_retries": 0,
+    "memory_gib": 8.0,
+    "name": "f2-first-real-data-smoke",
+    "note": "estimate only; not a spending cap; re-verify pricing",
+    "plan_sha256": "e0e8d1d2a7b7cadb5e576f55b20bccd685ef2d686c31d28b0773e71fd7404215",
+    "pricing_source": "https://modal.com/pricing",
+    "pricing_verified_on": "2026-12-03",
+    "termination": "engine stops by 1800 s / $1.423728 / smoke bounds; provider timeout 2100 s; one A100-80GB; no retries",
+    "timeout_s": 2100,
+    "worst_case_usd": 1.661
+  },
+  "plan_sha256": "e0e8d1d2a7b7cadb5e576f55b20bccd685ef2d686c31d28b0773e71fd7404215",
+  "price_reference": "https://modal.com/pricing",
+  "price_verified_on": "2026-12-03",
+  "run_id": "rina-genesis-smoke-20261203"
+}

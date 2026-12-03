@@ -1,0 +1,40 @@
+{
+  "model": {
+    "vocab": 8192,
+    "expert_backend": "grouped",
+    "grouped_select": "index",
+    "grouped_layout": "v2",
+    "temporal_backend": "chunk_wy",
+    "chunk_size": 64,
+    "train_seq_len": 512
+  },
+  "batch_size": 64,
+  "accumulation": 1,
+  "loss_impl": "ignore_index",
+  "seed": 20261202,
+  "lr": 0.001,
+  "min_lr_ratio": 0.1,
+  "warmup_steps": 20,
+  "max_steps": 200,
+  "weight_decay": 0.1,
+  "betas": [
+    0.9,
+    0.95
+  ],
+  "eps": 1e-08,
+  "clip_norm": 1.0,
+  "balance_coef": 0.01,
+  "eval_every": 20,
+  "checkpoint_every": 20,
+  "max_supervised_tokens": 6500000,
+  "max_seconds": 1800,
+  "max_cost_usd": 1.423728,
+  "hourly_rate_usd": 2.847456,
+  "max_epochs": 10,
+  "device": "cuda",
+  "precision": "fp32",
+  "tf32": false,
+  "train_document_limit": 16,
+  "foundation": "F1",
+  "variant": "E"
+}

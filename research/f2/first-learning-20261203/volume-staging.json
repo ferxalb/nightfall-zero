@@ -1,0 +1,45 @@
+{
+  "downloaded_copy_hashes_match_local": true,
+  "observed_on": "2026-12-03",
+  "only_frozen_snapshot_and_selected_tokenizer_staged": true,
+  "pre_transfer_state": {
+    "nz-checkpoints": [],
+    "nz-metrics": [],
+    "nz-snapshots": [],
+    "nz-tokenizers": []
+  },
+  "raw_source_archive_staged": false,
+  "reserved_storage_gib": 0.25,
+  "staged": {
+    "nz-snapshots/711252cc29045574b706f86d8a1df6052f6a1c4007901a328c82c3b3e947f1cf": [
+      {
+        "bytes": 639058,
+        "file": "corpus.parquet",
+        "sha256": "dc8e9a5c4d7ef2df9f5d0043637ba3710876626ec5b1c46f98e395c57d8e656f"
+      },
+      {
+        "bytes": 39755,
+        "file": "manifest.json",
+        "sha256": "25122dba7a6d883a804a0997ec97c58fc648cfa4dc0a83fc22f518366e22646a"
+      }
+    ],
+    "nz-tokenizers/tokenizer-bpe-final1": [
+      {
+        "bytes": 148776,
+        "file": "tokenizer.model",
+        "sha256": "e75f560c95e24410ff69b96b18a8b8a0c5f61bdc008b65aa7758ebc6a62b57c4"
+      },
+      {
+        "bytes": 30019,
+        "file": "manifest.json",
+        "sha256": "1dc41ea12dbf4124e320ca3bf617c6bed5e8e38dcc37d795ac49e8a229318e85"
+      },
+      {
+        "bytes": 129636,
+        "file": "tokenizer.vocab",
+        "sha256": "verified by volume listing; not a training input"
+      }
+    ]
+  },
+  "staged_bytes": 987244
+}

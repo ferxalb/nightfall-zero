@@ -7,6 +7,7 @@ import hashlib
 import json
 import math
 import os
+from collections import Counter
 from pathlib import Path
 import random
 import shutil
@@ -93,6 +94,23 @@ def run(config_path, snapshot, tokenizer_dir, output, authorization, resume=None
     tok = Tokenizer(tokenizer_dir, snapshot)
     if tok.manifest["snapshot_manifest_sha256"] != binding["snapshot_manifest_sha256"]:
         raise ValueError("snapshot manifest changed after tokenizer fit")
+    token_counts, target_token_counts = Counter(), Counter()
+    token_occurrences = target_occurrences = 0
+    for document in train_docs:
+        ids = tok.encode(document["text"])
+        token_counts.update(ids)
+        target_token_counts.update(ids[1:])
+        token_occurrences += len(ids)
+        target_occurrences += max(0, len(ids) - 1)
+    token_frequency = {
+        "training_documents": len(train_docs),
+        "token_occurrences_including_initial_context": token_occurrences,
+        "distinct_token_ids": len(token_counts),
+        "repeated_occurrences_after_first_per_id": token_occurrences - len(token_counts),
+        "supervised_target_occurrences": target_occurrences,
+        "distinct_supervised_token_ids": len(target_token_counts),
+        "repeated_supervised_target_occurrences_after_first_per_id": target_occurrences - len(target_token_counts),
+    }
     model_cfg = FoundationConfig(**cfg["model"])
     torch.backends.cuda.matmul.allow_tf32 = False
     torch.backends.cudnn.allow_tf32 = False
@@ -140,7 +158,8 @@ def run(config_path, snapshot, tokenizer_dir, output, authorization, resume=None
         best_ce = state.get("best_ce", math.inf)
     (output / "manifest.json").write_text(json.dumps({"run_id": run_id, "binding": binding,
         "config": cfg, "authorization": auth, "torch": torch.__version__,
-        "parameters": sum(p.numel() for p in model.parameters())}, indent=2) + "\n")
+        "parameters": sum(p.numel() for p in model.parameters()),
+        "token_frequency": token_frequency}, indent=2) + "\n")
     started = time.monotonic()
 
     def elapsed():
@@ -247,4 +266,16 @@ def run(config_path, snapshot, tokenizer_dir, output, authorization, resume=None
         handle.remove()
         if stop != "failure_last_healthy_checkpoint_preserved":
             save()
+            log({"final_evaluation": {
+                "validation": evaluate(model, validation, cfg["device"], cfg["batch_size"]),
+                "fixed_train_evaluation": evaluate(model, train_evaluation, cfg["device"], cfg["batch_size"]),
+            }})
+            log({"token_frequency": {
+                **token_frequency,
+                "actual_supervised_target_exposures": supervised,
+                "actual_repeated_target_exposures_after_first_per_type": max(
+                    0, supervised - token_frequency["distinct_supervised_token_ids"]
+                ),
+            }})
         log({"stopped": stop, "elapsed_seconds": elapsed()})
+            save()

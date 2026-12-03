@@ -1,0 +1,31 @@
+{
+  "archived_raw_ids": 200,
+  "decision_log_sha256": "62df7ba7d0bc7975447529024296b515dc703e955965f541d42a9c7d8ac85f0f",
+  "extracted_hash_failures": [],
+  "missing_raw_ids": [],
+  "per_document_provenance_failures": {},
+  "private_bill_failures": {},
+  "quality_flags": {
+    "6b1fa56e9d6eb9a81336f733b9da62ee6230611884d58a1385f0ffbe805325b5": [
+      "repeated_lines(0.33)"
+    ],
+    "c2c80e4991d877b7b2d7cc79c419e0fdb8411ae2944faf889e6c4574536fbb3b": [
+      "repeated_lines(0.32)"
+    ]
+  },
+  "raw_store_problems": [],
+  "records": 200,
+  "rule_decision_log_sha256": "62df7ba7d0bc7975447529024296b515dc703e955965f541d42a9c7d8ac85f0f",
+  "sample_gate": {
+    "approved": 50,
+    "conflicting_decisions": [],
+    "decided": 50,
+    "decisions_outside_sample": 0,
+    "family_quarantined": false,
+    "passed": true,
+    "rejected_by_class": {},
+    "sample_size": 50,
+    "undecided": 0
+  },
+  "third_party_rights_failures": {}
+}

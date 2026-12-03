@@ -1,0 +1,1061 @@
+sentencepiece_trainer.cc(78) LOG(INFO) Starts training with : 
+trainer_spec {
+  input_format: 
+  model_prefix: tokenizer
+  model_type: BPE
+  vocab_size: 8192
+  self_test_sample_size: 0
+  character_coverage: 1
+  input_sentence_size: 0
+  shuffle_input_sentence: 0
+  seed_sentencepiece_size: 1000000
+  shrinking_factor: 0.75
+  max_sentence_length: 60000
+  num_threads: 1
+  num_sub_iterations: 2
+  max_sentencepiece_length: 16
+  split_by_unicode_script: 1
+  split_by_number: 1
+  split_by_whitespace: 0
+  split_digits: 0
+  pretokenization_delimiter: 
+  treat_whitespace_as_suffix: 0
+  allow_whitespace_only_pieces: 1
+  required_chars: 
+  byte_fallback: 1
+  vocabulary_output_piece_score: 1
+  train_extremely_large_corpus: 0
+  seed_sentencepieces_file: 
+  hard_vocab_limit: 1
+  use_all_vocab: 0
+  unk_id: 0
+  bos_id: -1
+  eos_id: -1
+  pad_id: 1
+  unk_piece: <unk>
+  bos_piece: <s>
+  eos_piece: </s>
+  pad_piece: <pad>
+  unk_surface:  ⁇ 
+  enable_differential_privacy: 0
+  differential_privacy_noise_level: 0
+  differential_privacy_clipping_threshold: 0
+}
+normalizer_spec {
+  name: identity
+  add_dummy_prefix: 0
+  remove_extra_whitespaces: 0
+  escape_whitespaces: 1
+  normalization_rule_tsv: 
+}
+denormalizer_spec {}
+trainer_interface.cc(411) LOG(INFO) Loaded all 191 sentences
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <unk>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <pad>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x00>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x01>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x02>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x03>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x04>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x05>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x06>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x07>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x08>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x09>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x0A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x0B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x0C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x0D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x0E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x0F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x10>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x11>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x12>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x13>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x14>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x15>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x16>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x17>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x18>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x19>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x1A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x1B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x1C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x1D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x1E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x1F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x20>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x21>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x22>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x23>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x24>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x25>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x26>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x27>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x28>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x29>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x2A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x2B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x2C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x2D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x2E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x2F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x30>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x31>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x32>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x33>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x34>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x35>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x36>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x37>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x38>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x39>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x3A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x3B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x3C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x3D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x3E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x3F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x40>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x41>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x42>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x43>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x44>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x45>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x46>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x47>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x48>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x49>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x4A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x4B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x4C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x4D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x4E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x4F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x50>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x51>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x52>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x53>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x54>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x55>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x56>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x57>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x58>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x59>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x5A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x5B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x5C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x5D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x5E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x5F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x60>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x61>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x62>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x63>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x64>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x65>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x66>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x67>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x68>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x69>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x6A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x6B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x6C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x6D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x6E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x6F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x70>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x71>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x72>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x73>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x74>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x75>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x76>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x77>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x78>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x79>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x7A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x7B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x7C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x7D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x7E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x7F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x80>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x81>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x82>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x83>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x84>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x85>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x86>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x87>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x88>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x89>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x8A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x8B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x8C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x8D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x8E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x8F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x90>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x91>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x92>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x93>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x94>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x95>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x96>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x97>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x98>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x99>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x9A>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x9B>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x9C>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x9D>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x9E>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0x9F>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA0>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA1>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA2>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA3>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA4>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA5>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA6>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA7>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA8>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xA9>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xAA>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xAB>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xAC>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xAD>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xAE>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xAF>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB0>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB1>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB2>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB3>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB4>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB5>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB6>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB7>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB8>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xB9>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xBA>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xBB>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xBC>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xBD>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xBE>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xBF>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC0>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC1>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC2>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC3>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC4>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC5>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC6>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC7>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC8>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xC9>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xCA>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xCB>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xCC>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xCD>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xCE>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xCF>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD0>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD1>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD2>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD3>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD4>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD5>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD6>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD7>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD8>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xD9>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xDA>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xDB>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xDC>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xDD>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xDE>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xDF>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE0>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE1>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE2>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE3>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE4>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE5>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE6>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE7>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE8>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xE9>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xEA>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xEB>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xEC>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xED>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xEE>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xEF>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF0>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF1>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF2>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF3>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF4>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF5>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF6>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF7>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF8>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xF9>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xFA>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xFB>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xFC>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xFD>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xFE>
+trainer_interface.cc(427) LOG(INFO) Adding meta_piece: <0xFF>
+trainer_interface.cc(432) LOG(INFO) Normalizing sentences...
+trainer_interface.cc(541) LOG(INFO) all chars count=2218487
+trainer_interface.cc(562) LOG(INFO) Alphabet size=83
+trainer_interface.cc(563) LOG(INFO) Final character coverage=1
+trainer_interface.cc(594) LOG(INFO) Done! preprocessed 191 sentences.
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=427601 min_freq=20
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12436 size=20 all=2529 active=1919 piece=al
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=6718 size=40 all=3857 active=3247 piece=▁f
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=4049 size=60 all=5026 active=4416 piece=▁C
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=3030 size=80 all=6427 active=5817 piece=all
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=2253 size=100 all=7677 active=7067 piece=nder
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=2232 min_freq=228
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=1876 size=120 all=8972 active=2252 piece=ers
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=1691 size=140 all=10658 active=3938 piece=''
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=1458 size=160 all=12280 active=5560 piece=,
+
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=1341 size=180 all=13261 active=6541 piece=ited
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=1214 size=200 all=14635 active=7915 piece=▁app
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=1204 min_freq=200
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=1087 size=220 all=16126 active=2391 piece=el
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=973 size=240 all=17436 active=3701 piece=▁G
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=872 size=260 all=18370 active=4635 piece=ib
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=801 size=280 all=19470 active=5735 piece=▁term
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=724 size=300 all=20762 active=7027 piece=▁me
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=723 min_freq=164
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=681 size=320 all=22045 active=2251 piece=of
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=631 size=340 all=23264 active=3470 piece=
+▁▁▁▁▁▁▁▁▁▁▁▁(
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=584 size=360 all=24238 active=4444 piece=▁Ad
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=549 size=380 all=25447 active=5653 piece=▁State
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=527 size=400 all=26838 active=7044 piece=fer
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=525 min_freq=114
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=499 size=420 all=28458 active=2910 piece=au
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=462 size=440 all=29439 active=3891 piece=▁Co
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=437 size=460 all=30436 active=4888 piece=▁system
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=424 size=480 all=31673 active=6125 piece=cip
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=397 size=500 all=32742 active=7194 piece=present
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=396 min_freq=87
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=383 size=520 all=33828 active=2700 piece=▁ta
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=370 size=540 all=34896 active=3768 piece=.--
+
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=352 size=560 all=35700 active=4572 piece=ional
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=339 size=580 all=36846 active=5718 piece=▁the▁date
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=318 size=600 all=37754 active=6626 piece=unity
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=317 min_freq=71
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=311 size=620 all=38664 active=2743 piece=▁eff
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=295 size=640 all=39696 active=3775 piece=ian
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=286 size=660 all=40643 active=4722 piece=▁person
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=273 size=680 all=41981 active=6060 piece=▁▁▁▁▁▁▁▁p
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=264 size=700 all=43180 active=7259 piece=int
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=264 min_freq=58
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=257 size=720 all=44063 active=2994 piece=ents
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=250 size=740 all=44920 active=3851 piece=.''
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=243 size=760 all=45782 active=4713 piece=▁assistance
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=234 size=780 all=46802 active=5733 piece=▁▁▁▁▁▁▁▁pro
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=223 size=800 all=47566 active=6497 piece=ild
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=223 min_freq=50
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=216 size=820 all=48520 active=3297 piece=▁particip
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=208 size=840 all=49377 active=4154 piece=▁Serv
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=202 size=860 all=50406 active=5183 piece=out
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=197 size=880 all=51480 active=6257 piece=▁business
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=189 size=900 all=52373 active=7150 piece=▁CONGRESS
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=188 min_freq=43
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=184 size=920 all=53221 active=3462 piece=ublishing
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=181 size=940 all=53554 active=3795 piece=▁Introduc
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=177 size=960 all=53966 active=4207 piece=▁drug
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=173 size=980 all=54717 active=4958 piece=such
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=170 size=1000 all=55595 active=5836 piece=▁development
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=169 min_freq=39
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=166 size=1020 all=56417 active=3559 piece=''.
+
+
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=162 size=1040 all=57184 active=4326 piece=▁requirements
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=159 size=1060 all=57912 active=5054 piece=▁with▁respect▁to
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=155 size=1080 all=58697 active=5839 piece=ide
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=151 size=1100 all=59588 active=6730 piece=ures
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=151 min_freq=34
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=148 size=1120 all=60258 active=3600 piece=▁community
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=143 size=1140 all=60878 active=4220 piece=▁int
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=140 size=1160 all=61593 active=4935 piece=MENT
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=137 size=1180 all=62269 active=5611 piece=.▁2.
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=135 size=1200 all=62738 active=6080 piece=▁addition
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=135 min_freq=32
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=132 size=1220 all=63505 active=3866 piece=▁make
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=129 size=1240 all=64149 active=4510 piece=▁entities
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=125 size=1260 all=65042 active=5403 piece=aring
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=122 size=1280 all=65817 active=6178 piece=any
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=120 size=1300 all=66489 active=6850 piece=shall
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=120 min_freq=28
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=118 size=1320 all=67061 active=3855 piece=▁care
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=116 size=1340 all=67608 active=4402 piece=omes
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=115 size=1360 all=68219 active=5013 piece=▁given
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=111 size=1380 all=68750 active=5544 piece=ivil
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=109 size=1400 all=69398 active=6192 piece=oper
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=109 min_freq=26
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=107 size=1420 all=70115 active=4167 piece=▁count
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=105 size=1440 all=70791 active=4843 piece=ween
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=104 size=1460 all=71487 active=5539 piece=▁chapter
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=102 size=1480 all=71992 active=6044 piece=ogn
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=101 size=1500 all=72686 active=6738 piece=▁▁▁▁▁▁▁▁res
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=100 min_freq=24
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=98 size=1520 all=73397 active=4332 piece=▁contain
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=96 size=1540 all=74192 active=5127 piece=ologies
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=94 size=1560 all=74687 active=5622 piece=▁up
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=93 size=1580 all=75495 active=6430 piece=▁educational
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=91 size=1600 all=76091 active=7026 piece=▁impact
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=91 min_freq=22
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=90 size=1620 all=76640 active=4291 piece=▁institutions
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=88 size=1640 all=77121 active=4772 piece=tiv
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=87 size=1660 all=77744 active=5395 piece=ministra
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=85 size=1680 all=78475 active=6126 piece=▁civil
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=84 size=1700 all=79115 active=6766 piece=▁communities
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=83 min_freq=21
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=81 size=1720 all=79643 active=4451 piece=iring
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=80 size=1740 all=80165 active=4973 piece=▁resources
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=78 size=1760 all=80735 active=5543 piece=ath
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=77 size=1780 all=81216 active=6024 piece=aintain
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=76 size=1800 all=81712 active=6520 piece=▁area
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=76 min_freq=19
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=74 size=1820 all=82172 active=4497 piece=urs
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=73 size=1840 all=82604 active=4929 piece=▁pack
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=72 size=1860 all=83185 active=5510 piece=▁Business
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=71 size=1880 all=83606 active=5931 piece=▁redesign
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=70 size=1900 all=84020 active=6345 piece=▁labor
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=70 min_freq=18
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=69 size=1920 all=84566 active=4699 piece=iciary
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=68 size=1940 all=84981 active=5114 piece=▁place
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=67 size=1960 all=85560 active=5693 piece=▁perform
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=66 size=1980 all=85981 active=6114 piece=▁Grant
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=65 size=2000 all=86390 active=6523 piece=▁bu
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=65 min_freq=18
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=65 size=2020 all=86963 active=4864 piece=▁demonst
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=64 size=2040 all=87360 active=5261 piece=▁of▁an
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=63 size=2060 all=87762 active=5663 piece=▁197
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=63 size=2080 all=88367 active=6268 piece=▁represent
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=62 size=2100 all=88836 active=6737 piece=▁response
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=62 min_freq=17
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=61 size=2120 all=89326 active=4898 piece=income
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=60 size=2140 all=89714 active=5286 piece=medi
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=59 size=2160 all=90172 active=5744 piece=▁qu
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=59 size=2180 all=90811 active=6383 piece=▁prevent
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=58 size=2200 all=91294 active=6866 piece=▁examin
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=58 min_freq=16
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=57 size=2220 all=91745 active=4987 piece=imum
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=56 size=2240 all=92255 active=5497 piece=rat
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=56 size=2260 all=92754 active=5996 piece=▁not▁later▁than
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=55 size=2280 all=93154 active=6396 piece=▁student
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=54 size=2300 all=93526 active=6768 piece=There
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=54 min_freq=15
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=54 size=2320 all=93958 active=5106 piece=unications▁and
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=53 size=2340 all=94317 active=5465 piece=product
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=52 size=2360 all=94685 active=5833 piece=▁21
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=52 size=2380 all=95045 active=6193 piece=ation▁of▁such
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=51 size=2400 all=95490 active=6638 piece=etition
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=51 min_freq=14
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=51 size=2420 all=95957 active=5223 piece=▁Indian▁Tribe
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=50 size=2440 all=96404 active=5670 piece=eather
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=49 size=2460 all=96732 active=5998 piece=02(
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=49 size=2480 all=97160 active=6426 piece=▁with▁a
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=49 size=2500 all=97679 active=6945 piece=sociated▁with
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=49 min_freq=14
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=48 size=2520 all=97977 active=5174 piece=terans
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=47 size=2540 all=98250 active=5447 piece=car
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=47 size=2560 all=98660 active=5857 piece=▁find
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=47 size=2580 all=99145 active=6342 piece=▁applications
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=46 size=2600 all=99457 active=6654 piece=▁death
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=46 min_freq=13
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=45 size=2620 all=99822 active=5305 piece=02.
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=45 size=2640 all=100213 active=5696 piece=Subject
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=45 size=2660 all=100567 active=6050 piece=▁determination
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=44 size=2680 all=100913 active=6396 piece=Resol
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=44 size=2700 all=101302 active=6785 piece=▁global
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=44 min_freq=13
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=44 size=2720 all=101675 active=5402 piece=anufacturing
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=43 size=2740 all=101883 active=5610 piece=▁lic
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=43 size=2760 all=102337 active=6064 piece=▁promote
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=42 size=2780 all=102701 active=6428 piece=ERS
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=42 size=2800 all=103218 active=6945 piece=clusion
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=42 min_freq=12
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=41 size=2820 all=103552 active=5474 piece=cont
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=41 size=2840 all=103921 active=5843 piece=viation
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=41 size=2860 all=104321 active=6243 piece=▁less▁than
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=40 size=2880 all=104607 active=6529 piece=pril
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=40 size=2900 all=104920 active=6842 piece=▁making
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=40 min_freq=12
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=40 size=2920 all=105303 active=5598 piece=▁for▁each▁of
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=39 size=2940 all=105636 active=5931 piece=▁▁Mr
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=39 size=2960 all=105962 active=6257 piece=▁appear
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=38 size=2980 all=106146 active=6441 piece=ST
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=38 size=3000 all=106462 active=6757 piece=urally
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=38 min_freq=11
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=38 size=3020 all=106802 active=5655 piece=▁agreement
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=37 size=3040 all=107061 active=5914 piece=.▁20
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=37 size=3060 all=107292 active=6145 piece=mination
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=37 size=3080 all=107560 active=6413 piece=▁Transportation
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=36 size=3100 all=107770 active=6623 piece=▁Radi
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=36 min_freq=11
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=36 size=3120 all=108154 active=5764 piece=enopausal
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=35 size=3140 all=108348 active=5958 piece=go
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=35 size=3160 all=108654 active=6264 piece=iders
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=35 size=3180 all=109072 active=6682 piece=Director
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=35 size=3200 all=109383 active=6993 piece=▁opportunity
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=35 min_freq=10
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=34 size=3220 all=109585 active=5663 piece=▁Col
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=34 size=3240 all=109931 active=6009 piece=ception
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=34 size=3260 all=110293 active=6371 piece=▁materials
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=33 size=3280 all=110507 active=6585 piece=hens
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=33 size=3300 all=110803 active=6881 piece=▁oblig
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=33 min_freq=10
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=33 size=3320 all=111251 active=5963 piece=▁equivalent
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=32 size=3340 all=111425 active=6137 piece=TEM
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=32 size=3360 all=111723 active=6435 piece=ature
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=32 size=3380 all=112012 active=6724 piece=▁Tribes
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=32 size=3400 all=112249 active=6961 piece=▁conviction
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=32 min_freq=10
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=31 size=3420 all=112376 active=5726 piece=enn
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=31 size=3440 all=112584 active=5934 piece=etric
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=31 size=3460 all=112993 active=6343 piece=▁Use▁of
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=31 size=3480 all=113263 active=6613 piece=▁statement
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=30 size=3500 all=113456 active=6806 piece=mes
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=30 min_freq=9
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=30 size=3520 all=113736 active=5942 piece=ercial
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=30 size=3540 all=114041 active=6247 piece=aircraft
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=30 size=3560 all=114347 active=6553 piece=▁equipment
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=29 size=3580 all=114490 active=6696 piece=6.
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=29 size=3600 all=114804 active=7010 piece=ingle
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=29 min_freq=9
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=29 size=3620 all=115171 active=6089 piece=▁Review
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=29 size=3640 all=115428 active=6346 piece=▁in▁effect
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=28 size=3660 all=115584 active=6502 piece=05(
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=28 size=3680 all=115891 active=6809 piece=▁hosp
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=28 size=3700 all=116245 active=7163 piece=▁policy
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=28 min_freq=9
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=28 size=3720 all=116549 active=6090 piece=year▁period
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=27 size=3740 all=116663 active=6204 piece=cap
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=27 size=3760 all=116907 active=6448 piece=▁102
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=27 size=3780 all=117207 active=6748 piece=For▁the
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=27 size=3800 all=117513 active=7054 piece=▁used▁to
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=27 min_freq=9
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=27 size=3820 all=117734 active=6076 piece=▁▁▁▁▁▁▁▁are
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=26 size=3840 all=117849 active=6191 piece=▁ne
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=26 size=3860 all=118184 active=6526 piece=▁rare
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=26 size=3880 all=118506 active=6848 piece=▁measure
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=26 size=3900 all=118830 active=7172 piece=▁underserv
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=26 min_freq=8
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=26 size=3920 all=118979 active=6077 piece=▁▁▁▁▁▁▁▁health
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=25 size=3940 all=119134 active=6232 piece=rief
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=25 size=3960 all=119383 active=6481 piece=igital
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=25 size=3980 all=119717 active=6815 piece=▁manage
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=25 size=4000 all=119982 active=7080 piece=▁academic
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=25 min_freq=8
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=25 size=4020 all=120145 active=6149 piece=▁administer
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=25 size=4040 all=120221 active=6225 piece=
+▁▁▁▁▁▁▁▁▁▁▁▁(5)
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=24 size=4060 all=120472 active=6476 piece=.▁11
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=24 size=4080 all=120715 active=6719 piece=ither
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=24 size=4100 all=121011 active=7015 piece=imited
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=24 min_freq=8
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=24 size=4120 all=121284 active=6309 piece=▁relief
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=24 size=4140 all=121557 active=6582 piece=▁Contents
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=24 size=4160 all=121764 active=6789 piece=crimination
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=24 size=4180 all=121864 active=6889 piece=▁Security▁and
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=23 size=4200 all=121926 active=6951 piece=nia
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=23 min_freq=8
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=23 size=4220 all=122138 active=6305 piece=.▁201
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=23 size=4240 all=122433 active=6600 piece=acancy
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=23 size=4260 all=122684 active=6851 piece=position
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=23 size=4280 all=122949 active=7116 piece=▁adversely
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=23 size=4300 all=123101 active=7268 piece=▁Indian▁Tribes
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=23 min_freq=8
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=22 size=4320 all=123206 active=6260 piece=ple
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=22 size=4340 all=123402 active=6456 piece=bacco
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=22 size=4360 all=123652 active=6706 piece=▁risks
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=22 size=4380 all=123952 active=7006 piece=▁treated
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=22 size=4400 all=124154 active=7208 piece=▁Bilateral
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=22 min_freq=7
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=22 size=4420 all=124311 active=6364 piece=▁amend▁title
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=21 size=4440 all=124392 active=6445 piece=ARD
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=21 size=4460 all=124562 active=6615 piece=illed
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=21 size=4480 all=124833 active=6886 piece=▁early
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=21 size=4500 all=125090 active=7143 piece=▁Funding
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=21 min_freq=7
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=21 size=4520 all=125337 active=6499 piece=▁Technical
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=21 size=4540 all=125472 active=6634 piece=▁independent
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=21 size=4560 all=125487 active=6649 piece=▁Aeronautics▁and
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=20 size=4580 all=125622 active=6784 piece=▁il
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=20 size=4600 all=125812 active=6974 piece=means
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=20 min_freq=7
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=20 size=4620 all=126009 active=6483 piece=avings
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=20 size=4640 all=126217 active=6691 piece=▁Border
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=20 size=4660 all=126470 active=6944 piece=ributions
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=20 size=4680 all=126600 active=7074 piece=▁enrollment
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=20 size=4700 all=126693 active=7167 piece=▁Manufacturing
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=20 min_freq=7
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4720 all=126729 active=6368 piece=42
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4740 all=126970 active=6609 piece=▁Es
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4760 all=127185 active=6824 piece=▁tri
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4780 all=127339 active=6978 piece=▁GRAN
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4800 all=127555 active=7194 piece=ABILITY
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=19 min_freq=7
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4820 all=127772 active=6583 piece=▁deliver
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4840 all=127988 active=6799 piece=repreneurs
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4860 all=128132 active=6943 piece=▁or▁service
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4880 all=128221 active=7032 piece=▁of▁the▁Board
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=19 size=4900 all=128224 active=7035 piece=▁▁▁▁▁▁▁▁▁▁▁▁▁▁P
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=19 min_freq=7
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=4920 all=128342 active=6529 piece=TIC
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=4940 all=128516 active=6703 piece=rone
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=4960 all=128738 active=6925 piece=istic
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=4980 all=128979 active=7166 piece=undred
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=5000 all=129182 active=7369 piece=s▁under
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=18 min_freq=7
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=5020 all=129412 active=6678 piece=contract
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=5040 all=129613 active=6879 piece=▁vaccine
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=5060 all=129773 active=7039 piece=▁committed
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=5080 all=129938 active=7204 piece=▁▁▁▁▁▁▁▁who
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=18 size=5100 all=130005 active=7271 piece=▁▁▁▁▁▁▁▁agency
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=18 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5120 all=130120 active=6616 piece=xic
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5140 all=130319 active=6815 piece=▁Per
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5160 all=130520 active=7016 piece=▁expo
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5180 all=130736 active=7232 piece=▁input
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5200 all=130975 active=7471 piece=▁having
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=17 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5220 all=131198 active=6753 piece=▁parties
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5240 all=131338 active=6893 piece=▁costs▁of
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5260 all=131505 active=7060 piece=▁collected
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5280 all=131614 active=7169 piece=▁cooperative
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=17 size=5300 all=131639 active=7194 piece=▁▁▁▁▁▁▁▁person
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=17 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5320 all=131728 active=6670 piece=(1)
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5340 all=131887 active=6829 piece=cern
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5360 all=132043 active=6985 piece=▁lar
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5380 all=132247 active=7189 piece=access
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5400 all=132423 active=7365 piece=emorial
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=16 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5420 all=132615 active=6804 piece=ceptions
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5440 all=132834 active=7023 piece=▁weapons
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5460 all=132990 active=7179 piece=▁and▁Trade
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5480 all=133146 active=7335 piece=▁engaged▁in
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5500 all=133229 active=7418 piece=▁Conservation
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=16 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=16 size=5520 all=133222 active=6652 piece=
+▁▁▁▁▁▁▁▁▁▁▁▁(6)
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5540 all=133346 active=6776 piece=LOP
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5560 all=133474 active=6904 piece=▁80
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5580 all=133619 active=7049 piece=pare
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5600 all=133764 active=7194 piece=)(2),
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=15 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5620 all=133933 active=6858 piece=▁judg
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5640 all=134098 active=7023 piece=▁advis
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5660 all=134326 active=7251 piece=imburse
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5680 all=134508 active=7433 piece=creening
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5700 all=134662 active=7587 piece=▁release
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=15 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5720 all=134837 active=6893 piece=connection
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5740 all=134928 active=6984 piece=assified▁in
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5760 all=135022 active=7078 piece=with▁respect
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5780 all=135074 active=7130 piece=▁manufactured
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=15 size=5800 all=135079 active=7135 piece=▁predevelopment
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=15 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5820 all=135182 active=6857 piece=New
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5840 all=135321 active=6996 piece=ATED
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5860 all=135453 active=7128 piece=s▁an
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5880 all=135604 active=7279 piece=linqu
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5900 all=135759 active=7434 piece=▁hist
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=14 min_freq=6
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5920 all=135874 active=6891 piece=▁GRANT
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5940 all=136100 active=7117 piece=ed▁that
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5960 all=136303 active=7320 piece=▁disclo
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=5980 all=136500 active=7517 piece=▁Masalit
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=6000 all=136720 active=7737 piece=▁quarter
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=14 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=6020 all=136849 active=6956 piece=▁on▁the▁d
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=6040 all=137018 active=7125 piece=▁manner▁as
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=6060 all=137104 active=7211 piece=▁allocation
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=6080 all=137188 active=7295 piece=▁designed▁to
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=6100 all=137241 active=7348 piece=▁collaborative
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=14 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=14 size=6120 all=137238 active=6860 piece=▁on▁the▁date▁of
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6140 all=137307 active=6929 piece=fe
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6160 all=137432 active=7054 piece=▁95
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6180 all=137545 active=7167 piece=▁DIS
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6200 all=137709 active=7331 piece=imals
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=13 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6220 all=137862 active=7032 piece=▁radi
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6240 all=138022 active=7192 piece=uments
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6260 all=138221 active=7391 piece=abeling
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6280 all=138384 active=7554 piece=▁can▁be
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6300 all=138565 active=7735 piece=▁William
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=13 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6320 all=138732 active=7089 piece=▁Campaign
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6340 all=138849 active=7206 piece=▁consensus
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6360 all=138967 active=7324 piece=educational
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6380 all=139059 active=7416 piece=▁▁▁▁▁▁▁▁may
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6400 all=139097 active=7454 piece=▁Research▁and
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=13 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6420 all=139098 active=6955 piece=▁and▁ending▁on
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=13 size=6440 all=139085 active=6942 piece=▁website▁of▁the
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6460 all=139121 active=6978 piece=Of
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6480 all=139234 active=7091 piece=hen
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6500 all=139430 active=7287 piece=.▁7.
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=12 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6520 all=139543 active=7085 piece=▁Mur
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6540 all=139680 active=7222 piece=orial
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6560 all=139834 active=7376 piece=effect
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6580 all=139990 active=7532 piece=▁corre
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6600 all=140165 active=7707 piece=lection
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=12 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6620 all=140289 active=7127 piece=▁excess
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6640 all=140463 active=7301 piece=▁Reports
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6660 all=140601 active=7439 piece=which▁was
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6680 all=140735 active=7573 piece=▁pregnant
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6700 all=140859 active=7697 piece=▁terminate
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=12 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6720 all=140935 active=7110 piece=▁is▁located
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6740 all=140993 active=7168 piece=▁stakeholder
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6760 all=141014 active=7189 piece=▁programs▁for
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=12 size=6780 all=141010 active=7185 piece=ding▁at▁the▁end
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6800 all=140992 active=7167 piece=72
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=11 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6820 all=141155 active=7202 piece=INT
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6840 all=141274 active=7321 piece=▁XI
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6860 all=141372 active=7419 piece=illa
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6880 all=141480 active=7527 piece=▁aid
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6900 all=141617 active=7664 piece=▁1971
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=11 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6920 all=141767 active=7228 piece=energy
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6940 all=141925 active=7386 piece=▁maxim
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6960 all=142053 active=7514 piece=sequent
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=6980 all=142217 active=7678 piece=SISTANCE
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7000 all=142311 active=7772 piece=▁and▁for
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=11 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7020 all=142458 active=7261 piece=▁that▁an
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7040 all=142546 active=7349 piece=▁director
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7060 all=142677 active=7480 piece=▁title▁IV
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7080 all=142744 active=7547 piece=▁hospitals
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7100 all=142810 active=7613 piece=▁meaningful
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=11 min_freq=5
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7120 all=142862 active=7188 piece=▁Public▁Work
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7140 all=142928 active=7254 piece=▁▁▁▁▁▁▁▁rest
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7160 all=142939 active=7265 piece=▁to▁encourage
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7180 all=142932 active=7258 piece=▁water▁systems
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=11 size=7200 all=142914 active=7240 piece=as▁determined▁in
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=11 min_freq=4
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7220 all=142940 active=7172 piece=no
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7240 all=143057 active=7289 piece=omb
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7260 all=143159 active=7391 piece=VIII
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7280 all=143287 active=7519 piece=▁(10
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7300 all=143388 active=7620 piece=Tribe
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=10 min_freq=4
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7320 all=143479 active=7258 piece=▁2026
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7340 all=143644 active=7423 piece=▁of▁D
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7360 all=143746 active=7525 piece=▁Estim
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7380 all=143887 active=7666 piece=▁wrong
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7400 all=144009 active=7788 piece=whether
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=10 min_freq=4
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7420 all=144147 active=7333 piece=▁needed
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7440 all=144260 active=7446 piece=material
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7460 all=144354 active=7540 piece=▁of▁Radi
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7480 all=144463 active=7649 piece=▁Consider
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7500 all=144562 active=7748 piece=▁improved
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=10 min_freq=4
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7520 all=144663 active=7321 piece=▁Exemption
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7540 all=144735 active=7393 piece=▁resulting
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7560 all=144792 active=7450 piece=▁and▁ethnic
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7580 all=144855 active=7513 piece=▁▁▁determin
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7600 all=144875 active=7533 piece=▁each▁of▁the
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=10 min_freq=4
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7620 all=144908 active=7273 piece=▁calls▁on▁the
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7640 all=144929 active=7294 piece=▁DEPARTMENT▁OF
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7660 all=144922 active=7287 piece=mobility▁and▁un
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7680 all=144905 active=7270 piece=▁▁▁▁▁▁▁▁▁▁▁▁▁▁C
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=10 size=7700 all=144886 active=7251 piece=▁▁▁▁▁▁▁▁economic
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=10 min_freq=4
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=9 size=7720 all=144986 active=7345 piece=va
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=9 size=7740 all=145074 active=7433 piece=ses
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=9 size=7760 all=145142 active=7501 piece=CURR
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=9 size=7780 all=145238 active=7597 piece=paid
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=9 size=7800 all=145332 active=7691 piece=▁Med
+bpe_model_trainer.cc(159) LOG(INFO) Updating active symbols. max_freq=9 min_freq=4
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=9 size=7820 all=145453 active=7380 piece=aking
+bpe_model_trainer.cc(268) LOG(INFO) Added: freq=9 size=7840 all=145564 active=7491 piece=total
+trainer_interface.cc(689) LOG(INFO) Saving model: tokenizer.model
+trainer_interface.cc(701) LOG(INFO) Saving vocabs: tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [;
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [,
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [--
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+▁▁▁▁▁▁▁▁▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [;
+▁▁▁▁▁▁▁▁▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.--
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+[] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece []
+[] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [_
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [_______
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁(1)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [:
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+▁▁▁▁``(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+
+<] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [>
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [)]
+
+<] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [>
+
+118] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [-
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [''.
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁(2)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [,
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [)
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [,▁2023
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁1] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [).
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [);
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.''.
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁``(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [''.
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁(3)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+▁▁▁▁▁▁▁▁▁▁▁▁(1] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁``] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [''
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [:
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+
+▁▁▁▁``(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [:
+▁▁▁▁``(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁2] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [),
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [,▁2024
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [).
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece ['';
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [)--
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [;
+
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [).
+▁▁▁▁▁▁▁▁▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [:
+
+``] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.''.
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.''.
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+
+``] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece ['
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁2] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [;
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+``] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁2023''.
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁(4)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [).
+▁▁▁▁``(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁(5)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+
+▁▁▁▁(1)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [--
+
+▁▁▁▁(1)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.);
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [).
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁5,
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [)).
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [3
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁(1)
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁`] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁(1)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+
+▁▁▁▁``] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [;
+
+▁▁▁▁(2)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [,
+202] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [,
+▁▁▁▁▁▁▁▁2] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁(6)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [7
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [8
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁(42
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [5
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁2024''.
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [,
+▁▁▁▁▁▁▁▁202] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁1
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁19] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [);
+▁▁▁▁▁▁▁▁▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [6
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+
+``] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+202] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁(1)--
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁$] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [4
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [''.
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+``] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [;
+
+▁▁▁▁(3)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁(1).
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁▁▁▁▁(7)] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [--
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁18.
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [.
+▁▁▁▁``] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [)).
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+▁▁▁▁▁▁▁▁3] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁9,▁2023
+
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [).''.
+▁▁▁▁(] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+19] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁3
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [));
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [1).
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁(15
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [▁(47
+] contains escaped characters that break the format of tokenizer.vocab
+trainer_interface.cc(709) LOG(WARNING) The piece [
+] contains escaped characters that break the format of tokenizer.vocab
