@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """F3-A job plans, budget arithmetic and authorization binding. Imports no cloud SDK and no torch.
 
 The owner authorizes ONE additional exposure (USD 3.00 including startup, idle time, storage, evaluations and execution)
@@ -46,6 +47,23 @@ TRAIN = JobPlan(
         "timeout of 2700 s; one A100-80GB; no retries; three seeds in priority order 20261210, 20261211, 20261212"
     ),
 )
+STAGE = JobPlan(
+    name="f3a-cpu-stage-frozen-inputs",
+    kind="cpu",
+    gpu=None,
+    gpu_count=0,
+    cpu_cores=1.0,
+    memory_gib=2.0,
+    est_duration_s=90,
+    timeout_s=600,
+    max_retries=0,
+    est_extra_infra_usd=0.0,
+    est_storage_gib=0.05,
+    termination=(
+        "provider timeout 600 s; CPU only, never a GPU; downloads only the six archive parts of the private dataset "
+        "ferxalb/nightfall-zero-f3-corpus, verifies every hash and writes only new paths of nz-snapshots and nz-tokenizers"
+    ),
+)
 INTEGRITY_BEFORE = JobPlan(
     name="f3a-cpu-inputs-and-protected-before",
     kind="cpu",
@@ -74,7 +92,7 @@ INTEGRITY_AFTER = JobPlan(
     est_storage_gib=0.0,
     termination="provider timeout 600 s; CPU only, never a GPU; read-only on every checkpoint",
 )
-PLANS = {"train": TRAIN, "before": INTEGRITY_BEFORE, "after": INTEGRITY_AFTER}
+PLANS = {"stage": STAGE, "train": TRAIN, "before": INTEGRITY_BEFORE, "after": INTEGRITY_AFTER}
 
 
 def _storage_usd() -> float:

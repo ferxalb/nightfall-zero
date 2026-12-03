@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """F3-A data helpers (no torch): verified loader without the quadratic audit, memoizing tokenizer, exact accounting.
 
 ``packing.rows`` re-runs a quadratic near-duplicate audit (about 290 s at 1,162 documents) on EVERY call. That audit is a

@@ -3,7 +3,7 @@
     "arm_seconds_conservative": 547.1235645762308,
     "evaluation_points_per_arm": 12,
     "evaluation_seconds_per_arm_conservative": 97.12356457623088,
-    "expected_total_usd": 1.6475,
+    "expected_total_usd": 1.6536,
     "job_seconds_conservative": 1881.3706937286925,
     "plan_est_duration_s": 1770,
     "plan_timeout_s": 2700,
@@ -14,7 +14,7 @@
     "spend_limit_usd": "3.00",
     "train_seconds_per_arm_measured_upper_bound": 410.0,
     "validation_supervised_positions": 655450,
-    "worst_case_total_usd": 2.5357
+    "worst_case_total_usd": 2.5507
   },
   "composition_train": {
     "max_byte_share": 0.3669466573822587,

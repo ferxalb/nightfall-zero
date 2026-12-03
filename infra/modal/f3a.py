@@ -1,5 +1,7 @@
+# ruff: noqa: E501
 """F3-A on Modal: three Foundation F1 arms (one A100-80GB job, region ``us``) and two CPU checks. Invoke as a module:
 
+    modal run -m infra.modal.f3a::stage  --authorization research/f3a/authorization.json
     modal run -m infra.modal.f3a::before --authorization research/f3a/authorization.json
     modal run -m infra.modal.f3a::train  --authorization research/f3a/authorization.json
     modal run -m infra.modal.f3a::after  --authorization research/f3a/authorization.json
@@ -13,6 +15,7 @@ exits nonzero when a required arm is not ``completed``. The GPU job refuses to s
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 import os
@@ -62,20 +65,32 @@ DETERMINISTIC_CUBLAS = {":4096:8", ":16:8"}
 app = modal.App(APP_NAME, include_source=False)
 _REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo")
 
+HF_DATASET = "ferxalb/nightfall-zero-f3-corpus"
+HF_SECRET = "huggingface-secret"  # noqa: S105 - the NAME of a Modal secret already held by the owner; no value is read or printed
+STAGE_PARTS = 6
+ARCHIVE_B64_SHA256 = "f4034e085cbacbf42db857bb17d3c73c32d7a5a68a5d651a6fd27a11bf2b585a"
+ARCHIVE_TAR_SHA256 = "d6d8e4e1b516f96b7c35f39640ff4bc8a217a8d55698474bc88bdcb818e6c029"
+
+
+def _mount(img):
+    for directory in ("src", "infra"):
+        img = img.add_local_dir(_REPO / directory, f"/repo/{directory}")
+    img = img.add_local_dir(_REPO / CONFIG_DIR, f"/repo/{CONFIG_DIR}")
+    return img.add_local_file(_REPO / GATES_DIR / "accounting.json", f"/repo/{GATES_DIR}/accounting.json")
+
+
 if modal.is_local():
-    image = (
+    # GPU image: the environment pinned by uv.lock (torch, sentencepiece). CPU checks use a slim image (stdlib only).
+    image = _mount(
         modal.Image.debian_slim(python_version="3.11")
         .uv_sync(str(_REPO), extras=["neural", "tokenizer"], frozen=True, extra_options="--no-install-project")
         .run_commands("rm -f /.uv/pyproject.toml /.uv/uv.lock")
         .env(IMAGE_ENV)
         .workdir("/repo")
     )
-    for directory in ("src", "infra"):
-        image = image.add_local_dir(_REPO / directory, f"/repo/{directory}")
-    image = image.add_local_dir(_REPO / CONFIG_DIR, f"/repo/{CONFIG_DIR}")
-    image = image.add_local_file(_REPO / GATES_DIR / "accounting.json", f"/repo/{GATES_DIR}/accounting.json")
+    slim_image = _mount(modal.Image.debian_slim(python_version="3.11").env(IMAGE_ENV).workdir("/repo"))
 else:
-    image = modal.Image.debian_slim(python_version="3.11")
+    image = slim_image = modal.Image.debian_slim(python_version="3.11")
 
 snapshots = modal.Volume.from_name("nz-snapshots")
 tokenizers = modal.Volume.from_name("nz-tokenizers")
@@ -337,7 +352,7 @@ def train_remote(authorization_json: str) -> str:
 
 def _cpu_kwargs(key: str) -> dict:
     return {
-        "image": image,
+        "image": slim_image,
         "cpu": (2.0, 2.0),
         "memory": (8192, 8192),
         "timeout": PLANS[key].timeout_s,
@@ -348,6 +363,88 @@ def _cpu_kwargs(key: str) -> dict:
         "volumes": VOLUMES,
         "block_network": True,
     }
+
+
+def _stage_job(approval: dict) -> str:
+    """Copy the frozen snapshot and tokenizer from the PRIVATE HF dataset to the volumes (new paths only, hashes verified)."""
+    import base64
+    import shutil
+    import tarfile
+    import tempfile
+    import urllib.request
+
+    require_plan_approval("stage", approval)
+    names = ("HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "HUGGINGFACE_TOKEN", "HF_API_TOKEN")
+    token = next((os.environ[n] for n in names if os.environ.get(n)), "")
+    if not token:
+        present = sorted(k for k in os.environ if "HF" in k.upper() or "HUGGING" in k.upper())
+        raise RuntimeError(f"secret {HF_SECRET} has none of the variables {names}; variable NAMES present: {present}")
+    snapshot_dest, tokenizer_dest = Path("/vol/snapshots") / SNAPSHOT_ID, Path("/vol/tokenizers") / TOKENIZER_NAME
+    work = Path(tempfile.mkdtemp())
+    text = b""
+    for i in range(STAGE_PARTS):
+        url = f"https://huggingface.co/datasets/{HF_DATASET}/resolve/main/frozen/f3-frozen-b64.part{i:02d}.txt"
+        request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})  # noqa: S310 - fixed https host
+        with urllib.request.urlopen(request, timeout=300) as response:  # noqa: S310
+            text += response.read()
+    if hashlib.sha256(text).hexdigest() != ARCHIVE_B64_SHA256:
+        raise PermissionError("archive text hash differs from the registered one")
+    archive = base64.b64decode(text)
+    if hashlib.sha256(archive).hexdigest() != ARCHIVE_TAR_SHA256:
+        raise PermissionError("archive hash differs from the registered one")
+    (work / "f3.tar.xz").write_bytes(archive)
+    with tarfile.open(work / "f3.tar.xz") as tar:
+        tar.extractall(work / "data", filter="data")  # noqa: S202 - archive hash verified above
+    src_snapshot, src_tokenizer = work / "data/snapshots" / SNAPSHOT_ID, work / "data/tokenizer-bpe8192"
+    actual = {
+        "snapshot_manifest_sha256": _sha(src_snapshot / "manifest.json"),
+        "snapshot_parquet_sha256": _sha(src_snapshot / "corpus.parquet"),
+        "tokenizer_manifest_sha256": _sha(src_tokenizer / "manifest.json"),
+        "tokenizer_model_sha256": _sha(src_tokenizer / "tokenizer.model"),
+    }
+    expected = {k: approval.get(k) for k in actual}
+    if actual != expected:
+        raise PermissionError(
+            "staged archive differs from the signed binding: " + json.dumps({"actual": actual, "expected": expected})
+        )
+    placed = {}
+    for src, dest in ((src_snapshot, snapshot_dest), (src_tokenizer, tokenizer_dest)):
+        if dest.exists():  # never overwrite: identical content is accepted, anything else is an error
+            same = all(
+                _sha(dest / f.name) == _sha(f) for f in src.iterdir() if f.is_file() and f.name != "tokenizer.vocab"
+            )
+            if not same:
+                raise PermissionError(f"{dest} exists with different content; refusing to overwrite")
+            placed[dest.name] = "already present, identical"
+        else:
+            shutil.copytree(src, dest)
+            placed[dest.name] = "written"
+    snapshots.commit()
+    tokenizers.commit()
+    return serialize_result(
+        {
+            "placed": placed,
+            "hashes": actual,
+            "all_ok": True,
+            "variable_used": next(n for n in names if os.environ.get(n)),
+        }
+    )
+
+
+@app.function(  # CPU only; network allowed ONLY for this job (the GPU job and the other CPU jobs block it)
+    image=slim_image,
+    cpu=(1.0, 1.0),
+    memory=(2048, 2048),
+    timeout=PLANS["stage"].timeout_s,
+    startup_timeout=180,
+    scaledown_window=2,
+    retries=0,
+    max_containers=1,
+    volumes=VOLUMES,
+    secrets=[modal.Secret.from_name(HF_SECRET)],
+)
+def stage_remote(authorization_json: str) -> str:
+    return _stage_job(json.loads(authorization_json))
 
 
 @app.function(**_cpu_kwargs("before"))  # CPU only: never a GPU
@@ -418,6 +515,11 @@ def _launch(key: str, remote_fn, authorization: str, required: tuple = ()) -> No
     bad = [n for n in required if statuses.get(n) != "completed"]
     if bad or result.get("all_ok") is False:
         raise SystemExit(f"NOT CLEAN: required arms not completed: {bad}; all_ok: {result.get('all_ok')}")
+
+
+@app.local_entrypoint()
+def stage(authorization: str) -> None:
+    _launch("stage", stage_remote, authorization)
 
 
 @app.local_entrypoint()

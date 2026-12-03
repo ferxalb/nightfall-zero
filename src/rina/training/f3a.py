@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """F3-A runner: Foundation F1 (variant E) pretraining on the frozen multidomain snapshot (owner-authorized, bounded).
 
 ``rs01`` (optimizer groups, schedule, instrumented step, ESA-100 definitions), ``engine``, ``step`` and ``dynamics`` are
