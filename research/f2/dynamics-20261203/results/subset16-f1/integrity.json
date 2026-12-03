@@ -1,0 +1,38 @@
+{
+  "all_loadable_finite": true,
+  "files": {
+    "checkpoint.pt": {
+      "bytes": 66983259,
+      "finite": true,
+      "sha256": "fbb571f79748522a76bafc9dd5d91656ab258affe6fabe94e1378176c2e3b608",
+      "step": 100
+    },
+    "model-step-0010.pt": {
+      "bytes": 22322893,
+      "finite": true,
+      "sha256": "65179f507e598718347808cb7409242ecce5aa93ba2fb95f223bf76d042d2a16",
+      "step": 10
+    },
+    "model-step-0020.pt": {
+      "bytes": 22322893,
+      "finite": true,
+      "sha256": "2a7d7d4fa9ba34f905740c0bfe9ca3928ec1b14527cdf0323eca5d60df07bed7",
+      "step": 20
+    },
+    "model-step-0050.pt": {
+      "bytes": 22322893,
+      "finite": true,
+      "sha256": "5aee2955529f3dfa20c76d0947cc992b3af55c40e7f5d4f11203fcb669c7cb1b",
+      "step": 50
+    },
+    "model-step-0100.pt": {
+      "bytes": 22322893,
+      "finite": true,
+      "sha256": "d7f97814922231f6b3406681f1067176aa6e0889d14661af24ae92e0f7d1a18c",
+      "step": 100
+    }
+  },
+  "final_model_matches_live_state": true,
+  "parameters": 5575944,
+  "run_id": "3747e28f00a8d2ff45199880d59e1119cb003bed8eb25d6a6cf722f6dd8ce6aa"
+}

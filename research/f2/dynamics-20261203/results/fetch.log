@@ -1,0 +1,261 @@
+rina-dynamics-20261203/subset16-f1
+rina-dynamics-20261203/full-f1
+rina-dynamics-20261203/full-recurrent
+rina-dynamics-20261203/full-dense
+== subset16-f1
+rina-dynamics-20261203/subset16-f1/summary.json
+rina-dynamics-20261203/subset16-f1/model-step-0100.pt
+rina-dynamics-20261203/subset16-f1/metrics.jsonl
+rina-dynamics-20261203/subset16-f1/integrity.json
+rina-dynamics-20261203/subset16-f1/generations.jsonl
+rina-dynamics-20261203/subset16-f1/checkpoint.pt
+rina-dynamics-20261203/subset16-f1/model-step-0050.pt
+rina-dynamics-20261203/subset16-f1/model-step-0020.pt
+rina-dynamics-20261203/subset16-f1/model-step-0010.pt
+rina-dynamics-20261203/subset16-f1/manifest.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+== full-f1
+rina-dynamics-20261203/full-f1/summary.json
+rina-dynamics-20261203/full-f1/model-step-0100.pt
+rina-dynamics-20261203/full-f1/metrics.jsonl
+rina-dynamics-20261203/full-f1/integrity.json
+rina-dynamics-20261203/full-f1/generations.jsonl
+rina-dynamics-20261203/full-f1/checkpoint.pt
+rina-dynamics-20261203/full-f1/model-step-0050.pt
+rina-dynamics-20261203/full-f1/model-step-0020.pt
+rina-dynamics-20261203/full-f1/model-step-0010.pt
+rina-dynamics-20261203/full-f1/manifest.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+== full-recurrent
+rina-dynamics-20261203/full-recurrent/summary.json
+rina-dynamics-20261203/full-recurrent/model-step-0100.pt
+rina-dynamics-20261203/full-recurrent/metrics.jsonl
+rina-dynamics-20261203/full-recurrent/integrity.json
+rina-dynamics-20261203/full-recurrent/generations.jsonl
+rina-dynamics-20261203/full-recurrent/checkpoint.pt
+rina-dynamics-20261203/full-recurrent/model-step-0050.pt
+rina-dynamics-20261203/full-recurrent/model-step-0020.pt
+rina-dynamics-20261203/full-recurrent/model-step-0010.pt
+rina-dynamics-20261203/full-recurrent/manifest.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+== full-dense
+rina-dynamics-20261203/full-dense/summary.json
+rina-dynamics-20261203/full-dense/model-step-0100.pt
+rina-dynamics-20261203/full-dense/metrics.jsonl
+rina-dynamics-20261203/full-dense/integrity.json
+rina-dynamics-20261203/full-dense/generations.jsonl
+rina-dynamics-20261203/full-dense/checkpoint.pt
+rina-dynamics-20261203/full-dense/model-step-0050.pt
+rina-dynamics-20261203/full-dense/model-step-0020.pt
+rina-dynamics-20261203/full-dense/model-step-0010.pt
+rina-dynamics-20261203/full-dense/manifest.json
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+✓ Finished downloading files to local!
+== first checkpoint re-hash
+✓ Finished downloading files to local!
+9379d0cadf994904f627b559fdb334429f8c0f3e93288d56d1a5a3e33ce4d818  /tmp/first/checkpoint.pt
+expected 9379d0cadf994904f627b559fdb334429f8c0f3e93288d56d1a5a3e33ce4d818
+== app list
+[
+  {
+    "app_id": "ap-oK7lXE4hlQWiCwLrKCdIuT",
+    "description": "nightfall-zero-dynamics",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-12-03 16:14:45+00:00",
+    "stopped_at": "2026-12-03 16:23:37+00:00"
+  }
+]
+== billing help
+Usage: python -m modal billing report [OPTIONS]
+
+  Generate a billing report for the workspace.
+
+  The report range can be provided by setting `--start` / `--end` dates
+  (`--end` defaults to 'now') or by requesting a date range using `--for`
+  (e.g., `--for today`, `--for 'last month'`).
+
+  This command provides a CLI frontend for the [`Workspace.billing.report`](ht
+  tps://modal.com/docs/sdk/py/latest/Workspace#billingreport) API.
+
+  Note that, as with the API, the start date is inclusive and the end date is
+  exclusive. Data will be reported for full intervals only. Using `--for` is a
+  convenient way to define a complete interval.
+
+  In addition, the `--show-resources` option further breaks the cost in each
+  bucket by the resource that generated it (CPU, Memory, specific GPU types,
+  etc.). Note that the specific resource types included in the report are
+  subject to change as Modal's billing model evolves.
+
+  Examples:
+
+  ```bash modal billing report --start 2025-12-01 --end 2026-01-01
+
+  modal billing report --for "last month" --tag-names team,project
+
+  modal billing report --for today --resolution h
+
+  modal billing report --for "this month" --show-resources
+
+  modal billing report --for yesterday -r h --tz local
+
+  modal billing report --for "last month" --csv > report.csv
+
+  modal billing report --start 2025-12-01 --json > report.json ```
+
+Options:
+  --start TEXT           Start date. Date (in UTC by default): ISO format
+                         (2025-01-01) or relative (yesterday, 3 days ago,
+                         etc.).
+  --end TEXT             End date. Date (in UTC by default): ISO format
+                         (2025-01-01) or relative (yesterday, 3 days ago,
+                         etc.). Defaults to now.
+  --for TEXT             Convenience range: today, yesterday, this week, last
+                         week, this month, last month.
+  -r, --resolution TEXT  Time resolution: 'd' (daily) or 'h' (hourly).
+  --tz TEXT              Timezone for date interpretation: 'local', offset (5,
+                         -4, +05:30), or IANA name. Requires hourly
+                         resolution.
+  -t, --tag-names TEXT   Comma-separated list of tag names to include.
+  --show-resources       Further break down usage by resource type.
+  --json                 Output as JSON.
+  --csv                  Output as CSV.
+  --profile TEXT         Use this Modal profile for the command.
+  -h, --help             Show this message and exit.
+== billing report (today)
+[
+  {
+    "object_id": "ap-3HtxNlvmXNUG7iLHWZ2wAC",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.10285393"
+  },
+  {
+    "object_id": "ap-E8HREXaDQTQ0IiNQg1r458",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.01361307"
+  },
+  {
+    "object_id": "ap-Mpx0Aadcn8xhdTiP4pV4YD",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00756253"
+  },
+  {
+    "object_id": "ap-ToI4hVv3UgwNFlHAXiDUKM",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00346801"
+  },
+  {
+    "object_id": "ap-WLOmIkr0ukXJTv2bts1gnO",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00907555"
+  },
+  {
+    "object_id": "ap-YKDoQ051b5ghQD5WHpvIWN",
+    "description": "nightfall-zero-first-learning",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.01477031"
+  },
+  {
+    "object_id": "ap-ZT0S1LxZHIxrnbmW7MyXHZ",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.19058203"
+  },
+  {
+    "object_id": "ap-b3BChnWBXaJEnV4CAVIFXs",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00290772"
+  },
+  {
+    "object_id": "ap-cNeKPK5447mqsIItNHTDwi",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.02873893"
+  },
+  {
+    "object_id": "ap-gPX3erpcOsMzGDF3RsDDbV",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00323336"
+  },
+  {
+    "object_id": "ap-gkYubf7lEqo9ay5zf2WOWp",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00061678"
+  },
+  {
+    "object_id": "ap-mFdSz7EfBISbpTj4ILPhXP",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.01058747"
+  },
+  {
+    "object_id": "ap-mYkYYyyo4if3DqJ77AWyiY",
+    "description": "nightfall-zero-first-learning",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00396302"
+  },
+  {
+    "object_id": "ap-oK7lXE4hlQWiCwLrKCdIuT",
+    "description": "nightfall-zero-dynamics",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.38107757"
+  },
+  {
+    "object_id": "ap-q99cWMyFBlod2pLI1P6tPC",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00264577"
+  },
+  {
+    "object_id": "ap-sc00v1eQddVB2zDTMtbCd5",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00308478"
+  },
+  {
+    "object_id": "ap-wmcwFye3vfHYmLseHvdq38",
+    "description": "nightfall-zero-first-learning",
+    "environment": "main",
+    "interval_start": "2026-12-03T00:00:00",
+    "cost": "0.00374201"
+  }
+]
