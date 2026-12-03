@@ -45,6 +45,10 @@ state can be debugged remotely. This is standing authorization; don't ask first.
 `infra/modal/`, `research/` (audit, ADRs, governance, runbook, roadmap). Details live there.
 Canonical architecture: `research/architecture.md` (wins over older specs). `research/foundation/f1/` is hash-pinned evidence (`SHA256SUMS`): never edit or reformat.
 
+## F3 corpus (private copy, not in Git)
+
+Admitted F3-A corpus: private HF dataset `ferxalb/nightfall-zero-f3-corpus` (US scope only). Restore with `python scripts/f3_hf.py pull`; details, growth and maintenance in `research/f3/DATASET-HF.md`. Never commit corpus text.
+
 ## Read Code and Context
 
 Never use memorys only read the scential never read others files, be precise in all.
