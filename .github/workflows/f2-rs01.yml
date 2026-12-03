@@ -1,0 +1,205 @@
+name: f2-rs01
+# Paid A100-80GB jobs, owner-authorized in research/f2/rs01-20261203/authorization.json (USD 2.00 total limit).
+# Runs ONLY when research/f2/rs01-20261203/LAUNCH changes on this branch. Every GPU job is behind a no-GPU preflight.
+# Evidence is fetched from the Modal volume (primary source) whatever the launcher's exit status was, and committed.
+on:
+  push:
+    branches: ["claude/dreamy-planck-uwqmrs"]
+    paths: ["research/f2/rs01-20261203/LAUNCH"]
+permissions:
+  contents: write
+concurrency:
+  group: f2-rs01
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  AUTH: research/f2/rs01-20261203/authorization.json
+  RES: research/f2/rs01-20261203/results
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Require Modal tokens
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "Modal token secrets missing or misnamed (expected MODAL_TOKEN_ID and MODAL_TOKEN_SECRET)"
+            exit 1
+          fi
+      - name: "Install uv, then the environment pinned by uv.lock"
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer
+      - name: Preflight without any GPU
+        run: |
+          set -e
+          uv run --frozen python - <<'PY'
+          import glob, yaml
+          for path in sorted(glob.glob(".github/workflows/*.yml")):
+              yaml.safe_load(open(path, encoding="utf-8"))
+              print("yaml ok", path)
+          PY
+          FILES="src/rina/training/rs01.py src/rina/training/rs01_controls.py src/rina/training/rs01_ngram.py infra/modal/rs01.py infra/modal/rs01_plan.py tests/unit/test_rs01.py tests/unit/test_rs01_infra.py tests/unit/test_rs01_arm.py"
+          uv run --frozen ruff check $FILES
+          uv run --frozen ruff format --check $FILES
+          RINA_REQUIRE_TORCH=1 uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_rs01.py tests/unit/test_rs01_infra.py tests/unit/test_rs01_arm.py
+          uv run --frozen python research/f2/rs01-20261203/ci_init_report.py > /dev/null
+          uv run --frozen python -c "from infra.modal import rs01; rs01.preflight()"
+      - name: Verify no active duplicate experiment on Modal
+        run: |
+          uv run --frozen python -m modal app list --json > modal-apps.json
+          uv run --frozen python - <<'PY'
+          import json
+          apps = json.load(open("modal-apps.json"))
+          active = [a for a in apps if "nightfall-zero-rs01" in json.dumps(a) and "stopped" not in json.dumps(a).lower()]
+          if active:
+              raise SystemExit("ACTIVE DUPLICATE EXPERIMENT: " + json.dumps(active))
+          print("no active nightfall-zero-rs01 app")
+          PY
+  tier1:
+    needs: preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      complete: ${{ steps.verify.outputs.complete }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Launch tier 1 (paired F1 router experiments, A100-80GB)
+        continue-on-error: true
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          python -m modal run -m infra.modal.rs01::tier1 --authorization "$AUTH" 2>&1 | tee "$RES/tier1.log"
+      - name: Fetch tier 1 evidence from the volume (always, never reruns an arm)
+        if: always()
+        run: bash research/f2/rs01-20261203/fetch.sh f1ref-s20261202 f1rs01-s20261202 f1ref-s20261203 f1rs01-s20261203 f1ref-s20261204 f1rs01-s20261204 2>&1 | tee "$RES/fetch-tier1.log"
+      - name: Verify tier 1 completeness
+        id: verify
+        if: always()
+        run: python research/f2/rs01-20261203/verify_matrix.py tier1 "$RES"
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f2-rs01-ci"
+          git config user.email "f2-rs01-ci@users.noreply.github.com"
+          git add "$RES"
+          git commit -m "test(f2): RS01 tier 1 evidence from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+  tier2:
+    needs: tier1
+    if: ${{ always() && needs.tier1.outputs.complete == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      complete: ${{ steps.verify.outputs.complete }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Launch tier 2 (corrected controls, A100-80GB)
+        continue-on-error: true
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          python -m modal run -m infra.modal.rs01::tier2 --authorization "$AUTH" 2>&1 | tee "$RES/tier2.log"
+      - name: Fetch tier 2 evidence from the volume (always, never reruns an arm)
+        if: always()
+        run: bash research/f2/rs01-20261203/fetch.sh gru-s20261202 dense-s20261202 gru-s20261203 dense-s20261203 2>&1 | tee "$RES/fetch-tier2.log"
+      - name: Verify tier 2 completeness
+        id: verify
+        if: always()
+        run: python research/f2/rs01-20261203/verify_matrix.py tier2 "$RES"
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f2-rs01-ci"
+          git config user.email "f2-rs01-ci@users.noreply.github.com"
+          git add "$RES"
+          git commit -m "test(f2): RS01 tier 2 evidence from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+  baselines:
+    needs: tier1
+    if: ${{ always() && needs.tier1.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Run n-gram baselines on CPU (never a GPU)
+        continue-on-error: true
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          python -m modal run -m infra.modal.rs01::baselines --authorization "$AUTH" 2>&1 | tee "$RES/baselines.log"
+      - name: Fetch baselines evidence from the volume
+        if: always()
+        run: bash research/f2/rs01-20261203/fetch.sh 2>&1 | tee "$RES/fetch-baselines.log"
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f2-rs01-ci"
+          git config user.email "f2-rs01-ci@users.noreply.github.com"
+          git add "$RES"
+          git commit -m "test(f2): RS01 CPU baselines evidence from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+  finalize:
+    needs: [tier1, tier2, baselines]
+    if: ${{ always() && needs.preflight.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Checkpoint integrity pass (CPU, read-only)
+        continue-on-error: true
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          python -m modal run -m infra.modal.rs01::integrity --authorization "$AUTH" 2>&1 | tee "$RES/integrity.log"
+      - name: Provider billing view and app status
+        if: always()
+        run: |
+          {
+            echo "== app list"
+            python -m modal app list --json || true
+            echo "== billing report (today)"
+            python -m modal billing report --for today --json || true
+          } 2>&1 | tee "$RES/billing-and-apps.log"
+      - name: Analysis
+        if: always()
+        continue-on-error: true
+        run: |
+          if [ -f research/f2/rs01-20261203/analyze.py ]; then python research/f2/rs01-20261203/analyze.py; fi
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f2-rs01-ci"
+          git config user.email "f2-rs01-ci@users.noreply.github.com"
+          git add "$RES" research/f2/rs01-20261203/analysis.json research/f2/rs01-20261203/analysis.md 2>/dev/null || git add "$RES"
+          git commit -m "test(f2): RS01 integrity, billing view and analysis from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
+      - name: Final matrix gate (explicit failure for any incomplete required arm)
+        run: python research/f2/rs01-20261203/verify_matrix.py all "$RES"

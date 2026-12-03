@@ -329,8 +329,9 @@ class StepRunner:
 # ----------------------------------------------------------------------------------------------------------------
 # ESA-100 (registered thresholds, unchanged) on the ORIGINAL evaluation schedule only
 # ----------------------------------------------------------------------------------------------------------------
-def esa100(curve, routing, finite_all, expert_grad_none_by_step):
-    """curve: {step: {set: ce}} on the original schedule; routing: {step: {set: [per-loop stats]}}."""
+def esa100(curve, routing, finite_all, expert_grad_none_by_step, steps=ORIGINAL_EVAL_STEPS):
+    """curve: {step: {set: ce}} on the original schedule; routing: {step: {set: [per-loop stats]}}. ``steps``: the
+    registered original schedule (0 then the evaluation updates; production: 0, 10, 20, 50, 100)."""
     flags = [
         {
             "step": s,
@@ -346,19 +347,21 @@ def esa100(curve, routing, finite_all, expert_grad_none_by_step):
         if st["collapse_flag"]
     ]
     all_experts_got_gradient = not any(any(flag) for flag in expert_grad_none_by_step)
-    val = {s: curve[s]["validation"] for s in ORIGINAL_EVAL_STEPS}
-    sub0, sub100 = curve[0]["train_subset16"], curve[100]["train_subset16"]
+    val = {s: curve[s]["validation"] for s in steps}
+    first, last = steps[0], steps[-1]
+    sub0, sub100 = curve[first]["train_subset16"], curve[last]["train_subset16"]
     a = bool(finite_all and all_experts_got_gradient)
     b = not flags
     c = (1 - sub100 / sub0) >= 0.20
-    d = (1 - val[100] / val[0]) >= 0.10 and val[10] >= val[20] >= val[50] >= val[100]
+    later = [val[x] for x in steps[1:]]
+    d = (1 - val[last] / val[first]) >= 0.10 and all(x >= y for x, y in zip(later, later[1:], strict=False))
     return {
         "a_finite_and_every_expert_received_gradient_every_update": a,
         "b_no_collapse_indicator_at_any_original_evaluation_point": b,
         "c_fixed_subset_ce_reduction_at_least_20pct": c,
         "d_validation_reduction_at_least_10pct_and_nonincreasing": d,
         "fixed_subset_ce_reduction": 1 - sub100 / sub0,
-        "validation_ce_reduction": 1 - val[100] / val[0],
+        "validation_ce_reduction": 1 - val[last] / val[first],
         "collapse_indicators": flags,
         "ESA100_PASS": bool(a and b and c and d),
     }
@@ -418,7 +421,8 @@ def run_arm(config_path, snapshot, tokenizer_dir, output, authorization, compara
     for key in ("snapshot", "snapshot_manifest_sha256", "tokenizer_manifest_sha256"):
         if auth.get(key) != binding[key]:
             raise PermissionError(f"authorization does not bind {key}")
-    if cfg["accumulation"] != 1 or cfg["precision"] != "fp32" or cfg["tf32"] or cfg["device"] != "cuda":
+    # "cpu" exists only for the CPU end-to-end unit test with a fake tokenizer; every bound production config is cuda
+    if cfg["accumulation"] != 1 or cfg["precision"] != "fp32" or cfg["tf32"] or cfg["device"] not in ("cuda", "cpu"):
         raise ValueError("RS01 protocol is accumulation=1, FP32, TF32 disabled, cuda")
     if cfg["warmup_steps"] >= cfg["max_steps"] or cfg["max_steps"] != max(cfg["eval_steps"]):
         raise ValueError("inconsistent schedule/eval steps")
@@ -733,6 +737,7 @@ def run_arm(config_path, snapshot, tokenizer_dir, output, authorization, compara
             {s: {k: v["routing"] for k, v in r.items() if k != "displacement_from_init"} for s, r in eval_orig.items()},
             integrity["all_loadable_finite"],
             [r["expert_grad_none"] for r in records],
+            steps=(0, *cfg["eval_steps"]),
         )
     (output / "summary.json").write_text(json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n")
     return summary

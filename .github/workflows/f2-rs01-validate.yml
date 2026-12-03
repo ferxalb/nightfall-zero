@@ -43,13 +43,13 @@ jobs:
               print("yaml ok", path)
           PY
             echo "== ruff (new files)"
-            FILES="src/rina/training/rs01.py src/rina/training/rs01_controls.py src/rina/training/rs01_ngram.py infra/modal/rs01.py infra/modal/rs01_plan.py tests/unit/test_rs01.py tests/unit/test_rs01_infra.py"
+            FILES="src/rina/training/rs01.py src/rina/training/rs01_controls.py src/rina/training/rs01_ngram.py infra/modal/rs01.py infra/modal/rs01_plan.py tests/unit/test_rs01.py tests/unit/test_rs01_infra.py tests/unit/test_rs01_arm.py"
             uv run --frozen ruff check $FILES
             uv run --frozen ruff format --check $FILES
             echo "== imports"
             uv run --frozen python -c "import importlib; [print('import ok', importlib.import_module(m).__name__) for m in ('rina.training.rs01', 'rina.training.rs01_controls', 'rina.training.rs01_ngram', 'rina.training.dynamics', 'infra.modal.rs01_plan', 'infra.modal.rs01')]"
             echo "== unit tests (CPU, test-only tensors)"
-            RINA_REQUIRE_TORCH=1 uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_rs01.py tests/unit/test_rs01_infra.py
+            RINA_REQUIRE_TORCH=1 uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_rs01.py tests/unit/test_rs01_infra.py tests/unit/test_rs01_arm.py
             echo "== initial-scale gate on CPU"
             uv run --frozen python research/f2/rs01-20261203/ci_init_report.py
             echo "== bindings"
