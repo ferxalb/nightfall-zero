@@ -1,3 +1,4 @@
+yaml ok .github/workflows/f2-dynamics-fetch.yml
 yaml ok .github/workflows/f2-dynamics-validate.yml
 yaml ok .github/workflows/f2-dynamics.yml
 PREFLIGHT OK: plan 0456e62e79faa2212df61e5f6a4c49b6def871091ce09d5ce118b6c4657a6d44 | arms subset16-f1, full-f1, full-recurrent, full-dense
