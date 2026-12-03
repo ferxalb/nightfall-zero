@@ -28,6 +28,7 @@ from infra.modal.f3eval_plan import (
     EVAL_VOLUME,
     HF_CHECKPOINT_REPO,
     PLANS,
+    PROTOCOL,
     config_digests,
     execution_sources,
     load_approval,
@@ -63,7 +64,10 @@ _REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo
 def _mount(img):
     for directory in ("src", "infra"):
         img = img.add_local_dir(_REPO / directory, f"/repo/{directory}")
-    return img.add_local_dir(_REPO / CONFIG_DIR, f"/repo/{CONFIG_DIR}")
+    img = img.add_local_dir(_REPO / CONFIG_DIR, f"/repo/{CONFIG_DIR}")
+    return img.add_local_file(
+        _REPO / PROTOCOL, f"/repo/{PROTOCOL}"
+    )  # hashed by execution_sources(), must exist remotely
 
 
 if modal.is_local():

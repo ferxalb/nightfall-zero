@@ -1,1 +1,2 @@
 F3 evaluation launch 1 - owner-authorized 2026-12-03 (USD 1.50 combined limit, A100-80GB region us, HF backup skipped). Triggers .github/workflows/f3eval.yml: preflight (no GPU) -> one inference-only job. Never rerun completed measurements.
+launch 2 (attempt 1 failed before any measurement: eval-protocol.md not mounted in image; fixed). Never rerun completed measurements.
