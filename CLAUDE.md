@@ -39,6 +39,18 @@ state can be debugged remotely. This is standing authorization; don't ask first.
 - Cost plan (dry run): `python -c "import infra.modal.plan"`; `modal run infra/modal/app.py::plan_gpu`
 - Local machine is Intel macOS: PyTorch >=2.5 has no wheel here; torch tests need Linux/arm64/Modal.
 
+## Checkpoint and evolution history (owner-authorized, durable)
+
+Every trained checkpoint is saved and its history preserved. Never delete, overwrite or rewrite it.
+
+- Store: private HF model repo `ferxalb/nightfall-zero-checkpoints` (append-only). Never public, never in Git.
+- One directory and one git tag per experiment version (e.g. `f3a-20261210/<arm>/`): `checkpoint.pt`, `summary.json`,
+  `manifest.json`, `integrity.json`, `status.json`, `init_report.json`, `metrics.jsonl`. A new version gets a NEW path and tag; an existing tag is never reused.
+- Record sha256 of each checkpoint and bind it to its snapshot id, tokenizer hash, config and seed (in `integrity.json`/`manifest.json`);
+  verify the hub's LFS sha256 against it after upload and report mismatches.
+- Publishing is a CPU-only job with its own plan digest and owner authorization (`infra/modal/f3a_publish.py`). Never force-push or delete hub history.
+- Historical checkpoints stay protected: list them in the run's `protected.json` and verify them unchanged before and after each run.
+
 ## Map
 
 `src/rina/data/{acquisition,extraction,provenance,quality,deduplication,contamination,snapshots}`,
