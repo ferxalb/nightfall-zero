@@ -33,7 +33,7 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
     sch.step()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-21 passed, 3 warnings in 9.48s
+21 passed, 3 warnings in 11.85s
 == initial-scale gate on CPU
 /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
   cpu = _conversion_method_template(device=torch.device("cpu"))
@@ -64,7 +64,7 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
         "failed_checks": [],
         "gate_passed": true,
         "grad_norm": 2.072787284851074,
-        "logit_max_abs": 1.6196914911270142,
+        "logit_max_abs": 1.6196908950805664,
         "logit_rms": 0.3207872807979584,
         "validation_ce": 9.054039001464844
       },
@@ -101,7 +101,7 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
           },
           {
             "check": "max_abs_logit",
-            "high": 5.18057656288147,
+            "high": 5.180575847625732,
             "low": 0.0,
             "pass": false,
             "value": 248.75621032714844
@@ -123,7 +123,7 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
       "f1": {
         "batch_ce": 9.049560546875,
         "grad_norm": 2.1944241523742676,
-        "logit_max_abs": 3.4537177085876465,
+        "logit_max_abs": 3.4537172317504883,
         "logit_rms": 0.32031822204589844,
         "validation_ce": 9.049560546875
       },
@@ -131,27 +131,27 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
         "batch_ce": 9.063652038574219,
         "failed_checks": [],
         "gate_passed": true,
-        "grad_norm": 1.3204164505004883,
-        "logit_max_abs": 1.27751886844635,
-        "logit_rms": 0.3200731575489044,
+        "grad_norm": 1.3204165697097778,
+        "logit_max_abs": 1.2775187492370605,
+        "logit_rms": 0.32007312774658203,
         "validation_ce": 9.063652038574219
       },
       "gru-old": {
-        "batch_ce": 59.26115798950195,
+        "batch_ce": 59.26116180419922,
         "failed_checks": [
           {
             "check": "validation_ce_vs_uniform",
             "high": 9.160913347279289,
             "low": 8.960913347279288,
             "pass": false,
-            "value": 59.26115798950195
+            "value": 59.26116180419922
           },
           {
             "check": "validation_ce_vs_f1",
             "high": 0.1,
             "low": -0.1,
             "pass": false,
-            "value": 50.21159744262695
+            "value": 50.21160125732422
           },
           {
             "check": "logit_rms_absolute",
@@ -169,10 +169,10 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
           },
           {
             "check": "max_abs_logit",
-            "high": 5.18057656288147,
+            "high": 5.180575847625732,
             "low": 0.0,
             "pass": false,
-            "value": 87.5077133178711
+            "value": 87.50772094726562
           },
           {
             "check": "grad_norm_ratio_vs_f1",
@@ -184,9 +184,9 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
         ],
         "gate_passed": false,
         "grad_norm": 72.02803802490234,
-        "logit_max_abs": 87.5077133178711,
+        "logit_max_abs": 87.50772094726562,
         "logit_rms": 15.863199234008789,
-        "validation_ce": 59.26115798950195
+        "validation_ce": 59.26116180419922
       }
     },
     "20261203": {
@@ -194,8 +194,8 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
         "batch_ce": 9.057211875915527,
         "failed_checks": [],
         "gate_passed": true,
-        "grad_norm": 2.054727077484131,
-        "logit_max_abs": 1.5707099437713623,
+        "grad_norm": 2.0547268390655518,
+        "logit_max_abs": 1.5707100629806519,
         "logit_rms": 0.3200465142726898,
         "validation_ce": 9.057211875915527
       },
@@ -262,8 +262,8 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
         "batch_ce": 9.061022758483887,
         "failed_checks": [],
         "gate_passed": true,
-        "grad_norm": 1.3554093837738037,
-        "logit_max_abs": 1.3252726793289185,
+        "grad_norm": 1.3554092645645142,
+        "logit_max_abs": 1.325272798538208,
         "logit_rms": 0.3178651034832001,
         "validation_ce": 9.061022758483887
       },
@@ -324,4 +324,4 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
 }
 INIT GATE CHECK OK: corrected controls pass G1-G5, old controls fail
 == bindings
-authorization.json not present yet (bindings checked at launch preflight)
+PREFLIGHT OK: plans {"baselines": "cf0a8eae8f56ae78d783f60e56b9eb466e786095d39128668c7be38dd2725ce1", "integrity": "a73a77a54f68ae07140245ae2439fc65db01af2bf191743a970fd887eabe6a5e", "tier1": "b719b0f5d10065346436284c14e7bc1fb954cc7479969fbe09e8dac969d69a79", "tier2": "7f1bfbb4480bda22f69871912bf83eafa6c185acd6a1cecae0aef757132ec2eb"} | worst-case USD 1.7192 | expected USD 1.1062 | limit 2.00
