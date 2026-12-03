@@ -141,7 +141,7 @@ def run(fetcher: CachedFetcher, cands: CandidateLog, extracted, *, works: int, i
         base = f"{RAW}/{slug}/master/src/epub"
         common = dict(
             source_id=SOURCE_ID,
-            domain="english_foundations",
+            domain="narrative_essays",
             canonical_url=f"https://standardebooks.org/ebooks/{slug.replace('_', '/')}",
             family_key=f"se:{slug}",
             unit_id=slug,

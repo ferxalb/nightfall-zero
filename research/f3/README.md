@@ -1,4 +1,6 @@
-# F3 — Corpus scaling (status of 2026-12-03)
+# F3 — Corpus scaling (status of 2026-12-03, admission readiness added)
+
+Admission readiness (this update): heterogeneous family rule (`rina.data.provenance.hetero_rule`), `narrative_essays` domain, held-out leakage analysis, one consolidated review interface, four UNSIGNED rule drafts, deterministic curation, private archive. What the owner does next: [`ADMISSION-SIGNING.md`](ADMISSION-SIGNING.md). Archive/recovery: [`ARCHIVE.md`](ARCHIVE.md).
 
 F1 is canonical, OPT-05 is closed, RS01 is **not supported**, no RS02. This directory holds the F3 corpus pipeline evidence and the F3-A pre-registration draft.
 **Approved corpus size: 0.** Nothing is reviewed, admitted or frozen. Every document below is *acquired into quarantine* and, at most, *eligible for a human to review*.
@@ -37,14 +39,14 @@ Token numbers in this directory are **estimates**: UTF-8 bytes ÷ 5.62 (bytes/to
 
 ## Remaining admission blockers (all open)
 1. **Human review**: 177 sampled documents, zero decisions. Gate per source: every sampled document decided, zero rights/authorship rejections.
-2. **No signed rules**; and the existing `apply_rule` assigns a single `author`/`license_id` per rule and GovInfo-specific evidence. PMC and Standard Ebooks (per-document authors, per-document license versions) need the extension proposed in ADR-0007 (owner decision 3) with tests, then a human signature. Only GovInfo has a rule path today.
-3. **Open owner decisions** (ADR-0007): domain label for narrative/essays, license-id allow-list, handling of translations and post-1930 works (excluded now), reviewer capacity.
+2. **No signed rules.** The ADR-0007 heterogeneous rule is implemented and tested (per-document author, license, attribution and evidence preserved; bound to the decision log, the evidence manifest and the sample); four unsigned drafts are in `corpus-20261203/admission/`. A human must fill `decision_log_sha256`, `not_synthetic_basis`, `signer`, `signed_on`.
+3. **Owner decisions** (ADR-0007): decided 2026-12-03 — `narrative_essays` domain, heterogeneous rules, supported license ids, translations/post-1930 stay excluded, SentencePiece 0.2.1 / vocab 8192. Still open: reviewer capacity and who signs.
 4. **Authorship basis**: a publication/modification date on or before 2022-11-30 is a convention, not proof of human authorship. `synthetic_status` is `unknown` for every record; only a signer's stated basis can change it.
 5. **Rights scope**: Standard Ebooks evidence is United States public-domain only (first publication ≤ 1930); non-US status is not established. PMC third-party material is excluded only by marker heuristics and by dropping figures/tables; the human checklist must confirm. CPython docs may contain separately licensed examples. Project Gutenberg remained unreachable (HTTP 503) and is still blocked; Wikipedia remains deferred.
 6. **Composition**: eligible text is 37.8 % narrative/essays (over the 30 % target, under the 40 % cap), 27.0 % scientific (under 35 %), 19.8 % technical, 15.4 % legal. Rebalancing must be done by explicit selection at admission (never by relaxing a check); more PMC articles can be acquired with the same frame.
-7. **Contamination**: external benchmark contamination is `not_run` (no reference sets exist). The internal train↔held-out 13-gram overlap is reported (maximum 0.238, statutory/documentation boilerplate).
+7. **Contamination**: external benchmark contamination is `not_run` (no reference sets exist). Internal train↔held-out 13-gram leakage was analysed (boilerplate vs document-specific): 12 held-out documents were material before family isolation; 20 family links were added in 3 rounds; 0 material remain (SUMMARY.md).
 8. **Reference loader** limits freezing/packing to 5,000 documents and runs a quadratic exact duplicate audit (≈ 1.2 k documents here: feasible on CPU in CI but not measured yet). F3-B needs the scalable audit validated first.
-9. **Persistence**: the raw store and extracted text live on this container's disk (~90 MB raw) and are not in Git. They are reproducible from the pinned frames/hashes, but a durable store (Modal volume = paid, or CI artifacts) needs an owner decision before the container is reclaimed.
+9. **Persistence**: preserved in a private claude.ai artifact (no cost, owner-only); see `ARCHIVE.md`. Not in Git.
 10. **Tokenizer, baselines, F1/control init gates on the new distribution** are post-freeze steps (protocol gates G2–G5).
 
 ## F3-A training protocol

@@ -1,20 +1,5 @@
 {
  "by_domain": {
-  "english_foundations": {
-   "eligible_tokens_vs_target_low_high": [
-    1.85,
-    2.97
-   ],
-   "est_tokens": {
-    "high": 3569658,
-    "low": 2223096
-   },
-   "f3a_domain_token_target": 1200000,
-   "provisional_target_share": 0.3,
-   "review_eligible_documents": 27,
-   "review_eligible_utf8_bytes": 12493804,
-   "share_of_eligible_bytes": 0.378
-  },
   "legal": {
    "eligible_tokens_vs_target_low_high": [
     1.51,
@@ -29,6 +14,21 @@
    "review_eligible_documents": 449,
    "review_eligible_utf8_bytes": 5099880,
    "share_of_eligible_bytes": 0.1543
+  },
+  "narrative_essays": {
+   "eligible_tokens_vs_target_low_high": [
+    1.85,
+    2.97
+   ],
+   "est_tokens": {
+    "high": 3569658,
+    "low": 2223096
+   },
+   "f3a_domain_token_target": 1200000,
+   "provisional_target_share": 0.3,
+   "review_eligible_documents": 27,
+   "review_eligible_utf8_bytes": 12493804,
+   "share_of_eligible_bytes": 0.378
   },
   "natural_sciences": {
    "eligible_tokens_vs_target_low_high": [
@@ -75,8 +75,8 @@
    },
    "distinct_authors_acquired": 1,
    "domain": "programming",
-   "families_acquired": 407,
-   "families_eligible": 350,
+   "families_acquired": 401,
+   "families_eligible": 344,
    "license_distribution_acquired": {
     "PSF-2.0": 408
    },
@@ -87,13 +87,13 @@
    "prefetch_rejection_reasons": {},
    "provisional_split_docs": {
     "test": 24,
-    "train": 287,
-    "validation": 40
+    "train": 286,
+    "validation": 41
    },
    "provisional_split_utf8_bytes": {
-    "test": 458704,
-    "train": 5617339,
-    "validation": 472399
+    "test": 482721,
+    "train": 5593776,
+    "validation": 471945
    },
    "publication_year_acquired": {
     "2021": 408
@@ -122,8 +122,8 @@
    },
    "distinct_authors_acquired": 1,
    "domain": "legal",
-   "families_acquired": 431,
-   "families_eligible": 431,
+   "families_acquired": 419,
+   "families_eligible": 419,
    "license_distribution_acquired": {
     "US-GOV-17-USC-105": 450
    },
@@ -134,13 +134,13 @@
    "prefetch_rejection_reasons": {},
    "provisional_split_docs": {
     "test": 39,
-    "train": 374,
-    "validation": 36
+    "train": 375,
+    "validation": 35
    },
    "provisional_split_utf8_bytes": {
-    "test": 367827,
-    "train": 4347991,
-    "validation": 384062
+    "test": 542371,
+    "train": 4176176,
+    "validation": 381333
    },
    "publication_year_acquired": {
     "unknown": 450
@@ -260,7 +260,7 @@
     "third_party_rights_marker": 3
    },
    "distinct_authors_acquired": 27,
-   "domain": "english_foundations",
+   "domain": "narrative_essays",
    "families_acquired": 30,
    "families_eligible": 27,
    "license_distribution_acquired": {
@@ -408,225 +408,966 @@
  },
  "processing": {
   "benchmark_contamination": "not_run: no evaluation reference sets exist (never fabricated)",
-  "families": 1220,
+  "families": 1202,
   "family_grouping": {
    "candidate_pairs_verified": 15803,
    "family_size_distribution": {
-    "1": 1212,
-    "2": 5,
-    "3": 1,
-    "7": 1,
-    "8": 1
+    "1": 1185,
+    "2": 8,
+    "3": 6,
+    "4": 1,
+    "8": 1,
+    "9": 1
    },
    "jaccard_threshold": 0.25,
    "verified_pairs": 45
   },
-  "leakage_suspects_over_5pct_13gram": [
-   [
-    "cpython-docs-v3-10-0:Doc/c-api/bool.rst",
-    0.07086614173228346
+  "leakage": {
+   "boilerplate_df_threshold": 5,
+   "family_links_added": [
+    [
+     "cpython-docs-v3-10-0:Doc/c-api/bool.rst",
+     "cpython-docs-v3-10-0:Doc/c-api/none.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0:Doc/c-api/bool.rst",
+     "cpython-docs-v3-10-0:Doc/c-api/slice.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0:Doc/library/bz2.rst",
+     "cpython-docs-v3-10-0:Doc/library/gzip.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0:Doc/library/bz2.rst",
+     "cpython-docs-v3-10-0:Doc/library/lzma.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0:Doc/library/sunau.rst",
+     "cpython-docs-v3-10-0:Doc/library/wave.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0:Doc/library/xml.dom.minidom.rst",
+     "cpython-docs-v3-10-0:Doc/library/xml.dom.pulldom.rst"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hjres127ih",
+     "govinfo-bills-118-scale:BILLS-118sjres50is"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hjres75ih",
+     "govinfo-bills-118-scale:BILLS-118hjres94ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr10534ih",
+     "govinfo-bills-118-scale:BILLS-118hr3773ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr1609ih",
+     "govinfo-bills-118-scale:BILLS-118hr4278ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr1609ih",
+     "govinfo-bills-118-scale:BILLS-118hr894ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr1609ih",
+     "govinfo-bills-118-scale:BILLS-118hr9484ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr2615ih",
+     "govinfo-bills-118-scale:BILLS-118hr5911ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr3560ih",
+     "govinfo-bills-118-scale:BILLS-118s911is"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr4278ih",
+     "govinfo-bills-118-scale:BILLS-118hr894ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr4278ih",
+     "govinfo-bills-118-scale:BILLS-118hr9484ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr4392ih",
+     "govinfo-bills-118-scale:BILLS-118s5141is"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr5911ih",
+     "govinfo-bills-118-scale:BILLS-118hr9650ih"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr6892ih",
+     "govinfo-bills-118-scale:BILLS-118s5141is"
+    ],
+    [
+     "govinfo-bills-118-scale:BILLS-118hr763ih",
+     "govinfo-bills-118-scale:BILLS-118hr774ih"
+    ]
    ],
-   [
-    "cpython-docs-v3-10-0:Doc/library/wave.rst",
-    0.050724637681159424
+   "heldout_documents": 194,
+   "material_specific_threshold": 0.05,
+   "max_specific_overlap": 0.0498960498960499,
+   "max_total_overlap": 0.21864951768488747,
+   "over_5pct_all_boilerplate_dominated": 43,
+   "over_5pct_total_overlap": 43,
+   "per_document": [
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hjres159ih",
+     "grams": 157,
+     "material": false,
+     "overlap_boilerplate": 0.050955414012738856,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.050955414012738856,
+     "split": "validation",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hjres200ih",
+     "grams": 146,
+     "material": false,
+     "overlap_boilerplate": 0.0547945205479452,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.0547945205479452,
+     "split": "validation",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hjres214ih",
+     "grams": 145,
+     "material": false,
+     "overlap_boilerplate": 0.05517241379310345,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.05517241379310345,
+     "split": "validation",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hjres219ih",
+     "grams": 144,
+     "material": false,
+     "overlap_boilerplate": 0.0625,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.0625,
+     "split": "validation",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hjres39ih",
+     "grams": 152,
+     "material": false,
+     "overlap_boilerplate": 0.05263157894736842,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.05263157894736842,
+     "split": "validation",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr116ih",
+     "grams": 630,
+     "material": false,
+     "overlap_boilerplate": 0.10158730158730159,
+     "overlap_specific": 0.023809523809523808,
+     "overlap_total": 0.1253968253968254,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr102ih",
+       0.01904761904761905
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr9805ih",
+       0.004761904761904762
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s2044is",
+       0.004761904761904762
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr1348ih",
+     "grams": 169,
+     "material": false,
+     "overlap_boilerplate": 0.14201183431952663,
+     "overlap_specific": 0.005917159763313609,
+     "overlap_total": 0.14792899408284024,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6836ih",
+       0.005917159763313609
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr8010ih",
+       0.005917159763313609
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr1609ih",
+     "grams": 227,
+     "material": false,
+     "overlap_boilerplate": 0.0881057268722467,
+     "overlap_specific": 0.013215859030837005,
+     "overlap_total": 0.1013215859030837,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr7497ih",
+       0.00881057268722467
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr1842ih",
+       0.00881057268722467
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr1503ih",
+       0.004405286343612335
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr1615ih",
+     "grams": 329,
+     "material": false,
+     "overlap_boilerplate": 0.07598784194528875,
+     "overlap_specific": 0.00911854103343465,
+     "overlap_total": 0.0851063829787234,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s384is",
+       0.0060790273556231
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr10075ih",
+       0.00303951367781155
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr1839ih",
+     "grams": 1291,
+     "material": false,
+     "overlap_boilerplate": 0.05034856700232378,
+     "overlap_specific": 0.008520526723470178,
+     "overlap_total": 0.05886909372579396,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6979ih",
+       0.003098373353989156
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr763ih",
+       0.001549186676994578
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s3039is",
+       0.000774593338497289
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr2517ih",
+     "grams": 888,
+     "material": false,
+     "overlap_boilerplate": 0.04842342342342342,
+     "overlap_specific": 0.02027027027027027,
+     "overlap_total": 0.0686936936936937,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr8764ih",
+       0.007882882882882882
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr4533ih",
+       0.007882882882882882
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr9144ih",
+       0.007882882882882882
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr2552ih",
+     "grams": 637,
+     "material": false,
+     "overlap_boilerplate": 0.04552590266875981,
+     "overlap_specific": 0.01098901098901099,
+     "overlap_total": 0.0565149136577708,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s4207is",
+       0.007849293563579277
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6473ih",
+       0.0015698587127158557
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s2308is",
+       0.0015698587127158557
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr3035ih",
+     "grams": 1407,
+     "material": false,
+     "overlap_boilerplate": 0.04904051172707889,
+     "overlap_specific": 0.01990049751243781,
+     "overlap_total": 0.0689410092395167,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr840ih",
+       0.005685856432125089
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hres204ih",
+       0.0035536602700781805
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6015ih",
+       0.0035536602700781805
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr306ih",
+     "grams": 231,
+     "material": false,
+     "overlap_boilerplate": 0.11255411255411256,
+     "overlap_specific": 0.030303030303030304,
+     "overlap_total": 0.14285714285714285,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr778ih",
+       0.017316017316017316
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr5744ih",
+       0.017316017316017316
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6845ih",
+       0.008658008658008658
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr3563ih",
+     "grams": 311,
+     "material": false,
+     "overlap_boilerplate": 0.1864951768488746,
+     "overlap_specific": 0.03215434083601286,
+     "overlap_total": 0.21864951768488747,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr5466ih",
+       0.022508038585209004
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s2926is",
+       0.022508038585209004
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s1521is",
+       0.006430868167202572
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr4143ih",
+     "grams": 526,
+     "material": false,
+     "overlap_boilerplate": 0.057034220532319393,
+     "overlap_specific": 0.009505703422053232,
+     "overlap_total": 0.06653992395437262,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr3560ih",
+       0.0038022813688212928
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr5756ih",
+       0.0038022813688212928
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr3378ih",
+       0.0019011406844106464
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr4149ih",
+     "grams": 345,
+     "material": false,
+     "overlap_boilerplate": 0.08985507246376812,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.08985507246376812,
+     "split": "validation",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr5737ih",
+     "grams": 278,
+     "material": false,
+     "overlap_boilerplate": 0.1366906474820144,
+     "overlap_specific": 0.014388489208633094,
+     "overlap_total": 0.1510791366906475,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s4747is",
+       0.014388489208633094
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr8882ih",
+       0.007194244604316547
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr6414ih",
+     "grams": 232,
+     "material": false,
+     "overlap_boilerplate": 0.11637931034482758,
+     "overlap_specific": 0.01293103448275862,
+     "overlap_total": 0.12931034482758622,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr9065ih",
+       0.008620689655172414
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr7157ih",
+       0.004310344827586207
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr3773ih",
+       0.004310344827586207
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr7457ih",
+     "grams": 467,
+     "material": false,
+     "overlap_boilerplate": 0.06423982869379015,
+     "overlap_specific": 0.0021413276231263384,
+     "overlap_total": 0.06638115631691649,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr917ih",
+       0.0021413276231263384
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr7911ih",
+     "grams": 234,
+     "material": false,
+     "overlap_boilerplate": 0.12393162393162394,
+     "overlap_specific": 0.021367521367521368,
+     "overlap_total": 0.1452991452991453,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr3336ih",
+       0.008547008547008548
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr7908ih",
+       0.004273504273504274
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr8388ih",
+       0.004273504273504274
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr8380ih",
+     "grams": 1316,
+     "material": false,
+     "overlap_boilerplate": 0.04331306990881459,
+     "overlap_specific": 0.0121580547112462,
+     "overlap_total": 0.05547112462006079,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s59is",
+       0.004559270516717325
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr8729ih",
+       0.00303951367781155
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr2897ih",
+       0.0022796352583586625
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr839ih",
+     "grams": 704,
+     "material": false,
+     "overlap_boilerplate": 0.03977272727272727,
+     "overlap_specific": 0.01278409090909091,
+     "overlap_total": 0.052556818181818184,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6015ih",
+       0.005681818181818182
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr5557ih",
+       0.004261363636363636
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr9758ih",
+       0.002840909090909091
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr8870ih",
+     "grams": 215,
+     "material": false,
+     "overlap_boilerplate": 0.07441860465116279,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.07441860465116279,
+     "split": "test",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr894ih",
+     "grams": 225,
+     "material": false,
+     "overlap_boilerplate": 0.10666666666666667,
+     "overlap_specific": 0.013333333333333334,
+     "overlap_total": 0.12,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr891ih",
+       0.008888888888888889
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr4392ih",
+       0.0044444444444444444
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s5141is",
+       0.0044444444444444444
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr9184ih",
+     "grams": 1383,
+     "material": false,
+     "overlap_boilerplate": 0.046276211135213303,
+     "overlap_specific": 0.010845986984815618,
+     "overlap_total": 0.05712219812002892,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr468ih",
+       0.008676789587852495
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr9805ih",
+       0.0036153289949385392
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s1250is",
+       0.0007230657989877079
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr9484ih",
+     "grams": 246,
+     "material": false,
+     "overlap_boilerplate": 0.1016260162601626,
+     "overlap_specific": 0.028455284552845527,
+     "overlap_total": 0.13008130081300814,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6892ih",
+       0.024390243902439025
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr2615ih",
+       0.0040650406504065045
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118hr9636ih",
+     "grams": 316,
+     "material": false,
+     "overlap_boilerplate": 0.05063291139240506,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.05063291139240506,
+     "split": "validation",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s1303is",
+     "grams": 824,
+     "material": false,
+     "overlap_boilerplate": 0.03398058252427184,
+     "overlap_specific": 0.03155339805825243,
+     "overlap_total": 0.06553398058252427,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s3321is",
+       0.023058252427184466
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s1521is",
+       0.006067961165048544
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr4509ih",
+       0.0024271844660194173
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s2017is",
+     "grams": 1237,
+     "material": false,
+     "overlap_boilerplate": 0.029911075181891674,
+     "overlap_specific": 0.024252223120452707,
+     "overlap_total": 0.054163298302344384,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s4508is",
+       0.010509296685529508
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s5058is",
+       0.008084074373484237
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr4533ih",
+       0.008084074373484237
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s2580is",
+     "grams": 505,
+     "material": false,
+     "overlap_boilerplate": 0.05742574257425743,
+     "overlap_specific": 0.02574257425742574,
+     "overlap_total": 0.08316831683168317,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr5846ih",
+       0.011881188118811881
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s4661is",
+       0.009900990099009901
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s2210is",
+       0.009900990099009901
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s2905is",
+     "grams": 544,
+     "material": false,
+     "overlap_boilerplate": 0.058823529411764705,
+     "overlap_specific": 0.01838235294117647,
+     "overlap_total": 0.07720588235294118,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s3964is",
+       0.012867647058823529
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s1521is",
+       0.012867647058823529
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s2926is",
+       0.003676470588235294
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s3108is",
+     "grams": 1000,
+     "material": false,
+     "overlap_boilerplate": 0.033,
+     "overlap_specific": 0.038,
+     "overlap_total": 0.071,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s4276is",
+       0.017
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s4226is",
+       0.015
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr3100ih",
+       0.015
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s3112is",
+     "grams": 315,
+     "material": false,
+     "overlap_boilerplate": 0.10793650793650794,
+     "overlap_specific": 0.02857142857142857,
+     "overlap_total": 0.1365079365079365,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s2115is",
+       0.01904761904761905
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s4747is",
+       0.015873015873015872
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s1402is",
+       0.009523809523809525
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s317is",
+     "grams": 1010,
+     "material": false,
+     "overlap_boilerplate": 0.02574257425742574,
+     "overlap_specific": 0.027722772277227723,
+     "overlap_total": 0.053465346534653464,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s4226is",
+       0.015841584158415842
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr4848ih",
+       0.01287128712871287
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr9015ih",
+       0.007920792079207921
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s3448is",
+     "grams": 167,
+     "material": false,
+     "overlap_boilerplate": 0.20958083832335328,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.20958083832335328,
+     "split": "validation",
+     "top_specific_train_docs": []
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s345is",
+     "grams": 502,
+     "material": false,
+     "overlap_boilerplate": 0.0697211155378486,
+     "overlap_specific": 0.013944223107569721,
+     "overlap_total": 0.08366533864541832,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s1422is",
+       0.00597609561752988
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s871is",
+       0.00597609561752988
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s384is",
+       0.00398406374501992
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s3958is",
+     "grams": 598,
+     "material": false,
+     "overlap_boilerplate": 0.04180602006688963,
+     "overlap_specific": 0.03678929765886288,
+     "overlap_total": 0.07859531772575251,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s3841is",
+       0.013377926421404682
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6920ih",
+       0.008361204013377926
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s3964is",
+       0.005016722408026756
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s4051is",
+     "grams": 445,
+     "material": false,
+     "overlap_boilerplate": 0.07640449438202247,
+     "overlap_specific": 0.011235955056179775,
+     "overlap_total": 0.08764044943820225,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s899is",
+       0.008988764044943821
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s4316is",
+       0.006741573033707865
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s5272is",
+       0.006741573033707865
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s4254is",
+     "grams": 368,
+     "material": false,
+     "overlap_boilerplate": 0.09782608695652174,
+     "overlap_specific": 0.01358695652173913,
+     "overlap_total": 0.11141304347826086,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118s4246is",
+       0.005434782608695652
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s2149is",
+       0.005434782608695652
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s1402is",
+       0.002717391304347826
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118s4514is",
+     "grams": 310,
+     "material": false,
+     "overlap_boilerplate": 0.08387096774193549,
+     "overlap_specific": 0.035483870967741936,
+     "overlap_total": 0.11935483870967742,
+     "split": "test",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118hr6260ih",
+       0.025806451612903226
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118s2308is",
+       0.025806451612903226
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118hr8010ih",
+       0.025806451612903226
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118sjres41is",
+     "grams": 167,
+     "material": false,
+     "overlap_boilerplate": 0.0718562874251497,
+     "overlap_specific": 0.023952095808383235,
+     "overlap_total": 0.09580838323353294,
+     "split": "validation",
+     "top_specific_train_docs": [
+      [
+       "govinfo-bills-118-scale:BILLS-118sjres33is",
+       0.023952095808383235
+      ],
+      [
+       "govinfo-bills-118-scale:BILLS-118sjres45is",
+       0.023952095808383235
+      ]
+     ]
+    },
+    {
+     "document_id": "govinfo-bills-118-scale:BILLS-118sjres50is",
+     "grams": 151,
+     "material": false,
+     "overlap_boilerplate": 0.09933774834437085,
+     "overlap_specific": 0.0,
+     "overlap_total": 0.09933774834437085,
+     "split": "validation",
+     "top_specific_train_docs": []
+    }
    ],
-   [
-    "cpython-docs-v3-10-0:Doc/library/lzma.rst",
-    0.12670299727520437
-   ],
-   [
-    "cpython-docs-v3-10-0:Doc/library/xml.dom.pulldom.rst",
-    0.10749185667752444
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr116ih",
-    0.1253968253968254
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr1348ih",
-    0.14792899408284024
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr1609ih",
-    0.15859030837004406
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr1615ih",
-    0.0851063829787234
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr1839ih",
-    0.05886909372579396
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr2517ih",
-    0.0686936936936937
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr2552ih",
-    0.0565149136577708
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr3035ih",
-    0.06609808102345416
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr306ih",
-    0.14285714285714285
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr3563ih",
-    0.21864951768488747
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr3773ih",
-    0.20392156862745098
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr4143ih",
-    0.06653992395437262
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr4149ih",
-    0.08985507246376812
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr5737ih",
-    0.1510791366906475
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr5911ih",
-    0.19444444444444445
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr6414ih",
-    0.12931034482758622
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr6892ih",
-    0.08369883040935673
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr7457ih",
-    0.06638115631691649
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr774ih",
-    0.08227228207639568
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr7911ih",
-    0.1452991452991453
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr8380ih",
-    0.05547112462006079
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr839ih",
-    0.052556818181818184
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr8870ih",
-    0.07441860465116279
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr9184ih",
-    0.05712219812002892
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hr9636ih",
-    0.05063291139240506
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s1303is",
-    0.06553398058252427
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s2017is",
-    0.054163298302344384
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s2580is",
-    0.08316831683168317
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s2905is",
-    0.07720588235294118
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s3108is",
-    0.071
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s3112is",
-    0.1365079365079365
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s317is",
-    0.053465346534653464
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s3448is",
-    0.20958083832335328
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s345is",
-    0.08366533864541832
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s3958is",
-    0.07859531772575251
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s4051is",
-    0.0853932584269663
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s4254is",
-    0.11141304347826086
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s4514is",
-    0.11935483870967742
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118s911is",
-    0.23809523809523808
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hjres127ih",
-    0.19270833333333334
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hjres159ih",
-    0.1592356687898089
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hjres166ih",
-    0.10441767068273092
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hjres200ih",
-    0.10273972602739725
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hjres214ih",
-    0.1724137931034483
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hjres219ih",
-    0.18055555555555555
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hjres39ih",
-    0.09868421052631579
-   ],
-   [
-    "govinfo-bills-118-scale:BILLS-118hjres94ih",
-    0.21653543307086615
+   "rounds": [
+    {
+     "linked_pairs": 0,
+     "material_documents": 12,
+     "round": 0
+    },
+    {
+     "linked_pairs": 12,
+     "material_documents": 5,
+     "round": 1
+    },
+    {
+     "linked_pairs": 17,
+     "material_documents": 3,
+     "round": 2
+    },
+    {
+     "linked_pairs": 20,
+     "material_documents": 0,
+     "round": 3
+    }
    ]
-  ],
+  },
   "near_duplicate": {
    "candidate_pairs_verified": 75,
    "documents_in_pairs": 2,

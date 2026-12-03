@@ -166,3 +166,39 @@ def write_sample(path: Path, sample: list[dict]) -> str:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(json.dumps({"document_id": i, "decision": None}) + "\n" for i in ids), encoding="utf-8")
     return packet_id(ids)
+
+
+def consolidated_docs(sample: list[dict], text_of, family_sizes: dict[str, int]) -> list[dict]:
+    """One entry per sampled document for the single consolidated interface: per-document evidence only, no decision."""
+    base = {d["id"]: d for d in packet_docs(sample, text_of)}
+    out = []
+    for c in sample:
+        did = f"{c['source_id']}--{c['unit_id']}"
+        b = base[did]
+        out.append(
+            {
+                "id": did, "source": c["source_id"], "label": c["title"][:60].replace("BILLS-", ""), "title": c["title"][:200],
+                "author": c["author"], "license": c["license_id"], "published": c["publication_date"], "revision": c["revision"],
+                "attribution": c["attribution"], "url": c["canonical_url"], "retrieved": c["retrieval_date"],
+                "raw": b["raw"], "ext": c["text_sha256"], "family": c["family_id"], "family_size": family_sizes.get(c["family_id"], 1),
+                "split": c.get("provisional_split"),
+                "leak": f"total {c.get('train_13gram_overlap', 0.0):.3f}; boilerplate {c.get('train_13gram_overlap_boilerplate', 0.0):.3f}; specific {c.get('train_13gram_overlap_specific', 0.0):.3f}",
+                "rights": c["rights_evidence"], "authorship": c["authorship_evidence"],
+                "problems": c["rejection_reasons"], "flags": c["quality_flags"], "metrics": b["metrics"], "text": b["text"],
+            }
+        )  # fmt: skip
+    return out
+
+
+def split_consolidated(export: dict, sources: tuple[str, ...]) -> dict[str, dict]:
+    """Turn one consolidated export into per-source exports for ``import_decisions`` (which validates each one)."""
+    if export.get("interface") != "f3-consolidated-v1":
+        raise ValueError("not a consolidated F3 export")
+    out = {}
+    for src in sources:
+        out[src] = {
+            "packet": (export.get("packets") or {}).get(src),
+            "reviewer": export.get("reviewer"),
+            "decisions": [d for d in export.get("decisions", []) if d.get("source_id") == src],
+        }
+    return out

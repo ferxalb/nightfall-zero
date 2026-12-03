@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>F3 consolidated review</title>
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6a66;--line:#dcdad4;--ok:#16794a;--bad:#b3261e;--warn:#9a5b00;--card:#fff;--sel:#e8e6df}
+@media (prefers-color-scheme:dark){:root{--bg:#171715;--fg:#efeee9;--mut:#a3a199;--line:#3a3935;--ok:#52c98a;--bad:#f2867e;--warn:#e8b04a;--card:#22221f;--sel:#33322e}}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--fg);display:grid;grid-template-columns:300px 1fr;height:100vh}
+nav{border-right:1px solid var(--line);overflow:auto;padding:10px}
+nav h4{margin:12px 0 4px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;display:flex;justify-content:space-between;gap:6px}
+nav button{display:flex;justify-content:space-between;gap:6px;width:100%;text-align:left;border:0;background:none;color:inherit;padding:3px 6px;border-radius:4px;cursor:pointer;font:12px ui-monospace,monospace}
+nav button span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+nav button.cur{background:var(--sel)}.st-approve{color:var(--ok)}.st-reject{color:var(--bad)}
+main{display:grid;grid-template-rows:auto 1fr;overflow:hidden;min-width:0}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 420px;overflow:hidden}
+pre{margin:0;padding:16px;overflow:auto;font:13px/1.5 ui-monospace,monospace;white-space:pre-wrap;word-break:break-word}
+aside{border-left:1px solid var(--line);overflow:auto;padding:14px;background:var(--card)}
+h3{margin:0 0 6px;font-size:15px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;font-size:12px;margin:0 0 10px}dt{color:var(--mut)}dd{margin:0;word-break:break-word}
+ul.ev{margin:0 0 10px;padding-left:16px;font-size:12px}ul.ev li{margin:2px 0;word-break:break-word}
+.prob{color:var(--bad)}.flag{color:var(--warn)}
+label{display:flex;gap:8px;align-items:flex-start;margin:5px 0}textarea{width:100%;min-height:56px;background:var(--bg);color:var(--fg);border:1px solid var(--line)}
+.row{display:flex;gap:8px;margin-top:10px}
+button.act{padding:6px 12px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
+button.act:disabled{opacity:.4;cursor:not-allowed}button.act:focus-visible,nav button:focus-visible{outline:2px solid var(--fg)}
+.mut{color:var(--mut);font-size:12px}a{color:inherit}
+.notice{font-size:12px;border:1px solid var(--line);padding:6px 8px;margin:0 0 10px;border-radius:4px}
+@media (max-width:900px){body{grid-template-columns:1fr;height:auto}.body{grid-template-columns:1fr}}
+</style></head><body>
+<nav><div class="mut">F3 consolidated review. <span id="prog"></span></div><div id="list"></div></nav>
+<main><header><label style="margin:0">Reviewer <input id="rev" placeholder="your name"></label>
+<button class="act" id="exp">Export decisions (one file)</button>
+<span class="mut">j/k next/prev. Progress is kept in this browser only; export to save it. This page records nothing anywhere else.</span></header>
+<div class="body"><pre id="txt"></pre><aside id="side"></aside></div></main>
+<script>
+const DOCS=__DATA__, CL=__CHECKLISTS__, CLASSES=__CLASSES__, PACKETS=__PACKETS__, TITLES=__TITLES__, KEY="f3review:"+__CONSOLIDATED__;
+let S={d:{}};try{S=JSON.parse(localStorage.getItem(KEY)||'{"d":{}}')}catch(e){}S.d=S.d||{};let cur=0;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const st=id=>S.d[id]||(S.d[id]={checklist:{},decision:null,reject_class:null,note:"",decided_at:null});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ul=a=>a.length?`<ul class="ev">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<div class="mut">none recorded</div>';
+function list(){let h="",total=0,done=0;
+ for(const src of Object.keys(PACKETS)){const idx=DOCS.map((d,i)=>[d,i]).filter(([d])=>d.source===src);
+  const n=idx.filter(([d])=>st(d.id).decision).length;total+=idx.length;done+=n;
+  h+=`<h4><span>${esc(TITLES[src])}</span><span>${n}/${idx.length}</span></h4>`+idx.map(([d,i])=>`<button class="${i==cur?'cur':''}" onclick="go(${i})"><span>${esc(d.label)}</span><span class="st-${st(d.id).decision||''}">${st(d.id).decision||'·'}</span></button>`).join("")}
+ document.getElementById("list").innerHTML=h;document.getElementById("prog").textContent=`${done}/${total} decided`}
+function go(i){cur=Math.max(0,Math.min(DOCS.length-1,i));const d=DOCS[cur],s=st(d.id),cl=CL[d.source];
+ document.getElementById("txt").textContent=d.text;document.getElementById("txt").scrollTop=0;
+ const all=Object.keys(cl).every(k=>s.checklist[k]===true);
+ document.getElementById("side").innerHTML=`<h3>${esc(d.title)}</h3>
+ <div class="notice">Excerpt shown (start, middle, end). The extracted text hash was verified when this page was built. Nothing is approved until you decide, and admission still needs a signed rule.</div>
+ <dl><dt>source</dt><dd>${esc(TITLES[d.source])}</dd>
+ <dt>author(s)</dt><dd>${esc(d.author)}</dd><dt>license</dt><dd><b>${esc(d.license)}</b></dd>
+ <dt>published</dt><dd>${esc(d.published)}</dd><dt>revision</dt><dd>${esc(d.revision)}</dd>
+ <dt>attribution</dt><dd>${esc(d.attribution)}</dd>
+ <dt>source URL</dt><dd><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.url)}</a></dd>
+ <dt>retrieved</dt><dd>${esc(d.retrieved)}</dd><dt>raw sha256</dt><dd>${esc(d.raw)}</dd><dt>text sha256</dt><dd>${esc(d.ext)}</dd>
+ <dt>family</dt><dd>${esc(d.family)} (${d.family_size} document${d.family_size==1?'':'s'})</dd>
+ <dt>provisional split</dt><dd>${esc(d.split)}</dd>
+ <dt>size</dt><dd>${d.metrics.chars} chars, ${d.metrics.words} words</dd>
+ <dt>13-gram overlap with train</dt><dd>${esc(d.leak)}</dd></dl>
+ <b>Rights evidence</b>${ul(d.rights)}<b>Authorship evidence</b>${ul(d.authorship)}
+ <b>Detected problems</b>${d.problems.length?`<ul class="ev prob">${d.problems.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<div class="mut">no automatic problem</div>'}
+ <b>Quality flags</b>${d.flags.length?`<ul class="ev flag">${d.flags.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:'<div class="mut">none</div>'}
+ <b>Checklist</b>${Object.entries(cl).map(([k,v])=>`<label><input type="checkbox" data-k="${k}" ${s.checklist[k]?'checked':''}> ${esc(v)}</label>`).join("")}
+ <textarea id="note" placeholder="note (required to reject)">${esc(s.note)}</textarea>
+ <label>Reject class <select id="cls"><option value="">-</option>${CLASSES.map(c=>`<option ${s.reject_class==c?'selected':''}>${c}</option>`).join("")}</select></label>
+ <div class="row"><button class="act" id="ap" ${all?'':'disabled'}>Approve</button><button class="act" id="rj">Reject</button><button class="act" id="clr">Clear</button></div>
+ <p class="mut">Decision: <b>${s.decision||'none'}</b>${s.decided_at?' at '+esc(s.decided_at):''}. Approve unlocks when every item is ticked. A rights or authorship rejection quarantines the whole source family (ADR-0006).</p>`;
+ document.querySelectorAll("#side input[type=checkbox]").forEach(cb=>cb.onchange=()=>{s.checklist[cb.dataset.k]=cb.checked;if(s.decision==="approve"&&!cb.checked){s.decision=null;s.decided_at=null}save();go(cur)});
+ document.getElementById("note").oninput=e=>{s.note=e.target.value;save()};
+ document.getElementById("cls").onchange=e=>{s.reject_class=e.target.value||null;save()};
+ document.getElementById("ap").onclick=()=>{s.decision="approve";s.reject_class=null;s.decided_at=new Date().toISOString();save();go(cur+1)};
+ document.getElementById("rj").onclick=()=>{if(!s.reject_class||!s.note.trim()){document.getElementById("note").placeholder="Rejecting needs a class and a note.";document.getElementById("note").focus();return}s.decision="reject";s.decided_at=new Date().toISOString();save();go(cur+1)};
+ document.getElementById("clr").onclick=()=>{S.d[d.id]={checklist:{},decision:null,reject_class:null,note:"",decided_at:null};save();go(cur)};
+ list()}
+document.getElementById("rev").value=S.reviewer||"";document.getElementById("rev").oninput=e=>{S.reviewer=e.target.value;save()};
+document.getElementById("exp").onclick=()=>{if(!(S.reviewer||"").trim()){document.getElementById("rev").focus();return}
+ const out={interface:"f3-consolidated-v1",packets:PACKETS,reviewer:S.reviewer.trim(),exported_at:new Date().toISOString(),
+  decisions:DOCS.map(d=>({document_id:d.id,source_id:d.source,...st(d.id)}))};
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,1)],{type:"application/json"}));a.download="f3-review-decisions.json";a.click()};
+document.addEventListener("keydown",e=>{if(["TEXTAREA","INPUT","SELECT"].includes(e.target.tagName))return;if(e.key==="j")go(cur+1);if(e.key==="k")go(cur-1)});
+go(0);
+</script></body></html>

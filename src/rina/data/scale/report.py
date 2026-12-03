@@ -10,7 +10,7 @@ BYTES_PER_TOKEN_F2_LEGAL = (
 BYTES_PER_TOKEN_LOW = (
     3.5  # conservative lower bound for mixed English prose at vocabulary 8192 (assumption, NOT measured here)
 )
-TARGET_SHARE = {"natural_sciences": 0.35, "english_foundations": 0.30, "programming": 0.20, "legal": 0.15}
+TARGET_SHARE = {"natural_sciences": 0.35, "narrative_essays": 0.30, "programming": 0.20, "legal": 0.15}
 F3_A_TOKENS = 4_000_000
 
 

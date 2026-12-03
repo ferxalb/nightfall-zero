@@ -39,18 +39,18 @@ jobs:
             echo "== workflow YAML"
             uv run --frozen python -c "import glob, yaml; [print('yaml ok', p, bool(yaml.safe_load(open(p, encoding='utf-8')))) for p in sorted(glob.glob('.github/workflows/*.yml'))]"
             echo "== ruff (F3 files)"
-            FILES="src/rina/data/scale scripts/f3_corpus.py scripts/f3_process.py scripts/f3_review.py scripts/f3_summary.py tests/unit/test_f3_scale.py"
+            FILES="src/rina/data/scale src/rina/data/provenance/hetero_rule.py scripts/f3_corpus.py scripts/f3_process.py scripts/f3_review.py scripts/f3_summary.py scripts/f3_admit.py tests/unit/test_f3_scale.py tests/unit/test_f3_admission.py"
             ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sed 's/^/present: /'
             uv run --frozen ruff check $FILES $(ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sort -u)
             uv run --frozen ruff format --check $FILES $(ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sort -u)
             echo "== source registry (fail-closed loader)"
             uv run --frozen python -c "from pathlib import Path; from rina.data.acquisition.sources import SourceRegistry; r = SourceRegistry.load(Path('data/registry/sources.yaml')); print(len(r), 'sources'); [print(s, r.get(s).allowed_hosts, r.get(s).min_interval_seconds) for s in ('govinfo-bills', 'pmc-oa-cloud', 'cpython-docs-v3-10-0', 'standard-ebooks-github', 'govinfo-bills-118-scale')]"
             echo "== imports"
-            uv run --frozen python -c "import importlib; [print('import ok', importlib.import_module(m).__name__) for m in ('rina.data.scale.common', 'rina.data.scale.pmc', 'rina.data.scale.pydocs', 'rina.data.scale.sebooks', 'rina.data.scale.gov', 'rina.data.scale.neardup', 'rina.data.scale.process', 'rina.data.scale.report', 'rina.data.scale.review')]"
+            uv run --frozen python -c "import importlib; [print('import ok', importlib.import_module(m).__name__) for m in ('rina.data.scale.common', 'rina.data.scale.pmc', 'rina.data.scale.pydocs', 'rina.data.scale.sebooks', 'rina.data.scale.gov', 'rina.data.scale.neardup', 'rina.data.scale.process', 'rina.data.scale.report', 'rina.data.scale.review', 'rina.data.scale.leakage', 'rina.data.scale.admission', 'rina.data.scale.curate', 'rina.data.provenance.hetero_rule')]"
             echo "== unit tests (CPU, test-only fixtures)"
-            uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_f3_scale.py
+            uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_f3_scale.py tests/unit/test_f3_admission.py
             echo "== existing data tests (regression)"
-            uv run --frozen pytest -q -p no:cacheprovider --ignore=tests/unit/test_cell.py --ignore=tests/unit/test_foundation.py --ignore=tests/unit/test_rs01.py --ignore=tests/unit/test_rs01_infra.py --ignore=tests/unit/test_rs01_arm.py --ignore=tests/unit/test_f3_scale.py
+            uv run --frozen pytest -q -p no:cacheprovider --ignore=tests/unit/test_cell.py --ignore=tests/unit/test_foundation.py --ignore=tests/unit/test_rs01.py --ignore=tests/unit/test_rs01_infra.py --ignore=tests/unit/test_rs01_arm.py --ignore=tests/unit/test_f3_scale.py --ignore=tests/unit/test_f3_admission.py
           } 2>&1 | tee research/f3/corpus-20261203/ci-validate.log
       - name: Preserve validation log
         if: always()

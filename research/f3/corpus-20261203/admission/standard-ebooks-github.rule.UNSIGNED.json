@@ -1,0 +1,56 @@
+{
+ "allowed_license_ids": [
+  "US-PD-pre-1931-publication"
+ ],
+ "decision_log_sha256": "PENDING_OWNER",
+ "domain": "narrative_essays",
+ "evidence_manifest_sha256": "07b211c0cf14f9c6e3071b4d4f62f2b699894c1433e64c7d7eaff9768b23612a",
+ "extraction_version": "rina-f3-extract/0.1.0:xhtml",
+ "family": "Standard Ebooks editions, first publication <= 1930 (US public domain by term only), not translations, edition modified <= 2022-11-30",
+ "forbidden_evidence_markers": [],
+ "frame_sha256": [
+  "d90b54194288c45542868f90b717a0043d73d8c5d4e77464ef06cdd36e3d781d"
+ ],
+ "language": "en",
+ "min_sample": 50,
+ "not_synthetic_basis": "PENDING_OWNER",
+ "required_rights_markers": [
+  "US term basis: first publication",
+  "colophon_original_publication_year:",
+  "pre_genai_basis:"
+ ],
+ "rule_id": "f3-standard-ebooks-github-v1",
+ "sample_document_ids": [
+  "standard-ebooks-github--edgar-allan-poe_the-narrative-of-arthur-gordon-pym-of-nantucket",
+  "standard-ebooks-github--william-morris_the-wood-beyond-the-world",
+  "standard-ebooks-github--fergus-hume_the-mystery-of-a-hansom-cab",
+  "standard-ebooks-github--edith-wharton_the-age-of-innocence",
+  "standard-ebooks-github--h-g-wells_the-war-of-the-worlds",
+  "standard-ebooks-github--ethel-voynich_the-gadfly",
+  "standard-ebooks-github--william-shakespeare_henry-iv-part-i",
+  "standard-ebooks-github--jack-london_the-iron-heel",
+  "standard-ebooks-github--eleanor-h-porter_pollyanna",
+  "standard-ebooks-github--edgar-rice-burroughs_the-beasts-of-tarzan",
+  "standard-ebooks-github--edward-payson-roe_barriers-burned-away",
+  "standard-ebooks-github--agatha-christie_the-murder-on-the-links",
+  "standard-ebooks-github--p-g-wodehouse_leave-it-to-psmith",
+  "standard-ebooks-github--horace-walpole_the-castle-of-otranto",
+  "standard-ebooks-github--william-shakespeare_timon-of-athens",
+  "standard-ebooks-github--e-m-forster_howards-end",
+  "standard-ebooks-github--h-g-wells_tono-bungay",
+  "standard-ebooks-github--john-reed_ten-days-that-shook-the-world",
+  "standard-ebooks-github--samuel-butler_erewhon",
+  "standard-ebooks-github--zane-grey_riders-of-the-purple-sage",
+  "standard-ebooks-github--linda-brent_incidents-in-the-life-of-a-slave-girl",
+  "standard-ebooks-github--edgar-rice-burroughs_tarzan-of-the-apes",
+  "standard-ebooks-github--jean-toomer_cane",
+  "standard-ebooks-github--marie-belloc-lowndes_the-lodger",
+  "standard-ebooks-github--hilaire-belloc_the-path-to-rome",
+  "standard-ebooks-github--charles-babbage_passages-from-the-life-of-a-philosopher",
+  "standard-ebooks-github--f-marion-crawford_khaled"
+ ],
+ "seed": 20261203,
+ "signed_on": "PENDING_OWNER",
+ "signer": "PENDING_OWNER",
+ "source_id": "standard-ebooks-github"
+}

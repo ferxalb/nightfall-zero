@@ -13,9 +13,10 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from rina.data.deduplication.dedup import build_families, normalize_for_dedup, normalized_key, shingles
-from rina.data.provenance import ApprovalStatus, DocumentRecord, QualityStatus
+from rina.data.provenance import ApprovalStatus, DocumentRecord, QualityStatus, Split
 from rina.data.quality.checks import QualityConfig, assess
 from rina.data.scale.common import rank
+from rina.data.scale.leakage import BOILER_DF, MATERIAL_SPECIFIC, analyze
 from rina.data.scale.neardup import LSHConfig, NearDupIndex
 
 NEAR_DUP_THRESHOLD = 0.8  # exclusion: a later near-duplicate is not review-eligible
@@ -25,6 +26,11 @@ SPLIT_SHARES = (
     0.07,
 )  # target validation / test share of each source's review-eligible *characters* (a convention)
 SEED = 20261203
+MAX_LEAK_ROUNDS = 4
+
+
+def near_pairs_of(pairs: set[tuple[str, str]], d: str) -> list[str]:
+    return [b if a == d else a for a, b in pairs if d in (a, b)]
 
 
 def load_candidates(work_root: Path) -> list[dict]:
@@ -125,16 +131,7 @@ def process(work_root: Path, log=lambda m: None) -> tuple[list[dict], dict]:
     fam_pairs, fam_ncand = fam_idx.pairs(load)
     ids = sorted(doc_id(c) for c in acquired)
     manual = {doc_id(c): c["family_key"] for c in acquired}
-    fam = build_families(ids, fam_pairs | pairs, manual)
     near_members = {x for p in pairs for x in p}
-    keep_of: dict[str, str] = {}
-    for d in ids:
-        keep_of.setdefault(fam[d], d)  # the lowest id of a family is the canonical copy for *duplicates* only
-    for c in acquired:
-        d = doc_id(c)
-        c["family_id"] = fam[d]
-        c["near_duplicate_pairs"] = sorted(b if a == d else a for a, b in pairs if d in (a, b))
-        c["near_duplicate_of_earlier"] = [x for x in c["near_duplicate_pairs"] if x < d]
     reasons: Counter[str] = Counter()
     eligible: set[str] = set()
     for c in rows:
@@ -146,7 +143,7 @@ def process(work_root: Path, log=lambda m: None) -> tuple[list[dict], dict]:
                 why.append("exact_duplicate")
             if c["normalized_duplicate_of"]:
                 why.append("normalized_duplicate")
-            if c["near_duplicate_of_earlier"]:
+            if any(x < d for x in near_pairs_of(pairs, d)):
                 why.append("near_duplicate_of_earlier_document")
         c["rejection_reasons"] = why
         c["review_eligible"] = c["stage"] == "acquired" and not why
@@ -154,23 +151,41 @@ def process(work_root: Path, log=lambda m: None) -> tuple[list[dict], dict]:
             reasons[(c["source_id"], w.split("(")[0])] += 1
         if c["review_eligible"]:
             eligible.add(d)
-    split = assign_provisional_splits(acquired, eligible)
+    grams = {
+        doc_id(c): gram_hashes(text_path(work_root, c).read_text(encoding="utf-8"))
+        for c in acquired
+        if doc_id(c) in eligible
+    }
+    links: set[tuple[str, str]] = set()
+    rounds: list[dict] = []
+    for rnd in range(MAX_LEAK_ROUNDS + 1):
+        fam = build_families(ids, fam_pairs | pairs | links, manual)
+        for c in acquired:
+            d = doc_id(c)
+            c["family_id"] = fam[d]
+            c["near_duplicate_pairs"] = sorted(b if a == d else a for a, b in pairs if d in (a, b))
+            c["near_duplicate_of_earlier"] = [x for x in c["near_duplicate_pairs"] if x < d]
+        split = assign_provisional_splits(acquired, eligible)
+        for c in acquired:
+            c["provisional_split"] = split.get(doc_id(c))
+        leak = analyze(
+            [(d, split[d], g) for d, g in sorted(grams.items())], Path(work_root) / "leak.sqlite", log
+        )  # 13-gram sharing of validation/test documents with train, boilerplate vs specific
+        material = [r for r in leak if r["material"]]
+        rounds.append({"round": rnd, "material_documents": len(material), "linked_pairs": len(links)})
+        log(f"leakage round {rnd}: {len(material)} material")
+        if not material:
+            break
+        for r in material:  # force the held-out document and its top train neighbour into one family
+            if r["top_specific_train_docs"]:
+                links.add(tuple(sorted((r["document_id"], r["top_specific_train_docs"][0][0]))))
+    by_doc = {r["document_id"]: r for r in leak}
     for c in acquired:
-        c["provisional_split"] = split.get(doc_id(c))
-    # leakage: 13-gram overlap of provisional validation/test documents against the provisional train documents
-    store = GramStore(Path(work_root) / "leak.sqlite")
-    for c in acquired:
-        if c["provisional_split"] == "train":
-            store.add(gram_hashes(text_path(work_root, c).read_text(encoding="utf-8")))
-    leak = []
-    for c in acquired:
-        if c["provisional_split"] in ("validation", "test"):
-            g = gram_hashes(text_path(work_root, c).read_text(encoding="utf-8"))
-            frac = store.count_present(g) / len(g) if g else 0.0
-            c["train_13gram_overlap"] = frac
-            if frac > 0.05:
-                leak.append((doc_id(c), frac))
-    store.db.close()
+        r = by_doc.get(doc_id(c))
+        c["train_13gram_overlap"] = r["overlap_total"] if r else 0.0
+        c["train_13gram_overlap_boilerplate"] = r["overlap_boilerplate"] if r else 0.0
+        c["train_13gram_overlap_specific"] = r["overlap_specific"] if r else 0.0
+    flagged = [r for r in leak if r["overlap_total"] > 0.05]
     stats = {
         "near_duplicate": {
             "threshold": NEAR_DUP_THRESHOLD,
@@ -181,7 +196,18 @@ def process(work_root: Path, log=lambda m: None) -> tuple[list[dict], dict]:
             "oversize_buckets_skipped": idx.oversize_buckets,
         },  # fmt: skip
         "rejection_reasons": {f"{s}|{r}": n for (s, r), n in sorted(reasons.items())},
-        "leakage_suspects_over_5pct_13gram": leak,
+        "leakage": {
+            "boilerplate_df_threshold": BOILER_DF,
+            "material_specific_threshold": MATERIAL_SPECIFIC,
+            "rounds": rounds,
+            "family_links_added": sorted(map(list, links)),
+            "heldout_documents": len(leak),
+            "over_5pct_total_overlap": len(flagged),
+            "over_5pct_all_boilerplate_dominated": sum(r["overlap_specific"] < MATERIAL_SPECIFIC for r in flagged),
+            "max_total_overlap": max((r["overlap_total"] for r in leak), default=0.0),
+            "max_specific_overlap": max((r["overlap_specific"] for r in leak), default=0.0),
+            "per_document": [r for r in leak if r["overlap_total"] > 0.05],
+        },  # fmt: skip
         "benchmark_contamination": "not_run: no evaluation reference sets exist (never fabricated)",
         "family_grouping": {
             "jaccard_threshold": FAMILY_JACCARD,
@@ -209,7 +235,7 @@ def to_record(c: dict) -> DocumentRecord:
         author=c["author"],
         revision=c["revision"],
         license_id=c["license_id"],
-        rights_evidence=c["rights_evidence"],
+        rights_evidence=[*c["rights_evidence"], f"attribution:{c['attribution']}"],
         authorship_evidence=c["authorship_evidence"],
         raw_sha256=raw,
         extracted_sha256=c["text_sha256"],
@@ -219,4 +245,5 @@ def to_record(c: dict) -> DocumentRecord:
         quality_status=QualityStatus.FAILED if c.get("quality_failures") else QualityStatus.NEEDS_HUMAN_REVIEW,
         approval_status=ApprovalStatus.QUARANTINED if quarantined else ApprovalStatus.PENDING_REVIEW,
         family_id=c.get("family_id"),
+        split=Split(c["provisional_split"]) if c.get("provisional_split") else Split.UNASSIGNED,
     )

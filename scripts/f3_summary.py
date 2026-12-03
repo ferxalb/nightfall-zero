@@ -71,7 +71,9 @@ def main() -> int:
     for p in sorted(logs.glob("*.jsonl")) if logs.exists() else []:
         rows = [json.loads(x) for x in p.read_text().splitlines() if x.strip()]
         uniq = {r["sha256"]: r["size"] for r in rows}
-        out.append(f"| {p.stem} | {len(rows)} | {len(uniq)} | {sum(uniq.values()):,} | {sum(r['status'] != 'archived' for r in rows)} |")
+        out.append(
+            f"| {p.stem} | {len(rows)} | {len(uniq)} | {sum(uniq.values()):,} | {sum(r['status'] != 'archived' for r in rows)} |"
+        )
     nd = s["processing"]["near_duplicate"]
     out.append("\n## Deduplication\n")
     out.append(
@@ -97,9 +99,11 @@ def main() -> int:
         f"\nFamily grouping (documents that share a split): union of exact family keys (article / work / page / bill) and verified pairs with shingle Jaccard >= {fg['jaccard_threshold']}: "
         f"{fg['verified_pairs']} pairs from {fg['candidate_pairs_verified']} LSH candidates; family-size distribution (size: families) {json.dumps(fg['family_size_distribution'])}."
     )
-    leak = s["processing"]["leakage_suspects_over_5pct_13gram"]
+    lk = s["processing"]["leakage"]
     out.append(
-        f"\nProvisional held-out documents with > 5 % of their 13-grams present in provisional train documents: **{len(leak)}** (maximum fraction {max([f for _, f in leak], default=0):.3f}; statutory/documentation boilerplate shared across distinct documents, not duplicates; per-document values in candidates-processed.jsonl). Benchmark contamination: {s['processing']['benchmark_contamination']}\n"
+        f"\nHeld-out leakage (13-gram sharing of provisional validation/test documents with train; boilerplate = gram in >= {lk['boilerplate_df_threshold']} documents; material = >= {lk['material_specific_threshold']:.0%} of the document's grams specific-shared with train): "
+        f"{lk['over_5pct_total_overlap']} of {lk['heldout_documents']} held-out documents exceed 5 % total overlap; resolution rounds {json.dumps(lk['rounds'])}; family links added to isolate material leakage: {len(lk['family_links_added'])}; "
+        f"after resolution max total overlap {lk['max_total_overlap']:.3f}, max specific overlap {lk['max_specific_overlap']:.3f}. Benchmark contamination: {s['processing']['benchmark_contamination']}\n"
     )
     out.append("## Provisional splits (family- and source-aware, by character share; NOT frozen)\n")
     for sid, v in s["by_source"].items():

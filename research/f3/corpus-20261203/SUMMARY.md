@@ -16,17 +16,17 @@ Approved corpus size: **0**.
 
 | source | domain | inspected | pre-fetch rejected (no text downloaded) | acquired | review-eligible | eligible UTF-8 MB | est. tokens (low–high) | families | authors |
 |---|---|---|---|---|---|---|---|---|---|
-| cpython-docs-v3-10-0 | programming | 408 | 0 | 408 | 351 | 6.55 | 1,165,203–1,870,983 | 350 | 1 |
-| govinfo-bills-118-scale | legal | 450 | 0 | 450 | 449 | 5.10 | 907,451–1,457,108 | 431 | 1 |
+| cpython-docs-v3-10-0 | programming | 408 | 0 | 408 | 351 | 6.55 | 1,165,203–1,870,983 | 344 | 1 |
+| govinfo-bills-118-scale | legal | 450 | 0 | 450 | 449 | 5.10 | 907,451–1,457,108 | 419 | 1 |
 | pmc-oa-cloud | natural_sciences | 994 | 642 | 352 | 335 | 8.91 | 1,585,564–2,545,963 | 335 | 348 |
-| standard-ebooks-github | english_foundations | 328 | 298 | 30 | 27 | 12.49 | 2,223,096–3,569,658 | 27 | 27 |
+| standard-ebooks-github | narrative_essays | 328 | 298 | 30 | 27 | 12.49 | 2,223,096–3,569,658 | 27 | 27 |
 
 ## Domain composition of review-eligible text (F3-A provisional targets 35/30/20/15 %)
 
 | domain | docs | UTF-8 MB | share | target share | est. tokens low–high | F3-A domain token target | eligible/target (low–high) |
 |---|---|---|---|---|---|---|---|
-| english_foundations | 27 | 12.49 | 0.378 | 0.3 | 2,223,096–3,569,658 | 1,200,000 | 1.85–2.97 |
 | legal | 449 | 5.10 | 0.154 | 0.15 | 907,451–1,457,108 | 600,000 | 1.51–2.43 |
+| narrative_essays | 27 | 12.49 | 0.378 | 0.3 | 2,223,096–3,569,658 | 1,200,000 | 1.85–2.97 |
 | natural_sciences | 335 | 8.91 | 0.270 | 0.35 | 1,585,564–2,545,963 | 1,400,000 | 1.13–1.82 |
 | programming | 351 | 6.55 | 0.198 | 0.2 | 1,165,203–1,870,983 | 800,000 | 1.46–2.34 |
 
@@ -69,14 +69,14 @@ Recall vs the exact quadratic reference on a bounded sample (120 real documents 
 | 0.8 | 23 | 1.000 | 0 | 1.000 | 0 | 165 |
 | 0.9 | 0 | 1.000 | 0 | 1.000 | 0 | 165 |
 
-Family grouping (documents that share a split): union of exact family keys (article / work / page / bill) and verified pairs with shingle Jaccard >= 0.25: 45 pairs from 15803 LSH candidates; family-size distribution (size: families) {"1": 1212, "2": 5, "3": 1, "7": 1, "8": 1}.
+Family grouping (documents that share a split): union of exact family keys (article / work / page / bill) and verified pairs with shingle Jaccard >= 0.25: 45 pairs from 15803 LSH candidates; family-size distribution (size: families) {"1": 1185, "2": 8, "3": 6, "4": 1, "8": 1, "9": 1}.
 
-Provisional held-out documents with > 5 % of their 13-grams present in provisional train documents: **51** (maximum fraction 0.238; statutory/documentation boilerplate shared across distinct documents, not duplicates; per-document values in candidates-processed.jsonl). Benchmark contamination: not_run: no evaluation reference sets exist (never fabricated)
+Held-out leakage (13-gram sharing of provisional validation/test documents with train; boilerplate = gram in >= 5 documents; material = >= 5% of the document's grams specific-shared with train): 43 of 194 held-out documents exceed 5 % total overlap; resolution rounds [{"linked_pairs": 0, "material_documents": 12, "round": 0}, {"linked_pairs": 12, "material_documents": 5, "round": 1}, {"linked_pairs": 17, "material_documents": 3, "round": 2}, {"linked_pairs": 20, "material_documents": 0, "round": 3}]; family links added to isolate material leakage: 20; after resolution max total overlap 0.219, max specific overlap 0.050. Benchmark contamination: not_run: no evaluation reference sets exist (never fabricated)
 
 ## Provisional splits (family- and source-aware, by character share; NOT frozen)
 
-* **cpython-docs-v3-10-0**: docs {"test": 24, "train": 287, "validation": 40}; UTF-8 bytes {"test": 458704, "train": 5617339, "validation": 472399}
-* **govinfo-bills-118-scale**: docs {"test": 39, "train": 374, "validation": 36}; UTF-8 bytes {"test": 367827, "train": 4347991, "validation": 384062}
+* **cpython-docs-v3-10-0**: docs {"test": 24, "train": 286, "validation": 41}; UTF-8 bytes {"test": 482721, "train": 5593776, "validation": 471945}
+* **govinfo-bills-118-scale**: docs {"test": 39, "train": 375, "validation": 35}; UTF-8 bytes {"test": 542371, "train": 4176176, "validation": 381333}
 * **pmc-oa-cloud**: docs {"test": 24, "train": 285, "validation": 26}; UTF-8 bytes {"test": 648234, "train": 7608040, "validation": 654599}
 * **standard-ebooks-github**: docs {"test": 2, "train": 22, "validation": 3}; UTF-8 bytes {"test": 1411892, "train": 10013520, "validation": 1068392}
 
