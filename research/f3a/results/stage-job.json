@@ -1,0 +1,14 @@
+{
+  "all_ok": true,
+  "hashes": {
+    "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+    "snapshot_parquet_sha256": "86269d7deac4347a939068a0d6b67a38f8763c9f491e3aa4e97c9eb33f77e34d",
+    "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
+    "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9"
+  },
+  "placed": {
+    "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb": "written",
+    "tokenizer-bpe8192-f3": "written"
+  },
+  "variable_used": "HF_TOKEN"
+}
