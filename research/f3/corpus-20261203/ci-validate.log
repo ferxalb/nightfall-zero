@@ -1,0 +1,54 @@
+== workflow YAML
+yaml ok .github/workflows/f2-dynamics-fetch.yml True
+yaml ok .github/workflows/f2-dynamics-validate.yml True
+yaml ok .github/workflows/f2-dynamics.yml True
+yaml ok .github/workflows/f2-rs01-validate.yml True
+yaml ok .github/workflows/f2-rs01.yml True
+yaml ok .github/workflows/f3-validate.yml True
+== ruff (F3 files)
+present: src/rina/training/f3_baselines.py
+present: tests/unit/test_f3_scale.py
+All checks passed!
+15 files already formatted
+== source registry (fail-closed loader)
+5 sources
+govinfo-bills ('www.govinfo.gov',) 2.0
+pmc-oa-cloud ('pmc-oa-opendata.s3.amazonaws.com',) 1.0
+cpython-docs-v3-10-0 ('raw.githubusercontent.com',) 1.0
+standard-ebooks-github ('raw.githubusercontent.com', 'standardebooks.org') 1.0
+govinfo-bills-118-scale ('www.govinfo.gov',) 2.0
+== imports
+import ok rina.data.scale.common
+import ok rina.data.scale.pmc
+import ok rina.data.scale.pydocs
+import ok rina.data.scale.sebooks
+import ok rina.data.scale.gov
+import ok rina.data.scale.neardup
+import ok rina.data.scale.process
+import ok rina.data.scale.report
+import ok rina.data.scale.review
+== unit tests (CPU, test-only fixtures)
+..........                                                               [100%]
+10 passed in 1.29s
+== existing data tests (regression)
+.............................................F.......................... [ 30%]
+....................................s..s................................ [ 61%]
+........................................................................ [ 92%]
+.................                                                        [100%]
+=================================== FAILURES ===================================
+________________ test_repo_registry_is_exactly_the_reviewed_set ________________
+
+    def test_repo_registry_is_exactly_the_reviewed_set():
+        """Registration is a deliberate, reviewed change: adding a source must also change this test (ADR-0006)."""
+        from pathlib import Path
+    
+        reg = SourceRegistry.load(Path("data/registry/sources.yaml"))
+>       assert len(reg) == 1
+E       assert 5 == 1
+E        +  where 5 = len(<rina.data.acquisition.sources.SourceRegistry object at 0x7cf8f50c7e50>)
+
+tests/unit/test_acquisition.py:247: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_acquisition.py::test_repo_registry_is_exactly_the_reviewed_set - assert 5 == 1
+ +  where 5 = len(<rina.data.acquisition.sources.SourceRegistry object at 0x7cf8f50c7e50>)
+1 failed, 230 passed, 9 skipped in 4.30s
