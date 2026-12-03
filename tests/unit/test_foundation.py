@@ -27,6 +27,14 @@ VARIANTS = {
     # optimized backends (OPT-02/03/04): every invariant below must hold for them too
     "grouped-chunk": {"expert_backend": "grouped"},
     "grouped-chunk_wy": {"expert_backend": "grouped", "temporal_backend": "chunk_wy"},
+    # OPT-05 candidates
+    "grouped_v2-chunk_wy": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+    },
+    "loop_fused-chunk_wy": {"expert_backend": "loop_fused", "temporal_backend": "chunk_wy"},
 }
 
 

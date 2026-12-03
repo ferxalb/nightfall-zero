@@ -10,8 +10,11 @@ rank: 16
 loops: 2               # fixed; no halting or growth in F1
 temporal_schedule: interleaved   # interleaved | single (control)
 temporal_backend: chunk          # chunk | chunk_wy (batched WY form) | reference (oracle)
-expert_backend: loop             # loop (oracle) | grouped (sync-free block dispatch, fused projections)
+expert_backend: loop             # loop (oracle) | loop_fused (same loop, fused projections) | grouped (sync-free block dispatch, fused projections)
 chunk_size: 64                   # performance only; no semantic effect
+grouped_select: onehot           # onehot (validated) | index (OPT-05); performance only
+grouped_layout: v1               # v1 (validated) | v2 (OPT-05: 1-D scan, unique-slot scatter, tight block bound)
+grouped_blocks_per_expert: 8     # block-size rule; performance only
 gate_init: multiscale            # multiscale | default (control)
 embed_std: 0.02                  # null = torch default N(0,1) (control)
 train_seq_len: 512               # training length, not a context limit

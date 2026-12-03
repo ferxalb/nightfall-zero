@@ -30,6 +30,16 @@ OPTIMIZED = {
     "grouped": {"expert_backend": "grouped", "temporal_backend": "reference"},
     "chunk_wy": {"expert_backend": "loop", "temporal_backend": "chunk_wy"},
     "grouped+chunk_wy": {"expert_backend": "grouped", "temporal_backend": "chunk_wy"},
+    # OPT-05 candidates
+    "grouped_v2+chunk_wy": {
+        "expert_backend": "grouped",
+        "grouped_select": "index",
+        "grouped_layout": "v2",
+        "temporal_backend": "chunk_wy",
+    },
+    "grouped_index_v1": {"expert_backend": "grouped", "grouped_select": "index", "temporal_backend": "reference"},
+    "grouped_v2_onehot": {"expert_backend": "grouped", "grouped_layout": "v2", "temporal_backend": "reference"},
+    "loop_fused+chunk_wy": {"expert_backend": "loop_fused", "temporal_backend": "chunk_wy"},
 }
 
 
@@ -256,7 +266,7 @@ def test_plastic_ownership_zero_init_b_gives_exactly_zero_a_gradient():
 
 def test_checkpoint_keys_and_parameter_count_identical_across_backends():
     names = None
-    for eb in ("loop", "grouped"):
+    for eb in ("loop", "loop_fused", "grouped"):
         for tb in ("chunk", "chunk_wy", "reference"):
             m = Foundation(FoundationConfig(expert_backend=eb, temporal_backend=tb))
             assert sum(p.numel() for p in m.parameters()) == 5_575_944
@@ -333,7 +343,7 @@ def test_optimized_config_round_trip():
 
 
 # ---- Preflight 2026-12-02: gradient accumulation + AdamW equivalence of the unrouted-expert release ----------------
-from rina.architecture.dispatch import route_onehot  # noqa: E402
+from rina.architecture.dispatch import loop_fused_expert_update, route_onehot  # noqa: E402
 from rina.architecture.foundation import ExpertActivity, release_unrouted_expert_grads  # noqa: E402
 
 N_TOK = 29
@@ -377,17 +387,23 @@ def _adamw_accumulate(backend, set_to_none=True, release="accumulated"):
         last = None
         for z, w, valid, idx, cot in step:
             total, loads = 0, []
+            stacked = stacked_expert_weights(ex) if backend.startswith("grouped") else None
+            cache: dict = {}
             for index in idx:  # two loops share the expert weights, as in the Foundation
                 if backend == "loop":
                     y = loop_expert_update(z, index, w, valid, ex)
+                elif backend == "loop_fused":
+                    y = loop_fused_expert_update(z, index, w, valid, ex, cfg.hidden, cache)
+                elif backend == "grouped_v2":
+                    y = grouped_expert_update(z, index, w, valid, *stacked, cfg.hidden, select="index", layout="v2")
                 else:
-                    y = grouped_expert_update(z, index, w, valid, *stacked_expert_weights(ex), cfg.hidden)
+                    y = grouped_expert_update(z, index, w, valid, *stacked, cfg.hidden)
                 total = total + (y * cot).sum()
                 loads.append((route_onehot(index, cfg.experts, torch.float64) * valid[:, None]).sum(0))
             total.backward()
             last = torch.stack(loads)
             act.add(last)
-        if backend == "grouped":
+        if backend.startswith("grouped"):
             release_unrouted_expert_grads(ex, act if release == "accumulated" else last)
         grads_seen.append({n: p.grad is None for n, p in ex.named_parameters()})
         opt.step()
@@ -398,10 +414,11 @@ def _opt_state(ex, opt):
     return {n: opt.state.get(p, {}) for n, p in ex.named_parameters()}
 
 
+@pytest.mark.parametrize("backend", ["grouped", "grouped_v2", "loop_fused"])
 @pytest.mark.parametrize("set_to_none", [True, False])
-def test_adamw_equivalence_with_accumulation_inactive_experts_and_existing_moments(set_to_none):
+def test_adamw_equivalence_with_accumulation_inactive_experts_and_existing_moments(set_to_none, backend):
     ref, ropt, rnone = _adamw_accumulate("loop", set_to_none)
-    opt, oopt, onone = _adamw_accumulate("grouped", set_to_none)
+    opt, oopt, onone = _adamw_accumulate(backend, set_to_none)
     assert onone == rnone  # identical grad=None sets before every optimizer step
     if set_to_none:  # the schedule really exercises the skip path: expert 3 skipped in step 2, 1 and 2 in step 3
         assert rnone[1]["3.gate.weight"] and rnone[2]["1.up.weight"] and rnone[2]["2.down.weight"]

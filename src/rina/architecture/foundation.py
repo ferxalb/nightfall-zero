@@ -1,11 +1,18 @@
-"""Foundation (canonical F1, research/architecture.md). Expert dispatch: `expert_backend` (loop = oracle, grouped)."""
+"""Foundation (canonical F1, research/architecture.md). Expert dispatch: `expert_backend` (loop = oracle, loop_fused,
+grouped); all backends compute the same function (see dispatch.py)."""
 
 import torch
 from torch import nn
 from torch.nn import functional as F
 
 from rina.architecture.config import FoundationConfig
-from rina.architecture.dispatch import grouped_expert_update, loop_expert_update, route_onehot, stacked_expert_weights
+from rina.architecture.dispatch import (
+    grouped_expert_update,
+    loop_expert_update,
+    loop_fused_expert_update,
+    route_onehot,
+    stacked_expert_weights,
+)
 from rina.architecture.temporal import gated_delta
 
 __all__ = [
@@ -193,6 +200,7 @@ class Foundation(nn.Module):
         new_states, balances, loads = [], [], []
         grouped = cfg.expert_backend == "grouped"
         stacked = stacked_expert_weights(self.experts) if grouped else None  # once per call, shared by all loops
+        fused_cache: dict = {}  # loop_fused: per routed expert, built on first use, shared by all loops
         for r in range(cfg.loops):
             if cfg.temporal_schedule == "interleaved" or r == 0:
                 s = r if cfg.temporal_schedule == "interleaved" else 0
@@ -203,10 +211,25 @@ class Foundation(nn.Module):
             p = fp32_apply(self.router, z).softmax(-1)
             weight, index = p.max(-1)
             if grouped:
-                update = grouped_expert_update(z, index, weight, flat_valid, *stacked, hidden=cfg.hidden)
+                update = grouped_expert_update(
+                    z,
+                    index,
+                    weight,
+                    flat_valid,
+                    *stacked,
+                    hidden=cfg.hidden,
+                    select=cfg.grouped_select,
+                    layout=cfg.grouped_layout,
+                    blocks_per_expert=cfg.grouped_blocks_per_expert,
+                )
                 onehot = route_onehot(index, cfg.experts) * flat_valid[:, None]
             else:
-                update = loop_expert_update(z, index, weight, flat_valid, self.experts)
+                if cfg.expert_backend == "loop_fused":
+                    update = loop_fused_expert_update(
+                        z, index, weight, flat_valid, self.experts, cfg.hidden, fused_cache
+                    )
+                else:
+                    update = loop_expert_update(z, index, weight, flat_valid, self.experts)
                 onehot = F.one_hot(index, cfg.experts).float() * flat_valid[:, None]
             load = onehot.sum(0) / n_valid
             mean_p = (p * flat_valid[:, None]).sum(0) / n_valid
