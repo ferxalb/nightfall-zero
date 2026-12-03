@@ -1,0 +1,63 @@
+{
+  "action": "f3a-f1",
+  "approver": "Fernando Albornoz (explicit owner chat authorization in the 'Execute F3-A Pretraining' task message, 2026-12-03)",
+  "authorization_text": "I authorize the F3-A Foundation F1 experiment only: three registered seeds 20261210, 20261211, 20261212; 1,000 optimizer updates per seed; combined additional infrastructure budget USD 3.00 including startup, idle time, storage, evaluations and execution. Dense and GRU training arms are deferred. L5 neural-control comparisons remain deferred. No architecture changes, no new optimization milestones, no new data acquisition, no synthetic training data, no pretrained weights or distillation, no tools in Genesis, no local test execution, no unauthorized retries, no automatic merge into main. The test split must not be used. Preserve all historical checkpoints. A100-80GB only; CPU work on CPU.",
+  "configs": {
+    "accounting": "96efb7d9809ce31648f66950a1b33f7d2f5f0dc1c1dc05989b61cd41924d05da",
+    "f1-s20261210": "3acf62ddaf377e6ae45a021da51e93e0e12757a186acc3297f3cbfec5826800c",
+    "f1-s20261211": "f2a214a2fef3ba8055d8d5235c2fcca6ecabd104db554c5208389591bf8f441f",
+    "f1-s20261212": "2c6f79af86c48006fdf4d1b66081125e2f4f030f11d834dc273cb94d3a6e6e37",
+    "protected": "28cebd13537c98d23d72ee9406e09fb9ac61bb39b7788227dff59e3149baf648"
+  },
+  "execution_region": [
+    "us"
+  ],
+  "execution_sources": {
+    "infra/modal/f3a.py": "73b8ff822b827b6cda7f7a6c12c484741d4894e594a7001d2d6ea16c91f61825",
+    "infra/modal/f3a_plan.py": "ad84db31e42ad48a6bf136f204e82042370720d3ae10ca294eedd3a4815bc5ec",
+    "infra/modal/plan.py": "15f6cc8022472f3296ae338874baac97e526fe46b53e2ec18292078a043e3d0d",
+    "src/rina/architecture/__init__.py": "190223428d7b88aed99906967c21fbe928d986287819bdeb99b06f1187001e9d",
+    "src/rina/architecture/cell.py": "c8b3f0370bc253c6ff5935bbb7ffdcda4015a6dd0948882d7cbba133ab0e9e92",
+    "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
+    "src/rina/architecture/dispatch.py": "ae3b7d34814c2df3f4eea30543f22304cff54bbc92a35f1745f1abbce289af1b",
+    "src/rina/architecture/foundation.py": "9559c89ee8576871f17fe285c30334bf043472c43748e93505f47a72b214a56b",
+    "src/rina/architecture/policy.py": "17bcf7d5a6bb34c93653ae0043cc53b3ebb60712b522c30fd693a3b0115e93d8",
+    "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",
+    "src/rina/data/learning/__init__.py": "8c15a8b866ebb8a266e01056778f46fe3891f521edde4fd6104e1e5cb4df3239",
+    "src/rina/data/learning/fast.py": "97f2c06e2adaa862c2832c73f76e13503fb7c00a1ca1565eba854f5b44fd7a27",
+    "src/rina/data/learning/packing.py": "279ac8a4b6c1fc94cd91a4e693d0bc21f086eaa8e4219cc6e39bd27f7671606a",
+    "src/rina/data/learning/tokenizer.py": "db901001996b9b9d72123525eb567a1fca8c010c422b54788545b14639c2ac14",
+    "src/rina/training/__init__.py": "d0ede6be24152ae1aa28ff73292abb3a4e41960862b77c7b57c79919f07dd537",
+    "src/rina/training/controls.py": "13fb774c383577610e5d0a2837cdedd5e2fd610fae1756a75e6c7f94bf040874",
+    "src/rina/training/dynamics.py": "c8a38e11ba6cd5d8ecd6668d8afdba20eb21b8cdde25c7b044fee030662642b0",
+    "src/rina/training/engine.py": "9dd5ffb146eb4ebddc6389b03dd89889ef32f0eefd2875c28ae1cc0a86a74d62",
+    "src/rina/training/f3_baselines.py": "b9e8daa25a88baad52ba344b82644420ca1c2ef035b8b754a2b0819d3b49a9cd",
+    "src/rina/training/f3a.py": "860388af500a114ad615a6013373059a3461420a21173e95aae0454ae480f405",
+    "src/rina/training/generation.py": "7a1155e89335a55ad000d9111e62d5cb08843d55300de933fed2a7175c6be6b1",
+    "src/rina/training/rs01.py": "e438cb90a21d383b31a77339e8cd9caa5e178b65267c8f1e25b31fb830223bdd",
+    "src/rina/training/rs01_controls.py": "0eaf4d1311523b9f21baed1b8fc6c7bad4d6037e493f36bb6f9b56f4880e9c3a",
+    "src/rina/training/rs01_ngram.py": "6c1429ad2dcbd4d5f8225496a5cf84b3c9e3533e0c0b70772b485bfb0d1514c4",
+    "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c"
+  },
+  "expected_total_usd": 1.6536,
+  "gate_evidence": {
+    "accounting.json": "96efb7d9809ce31648f66950a1b33f7d2f5f0dc1c1dc05989b61cd41924d05da",
+    "data-gates.json": "d81ee3133d7ec855f94af3c2cf543803368d49b5dfc6f3f798383673211701c7"
+  },
+  "owner": "Fernando Albornoz",
+  "plans": {
+    "after": "02b634314093037b289fe1ea566ecece57f728e3e3c90bbf4e8201a44e09fe0c",
+    "before": "1cb30e703505edd8eea5381f49537b80b22e082c6a45176b4f666e57e3e9527a",
+    "stage": "ecef79f922f900c52e29d12406ac45965bb333d756a9297e943b4503b885e6a4",
+    "train": "29ab29362987a056b456686c53a6bf61c944181ec13c8a67f5b8c84707aa4eac"
+  },
+  "region_multiplier": 1.15,
+  "signed_on": "2026-12-03",
+  "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+  "snapshot_parquet_sha256": "86269d7deac4347a939068a0d6b67a38f8763c9f491e3aa4e97c9eb33f77e34d",
+  "spend_limit_usd": "3.00",
+  "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
+  "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+  "worst_case_total_usd": 2.5507
+}

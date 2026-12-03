@@ -1,0 +1,1479 @@
+{
+  "data_order_sha256": "50a1252c05238450ca2044e480e90a21f865a461dde0fc80ce4f757fc8498c5a",
+  "esa100_original_schedule": {
+    "ESA100_PASS": false,
+    "a_finite_and_every_expert_received_gradient_every_update": true,
+    "b_no_collapse_indicator_at_any_original_evaluation_point": false,
+    "c_fixed_subset_ce_reduction_at_least_20pct": true,
+    "collapse_indicators": [
+      {
+        "loop": 1,
+        "max_load": 0.2517793715479062,
+        "min_load": 1.8269372529434625e-05,
+        "normalized_entropy": 0.8186008638246373,
+        "set": "validation",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.22455382059550374,
+        "min_load": 0.0,
+        "normalized_entropy": 0.8332298576092655,
+        "set": "train_subset16",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.23672692213140142,
+        "min_load": 0.011139750356155444,
+        "normalized_entropy": 0.9031237530123238,
+        "set": "validation",
+        "step": 100
+      },
+      {
+        "loop": 1,
+        "max_load": 0.27260944018747196,
+        "min_load": 0.014318750119890318,
+        "normalized_entropy": 0.9127698752917524,
+        "set": "train_subset16",
+        "step": 100
+      }
+    ],
+    "d_validation_reduction_at_least_10pct_and_nonincreasing": true,
+    "fixed_subset_ce_reduction": 0.2652688841765197,
+    "validation_ce_reduction": 0.22388729079970282
+  },
+  "evaluation_points": {
+    "0": {
+      "schedule": "original",
+      "train_subset16": {
+        "bits_per_byte": 3.545587646432327,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.6728671622807156,
+            "ce": 9.065716756113247,
+            "perplexity": 8653.479350594625,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 3.6049448492111003,
+            "ce": 9.06143023860482,
+            "perplexity": 8616.46544689778,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.7507847078239998,
+            "ce": 9.063790132560781,
+            "perplexity": 8636.823403489056,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 3.123620260662644,
+            "ce": 9.056323237272792,
+            "perplexity": 8572.573320354986,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 9.06144311591295,
+        "perplexity": 8616.576404492733,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0735061678626727,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.14705343325356493,
+            "min_load": 0.10144699213732791,
+            "normalized_entropy": 0.9971456885427189
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0699219463074554,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.15298742055892944,
+            "min_load": 0.10340247303247452,
+            "normalized_entropy": 0.9954220423216658
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 3.3388268102346075,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.695509410376642,
+            "ce": 9.057036488007679,
+            "perplexity": 8578.689895642201,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 3.6397843493636266,
+            "ce": 9.061447291918382,
+            "perplexity": 8616.612387437744,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 3.214240378582243,
+            "ce": 9.06165554818106,
+            "perplexity": 8618.407037797595,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 3.3369934784504234,
+            "ce": 9.064282073352691,
+            "perplexity": 8641.073254485584,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 9.061503026861013,
+        "perplexity": 8617.092647218331,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.07433379984205,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.14838993438787806,
+            "min_load": 0.10254294348848653,
+            "normalized_entropy": 0.9975436953934952
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0714010529661087,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.14588246913516964,
+            "min_load": 0.1025505564536775,
+            "normalized_entropy": 0.9961333422687941
+          }
+        ]
+      }
+    },
+    "10": {
+      "schedule": "original",
+      "train_subset16": {
+        "bits_per_byte": 3.530790365663467,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.664799139050655,
+            "ce": 9.038351979285705,
+            "perplexity": 8419.889463380945,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 3.5893824876172715,
+            "ce": 9.022312510087758,
+            "perplexity": 8285.916207837783,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.7456535211555764,
+            "ce": 9.04688295732409,
+            "perplexity": 8492.02661822373,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 3.1168902697574605,
+            "ce": 9.036810950907892,
+            "perplexity": 8406.924167290223,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 9.02362576902205,
+        "perplexity": 8296.80490960403,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.074375487894381,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1405775079045071,
+            "min_load": 0.10256463881485703,
+            "normalized_entropy": 0.9975637431089494
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.065640839874456,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.17195525509185708,
+            "min_load": 0.10263539697773164,
+            "normalized_entropy": 0.9933632653148637
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 3.3296160293407384,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.6869093781628965,
+            "ce": 9.028139981374059,
+            "perplexity": 8334.343112772918,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 3.6267548504151654,
+            "ce": 9.02900962346634,
+            "perplexity": 8341.59416080661,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 3.2090814846678537,
+            "ce": 9.04711148359482,
+            "perplexity": 8493.967491159514,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 3.330327979895592,
+            "ce": 9.046176566269539,
+            "perplexity": 8486.030044797868,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 9.036505168723027,
+        "perplexity": 8404.353872645535,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.075218026123407,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.14470104657559027,
+            "min_load": 0.10392685079683586,
+            "normalized_entropy": 0.9979689183505409
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0707915654694635,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1556185174314788,
+            "min_load": 0.10392380428370979,
+            "normalized_entropy": 0.9958402407391628
+          }
+        ]
+      }
+    },
+    "100": {
+      "schedule": "original",
+      "train_subset16": {
+        "bits_per_byte": 2.605053567713171,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.0389706562062675,
+            "ce": 6.9156936431587,
+            "perplexity": 1007.969956531337,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.6296912922517683,
+            "ce": 6.610021842364829,
+            "perplexity": 742.4992364787136,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.282696072916266,
+            "ce": 7.521445819618636,
+            "perplexity": 1847.2361345009517,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 2.4723435949539647,
+            "ce": 7.16807450363837,
+            "perplexity": 1297.3441648153068,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 6.657724211525715,
+        "perplexity": 778.7765880878557,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.9323047936582212,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.2645848979630139,
+            "min_load": 0.038578931098509836,
+            "normalized_entropy": 0.9292421810988959
+          },
+          {
+            "collapse_flag": true,
+            "entropy_nats": 1.8980515966755929,
+            "experts_below_2pct": 1,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.27260944018747196,
+            "min_load": 0.014318750119890318,
+            "normalized_entropy": 0.9127698752917524
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 2.591305921241768,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.033588631192629,
+            "ce": 6.832952006550649,
+            "perplexity": 927.9260170026399,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.719569973169734,
+            "ce": 6.770521987894698,
+            "perplexity": 871.7668269763683,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.643191032619108,
+            "ce": 7.451740960394545,
+            "perplexity": 1722.8599669129298,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 2.668279618198093,
+            "ce": 7.247853274545937,
+            "perplexity": 1405.0852759410086,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 7.032747663603794,
+        "perplexity": 1133.1398237454948,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.944601374998451,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.2291968882002342,
+            "min_load": 0.029696864620078256,
+            "normalized_entropy": 0.9351555867387084
+          },
+          {
+            "collapse_flag": true,
+            "entropy_nats": 1.877993049291626,
+            "experts_below_2pct": 1,
+            "experts_below_half_uniform": 2,
+            "max_load": 0.23672692213140142,
+            "min_load": 0.011139750356155444,
+            "normalized_entropy": 0.9031237530123238
+          }
+        ]
+      }
+    },
+    "1000": {
+      "schedule": "extended",
+      "train_subset16": {
+        "bits_per_byte": 1.8718886582565468,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.260029314546813,
+            "ce": 4.273713647757117,
+            "perplexity": 71.78773557585616,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 1.8867530224510551,
+            "ce": 4.742563785451098,
+            "perplexity": 114.72796283090888,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 1.7070983414588115,
+            "ce": 5.624860811031971,
+            "perplexity": 277.2336939657405,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 1.8035623945584365,
+            "ce": 5.229074810856141,
+            "perplexity": 186.62006476653173,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 4.7839778021513535,
+        "perplexity": 119.57906712401683,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0456896815475,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1762553874216171,
+            "min_load": 0.08061694233690288,
+            "normalized_entropy": 0.9837687862554338
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0046114806880753,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.17735051580218925,
+            "min_load": 0.038324846675251524,
+            "normalized_entropy": 0.9640143473659228
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 1.930711385095189,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.301032732398439,
+            "ce": 4.3715302510401886,
+            "perplexity": 79.16468089339897,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.068833594144311,
+            "ce": 5.150477272744569,
+            "perplexity": 172.51380680963453,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.035568219727924,
+            "ce": 5.738717668693682,
+            "perplexity": 310.6657789926745,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 1.9685592380599284,
+            "ce": 5.347201403631553,
+            "perplexity": 210.0197142372597,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 5.239908523079623,
+        "perplexity": 188.65284423510485,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0343124627042988,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1937740997871585,
+            "min_load": 0.06937185519847597,
+            "normalized_entropy": 0.9782975005207022
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.058355991529434,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1774519383907318,
+            "min_load": 0.0921035185456276,
+            "normalized_entropy": 0.9898599937878665
+          }
+        ]
+      }
+    },
+    "20": {
+      "schedule": "original",
+      "train_subset16": {
+        "bits_per_byte": 3.4932554587567246,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.6353681144807797,
+            "ce": 8.938529086342148,
+            "perplexity": 7619.980475005314,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 3.5506485101156615,
+            "ce": 8.924950345151633,
+            "perplexity": 7517.2100577886995,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.7238320261361677,
+            "ce": 8.974981492017816,
+            "perplexity": 7902.871804997623,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 3.0914352180052624,
+            "ce": 8.963009029594797,
+            "perplexity": 7808.81911388898,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 8.92769796869288,
+        "perplexity": 7537.892922458928,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0643464941429936,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1669861487972852,
+            "min_load": 0.09484724488450784,
+            "normalized_entropy": 0.9927408165922049
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0140329745832495,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.24537744752500285,
+            "min_load": 0.0834810125309078,
+            "normalized_entropy": 0.968545128206034
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 3.301052113526141,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.6544204335723545,
+            "ce": 8.918975622503472,
+            "perplexity": 7472.430717882029,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 3.593089324076578,
+            "ce": 8.945197407359323,
+            "perplexity": 7670.962745112074,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 3.188926409853889,
+            "ce": 8.990289863553905,
+            "perplexity": 8024.782650277807,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 3.304743385171025,
+            "ce": 8.976681080343814,
+            "perplexity": 7916.314854248076,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 8.958983325176193,
+        "perplexity": 7777.446307470567,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0706083858028435,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.14837927895219208,
+            "min_load": 0.09772135171709431,
+            "normalized_entropy": 0.995752149940288
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.04015422902876,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.20729191446831885,
+            "min_load": 0.08696221495447892,
+            "normalized_entropy": 0.9811067962894797
+          }
+        ]
+      }
+    },
+    "200": {
+      "schedule": "extended",
+      "train_subset16": {
+        "bits_per_byte": 2.3848096203530518,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.7815557379567486,
+            "ce": 6.042604710577061,
+            "perplexity": 420.98816033914494,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.4096867675444305,
+            "ce": 6.057015975090821,
+            "perplexity": 427.0990592036925,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.0690858151248026,
+            "ce": 6.817603551891479,
+            "perplexity": 913.7925276707488,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 2.2379589690655766,
+            "ce": 6.4885223312362745,
+            "perplexity": 657.5510024017441,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 6.094847701439719,
+        "perplexity": 443.56648549550584,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0239080408797463,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.19675415754318237,
+            "min_load": 0.0658157542347908,
+            "normalized_entropy": 0.9732940312641692
+          },
+          {
+            "collapse_flag": true,
+            "entropy_nats": 1.6823680846446394,
+            "experts_below_2pct": 1,
+            "experts_below_half_uniform": 4,
+            "max_load": 0.31504787586415367,
+            "min_load": 0.015470166930399824,
+            "normalized_entropy": 0.8090480308888951
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 2.352485609762358,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.7757679685762133,
+            "ce": 5.966662636648982,
+            "perplexity": 390.2012519430891,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.502558952592204,
+            "ce": 6.230260880097883,
+            "perplexity": 507.88796407605065,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.39321916780985,
+            "ce": 6.747014907317857,
+            "perplexity": 851.513119344736,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 2.4105098785834023,
+            "ce": 6.5476728142211496,
+            "perplexity": 697.6187947317417,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 6.384594555238613,
+        "perplexity": 592.6443993139351,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.994562649344166,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.21097775979373218,
+            "min_load": 0.05564698494006716,
+            "normalized_entropy": 0.9591818809837269
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.9066685527795588,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 2,
+            "max_load": 0.2553175332698777,
+            "min_load": 0.031351766779606785,
+            "normalized_entropy": 0.9169137552380022
+          }
+        ]
+      }
+    },
+    "300": {
+      "schedule": "extended",
+      "train_subset16": {
+        "bits_per_byte": 2.21882181392145,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.671294741734606,
+            "ce": 5.668626169816405,
+            "perplexity": 289.6363497757526,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.2368983262455147,
+            "ce": 5.622692990313391,
+            "perplexity": 276.63335197208534,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 1.9964656719858813,
+            "ce": 6.578321380903847,
+            "perplexity": 719.3308327579683,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 2.1280214256812555,
+            "ce": 6.1697800240043135,
+            "perplexity": 478.08092819318074,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 5.670633377636841,
+        "perplexity": 290.2182939681901,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.005919185928076,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.2092074846310452,
+            "min_load": 0.05119306833166078,
+            "normalized_entropy": 0.9646432206541541
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.9347202793954303,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 2,
+            "max_load": 0.2631729572620946,
+            "min_load": 0.02813576565834618,
+            "normalized_entropy": 0.9304037841970324
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 2.2403057772148336,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.6731885769012071,
+            "ce": 5.6219911286432485,
+            "perplexity": 276.43926174586574,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.354641499462494,
+            "ce": 5.862012083895433,
+            "perplexity": 351.430540848357,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.3236623435603803,
+            "ce": 6.550918813642351,
+            "perplexity": 699.8869441499779,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 2.312562950469192,
+            "ce": 6.281619377084115,
+            "perplexity": 534.6537692324033,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 6.080140940254394,
+        "perplexity": 437.09079406508465,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.965021816066102,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 2,
+            "max_load": 0.20452258067027695,
+            "min_load": 0.03950295239501801,
+            "normalized_entropy": 0.9449757430923967
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0257724634619065,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.18271200358867645,
+            "min_load": 0.06972810626029968,
+            "normalized_entropy": 0.9741906290019705
+          }
+        ]
+      }
+    },
+    "400": {
+      "schedule": "extended",
+      "train_subset16": {
+        "bits_per_byte": 2.146345726021598,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.5160859230712167,
+            "ce": 5.142195523389296,
+            "perplexity": 171.09099053744555,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.1677112080839716,
+            "ce": 5.448783465797883,
+            "perplexity": 232.47517980405073,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 1.885885862577372,
+            "ce": 6.213962737158825,
+            "perplexity": 499.6774234687114,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 2.0287691645608477,
+            "ce": 5.882017593322059,
+            "perplexity": 358.5318839994881,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 5.485406551153158,
+        "perplexity": 241.14696264762472,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.024711058130549,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1715274887418189,
+            "min_load": 0.06356920254551468,
+            "normalized_entropy": 0.973680200932663
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.8350703261829686,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 3,
+            "max_load": 0.25395196487045313,
+            "min_load": 0.027839869053364774,
+            "normalized_entropy": 0.8824822864222205
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 2.1439031053882687,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.52166685534805,
+            "ce": 5.112871124999511,
+            "perplexity": 166.14669866534712,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.2977590742861898,
+            "ce": 5.720400095904526,
+            "perplexity": 305.02693857520035,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.221252868188343,
+            "ce": 6.262203819930318,
+            "perplexity": 524.3732919607336,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 2.178420023689113,
+            "ce": 5.917246676228747,
+            "perplexity": 371.3877541448772,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 5.81850619481741,
+        "perplexity": 336.46905881163826,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.9988968301919654,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.20980700459690757,
+            "min_load": 0.05088172385689386,
+            "normalized_entropy": 0.9612661813888723
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0208570204119543,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.17581834996152632,
+            "min_load": 0.06418639277995244,
+            "normalized_entropy": 0.9718268005646578
+          }
+        ]
+      }
+    },
+    "50": {
+      "schedule": "original",
+      "train_subset16": {
+        "bits_per_byte": 2.9475019949155135,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.240310219138789,
+            "ce": 7.5985885790179095,
+            "perplexity": 1995.3775888675834,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.990260316381148,
+            "ce": 7.516352228824194,
+            "perplexity": 1837.8509918603672,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.390746951085433,
+            "ce": 7.87747167674176,
+            "perplexity": 2637.196438470703,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 2.630742504255534,
+            "ce": 7.627321019974563,
+            "perplexity": 2053.541248202085,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 7.532918185746121,
+        "perplexity": 1868.5503321271492,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.9855594557153806,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.24767545617593956,
+            "min_load": 0.05883487883702282,
+            "normalized_entropy": 0.9548522600502564
+          },
+          {
+            "collapse_flag": true,
+            "entropy_nats": 1.732652779680681,
+            "experts_below_2pct": 2,
+            "experts_below_half_uniform": 2,
+            "max_load": 0.22455382059550374,
+            "min_load": 0.0,
+            "normalized_entropy": 0.8332298576092655
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 2.821879115542762,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 2.233025456283867,
+            "ce": 7.50306897774362,
+            "perplexity": 1813.599779738839,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 3.051635809697439,
+            "ce": 7.5972185133821695,
+            "perplexity": 1992.6456624893124,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.7804098009329725,
+            "ce": 7.838591060807495,
+            "perplexity": 2536.6283597883225,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 2.823057849951572,
+            "ce": 7.668277695656813,
+            "perplexity": 2139.3935834885856,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 7.658518276103656,
+        "perplexity": 2118.615897909603,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.995787473081648,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.22983327507972717,
+            "min_load": 0.05397229641675949,
+            "normalized_entropy": 0.9597708966944032
+          },
+          {
+            "collapse_flag": true,
+            "entropy_nats": 1.702232642291949,
+            "experts_below_2pct": 2,
+            "experts_below_half_uniform": 3,
+            "max_load": 0.2517793715479062,
+            "min_load": 1.8269372529434625e-05,
+            "normalized_entropy": 0.8186008638246373
+          }
+        ]
+      }
+    },
+    "500": {
+      "schedule": "extended",
+      "train_subset16": {
+        "bits_per_byte": 2.0313808258865937,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.4404226326588618,
+            "ce": 4.885564004474363,
+            "perplexity": 132.36509879348287,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.0474183887861646,
+            "ce": 5.146414071572417,
+            "perplexity": 171.8142706480909,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 1.840799335774447,
+            "ce": 6.065403376775055,
+            "perplexity": 430.6963755519965,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 1.9663873687680107,
+            "ce": 5.701153832788752,
+            "perplexity": 299.212442995908,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 5.191591249774783,
+        "perplexity": 179.7543595608258,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.060467586081764,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.15797904133796692,
+            "min_load": 0.09305579215288162,
+            "normalized_entropy": 0.9908754561175382
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0199289552091324,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.17760781877633997,
+            "min_load": 0.05255997533887634,
+            "normalized_entropy": 0.9713804955427469
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 2.0775980913651804,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.473694602044908,
+            "ce": 4.951682131592215,
+            "perplexity": 141.4126386323459,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.1980492607473203,
+            "ce": 5.472166922412407,
+            "perplexity": 237.97530848125223,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.1790453602572284,
+            "ce": 6.143211506546593,
+            "perplexity": 465.54627757580374,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 2.139889122609255,
+            "ce": 5.812585112403796,
+            "perplexity": 334.4826843316744,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 5.638555835180741,
+        "perplexity": 281.05653328909847,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.018503532749977,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.19235822271766928,
+            "min_load": 0.06413158678812404,
+            "normalized_entropy": 0.9706950122384151
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.064429406425834,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.15385399873445926,
+            "min_load": 0.0868160582096581,
+            "normalized_entropy": 0.9927806889719657
+          }
+        ]
+      }
+    },
+    "650": {
+      "schedule": "extended",
+      "train_subset16": {
+        "bits_per_byte": 1.9786009932810433,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.3255991530552387,
+            "ce": 4.496110627319037,
+            "perplexity": 89.66770110184943,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 1.9971775268060048,
+            "ce": 5.020128071369053,
+            "perplexity": 151.4306964888177,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 1.7657557889103879,
+            "ce": 5.818136130580104,
+            "perplexity": 336.3445666824751,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 1.8762249894191831,
+            "ce": 5.4397457283825625,
+            "perplexity": 230.38359600280722,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 5.056702058330357,
+        "perplexity": 157.0716480617597,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0352541805972675,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1678609648984383,
+            "min_load": 0.06907059791473752,
+            "normalized_entropy": 0.9787503710987363
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 1.9554945257662062,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.20995044238976146,
+            "min_load": 0.02834964480214615,
+            "normalized_entropy": 0.9403940849361404
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 2.0041229841926493,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.3655480765188093,
+            "ce": 4.5883047959500205,
+            "perplexity": 98.32760344764729,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.1565981732754778,
+            "ce": 5.368972115174866,
+            "perplexity": 214.64212689063902,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.0928838224897373,
+            "ce": 5.900303047691695,
+            "perplexity": 365.1481083911788,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 2.03880788849296,
+            "ce": 5.5380179535916785,
+            "perplexity": 254.17371576637993,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 5.439145999365973,
+        "perplexity": 230.24546969865443,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.026328876689108,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.19667284190654755,
+            "min_load": 0.062444716691970825,
+            "normalized_entropy": 0.97445820720316
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.046091497744944,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.16924594342708588,
+            "min_load": 0.07970622926950455,
+            "normalized_entropy": 0.9839620190005676
+          }
+        ]
+      }
+    },
+    "800": {
+      "schedule": "extended",
+      "train_subset16": {
+        "bits_per_byte": 1.912040988169763,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.2855939698360415,
+            "ce": 4.360422754401257,
+            "perplexity": 78.29022496518468,
+            "supervised_tokens": 3017,
+            "target_bytes": 14763
+          },
+          "narrative_essays": {
+            "bits_per_byte": 1.928215870304059,
+            "ce": 4.84678526983694,
+            "perplexity": 127.33039832089872,
+            "supervised_tokens": 581438,
+            "target_bytes": 2108512
+          },
+          "natural_sciences": {
+            "bits_per_byte": 1.7320305939173657,
+            "ce": 5.707012170668953,
+            "perplexity": 300.97047513007453,
+            "supervised_tokens": 24068,
+            "target_bytes": 114411
+          },
+          "programming": {
+            "bits_per_byte": 1.8277644677750975,
+            "ce": 5.29924396708249,
+            "perplexity": 200.18540599227086,
+            "supervised_tokens": 12089,
+            "target_bytes": 50566
+          }
+        },
+        "ce": 4.88659493921355,
+        "perplexity": 132.5016289368266,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.033692701772688,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.18093823982168197,
+            "min_load": 0.0770645943940149,
+            "normalized_entropy": 0.9779994585131782
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0075992902126893,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.1809527108711819,
+            "min_load": 0.03562480543973142,
+            "normalized_entropy": 0.96545118002735
+          }
+        ]
+      },
+      "validation": {
+        "bits_per_byte": 1.956130659269567,
+        "by_domain": {
+          "legal": {
+            "bits_per_byte": 1.323917207029111,
+            "ce": 4.448423145919722,
+            "perplexity": 85.4920292045986,
+            "supervised_tokens": 76680,
+            "target_bytes": 371708
+          },
+          "narrative_essays": {
+            "bits_per_byte": 2.0928040773254932,
+            "ce": 5.210153135119789,
+            "perplexity": 183.1220984711732,
+            "supervised_tokens": 297463,
+            "target_bytes": 1068389
+          },
+          "natural_sciences": {
+            "bits_per_byte": 2.062196767031104,
+            "ce": 5.8137894414888125,
+            "perplexity": 334.8857542225279,
+            "supervised_tokens": 160932,
+            "target_bytes": 654555
+          },
+          "programming": {
+            "bits_per_byte": 1.9975792157297718,
+            "ce": 5.426028427136557,
+            "perplexity": 227.2449310359798,
+            "supervised_tokens": 120375,
+            "target_bytes": 471725
+          }
+        },
+        "ce": 5.308895877909074,
+        "perplexity": 202.1269323266222,
+        "routing": [
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.025048103115235,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 1,
+            "max_load": 0.20357866661093632,
+            "min_load": 0.06025391467010198,
+            "normalized_entropy": 0.9738422853086507
+          },
+          {
+            "collapse_flag": false,
+            "entropy_nats": 2.0617151684744757,
+            "experts_below_2pct": 0,
+            "experts_below_half_uniform": 0,
+            "max_load": 0.1629079978791476,
+            "min_load": 0.09297436198668593,
+            "normalized_entropy": 0.9914754164278934
+          }
+        ]
+      }
+    }
+  },
+  "exposure": {
+    "cursor_rows_at_end": 11776,
+    "epoch_index_at_end": 4,
+    "matches_preflight_accounting": true,
+    "passes_over_training_data": 4.903455763108895,
+    "repeated_supervised_exposures": 25995454,
+    "supervised_target_exposures": 32655054,
+    "unique_supervised_exposures": 6659600,
+    "unique_supervised_target_positions_per_epoch": 6659600
+  },
+  "final_displacement_from_init": {
+    "plastic_a": {
+      "l2_from_init": 3.3936798572540283,
+      "relative_to_init_norm": 0.5208931046273814
+    },
+    "plastic_b": {
+      "l2_from_init": 3.506056785583496,
+      "relative_to_init_norm": null
+    },
+    "router": {
+      "l2_from_init": 0.8185593485832214,
+      "relative_to_init_norm": 0.5066605241853009
+    },
+    "shared": {
+      "l2_from_init": 71.06612396240234,
+      "relative_to_init_norm": 1.5736627645999752
+    },
+    "stable": {
+      "l2_from_init": 44.295318603515625,
+      "relative_to_init_norm": 0.7581169935566514
+    }
+  },
+  "init_report": {
+    "batch_ce": 9.06170654296875,
+    "grad_norm": 0.37267807126045227,
+    "init_state_sha256": "13f57ae300a98d69d24b9b53acbad6e4b96f0598a39b0c2624fe87abe84f75b2",
+    "logit_max_abs": 3.428889036178589,
+    "logit_rms": 0.32038944959640503,
+    "name": "f1-s20261210",
+    "validation_ce": 9.061503026861013
+  },
+  "init_state_sha256": "13f57ae300a98d69d24b9b53acbad6e4b96f0598a39b0c2624fe87abe84f75b2",
+  "integrity": {
+    "all_loadable_finite": true,
+    "files": {
+      "checkpoint.pt": {
+        "bytes": 66983451,
+        "finite": true,
+        "sha256": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+        "step": 1000
+      }
+    },
+    "final_model_matches_live_state": true,
+    "parameters": 5575944,
+    "run_id": "c4ffd9c164b7d692c460328f5bcbe7b7d742c559f3e898d2fd86e02f692acd95"
+  },
+  "name": "f1-s20261210",
+  "parameters": 5575944,
+  "routing_eval_collapse_indicators_later_points": 1,
+  "routing_train_collapse_loop_steps": 264,
+  "run_id": "c4ffd9c164b7d692c460328f5bcbe7b7d742c559f3e898d2fd86e02f692acd95",
+  "seed": 20261210,
+  "steps": 1000,
+  "stop": "step_limit",
+  "throughput": {
+    "core_train_step_tokens_per_s_mean": 333243.79400490137,
+    "core_train_step_tokens_per_s_median": 331434.29414669704,
+    "diagnostic_seconds_outside_step": 5.992514139000015,
+    "end_to_end_supervised_tokens_per_s": 235190.96691616235,
+    "estimated_compute_usd_at_config_rate": 0.12629381349014498,
+    "evaluation_seconds": 14.10875148400001,
+    "loop_wall_seconds": 138.84484777699998,
+    "note": "core = timed step minus in-step gradient statistics; end-to-end = supervised targets / loop wall (includes diagnostics and evaluation, excludes setup)"
+  },
+  "train_ce_last50_updates_mean": 5.1803262996673585
+}

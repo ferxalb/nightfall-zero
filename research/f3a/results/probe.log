@@ -1,0 +1,29 @@
+== modal secrets (names)
+                                    Secrets                                     
+┏━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━┓
+┃ Name               ┃ Created at         ┃ Created by    ┃ Last used at       ┃
+┡━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━┩
+│ huggingface-secret │ 2026-11-29 03:47   │ enosislabsoff │ 2026-11-30 04:47   │
+│                    │ UTC                │               │ UTC                │
+└────────────────────┴────────────────────┴───────────────┴────────────────────┘
+== modal volumes
+┏━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+┃ Name                  ┃ Created at           ┃ Created by    ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+│ nz-scratch            │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ nz-artifacts          │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ nz-quarantine         │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ nz-metrics            │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ nz-raw                │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ nz-tokenizers         │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ nz-snapshots          │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ nz-curated            │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ nz-checkpoints        │ 2026-12-01 05:08 UTC │ enosislabsoff │
+│ friday-zero-squad-sft │ 2026-11-29 17:12 UTC │ enosislabsoff │
+│ friday-zero           │ 2026-11-29 03:44 UTC │ enosislabsoff │
+│ friday-zero-era52     │ 2026-11-29 03:37 UTC │ enosislabsoff │
+└───────────────────────┴──────────────────────┴───────────────┘
+== snapshots volume
+711252cc29045574b706f86d8a1df6052f6a1c4007901a328c82c3b3e947f1cf
+== tokenizers volume
+tokenizer-bpe-final1

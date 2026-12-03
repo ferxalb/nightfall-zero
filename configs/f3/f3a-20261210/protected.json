@@ -1,0 +1,40 @@
+{
+  "dynamics": {
+    "rina-dynamics-20261203/full-dense/checkpoint.pt": "b695f8e33ca8015a0cc0eb896264b4120cb918c5e9274e719216786963b76357",
+    "rina-dynamics-20261203/full-dense/model-step-0010.pt": "1be86a7709bd42aef095957a75a61b21ad4c1f2632583e71524586d66003446c",
+    "rina-dynamics-20261203/full-dense/model-step-0020.pt": "d70a5790cacbe9420c8e21fc0b3479ee266e49864ac226b8e69dc018538bd91e",
+    "rina-dynamics-20261203/full-dense/model-step-0050.pt": "43c3c2908f3426a135d76e09bbfe9d777bee94ec26bc2f74ade34b6688f40cd7",
+    "rina-dynamics-20261203/full-dense/model-step-0100.pt": "29325eae03fc9af9b8b0536d1f93fce24f1a1d48a219daf6665a42abb29b2437",
+    "rina-dynamics-20261203/full-f1/checkpoint.pt": "ee72cc4ee1723810052d2166d057fc09f71a2e8537ceb6db5cfaed7e80478ff7",
+    "rina-dynamics-20261203/full-f1/model-step-0010.pt": "070a6d32c6909b2ccf667390513650df26577710fe1bc1b208037f0080c9b71e",
+    "rina-dynamics-20261203/full-f1/model-step-0020.pt": "e17f925a1dfadc584968c57d8ee5fe0033994abb9171fc48eb5b37a1e6f85c34",
+    "rina-dynamics-20261203/full-f1/model-step-0050.pt": "e1760cc6e269dba7085d574bdae351b1a61ddbb2838c3ebd1987848165ff15c4",
+    "rina-dynamics-20261203/full-f1/model-step-0100.pt": "84358b29c18a3144ab31257d8e8bb79d68dc964ed2c622b2b0787f8dca0d5f6a",
+    "rina-dynamics-20261203/full-recurrent/checkpoint.pt": "82e1ab1d7751a59f64386e3aef611400b1e460c050d8889424b6d6f0d61e879d",
+    "rina-dynamics-20261203/full-recurrent/model-step-0010.pt": "6f5ffb6ae1e85e573394f9b88956a270f8c6888bb08fc6ff691123f215b9fc28",
+    "rina-dynamics-20261203/full-recurrent/model-step-0020.pt": "9759a2ae2ed4367c407ac710a6570bd24068f9bfd740fe65873963dee2d6c6ed",
+    "rina-dynamics-20261203/full-recurrent/model-step-0050.pt": "80e6ba0c10e29c37c0ee617fb1108575ffc40ad4e02a5ea83251ce3149f4fc3b",
+    "rina-dynamics-20261203/full-recurrent/model-step-0100.pt": "dac38657788f04e594456d9cabb7080a07e17eb4cae73db815e752c2e708a623",
+    "rina-dynamics-20261203/subset16-f1/checkpoint.pt": "fbb571f79748522a76bafc9dd5d91656ab258affe6fabe94e1378176c2e3b608",
+    "rina-dynamics-20261203/subset16-f1/model-step-0010.pt": "65179f507e598718347808cb7409242ecce5aa93ba2fb95f223bf76d042d2a16",
+    "rina-dynamics-20261203/subset16-f1/model-step-0020.pt": "2a7d7d4fa9ba34f905740c0bfe9ca3928ec1b14527cdf0323eca5d60df07bed7",
+    "rina-dynamics-20261203/subset16-f1/model-step-0050.pt": "5aee2955529f3dfa20c76d0947cc992b3af55c40e7f5d4f11203fcb669c7cb1b",
+    "rina-dynamics-20261203/subset16-f1/model-step-0100.pt": "d7f97814922231f6b3406681f1067176aa6e0889d14661af24ae92e0f7d1a18c"
+  },
+  "first_checkpoint": {
+    "path": "rina-genesis-smoke-20261203/checkpoint.pt",
+    "sha256": "9379d0cadf994904f627b559fdb334429f8c0f3e93288d56d1a5a3e33ce4d818"
+  },
+  "rs01": {
+    "rina-rs01-20261203/dense-s20261202/checkpoint.pt": "069311d0d59c4d94bd986ea6f05f394f034fa41490082be7a0a2fb8e8cd82fc8",
+    "rina-rs01-20261203/dense-s20261203/checkpoint.pt": "a4f61c6688998e72403133e75eaeec04c1b5dede65c2cd829955952b7551f55f",
+    "rina-rs01-20261203/f1ref-s20261202/checkpoint.pt": "3db16a332b2081fb248a0004052d8518801693ab9dc12213251cf60275b09751",
+    "rina-rs01-20261203/f1ref-s20261203/checkpoint.pt": "25869ba998fa01cdf07b14c2debad3e12cb6df5cda01e2f238c2d6849e311917",
+    "rina-rs01-20261203/f1ref-s20261204/checkpoint.pt": "dae8f179124c296caf565f249b196abad7c9e38778ed4f6fe642823c51719d95",
+    "rina-rs01-20261203/f1rs01-s20261202/checkpoint.pt": "82c9784407970828521bbcae33735c012fd25374feecfde8c77dc3a451407952",
+    "rina-rs01-20261203/f1rs01-s20261203/checkpoint.pt": "817dd4bf68bb057536d850ec0242ebef002096a60da42ec391fd857c726eae93",
+    "rina-rs01-20261203/f1rs01-s20261204/checkpoint.pt": "ccfeb5e71151ea27bd57fc2858de4cc37c49dd7f78c932c47e4a554698761772",
+    "rina-rs01-20261203/gru-s20261202/checkpoint.pt": "f4845be76209155df1b4cb2254f7ed51e00e0bb11428f163fbb68435f20d94f6",
+    "rina-rs01-20261203/gru-s20261203/checkpoint.pt": "27027112b1114c511054a44cd7e3aa1ccfa977a4dc92ce9d9b90ca8cc97d76d1"
+  }
+}

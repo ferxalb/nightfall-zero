@@ -1,0 +1,48 @@
+name: f3a-stage
+# Tiny CPU job (no GPU). Copies the frozen snapshot and tokenizer from the PRIVATE Hugging Face dataset to the Modal volumes
+# nz-snapshots / nz-tokenizers (new paths only; nothing existing is touched) using the owner's existing Modal secret, after
+# verifying every hash against the signed authorization. Runs ONLY when research/f3a/STAGE changes on this branch.
+# Corpus text never enters Git.
+on:
+  push:
+    branches: ["claude/bold-volta-ktzq01"]
+    paths: ["research/f3a/STAGE"]
+permissions:
+  contents: write
+concurrency:
+  group: f3a-stage
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  AUTH: research/f3a/authorization.json
+  RES: research/f3a/results
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Stage inputs on the Modal volumes (CPU only)
+        run: |
+          mkdir -p "$RES"
+          set -o pipefail
+          {
+            python -m modal run -m infra.modal.f3a::stage --authorization "$AUTH"
+            echo "== snapshots volume"; python -m modal volume ls nz-snapshots / || true
+            echo "== staged snapshot"; python -m modal volume ls nz-snapshots /1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb || true
+            echo "== staged tokenizer"; python -m modal volume ls nz-tokenizers /tokenizer-bpe8192-f3 || true
+          } 2>&1 | tee "$RES/stage.log"
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f3a-ci"
+          git config user.email "f3a-ci@users.noreply.github.com"
+          git add "$RES"
+          git commit -m "test(f3a): staging evidence from CI (tests: not run locally)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

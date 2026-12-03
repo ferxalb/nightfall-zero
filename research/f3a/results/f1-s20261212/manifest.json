@@ -1,0 +1,166 @@
+{
+  "run_id": "bea2631badc9be9cf335be3a9e4aa1509e0f699941ba26030ddeb0cba147f105",
+  "binding": {
+    "config_sha256": "2c6f79af86c48006fdf4d1b66081125e2f4f030f11d834dc273cb94d3a6e6e37",
+    "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+    "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+    "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6"
+  },
+  "config": {
+    "accumulation": 1,
+    "balance_coef": 0.01,
+    "batch_size": 64,
+    "betas": [
+      0.9,
+      0.95
+    ],
+    "clip_norm": 1.0,
+    "data_seed": 20261212,
+    "device": "cuda",
+    "eps": 1e-08,
+    "eval_steps_extended": [
+      200,
+      300,
+      400,
+      500,
+      650,
+      800,
+      1000
+    ],
+    "eval_steps_original": [
+      10,
+      20,
+      50,
+      100
+    ],
+    "foundation": "F1",
+    "hourly_rate_usd": 3.274574,
+    "init_seed": 20261212,
+    "kind": "f1",
+    "loss_impl": "ignore_index",
+    "lr": 0.001,
+    "max_cost_usd": 0.75,
+    "max_epochs": 10,
+    "max_seconds": 800,
+    "max_steps": 1000,
+    "max_supervised_tokens": 40000000,
+    "min_lr_ratio": 0.1,
+    "model": {
+      "chunk_size": 64,
+      "expert_backend": "grouped",
+      "grouped_layout": "v2",
+      "grouped_select": "index",
+      "temporal_backend": "chunk_wy",
+      "train_seq_len": 512,
+      "vocab": 8192
+    },
+    "name": "f1-s20261212",
+    "precision": "fp32",
+    "router_diag_every": 10,
+    "router_diag_until": 100,
+    "router_lr": 0.001,
+    "subset_seed": 20261202,
+    "target_parameters": 5575944,
+    "tf32": false,
+    "variant": "E",
+    "warmup_steps": 50,
+    "weight_decay": 0.1
+  },
+  "authorization_plans": {
+    "after": "02b634314093037b289fe1ea566ecece57f728e3e3c90bbf4e8201a44e09fe0c",
+    "before": "1cb30e703505edd8eea5381f49537b80b22e082c6a45176b4f666e57e3e9527a",
+    "stage": "ecef79f922f900c52e29d12406ac45965bb333d756a9297e943b4503b885e6a4",
+    "train": "29ab29362987a056b456686c53a6bf61c944181ec13c8a67f5b8c84707aa4eac"
+  },
+  "torch": "2.15.0+cu132",
+  "cuda": "13.2",
+  "modal_region": "us-west",
+  "parameters": 5575944,
+  "determinism": {
+    "use_deterministic_algorithms": true,
+    "cublas_workspace_config": ":4096:8",
+    "cuda_matmul_tf32": false,
+    "cudnn_tf32": false
+  },
+  "init_state_sha256": "5925978b5c51b37513a2e11d91df5a3617a99edce3dcca38b233a5b7e1244221",
+  "data_order_sha256": "8652c9316b9ad59143cb129b7637e9a1321d2c7eea2a7401ddd5494df098a87f",
+  "isolation": {
+    "train_documents": 968,
+    "validation_documents": 105,
+    "id_overlap": 0,
+    "test_split_read": false,
+    "near_duplicate_audit": "not repeated: bound to the unchanged snapshot id; measured twice, 0 pairs >= 0.8 spanning splits (research/f3/corpus-20261203/frozen/README.md)"
+  },
+  "exposure_basis": {
+    "unique_supervised_target_positions_per_epoch": 6659600,
+    "distinct_supervised_token_ids": 7945,
+    "distinct_token_ids": 7945,
+    "train_rows_epoch0": 13035
+  },
+  "evaluation_sets": {
+    "validation": {
+      "rows": 1283,
+      "supervised_targets": 655450,
+      "target_bytes": 2566377,
+      "by_domain": {
+        "legal": {
+          "targets": 76680,
+          "target_bytes": 371708
+        },
+        "narrative_essays": {
+          "targets": 297463,
+          "target_bytes": 1068389
+        },
+        "natural_sciences": {
+          "targets": 160932,
+          "target_bytes": 654555
+        },
+        "programming": {
+          "targets": 120375,
+          "target_bytes": 471725
+        }
+      }
+    },
+    "train_subset16": {
+      "rows": 1215,
+      "supervised_targets": 620612,
+      "target_bytes": 2288252,
+      "by_domain": {
+        "legal": {
+          "targets": 3017,
+          "target_bytes": 14763
+        },
+        "narrative_essays": {
+          "targets": 581438,
+          "target_bytes": 2108512
+        },
+        "natural_sciences": {
+          "targets": 24068,
+          "target_bytes": 114411
+        },
+        "programming": {
+          "targets": 12089,
+          "target_bytes": 50566
+        }
+      }
+    }
+  },
+  "probe_documents": [
+    "govinfo-bills-118-scale--BILLS-118s2153is",
+    "govinfo-bills-118-scale--BILLS-118sjres33is",
+    "govinfo-bills-118-scale--BILLS-118hr840ih",
+    "govinfo-bills-118-scale--BILLS-118hr1871ih",
+    "standard-ebooks-github--edward-payson-roe_barriers-burned-away",
+    "standard-ebooks-github--marie-belloc-lowndes_the-lodger",
+    "standard-ebooks-github--william-morris_the-wood-beyond-the-world",
+    "standard-ebooks-github--zane-grey_riders-of-the-purple-sage",
+    "pmc-oa-cloud--PMC3158759.1",
+    "pmc-oa-cloud--PMC9622549.1",
+    "pmc-oa-cloud--PMC7392699.1",
+    "pmc-oa-cloud--PMC6111736.1",
+    "cpython-docs-v3-10-0--Doc/library/copyreg.rst",
+    "cpython-docs-v3-10-0--Doc/library/socketserver.rst",
+    "cpython-docs-v3-10-0--Doc/reference/executionmodel.rst",
+    "cpython-docs-v3-10-0--Doc/library/shlex.rst"
+  ]
+}

@@ -1,0 +1,1 @@
+F3-A launch 1 - owner-authorized (authorization.json, USD 3.00 total limit, A100-80GB region us only). Triggers .github/workflows/f3a.yml: preflight (no GPU) -> CPU input/protected gate -> three F1 arms (one job) -> CPU integrity. Never rerun a completed arm: re-launching only fills missing arms.

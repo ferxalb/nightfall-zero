@@ -1,0 +1,35 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-wRfFWCeTmCJDswrjm3gujV
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/research/f3a/gates/accountin
+│   g.json
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/configs/f3/f3a-20261210
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/infra
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/src
+├── ✓ Created Function stage_remote.
+├── ✓ Created Function before_remote.
+├── ✓ Created Function after_remote.
+└── ✓ Created Function train_remote.
+/.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{
+  "cublas_workspace_config": ":4096:8",
+  "cuda": "13.2",
+  "gpu": "NVIDIA A100 80GB PCIe",
+  "gpu_memory_bytes": 85123137536,
+  "job_estimated_compute_usd_at_config_rate": 0.4468256800917189,
+  "job_wall_seconds": 491.23099732599997,
+  "modal_cloud_provider": "CLOUD_PROVIDER_UNSPECIFIED",
+  "modal_region": "us-west",
+  "torch": "2.15.0+cu132"
+}
+{
+  "f1-s20261210": "completed",
+  "f1-s20261211": "completed",
+  "f1-s20261212": "completed"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-wRfFWCeTmCJDswrjm3gujV

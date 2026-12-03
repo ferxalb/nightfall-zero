@@ -1,0 +1,259 @@
+{
+  "budget": {
+    "arm_seconds_conservative": 547.1235645762308,
+    "evaluation_points_per_arm": 12,
+    "evaluation_seconds_per_arm_conservative": 97.12356457623088,
+    "expected_total_usd": 1.6536,
+    "job_seconds_conservative": 1881.3706937286925,
+    "plan_est_duration_s": 1770,
+    "plan_timeout_s": 2700,
+    "pricing": "A100-80GB 0.000747 USD/s, CPU 0.0000131 USD/core/s, memory 0.00000222 USD/GiB/s (modal.com/pricing, read 2026-12-03)",
+    "probe_supervised_positions": 620612,
+    "region_multiplier": 1.15,
+    "setup_seconds_job": 240,
+    "spend_limit_usd": "3.00",
+    "train_seconds_per_arm_measured_upper_bound": 410.0,
+    "validation_supervised_positions": 655450,
+    "worst_case_total_usd": 2.5507
+  },
+  "composition_train": {
+    "max_byte_share": 0.3669466573822587,
+    "max_token_share": 0.40491186337261326,
+    "problems": [],
+    "rule": "G0: at most 40 % of TRAIN UTF-8 bytes from any single source or domain (gate = bytes; tokens reported separately)",
+    "shares": {
+      "domain:legal": {
+        "byte_share": 0.1492711908293971,
+        "bytes": 4073426,
+        "token_share": 0.12325105006059543,
+        "tokens": 820922
+      },
+      "domain:narrative_essays": {
+        "byte_share": 0.3669466573822587,
+        "bytes": 10013520,
+        "token_share": 0.40491186337261326,
+        "tokens": 2696943
+      },
+      "domain:natural_sciences": {
+        "byte_share": 0.278797550434864,
+        "bytes": 7608040,
+        "token_share": 0.26795807804979993,
+        "tokens": 1784753
+      },
+      "domain:programming": {
+        "byte_share": 0.20498460135348023,
+        "bytes": 5593776,
+        "token_share": 0.20387900851699134,
+        "tokens": 1357950
+      },
+      "source:cpython-docs-v3-10-0": {
+        "byte_share": 0.20498460135348023,
+        "bytes": 5593776,
+        "token_share": 0.20387900851699134,
+        "tokens": 1357950
+      },
+      "source:govinfo-bills-118-scale": {
+        "byte_share": 0.1492711908293971,
+        "bytes": 4073426,
+        "token_share": 0.12325105006059543,
+        "tokens": 820922
+      },
+      "source:pmc-oa-cloud": {
+        "byte_share": 0.278797550434864,
+        "bytes": 7608040,
+        "token_share": 0.26795807804979993,
+        "tokens": 1784753
+      },
+      "source:standard-ebooks-github": {
+        "byte_share": 0.3669466573822587,
+        "bytes": 10013520,
+        "token_share": 0.40491186337261326,
+        "tokens": 2696943
+      }
+    },
+    "token_share_exceeds_40pct_convention": true,
+    "train_bytes": 27288762,
+    "train_tokens": 6660568
+  },
+  "hashes": {
+    "snapshot_id": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+    "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+    "snapshot_parquet_sha256": "86269d7deac4347a939068a0d6b67a38f8763c9f491e3aa4e97c9eb33f77e34d",
+    "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
+    "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+    "verify_snapshot_problems": []
+  },
+  "owner_admission": {
+    "approval_kind": "blanket owner statement (in conversation, 2026-12-03); NOT an item-level checklist attestation",
+    "decisions_total": 194,
+    "individual_checklist_attestations_total": 0,
+    "problems": [],
+    "sources": {
+      "cpython-docs-v3-10-0": {
+        "all_approve": true,
+        "allowed_license_ids": [
+          "PSF-2.0"
+        ],
+        "basis_states_united_states_only": true,
+        "blanket_owner_statement_in_every_decision": true,
+        "checklist_attestation_not_supplied": 59,
+        "decision_log_sha256_matches": true,
+        "decisions": 59,
+        "evidence_manifest_sha256_matches": true,
+        "individual_checklist_attestations": 0,
+        "reviewer_equals_signer": true,
+        "rule_id": "f3-cpython-docs-v3-10-0-v1",
+        "sample_ids_all_decided": true,
+        "scope_united_states_only_in_every_decision": true,
+        "signed_on": "2026-12-03",
+        "signer": "Fernando Albornoz (owner, explicit conversation approval)",
+        "snapshot_documents": 351,
+        "snapshot_documents_missing_from_signed_manifest": 0
+      },
+      "govinfo-bills-118-scale": {
+        "all_approve": true,
+        "allowed_license_ids": [
+          "US-GOV-17-USC-105"
+        ],
+        "basis_states_united_states_only": true,
+        "blanket_owner_statement_in_every_decision": true,
+        "checklist_attestation_not_supplied": 56,
+        "decision_log_sha256_matches": true,
+        "decisions": 56,
+        "evidence_manifest_sha256_matches": true,
+        "individual_checklist_attestations": 0,
+        "reviewer_equals_signer": true,
+        "rule_id": "f3-govinfo-bills-118-scale-v1",
+        "sample_ids_all_decided": true,
+        "scope_united_states_only_in_every_decision": true,
+        "signed_on": "2026-12-03",
+        "signer": "Fernando Albornoz (owner, explicit conversation approval)",
+        "snapshot_documents": 449,
+        "snapshot_documents_missing_from_signed_manifest": 0
+      },
+      "pmc-oa-cloud": {
+        "all_approve": true,
+        "allowed_license_ids": [
+          "CC-BY-2.0",
+          "CC-BY-2.5",
+          "CC-BY-3.0",
+          "CC-BY-4.0",
+          "CC0-1.0"
+        ],
+        "basis_states_united_states_only": true,
+        "blanket_owner_statement_in_every_decision": true,
+        "checklist_attestation_not_supplied": 52,
+        "decision_log_sha256_matches": true,
+        "decisions": 52,
+        "evidence_manifest_sha256_matches": true,
+        "individual_checklist_attestations": 0,
+        "reviewer_equals_signer": true,
+        "rule_id": "f3-pmc-oa-cloud-v1",
+        "sample_ids_all_decided": true,
+        "scope_united_states_only_in_every_decision": true,
+        "signed_on": "2026-12-03",
+        "signer": "Fernando Albornoz (owner, explicit conversation approval)",
+        "snapshot_documents": 335,
+        "snapshot_documents_missing_from_signed_manifest": 0
+      },
+      "standard-ebooks-github": {
+        "all_approve": true,
+        "allowed_license_ids": [
+          "US-PD-pre-1931-publication"
+        ],
+        "basis_states_united_states_only": true,
+        "blanket_owner_statement_in_every_decision": true,
+        "checklist_attestation_not_supplied": 27,
+        "decision_log_sha256_matches": true,
+        "decisions": 27,
+        "evidence_manifest_sha256_matches": true,
+        "individual_checklist_attestations": 0,
+        "reviewer_equals_signer": true,
+        "rule_id": "f3-standard-ebooks-github-v1",
+        "sample_ids_all_decided": true,
+        "scope_united_states_only_in_every_decision": true,
+        "signed_on": "2026-12-03",
+        "signer": "Fernando Albornoz (owner, explicit conversation approval)",
+        "snapshot_documents": 27,
+        "snapshot_documents_missing_from_signed_manifest": 0
+      }
+    }
+  },
+  "packing": {
+    "committed_g4_unique_positions": 6659600,
+    "determinism_by_seed": {
+      "20261210": {
+        "rows": 13035,
+        "same_seed_identical": true,
+        "supervised": 6659600,
+        "target_bytes": 27286450
+      },
+      "20261211": {
+        "rows": 13035,
+        "same_seed_identical": true,
+        "supervised": 6659600,
+        "target_bytes": 27286450
+      },
+      "20261212": {
+        "rows": 13035,
+        "same_seed_identical": true,
+        "supervised": 6659600,
+        "target_bytes": 27286450
+      }
+    },
+    "epoch0_digest_by_seed": {
+      "20261210": "0266a8dae8fe66abdcbce5108d04fd918907ebcbc68aa1ef2d6b15fdbf210984",
+      "20261211": "3bb4012a5d1e237094b7e6fab27b95c96264c93ecd5dcec56c66b3b5d264fd70",
+      "20261212": "9f0d5577421d7cd460dabb49b6f7a932a9d79bad17bbe93e4eaa7196d0caaaf9"
+    },
+    "probe_documents": [
+      "govinfo-bills-118-scale--BILLS-118s2153is",
+      "govinfo-bills-118-scale--BILLS-118sjres33is",
+      "govinfo-bills-118-scale--BILLS-118hr840ih",
+      "govinfo-bills-118-scale--BILLS-118hr1871ih",
+      "standard-ebooks-github--edward-payson-roe_barriers-burned-away",
+      "standard-ebooks-github--marie-belloc-lowndes_the-lodger",
+      "standard-ebooks-github--william-morris_the-wood-beyond-the-world",
+      "standard-ebooks-github--zane-grey_riders-of-the-purple-sage",
+      "pmc-oa-cloud--PMC3158759.1",
+      "pmc-oa-cloud--PMC9622549.1",
+      "pmc-oa-cloud--PMC7392699.1",
+      "pmc-oa-cloud--PMC6111736.1",
+      "cpython-docs-v3-10-0--Doc/library/copyreg.rst",
+      "cpython-docs-v3-10-0--Doc/library/socketserver.rst",
+      "cpython-docs-v3-10-0--Doc/reference/executionmodel.rst",
+      "cpython-docs-v3-10-0--Doc/library/shlex.rst"
+    ],
+    "probe_supervised_positions": 620612,
+    "unique_train_supervised_positions": 6659600,
+    "validation_rows": 1283,
+    "validation_supervised_positions": 655450,
+    "validation_target_bytes": 2566377
+  },
+  "problems": [],
+  "rights_scope": {
+    "approval_status": {
+      "approved": 1162
+    },
+    "authorship_note": "synthetic_status stays 'unknown' per record; the basis is the 2022-11-30 date convention plus the owner's review, not proof",
+    "documents_outside_signed_license_set": 0,
+    "languages": {
+      "en": 1162
+    },
+    "licenses": {
+      "CC-BY-2.0": 70,
+      "CC-BY-2.5": 6,
+      "CC-BY-3.0": 24,
+      "CC-BY-4.0": 231,
+      "CC0-1.0": 4,
+      "PSF-2.0": 351,
+      "US-GOV-17-USC-105": 449,
+      "US-PD-pre-1931-publication": 27
+    },
+    "problems": [],
+    "scope": "United States only (owner statement and every signed rule); non-US rights are not established",
+    "synthetic_status": {
+      "not_synthetic": 1162
+    }
+  }
+}

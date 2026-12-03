@@ -1,0 +1,22 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-jSIzSFs69snLGgM3qcx4Qw
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/research/f3a/gates/accountin
+│   g.json
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/configs/f3/f3a-20261210
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/infra
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/src
+├── ✓ Created Function train_remote.
+├── ✓ Created Function stage_remote.
+├── ✓ Created Function before_remote.
+└── ✓ Created Function after_remote.
+{
+  "all_ok": true,
+  "output_root_exists": false
+}
+{}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-jSIzSFs69snLGgM3qcx4Qw
