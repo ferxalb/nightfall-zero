@@ -75,8 +75,10 @@ def test_lock_declares_torch_for_linux_x86_64_wheels():
 
 def test_image_ships_every_file_the_neural_suite_reads():
     src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
-    for needed in ("uv.lock", "configs/models/foundation.yaml", "research/foundation/accounting.py", "init_report.py"):
-        assert needed in src, needed
+    for needed in ("uv.lock", "configs/models/foundation.yaml", "research/foundation/accounting.py",
+                   "research/foundation/init_report.py"):
+        assert needed in checks.SOURCE_FILES, needed
+    assert "for resource in checks.SOURCE_FILES:" in src
 
 
 def test_app_module_imports_inside_the_container_layout(monkeypatch):
@@ -137,10 +139,13 @@ def test_source_digest_is_deterministic_and_sensitive(tmp_path):
 
 def test_image_file_set_matches_source_digest_scope():
     src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
-    for rel in (*checks.SOURCE_FILES,):
-        assert rel in src, rel  # every digested file is shipped to the image
-    for d in checks.SOURCE_DIRS:
-        assert f'"/repo/{d}"' in src, d
+    assert "for resource in checks.SOURCE_FILES:" in src
+    assert 'image.add_local_file(_REPO / resource, f"/repo/{resource}")' in src
+    assert "for directory in checks.SOURCE_DIRS:" in src
+    assert 'image.add_local_dir(_REPO / directory, f"/repo/{directory}", ignore=checks.source_ignored)' in src
+    assert "include_source=False" in src
+    assert '.add_local_python_source(' not in src
+
 
 
 def test_gpu_jobs_verify_the_source_tree_remotely_and_return_json():
@@ -212,3 +217,24 @@ def test_opt05_jobs_bind_source_and_only_the_train_step_job_builds_an_optimizer(
 def test_neural_suite_requires_the_opt05_modules():
     for mod in ("test_opt05_dispatch", "test_train_step", "test_opt05_jobs"):
         assert mod in checks.NEURAL_MODULES and checks.MIN_EXECUTED[mod] > 0
+
+
+def test_recovery_packages_review_sources_template_and_recorded_sweep():
+    assert "scripts" in checks.SOURCE_DIRS
+    assert "research/foundation/gpu/gpu_fp32_sweep.json" in checks.SOURCE_FILES
+    assert "research/foundation/bf16_thresholds.json" in checks.SOURCE_FILES
+    root = Path(__file__).resolve().parents[2]
+    assert (root / "scripts/f2_review_packet.html").is_file()
+    src = (root / "infra/modal/app.py").read_text()
+    assert "for directory in checks.SOURCE_DIRS:" in src
+    assert '.add_local_python_source("rina"' not in src
+
+
+def test_remote_preflight_collects_full_suite_before_execution():
+    import inspect
+
+    src = inspect.getsource(checks.remote_preflight)
+    assert '"--collect-only"' in src and '"tests"' in src
+    assert "scripts.f2_review" in src and "scripts/f2_review_packet.html" in src
+    suite = inspect.getsource(checks.neural_suite)
+    assert suite.index("verify_source(") < suite.index("remote_preflight(") < suite.index("proc =")

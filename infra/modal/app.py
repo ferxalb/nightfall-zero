@@ -18,36 +18,33 @@ from infra.modal.plan import GPU_ID_A100_80GB, JobPlan, require_authorization
 from infra.modal.storage import VOLUME_CATEGORIES, inventory
 
 APP_NAME = "nightfall-zero"
-IMAGE_VERSION = "2026-12-01.1"  # bump on any image change; recorded in experiment manifests
+IMAGE_VERSION = "2026-12-03.2"  # bump on any image change; recorded in experiment manifests
 
 STARTUP_TIMEOUT_S = 180
 THRESHOLDS_REL = "research/foundation/bf16_thresholds.json"
 
-app = modal.App(APP_NAME)
+app = modal.App(APP_NAME, include_source=False)
 
 # Built from uv.lock (frozen): the lockfile, not a pip range, determines every package version.
-# First build succeeded 2026-12-01 (a container started from it); no job has completed yet.
+# Validation sources are explicit mounts; no project installation or automatic source discovery is required.
 _REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo")
 if modal.is_local():
     image = (
         modal.Image.debian_slim(python_version="3.11")
         .uv_sync(str(_REPO), extras=["neural", "dev"], frozen=True, extra_options="--no-install-project")
-        .env({"NZ_IMAGE_VERSION": IMAGE_VERSION, "PYTHONHASHSEED": "0", "PYTHONPATH": "/repo/src:/repo"})
-        .add_local_python_source("rina", "infra")
-        .add_local_dir(str(_REPO / "tests"), "/repo/tests")
-        .add_local_file(str(_REPO / "pyproject.toml"), "/repo/pyproject.toml")
-        .add_local_dir(str(_REPO / "src"), "/repo/src")
-        .add_local_dir(str(_REPO / "infra"), "/repo/infra")
-        .add_local_file(str(_REPO / "data/registry/sources.yaml"), "/repo/data/registry/sources.yaml")
-        # Files the neural tests and validation jobs read at run time (checked by tests/unit/test_infra_jobs.py).
-        .add_local_file(str(_REPO / "uv.lock"), "/repo/uv.lock")
-        .add_local_file(str(_REPO / "configs/models/foundation.yaml"), "/repo/configs/models/foundation.yaml")
-        .add_local_file(str(_REPO / "research/foundation/accounting.py"), "/repo/research/foundation/accounting.py")
-        .add_local_file(str(_REPO / "research/foundation/init_report.py"), "/repo/research/foundation/init_report.py")
+        .run_commands("rm -f /.uv/pyproject.toml /.uv/uv.lock")  # build inputs; runtime copies live only in /repo
+        .env({"NZ_IMAGE_VERSION": IMAGE_VERSION, "PYTHONHASHSEED": "0", "PYTHONPATH": "/repo/src:/repo",
+              "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"})
+        .workdir("/repo")
     )
-    if (_REPO / THRESHOLDS_REL).exists():  # exists only after a recorded calibration
-        image = image.add_local_file(str(_REPO / THRESHOLDS_REL), f"/repo/{THRESHOLDS_REL}")
-else:  # inside the container this module is imported as /root/app.py; the image is already built
+    # One explicit destination per source/resource. The digest and mount exclusions share this contract.
+    # No add_local_python_source: it resolves local installations and duplicates packages under /root.
+    for directory in checks.SOURCE_DIRS:
+        image = image.add_local_dir(_REPO / directory, f"/repo/{directory}", ignore=checks.source_ignored)
+    for resource in checks.SOURCE_FILES:
+        image = image.add_local_file(_REPO / resource, f"/repo/{resource}")
+
+else:  # module launcher imports /repo/infra/modal/app.py; image is already built
     image = modal.Image.debian_slim(python_version="3.11")
 
 # One Volume per storage category; the training job gets only snapshots/tokenizers/checkpoints/metrics.
@@ -153,9 +150,10 @@ def _fn(job: str, **extra):
     plan = JOBS[job]
     kw = dict(
         image=image,
-        cpu=plan.cpu_cores,
-        memory=int(plan.memory_gib * 1024),
+        cpu=(plan.cpu_cores, plan.cpu_cores),
+        memory=(int(plan.memory_gib * 1024), int(plan.memory_gib * 1024)),
         timeout=plan.timeout_s,
+        scaledown_window=2,  # minimize billed idle time for one-shot validation
         startup_timeout=STARTUP_TIMEOUT_S,  # bounds container start/import; the first attempt hung on a startup error
         retries=plan.max_retries,
         max_containers=1,

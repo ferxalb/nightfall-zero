@@ -1,0 +1,7 @@
+Usage: modal run infra.modal.app::run_job [OPTIONS]
+
+Options:
+  --authorization TEXT  [required]
+  --job TEXT            [required]
+  --profile TEXT        Use this Modal profile for the command.
+  -h, --help            Show this message and exit.

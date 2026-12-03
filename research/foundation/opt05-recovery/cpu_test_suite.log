@@ -1,0 +1,21 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-Z8nsdkO3RrKShl7OO0734r
+Stopping app - uncaught exception raised locally: ModuleNotMountable('rina has no spec - might not be installed?').
+Building image im-TluODUx38ZeZ0FO8ZdRHeu
+
+=> Step 0: FROM base
+
+=> Step 1: ENV NZ_IMAGE_VERSION=2026-12-03.1
+
+=> Step 2: ENV PYTHONHASHSEED=0
+
+=> Step 3: ENV PYTHONPATH=/repo/src:/repo
+Saving image...
+Image saved, took 865.76ms
+
+Built image im-TluODUx38ZeZ0FO8ZdRHeu in 1.96s
+
+
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ rina has no spec - might not be installed?                                   │
+╰──────────────────────────────────────────────────────────────────────────────╯

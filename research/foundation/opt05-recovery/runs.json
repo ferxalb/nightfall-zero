@@ -1,0 +1,135 @@
+{
+  "base_commit": "44c1bd5",
+  "source_tree": {
+    "sha256": "b6fb369b753463ead6747d16f659ad9463bd8441f92459b999a544bb7bc66d62",
+    "files": 85
+  },
+  "plans": {
+    "cpu_test_suite": {
+      "name": "cpu-test-suite",
+      "kind": "cpu",
+      "gpu": null,
+      "gpu_count": 0,
+      "cpu_cores": 2.0,
+      "memory_gib": 8.0,
+      "est_duration_s": 240,
+      "timeout_s": 900,
+      "max_retries": 0,
+      "est_extra_infra_usd": 0.0,
+      "est_storage_gib": 0.0,
+      "termination": "full pytest suite with RINA_REQUIRE_TORCH=1 (any neural skip, failure, error, shrinkage or torch outside >=2.5,<3 fails the job), then init_report and the 5,575,944 parameter check; hard timeout 900 s; no retries",
+      "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+      "expected_usd": 0.0106,
+      "worst_case_usd": 0.0396,
+      "pricing_source": "https://modal.com/pricing",
+      "pricing_verified_on": "2026-12-02",
+      "note": "estimate only; not a spending cap; re-verify pricing",
+      "dry_run": true
+    },
+    "gpu_opt05_parity": {
+      "name": "gpu-opt05-parity",
+      "kind": "gpu",
+      "gpu": "A100-80GB",
+      "gpu_count": 1,
+      "cpu_cores": 2.0,
+      "memory_gib": 16.0,
+      "est_duration_s": 120,
+      "timeout_s": 420,
+      "max_retries": 0,
+      "est_extra_infra_usd": 0.0,
+      "est_storage_gib": 0.0,
+      "termination": "PARITY + DIAGNOSTICS ONLY: execution matrix B-F (loop_fused, grouped index/v2, chunk_wy, ignore_index) vs the full oracle at B8 T512, thresholds of gpu_foundation_parity; repeated-index determinism; grouped v2 under CUDA sync-debug 'error'; then sync trace and component timings; raises on any violation; no optimizer; random-token test tensors; no data; no retries",
+      "plan_sha256": "11ad622228dbbd410230627dc00b7d0d3c14ccb62bd08ea499f0109766171faf",
+      "expected_usd": 0.097,
+      "worst_case_usd": 0.3397,
+      "pricing_source": "https://modal.com/pricing",
+      "pricing_verified_on": "2026-12-02",
+      "note": "estimate only; not a spending cap; re-verify pricing",
+      "dry_run": true
+    },
+    "gpu_exec_matrix": {
+      "name": "gpu-exec-matrix",
+      "kind": "gpu",
+      "gpu": "A100-80GB",
+      "gpu_count": 1,
+      "cpu_cores": 2.0,
+      "memory_gib": 16.0,
+      "est_duration_s": 540,
+      "timeout_s": 900,
+      "max_retries": 0,
+      "est_extra_infra_usd": 0.0,
+      "est_storage_gib": 0.0,
+      "termination": "MEASUREMENT ONLY: FP32 (TF32 off) executions A-F x batch 256..16 x chunk 64 then 128, T512, 5 rotated repeats on identical inputs, per-operator attribution at B256; 450 s internal budget, 60 GiB allocator cap, OOM/time skips recorded; NO optimizer; random-token test tensors; no data; no retries",
+      "plan_sha256": "321d76f6cbf4f0d12eac48de571129208e8463e3c286fce7884223666b8cd430",
+      "expected_usd": 0.4367,
+      "worst_case_usd": 0.7278,
+      "pricing_source": "https://modal.com/pricing",
+      "pricing_verified_on": "2026-12-02",
+      "note": "estimate only; not a spending cap; re-verify pricing",
+      "dry_run": true
+    },
+    "gpu_train_step": {
+      "name": "gpu-train-step",
+      "kind": "gpu",
+      "gpu": "A100-80GB",
+      "gpu_count": 1,
+      "cpu_cores": 2.0,
+      "memory_gib": 16.0,
+      "est_duration_s": 120,
+      "timeout_s": 420,
+      "max_retries": 0,
+      "est_extra_infra_usd": 0.0,
+      "est_storage_gib": 0.0,
+      "termination": "SEPARATE authorization: full AdamW optimizer steps (forward, loss, backward, ExpertActivity, release, update, gradient reset) on throwaway random-init models with random-token test tensors; accumulation 1/2/4 at a fixed effective batch of 64; checkpoint/resume round-trip in a temp dir that is deleted; nothing trained or kept; no data; no retries",
+      "plan_sha256": "9d4d01480693297ec74334c288ceb2ad9e6c3f7179707bf08fdf8d28c64dbbd7",
+      "expected_usd": 0.097,
+      "worst_case_usd": 0.3397,
+      "pricing_source": "https://modal.com/pricing",
+      "pricing_verified_on": "2026-12-02",
+      "note": "estimate only; not a spending cap; re-verify pricing",
+      "dry_run": true
+    }
+  },
+  "authorization_directory": "/var/folders/mx/fbwcfv714zgbpsfgq7_zj9l80000gn/T/nz-opt05-recovery-j8jsfuq7",
+  "prior_failed_cpu_usd": 0.00061678,
+  "remaining_usd": 1.49938322,
+  "worst_case_plans_usd": 1.4467368,
+  "pricing_source": "https://modal.com/pricing",
+  "pricing_verified_utc": "2026-12-03",
+  "runs": {
+    "cpu_test_suite": {
+      "app_id": "ap-Z8nsdkO3RrKShl7OO0734r",
+      "exit_code": 1,
+      "gate": "FAILED before remote execution",
+      "failure": "ModuleNotMountable: rina has no spec - might not be installed?",
+      "canonical_linux_tests_executed": 0,
+      "remote_preflight_executed": false,
+      "functions_created": 0,
+      "raw_log": "cpu_test_suite.log",
+      "reported_billed_usd": "0",
+      "billing_note": "No row yet for recovery app; billing may lag; not a final zero-cost assertion."
+    }
+  },
+  "order": [
+    "cpu_test_suite",
+    "gpu_opt05_parity",
+    "gpu_exec_matrix",
+    "gpu_train_step"
+  ],
+  "historical_record_sha256": {
+    "research/foundation/opt05/runs.json": "e7f4893b9e3d966a244b529b1d3a62896e9655ee873f55f31b2b29f7e04d9858",
+    "research/foundation/opt05/cpu_test_suite.log": "88003be9bbf4e946f5dcd6b95ecf81608accf05d6fc18e9d851f57c1a57ac563"
+  },
+  "not_run": [
+    "gpu_opt05_parity",
+    "gpu_exec_matrix",
+    "gpu_train_step"
+  ],
+  "stop_reason": "First gate launch failed; no retry authorized in this sequence.",
+  "final_unexecuted_source_tree": {
+    "sha256": "3ab1b6a160faaf8c40c9ef4ca362fbe5bad006c2c3eed975008a7b9ce3cd553f",
+    "files": 85
+  },
+  "final_tree_note": "After stopping, removed redundant add_local_python_source(rina); /repo/src mount and PYTHONPATH already ship rina. No jobs executed against this final tree; generated approvals are stale and must not be reused.",
+  "status": "OPT-05 OPEN; OPT-06 not started"
+}

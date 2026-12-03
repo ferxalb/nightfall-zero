@@ -1,0 +1,108 @@
+{
+  "status": "passed",
+  "base_commit": "44c1bd5",
+  "source_tree": {
+    "sha256": "9522ad360ebc1ada3f5b8cceb007bb3731850a3621df473104ee4b868fa1328b",
+    "files": 85
+  },
+  "cpu_plan": {
+    "name": "cpu-test-suite",
+    "kind": "cpu",
+    "gpu": null,
+    "gpu_count": 0,
+    "cpu_cores": 2.0,
+    "memory_gib": 8.0,
+    "est_duration_s": 240,
+    "timeout_s": 900,
+    "max_retries": 0,
+    "est_extra_infra_usd": 0.0,
+    "est_storage_gib": 0.0,
+    "termination": "full pytest suite with RINA_REQUIRE_TORCH=1 (any neural skip, failure, error, shrinkage or torch outside >=2.5,<3 fails the job), then init_report and the 5,575,944 parameter check; hard timeout 900 s; no retries",
+    "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+    "expected_usd": 0.0106,
+    "worst_case_usd": 0.0396,
+    "pricing_source": "https://modal.com/pricing",
+    "pricing_verified_on": "2026-12-02",
+    "note": "estimate only; not a spending cap; re-verify pricing",
+    "dry_run": true
+  },
+  "authorization_file": "/var/folders/mx/fbwcfv714zgbpsfgq7_zj9l80000gn/T/nz-opt05-cpu-infra-6y61tez9/cpu_test_suite.json",
+  "authorization": {
+    "approver": "owner fer, OPT-05 Infrastructure Recovery authorization, 2026-12-02",
+    "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+    "source_tree_sha256": "9522ad360ebc1ada3f5b8cceb007bb3731850a3621df473104ee4b868fa1328b",
+    "additional_cap_usd": 0.05,
+    "max_executions": 1,
+    "authorized_jobs": [
+      "cpu_test_suite"
+    ],
+    "issued_utc": "2026-12-03T03:54:41.085494+00:00"
+  },
+  "pricing_verified_utc": "2026-12-03T03:54:41.086663+00:00",
+  "pricing_source": "https://modal.com/pricing",
+  "cap_usd": 0.05,
+  "historical_evidence_sha256": {
+    "research/foundation/opt05/cpu_test_suite.log": "88003be9bbf4e946f5dcd6b95ecf81608accf05d6fc18e9d851f57c1a57ac563",
+    "research/foundation/opt05/runs.json": "e7f4893b9e3d966a244b529b1d3a62896e9655ee873f55f31b2b29f7e04d9858",
+    "research/foundation/opt05-recovery/report.md": "baeff2c1a2344f0d7823ea6ee4630514a12241153dfdce72be98dc86cc022fbd",
+    "research/foundation/opt05-recovery/billing-before.json": "1bee89a2e6bca2da0d8afb18f064930689d79c23be2de4bbad5724fb5fb181f7",
+    "research/foundation/opt05-recovery/app-info.json": "678534e36e68cca9f018273fc2f72a27a327e6680409e718168cc14d64c71c1b",
+    "research/foundation/opt05-recovery/final-source-manifest.json": "646e3040a1df7c5ce0cd65a7e6ea0a9bb613b58b0346c60237028dcf2695e6d5",
+    "research/foundation/opt05-recovery/cpu_test_suite.log": "d05fcf7b74c5dee279d7199b733ae9cb5c00b0a8009cb1a3aed1796902299221",
+    "research/foundation/opt05-recovery/billing-after.json": "6ecf5322630803ec55da6f5095d14c1d9f9a0e905b346589414241861db63cd5",
+    "research/foundation/opt05-recovery/runs.json": "a0bb0c40f299e4f54eeacc8f07e200e7b173ea8eb014f9b83bcf04da99a833ee"
+  },
+  "no_local_tests": true,
+  "no_gpu_jobs": true,
+  "start_utc": "2026-12-03T03:54:55.045265+00:00",
+  "end_utc": "2026-12-03T03:56:21.390849+00:00",
+  "client_elapsed_s": 86.345984086,
+  "exit_code": 0,
+  "budget_guard_fired": false,
+  "verified_remote_source_tree": {
+    "sha256": "9522ad360ebc1ada3f5b8cceb007bb3731850a3621df473104ee4b868fa1328b",
+    "files": 85
+  },
+  "totals": {
+    "executed": 716,
+    "skipped": 0,
+    "failed": 0
+  },
+  "imports_returncode": 0,
+  "collection_returncode": 0,
+  "app_id": "ap-sc00v1eQddVB2zDTMtbCd5",
+  "historical_evidence_verified_unchanged": true,
+  "gpu_plans_prepared": [
+    "gpu_opt05_parity",
+    "gpu_exec_matrix",
+    "gpu_train_step"
+  ],
+  "gpu_jobs_launched": [],
+  "opt05_status": "OPEN; GPU parity/matrix/train-step acceptance pending",
+  "cpu_gate": "PASS",
+  "billing": {
+    "source": "modal billing report --start 2026-12-03 --end 2026-12-04 --show-resources --json",
+    "read_utc": "2026-12-03T03:58:17.417411+00:00",
+    "resources": [
+      {
+        "object_id": "ap-sc00v1eQddVB2zDTMtbCd5",
+        "description": "nightfall-zero",
+        "environment": "main",
+        "interval_start": "2026-12-03T00:00:00",
+        "resource": "Memory",
+        "cost": "0.00124444"
+      },
+      {
+        "object_id": "ap-sc00v1eQddVB2zDTMtbCd5",
+        "description": "nightfall-zero",
+        "environment": "main",
+        "interval_start": "2026-12-03T00:00:00",
+        "resource": "CPU",
+        "cost": "0.00184034"
+      }
+    ],
+    "reported_actual_usd": "0.00308478",
+    "remaining_additional_budget_usd": "0.04691522",
+    "note": "Provider-reported actual charges for stopped app; billing data may lag. No GPU charge."
+  }
+}

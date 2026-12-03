@@ -21,7 +21,7 @@ REQUIRED_PACKAGES = ("torch", "pydantic", "pyyaml", "pyarrow", "pytest")
 A100_80GB_MIN_BYTES = 75 * 2**30  # an A100-40GB reports ~40 GiB; 80 GB parts report ~79 GiB
 
 
-SOURCE_DIRS = ("tests", "src", "infra")
+SOURCE_DIRS = ("tests", "src", "infra", "scripts")
 SOURCE_FILES = (
     "pyproject.toml",
     "uv.lock",
@@ -29,24 +29,39 @@ SOURCE_FILES = (
     "configs/models/foundation.yaml",
     "research/foundation/accounting.py",
     "research/foundation/init_report.py",
+    "research/foundation/gpu/gpu_fp32_sweep.json",
+    "research/foundation/bf16_thresholds.json",
 )
 _SKIP_PARTS = {"__pycache__", ".DS_Store"}
+
+
+def source_ignored(path: Path) -> bool:
+    """The exact same exclusion predicate is used for image mounts and digest enumeration."""
+    return bool(_SKIP_PARTS & set(path.parts) or path.suffix == ".pyc" or ".egg-info" in path.as_posix())
+
+
+def source_manifest(root: Path) -> dict[str, str]:
+    """Enumerate every executable source and required resource once, without importing project code."""
+    root = Path(root)
+    paths = [root / f for f in SOURCE_FILES]
+    for directory in SOURCE_DIRS:
+        paths.extend(p for p in (root / directory).rglob("*") if p.is_file())
+    manifest = {}
+    for path in paths:
+        rel = path.relative_to(root).as_posix()
+        if source_ignored(Path(rel)):
+            continue
+        if rel in manifest:
+            raise ValueError(f"duplicate source/resource: {rel}")
+        manifest[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return dict(sorted(manifest.items()))
 
 
 def source_digest(root: Path) -> dict:
     """SHA-256 over exactly the files the Modal image ships (path + per-file digest, sorted). Identical on the
     local tree and on /repo in the container, so a result can be bound to the exact source that was tested."""
-    root = Path(root)
-    paths = [root / f for f in SOURCE_FILES]
-    for d in SOURCE_DIRS:
-        paths += [p for p in (root / d).rglob("*") if p.is_file()]
-    entries = []
-    for p in paths:
-        rel = p.relative_to(root).as_posix()
-        if _SKIP_PARTS & set(p.parts) or p.suffix == ".pyc" or ".egg-info" in rel:
-            continue
-        entries.append(f"{rel}\0{hashlib.sha256(p.read_bytes()).hexdigest()}\n")
-    entries.sort()
+    manifest = source_manifest(root)
+    entries = [f"{rel}\0{digest}\n" for rel, digest in manifest.items()]
     return {"sha256": hashlib.sha256("".join(entries).encode()).hexdigest(), "files": len(entries)}
 
 
@@ -261,10 +276,55 @@ def neural_problems(summary: dict, torch_version: str) -> list[str]:
     return problems
 
 
+def remote_preflight(repo: Path, env: dict) -> dict:
+    """Import required repository modules and collect the entire suite before execution; no exclusions."""
+    probe_code = """
+import importlib, json, os, platform, shutil, subprocess, sys
+from pathlib import Path
+modules = {}
+for name in ('rina', 'rina.data.provenance', 'rina.training.step', 'rina.architecture.policy',
+             'infra.modal.app', 'infra.modal.checks', 'infra.modal.opt05', 'scripts.f2_review', 'tests.conftest'):
+    module = importlib.import_module(name)
+    path = str(Path(module.__file__).resolve())
+    if not path.startswith('/repo/'):
+        raise RuntimeError(f'{name} imported outside verified tree: {path}')
+    modules[name] = path
+if platform.system() != 'Linux' or platform.machine() != 'x86_64':
+    raise RuntimeError('canonical Linux x86_64 required')
+if not shutil.which('openssl'):
+    raise RuntimeError('openssl CLI required by transport-security tests')
+subprocess.run(['openssl', 'version'], check=True, capture_output=True)
+print(json.dumps({'cwd': os.getcwd(), 'sys_path': sys.path, 'modules': modules,
+                  'python': sys.version, 'platform': platform.platform()}))
+"""
+    probe = subprocess.run(  # noqa: S603
+        [sys.executable, "-c", probe_code],
+        cwd=repo, env=env, capture_output=True, text=True, check=False,
+    )
+    if probe.returncode:
+        raise RuntimeError(json.dumps({"imports_returncode": probe.returncode,
+                                       "stdout": probe.stdout, "stderr": probe.stderr}, indent=2))
+    collection = subprocess.run(  # noqa: S603
+        [sys.executable, "-m", "pytest", "--collect-only", "-q", "-p", "no:cacheprovider", "tests"],
+        cwd=repo, env=env, capture_output=True, text=True, check=False,
+    )
+    out = {"imports_returncode": probe.returncode, "imports_stdout": probe.stdout,
+           "imports_stderr": probe.stderr, "collection_returncode": collection.returncode,
+           "collection_stdout": collection.stdout, "collection_stderr": collection.stderr}
+    for rel in (*SOURCE_FILES, "scripts/f2_review_packet.html"):
+        if not (repo / rel).is_file():
+            raise RuntimeError(f"preflight missing required resource: {rel}")
+    if probe.returncode or collection.returncode:
+        raise RuntimeError(json.dumps({"preflight": out}, indent=2))
+    return out
+
+
 def neural_suite(repo: Path, expected_source_sha256: str | None = None) -> dict:
     """Run the complete suite with torch REQUIRED, reject any neural skip, then reproduce the init report."""
     import torch
 
+    verify_source(repo, expected_source_sha256)
+    preflight = remote_preflight(repo, {**os.environ, "RINA_REQUIRE_TORCH": "1"})
     xml_path = Path(tempfile.gettempdir()) / "nz-junit.xml"  # /repo may be a read-only mount
     env = {**os.environ, "RINA_REQUIRE_TORCH": "1"}
     proc = subprocess.run(  # noqa: S603
@@ -279,6 +339,8 @@ def neural_suite(repo: Path, expected_source_sha256: str | None = None) -> dict:
         summarize_junit(xml_path.read_text()) if xml_path.exists() else {"per_module": {}, "skipped": [], "failed": []}
     )
     problems = neural_problems(summary, torch.__version__)
+    if summary["skipped"]:
+        problems.append(f"acceptance requires zero skipped tests: {summary['skipped']}")
     src = source_digest(repo)
     if expected_source_sha256 is not None and src["sha256"] != expected_source_sha256:
         problems.append(f"source tree digest {src['sha256']} != expected {expected_source_sha256}")
@@ -301,6 +363,7 @@ def neural_suite(repo: Path, expected_source_sha256: str | None = None) -> dict:
         problems.append(f"canonical parameter count {params} != 5575944")
     out = {
         "ok": not problems,
+        "preflight": preflight,
         "problems": problems,
         "torch": str(torch.__version__),
         "parameters": params,
@@ -308,6 +371,9 @@ def neural_suite(repo: Path, expected_source_sha256: str | None = None) -> dict:
         "totals": {k: sum(d[k] for d in summary["per_module"].values()) for k in ("executed", "skipped", "failed")},
         "summary": summary["per_module"],
         "non_neural_skips": [x for x in summary["skipped"] if x.split("::")[0] not in NEURAL_MODULES],
+        "pytest_stdout": proc.stdout,
+        "pytest_stderr": proc.stderr,
+        "junit_xml": xml_path.read_text() if xml_path.exists() else None,
         "pytest_tail": "\n".join(proc.stdout.splitlines()[-8:]),
         "init_report": report.stdout,
     }
