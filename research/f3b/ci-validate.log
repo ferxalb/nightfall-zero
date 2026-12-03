@@ -1,0 +1,79 @@
+== workflow YAML
+yaml ok .github/workflows/f2-dynamics-fetch.yml
+yaml ok .github/workflows/f2-dynamics-validate.yml
+yaml ok .github/workflows/f2-dynamics.yml
+yaml ok .github/workflows/f2-rs01-validate.yml
+yaml ok .github/workflows/f2-rs01.yml
+yaml ok .github/workflows/f3-validate.yml
+yaml ok .github/workflows/f3a-stage.yml
+yaml ok .github/workflows/f3a-validate.yml
+yaml ok .github/workflows/f3a.yml
+yaml ok .github/workflows/f3b-validate.yml
+== ruff
+All checks passed!
+14 files already formatted
+== imports
+import ok rina.training.f3_eval
+import ok rina.training.f3_eval_report
+import ok rina.data.scale.audit
+import ok rina.data.learning.scalable
+import ok infra.modal.f3eval_plan
+import ok infra.modal.f3eval
+== evaluation budget
+{
+ "spend_limit_usd": "1.00",
+ "expected_total_usd": 0.455,
+ "worst_case_total_usd": 0.8497,
+ "by_job": {
+  "hf_save": {
+   "expected_usd": 0.0084,
+   "worst_case_usd": 0.021,
+   "est_duration_s": 240,
+   "timeout_s": 600
+  },
+  "eval": {
+   "expected_usd": 0.4366,
+   "worst_case_usd": 0.8186,
+   "est_duration_s": 480,
+   "timeout_s": 900
+  }
+ },
+ "storage_reserve_usd": 0.01,
+ "region_multiplier": 1.15,
+ "pricing": "A100-80GB 0.000747 USD/s, CPU 0.0000131 USD/core/s, memory 0.00000222 USD/GiB/s (infra/modal/plan.py, modal.com/pricing read 2026-12-02/03)",
+ "headroom_usd_at_worst_case": 0.1503
+}
+== unit tests (CPU, test-only tensors; full suite)
+........................................................................ [  8%]
+........................................................................ [ 17%]
+........................................................................ [ 26%]
+........................................................................ [ 35%]
+........................................................................ [ 44%]
+........................................................................ [ 53%]
+........................................................................ [ 62%]
+........................................................................ [ 71%]
+........................................................................ [ 80%]
+........................................................................ [ 89%]
+........................................................................ [ 98%]
+..........                                                               [100%]
+=============================== warnings summary ===============================
+tests/unit/test_f2_learning.py::test_pinned_sentencepiece_runtime_and_training_split_only
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+tests/unit/test_f2_learning.py::test_pinned_sentencepiece_runtime_and_training_split_only
+  <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+tests/unit/test_foundation.py::test_padding_invariance[canonical-chunk]
+  /home/runner/work/nightfall-zero/nightfall-zero/tests/unit/test_foundation.py:140: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+    assert math.isclose(float(ce_b), float(manual), rel_tol=1e-5)
+
+tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedule_multiplier
+  /home/runner/work/nightfall-zero/nightfall-zero/tests/unit/test_rs01.py:165: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+    sch.step()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+802 passed, 4 warnings in 38.64s
+sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+== authorization draft (unsigned) is current
+eval-authorization draft is current; unsigned: True
