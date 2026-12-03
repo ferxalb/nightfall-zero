@@ -1,0 +1,42 @@
+{
+ "admitted_documents_compared": 1162,
+ "audit_seconds": 31.5128113210003,
+ "by_source": {
+  "govinfo-bills-118-scale": {
+   "candidates": 703,
+   "chars": 7579764,
+   "flagged_chars": 1992700,
+   "flagged_duplicate": 190
+  },
+  "pmc-oa-cloud": {
+   "candidates": 407,
+   "chars": 10966739,
+   "flagged_chars": 5344097,
+   "flagged_duplicate": 206
+  },
+  "standard-ebooks-github": {
+   "candidates": 10,
+   "chars": 3972088,
+   "flagged_chars": 3972088,
+   "flagged_duplicate": 10
+  }
+ },
+ "candidates": 1120,
+ "candidates_exact_normalised_duplicates": 405,
+ "candidates_flagged_total": 406,
+ "candidates_near_duplicate_of_admitted": 406,
+ "candidates_near_duplicate_of_another_candidate": 0,
+ "candidates_new_after_dedup": 714,
+ "near_duplicate_threshold": 0.8,
+ "new_unique_supervised_positions_after_dedup": 2494188,
+ "new_unique_supervised_positions_by_domain": {
+  "legal": 1127339,
+  "natural_sciences": 1366849
+ },
+ "new_unique_supervised_positions_by_source": {
+  "govinfo-bills-118-scale": 1127339,
+  "pmc-oa-cloud": 1366849
+ },
+ "note": "flagged candidates are NOT deleted or decided here; process/review/admission keep their own gates. Counts are before PII/quality/rights review.",
+ "oversize_lsh_buckets": 0
+}

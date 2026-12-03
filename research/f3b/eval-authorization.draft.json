@@ -1,0 +1,72 @@
+{
+  "action": "f3-eval",
+  "approver": "",
+  "authorization_text": "DRAFT, NOT SIGNED. If signed: I authorize ONE additional infrastructure exposure of at most USD 1.00 (startup, idle time, storage and execution included) for (1) a CPU job copying the three F3-A checkpoints to the private Hugging Face repo and (2) one A100-80GB inference-only evaluation of those three checkpoints under research/f3b/eval-protocol.md. No training, no weight update, no architecture change, no new data, no synthetic training data, no pretrained weights or distillation, no tools, no test split, no retries, no automatic merge into main. Historical checkpoints are mounted read-only.",
+  "checkpoints": {
+    "f1-s20261210": {
+      "checkpoint_sha256": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+      "validation_ce_at_1000": 5.239908523079623
+    },
+    "f1-s20261211": {
+      "checkpoint_sha256": "a36bdd03d34ecdda854626366725b9450b5c3cb1f07f00ea500d85a1eca40216",
+      "validation_ce_at_1000": 5.189435750478602
+    },
+    "f1-s20261212": {
+      "checkpoint_sha256": "caabb869febe176cf0455609769dea8a2d92c89c253ca4079ff02927755ad79f",
+      "validation_ce_at_1000": 5.181420641437009
+    }
+  },
+  "configs": {
+    "f1-s20261210": "3acf62ddaf377e6ae45a021da51e93e0e12757a186acc3297f3cbfec5826800c",
+    "f1-s20261211": "f2a214a2fef3ba8055d8d5235c2fcca6ecabd104db554c5208389591bf8f441f",
+    "f1-s20261212": "2c6f79af86c48006fdf4d1b66081125e2f4f030f11d834dc273cb94d3a6e6e37"
+  },
+  "execution_region": [
+    "us"
+  ],
+  "execution_sources": {
+    "infra/modal/f3a_plan.py": "ad84db31e42ad48a6bf136f204e82042370720d3ae10ca294eedd3a4815bc5ec",
+    "infra/modal/f3eval.py": "50dc91cef0c28b534f8108e8c69b9c5397937f3e9d7b299d5210e912b2c9d177",
+    "infra/modal/f3eval_plan.py": "11ddc5199a0beead2fde72ae46962208cb5ecc6f46ae4a36c4bb99a6453b1183",
+    "infra/modal/plan.py": "15f6cc8022472f3296ae338874baac97e526fe46b53e2ec18292078a043e3d0d",
+    "research/f3b/eval-protocol.md": "888d67acb4983cf9d1d8e9fdf71db9faa746da561359787bf8cc362259562c72",
+    "src/rina/architecture/__init__.py": "190223428d7b88aed99906967c21fbe928d986287819bdeb99b06f1187001e9d",
+    "src/rina/architecture/cell.py": "c8b3f0370bc253c6ff5935bbb7ffdcda4015a6dd0948882d7cbba133ab0e9e92",
+    "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
+    "src/rina/architecture/dispatch.py": "ae3b7d34814c2df3f4eea30543f22304cff54bbc92a35f1745f1abbce289af1b",
+    "src/rina/architecture/foundation.py": "9559c89ee8576871f17fe285c30334bf043472c43748e93505f47a72b214a56b",
+    "src/rina/architecture/policy.py": "17bcf7d5a6bb34c93653ae0043cc53b3ebb60712b522c30fd693a3b0115e93d8",
+    "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",
+    "src/rina/data/learning/__init__.py": "8c15a8b866ebb8a266e01056778f46fe3891f521edde4fd6104e1e5cb4df3239",
+    "src/rina/data/learning/fast.py": "97f2c06e2adaa862c2832c73f76e13503fb7c00a1ca1565eba854f5b44fd7a27",
+    "src/rina/data/learning/packing.py": "279ac8a4b6c1fc94cd91a4e693d0bc21f086eaa8e4219cc6e39bd27f7671606a",
+    "src/rina/data/learning/scalable.py": "2d7fe27dda6f60e5b2ddb62e8244d3a7016a5e552f52942ae07d1ab9f4fc0392",
+    "src/rina/data/learning/tokenizer.py": "db901001996b9b9d72123525eb567a1fca8c010c422b54788545b14639c2ac14",
+    "src/rina/training/__init__.py": "d0ede6be24152ae1aa28ff73292abb3a4e41960862b77c7b57c79919f07dd537",
+    "src/rina/training/controls.py": "13fb774c383577610e5d0a2837cdedd5e2fd610fae1756a75e6c7f94bf040874",
+    "src/rina/training/dynamics.py": "c8a38e11ba6cd5d8ecd6668d8afdba20eb21b8cdde25c7b044fee030662642b0",
+    "src/rina/training/engine.py": "9dd5ffb146eb4ebddc6389b03dd89889ef32f0eefd2875c28ae1cc0a86a74d62",
+    "src/rina/training/f3_baselines.py": "b9e8daa25a88baad52ba344b82644420ca1c2ef035b8b754a2b0819d3b49a9cd",
+    "src/rina/training/f3_eval.py": "72e8e02cf2f5c283038c7076c6a6f8fac5be9459e0d36dcd302b51958fe23de1",
+    "src/rina/training/f3_eval_report.py": "77cf4c5b5d8f287204c971afb5feb559c5fc730c8dbbdc3c222219c4e8f47687",
+    "src/rina/training/f3a.py": "860388af500a114ad615a6013373059a3461420a21173e95aae0454ae480f405",
+    "src/rina/training/generation.py": "7a1155e89335a55ad000d9111e62d5cb08843d55300de933fed2a7175c6be6b1",
+    "src/rina/training/rs01.py": "e438cb90a21d383b31a77339e8cd9caa5e178b65267c8f1e25b31fb830223bdd",
+    "src/rina/training/rs01_controls.py": "0eaf4d1311523b9f21baed1b8fc6c7bad4d6037e493f36bb6f9b56f4880e9c3a",
+    "src/rina/training/rs01_ngram.py": "6c1429ad2dcbd4d5f8225496a5cf84b3c9e3533e0c0b70772b485bfb0d1514c4",
+    "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c"
+  },
+  "expected_total_usd": 0.455,
+  "owner": "Fernando Albornoz",
+  "plans": {
+    "eval": "390dc42276ac2fd4d3230fd206e43cb08c269204ab42c8f1961b0e85d94329e6",
+    "hf_save": "3ec6e201cfe96225121f74fe53e3cfcf88f489b6a8e2319523e5663f06202eae"
+  },
+  "signed_on": null,
+  "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+  "spend_limit_usd": "1.00",
+  "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
+  "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+  "worst_case_total_usd": 0.8497
+}
