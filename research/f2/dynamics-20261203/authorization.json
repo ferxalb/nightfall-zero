@@ -1,0 +1,18 @@
+{
+  "action": "f2-dynamics",
+  "approver": "Fernando Albornoz (explicit owner chat authorization, 2026-12-03)",
+  "authorization_text": "Bounded F2 learning-dynamics experiment up to 100 cumulative optimizer updates; additional spending limit USD 1.50 drawn from remaining F2 budget USD 4.05799982; includes startup, idle time, storage and execution; A100-80GB only; minor operations covered; no OPT-06, no architecture change, no corpus expansion.",
+  "configs": {
+    "full-dense": "175b12725be5d3e900d82c658c5461d12264ff98076f658580c6b263394c8dbc",
+    "full-f1": "95538f0288cacc2e720d57a159206732ef2ac01a0c135873373e962c4ca02de3",
+    "full-recurrent": "59ad9ce26b341c25351c73d1ffd6aaee2bb97dff20c61387ffca1a9ba3d49d1f",
+    "subset16-f1": "e43a647896ab9fbc952b14b6f7b42799d00b6b10cfd7261eba6a6366820b9b16"
+  },
+  "owner": "Fernando Albornoz",
+  "plan_sha256": "0456e62e79faa2212df61e5f6a4c49b6def871091ce09d5ce118b6c4657a6d44",
+  "signed_on": "2026-12-03",
+  "snapshot": "711252cc29045574b706f86d8a1df6052f6a1c4007901a328c82c3b3e947f1cf",
+  "snapshot_manifest_sha256": "25122dba7a6d883a804a0997ec97c58fc648cfa4dc0a83fc22f518366e22646a",
+  "spend_limit_usd": "1.50",
+  "tokenizer_manifest_sha256": "1dc41ea12dbf4124e320ca3bf617c6bed5e8e38dcc37d795ac49e8a229318e85"
+}

@@ -1,0 +1,17 @@
+{
+  "checkpoint_bytes": 66983387,
+  "checkpoint_sha256": "9379d0cadf994904f627b559fdb334429f8c0f3e93288d56d1a5a3e33ce4d818",
+  "outcome": "threshold_met=false (observed 8.2216% vs proposed 20%); positive learning signal only",
+  "record": "ORIGINAL first-learning smoke acceptance, preserved unchanged. Do not edit; later protocols never modify this threshold.",
+  "run_id": "a0cdfc0056592a82ea740d5542d31e8ec604939461311b50efe426f489cd2d6b",
+  "smoke_criteria": {
+    "healthy_checkpoint": true,
+    "observed_fixed_subset_ce_reduction": 0.0822155080929613,
+    "proposed_training_ce_reduction_threshold": 0.2,
+    "stop_limit": "max_epochs=10; one optimizer update per epoch for this subset",
+    "threshold_met": false,
+    "validation_ce_improved": true
+  },
+  "source_file": "research/f2/first-learning-20261203/training-results.json",
+  "source_file_sha256": "fb5d72c7e1313973ae2906b97a139f02f9c7f297ccd0553a1bc128ff7f0fb2a0"
+}
