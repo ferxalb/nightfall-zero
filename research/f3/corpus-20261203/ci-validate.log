@@ -7,17 +7,64 @@ yaml ok .github/workflows/f2-rs01.yml True
 yaml ok .github/workflows/f3-validate.yml True
 == ruff (F3 files)
 present: src/rina/training/f3_baselines.py
+present: tests/unit/test_f3_admission.py
 present: tests/unit/test_f3_scale.py
 All checks passed!
-unformatted: File would be reformatted
-  --> scripts/f3_summary.py:74:20
-   |
-73 |         uniq = {r["sha256"]: r["size"] for r in rows}
-   -         out.append(f"| {p.stem} | {len(rows)} | {len(uniq)} | {sum(uniq.values()):,} | {sum(r['status'] != 'archived' for r in rows)} |")
-74 +         out.append(
-75 +             f"| {p.stem} | {len(rows)} | {len(uniq)} | {sum(uniq.values()):,} | {sum(r['status'] != 'archived' for r in rows)} |"
-76 +         )
-77 |     nd = s["processing"]["near_duplicate"]
-   |
+22 files already formatted
+== source registry (fail-closed loader)
+5 sources
+govinfo-bills ('www.govinfo.gov',) 2.0
+pmc-oa-cloud ('pmc-oa-opendata.s3.amazonaws.com',) 1.0
+cpython-docs-v3-10-0 ('raw.githubusercontent.com',) 1.0
+standard-ebooks-github ('raw.githubusercontent.com', 'standardebooks.org') 1.0
+govinfo-bills-118-scale ('www.govinfo.gov',) 2.0
+== imports
+import ok rina.data.scale.common
+import ok rina.data.scale.pmc
+import ok rina.data.scale.pydocs
+import ok rina.data.scale.sebooks
+import ok rina.data.scale.gov
+import ok rina.data.scale.neardup
+import ok rina.data.scale.process
+import ok rina.data.scale.report
+import ok rina.data.scale.review
+import ok rina.data.scale.leakage
+import ok rina.data.scale.admission
+import ok rina.data.scale.curate
+import ok rina.data.provenance.hetero_rule
+== unit tests (CPU, test-only fixtures)
+.....................F........                                           [100%]
+=================================== FAILURES ===================================
+_ test_per_document_requirements[rights_evidence-value2-required_rights_marker_missing] _
 
-1 file would be reformatted, 15 files already formatted
+field = 'rights_evidence', value = ['attribution:x']
+reason = 'required_rights_marker_missing'
+
+    @pytest.mark.parametrize(
+        ("field", "value", "reason"),
+        [
+            ("author", "unknown", "missing_author"),
+            ("rights_evidence", ["pmc_json_license_code:CC-BY-4.0"], "missing_attribution"),
+            ("rights_evidence", ["attribution:x"], "required_rights_marker_missing"),
+            ("split", Split.UNASSIGNED, "split_unassigned"),
+            ("language", "fr", "domain_or_language_mismatch"),
+            ("authorship_evidence", [], "missing_rights_or_authorship_evidence"),
+        ],
+    )
+    def test_per_document_requirements(field, value, reason):
+        recs, extras, texts = make()
+        recs[1] = recs[1].model_copy(update={field: value})
+        dlog = log([dec(r.document_id) for r in recs[:2]])
+        rule, manifest = rule_for(recs, extras, dlog)
+        approved, excluded = apply_hetero_rule(rule, recs, extras, texts, dlog, manifest)
+>       assert excluded.get(reason) == 1 and recs[1].document_id not in {a.document_id for a in approved}
+E       AssertionError: assert (None == 1)
+E        +  where None = <built-in method get of dict object at 0x7cadb1801040>('required_rights_marker_missing')
+E        +    where <built-in method get of dict object at 0x7cadb1801040> = {'missing_rights_or_authorship_evidence': 1}.get
+
+tests/unit/test_f3_admission.py:227: AssertionError
+=========================== short test summary info ============================
+FAILED tests/unit/test_f3_admission.py::test_per_document_requirements[rights_evidence-value2-required_rights_marker_missing] - AssertionError: assert (None == 1)
+ +  where None = <built-in method get of dict object at 0x7cadb1801040>('required_rights_marker_missing')
+ +    where <built-in method get of dict object at 0x7cadb1801040> = {'missing_rights_or_authorship_evidence': 1}.get
+1 failed, 29 passed in 0.82s
