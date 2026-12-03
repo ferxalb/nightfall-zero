@@ -1,0 +1,60 @@
+name: f2-dynamics-fetch
+# No GPU. Downloads the small text evidence of the completed experiment from the nz-checkpoints volume,
+# re-hashes the preserved first checkpoint, records the provider billing view, commits to the branch.
+on:
+  push:
+    branches: ["claude/sharp-lovelace-jb43u8"]
+    paths: ["research/f2/dynamics-20261203/FETCH"]
+permissions:
+  contents: write
+concurrency:
+  group: f2-dynamics-fetch
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install Modal client (version pinned by uv.lock)"
+        run: python -m pip install "modal==1.6.4"
+      - name: Fetch volume evidence
+        run: |
+          D=research/f2/dynamics-20261203/results
+          mkdir -p $D
+          {
+            python -m modal volume ls nz-checkpoints rina-dynamics-20261203 || true
+            for arm in subset16-f1 full-f1 full-recurrent full-dense; do
+              echo "== $arm"
+              python -m modal volume ls nz-checkpoints rina-dynamics-20261203/$arm || true
+              mkdir -p $D/$arm
+              for f in manifest.json metrics.jsonl generations.jsonl summary.json integrity.json; do
+                python -m modal volume get --force nz-checkpoints rina-dynamics-20261203/$arm/$f $D/$arm/$f || echo "MISSING $arm/$f"
+              done
+            done
+            echo "== first checkpoint re-hash"
+            mkdir -p /tmp/first
+            python -m modal volume get --force nz-checkpoints rina-genesis-smoke-20261203/checkpoint.pt /tmp/first/checkpoint.pt
+            sha256sum /tmp/first/checkpoint.pt
+            echo "expected 9379d0cadf994904f627b559fdb334429f8c0f3e93288d56d1a5a3e33ce4d818"
+            echo "== app list"
+            python -m modal app list --json || true
+            echo "== billing help"
+            python -m modal billing report --help || true
+            echo "== billing report (today)"
+            python -m modal billing report --for today --json || true
+          } 2>&1 | tee $D/fetch.log
+      - name: Preserve evidence
+        if: always()
+        run: |
+          git config user.name "f2-dynamics-ci"
+          git config user.email "f2-dynamics-ci@users.noreply.github.com"
+          git add research/f2/dynamics-20261203/results
+          git commit -m "test(f2): dynamics evidence fetched from Modal volume (tests: not run locally)" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"

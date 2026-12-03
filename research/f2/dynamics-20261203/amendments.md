@@ -16,3 +16,12 @@ Execution-source digests (architecture, training, data/learning, `infra/modal/dy
 configuration digests are bound in `authorization.json` (`execution_sources`, `configs`, `plan_sha256`) and re-verified
 locally in CI and again inside the container before any arm starts. The runtime `run_id` of each arm additionally hashes
 the sources, config, torch and CUDA versions.
+
+## Post-launch note (launch 2, commit c2a51ac)
+The preflight passed and the A100 job ran, but `launch` failed while deserializing the remote return value: the
+payload contained `torch.__version__` (a `TorchVersion` object), so the CI runner (no torch) raised
+`DeserializationError`. Consequence: nothing was written to `results/` by the launcher and the job-level fields
+(first-checkpoint hash before/after, job wall seconds) were not returned. The experiment code was NOT changed or
+rerun (the output root is write-once, so a rerun would be refused and a duplicate would double-spend). Evidence is
+recovered by the no-GPU `f2-dynamics-fetch` workflow, which downloads the small text files from the volume and
+re-hashes the first checkpoint. Failure is reported here as it occurred.
