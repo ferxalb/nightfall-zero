@@ -3,9 +3,10 @@ yaml ok .github/workflows/f2-dynamics-fetch.yml
 yaml ok .github/workflows/f2-dynamics-validate.yml
 yaml ok .github/workflows/f2-dynamics.yml
 yaml ok .github/workflows/f2-rs01-validate.yml
+yaml ok .github/workflows/f2-rs01.yml
 == ruff (new files)
 All checks passed!
-7 files already formatted
+8 files already formatted
 == imports
 /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
   cpu = _conversion_method_template(device=torch.device("cpu"))
@@ -16,7 +17,7 @@ import ok rina.training.dynamics
 import ok infra.modal.rs01_plan
 import ok infra.modal.rs01
 == unit tests (CPU, test-only tensors)
-.................                                                        [100%]
+.....................                                                    [100%]
 =============================== warnings summary ===============================
 .venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377
   /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
@@ -32,7 +33,7 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
     sch.step()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-17 passed, 3 warnings in 7.39s
+21 passed, 3 warnings in 9.48s
 == initial-scale gate on CPU
 /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
   cpu = _conversion_method_template(device=torch.device("cpu"))
