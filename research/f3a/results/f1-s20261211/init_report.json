@@ -1,0 +1,9 @@
+{
+  "name": "f1-s20261211",
+  "init_state_sha256": "5f08c7e5f9beebcfa0c1d034c0b6a1a902363eef67c12754051a1db065bd5685",
+  "validation_ce": 9.059817892633738,
+  "logit_rms": 0.31988945603370667,
+  "logit_max_abs": 3.4989540576934814,
+  "batch_ce": 9.059123992919922,
+  "grad_norm": 0.35866522789001465
+}
