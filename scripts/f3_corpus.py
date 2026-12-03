@@ -1,0 +1,60 @@
+"""F3 corpus pipeline CLI. Acquisition lands in quarantine; nothing here approves, reviews or freezes a document."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from rina.data.acquisition.sources import SourceRegistry
+from rina.data.acquisition.store import RawStore
+from rina.data.scale import gov, pmc, pydocs, sebooks
+from rina.data.scale.common import CachedFetcher, CandidateLog, log
+
+WORK = Path("data/f3")
+REG = Path("data/registry/sources.yaml")
+
+
+def cmd_acquire(a: argparse.Namespace) -> int:
+    sid = {"pmc": pmc.SOURCE_ID, "pydocs": pydocs.SOURCE_ID, "se": sebooks.SOURCE_ID, "gov": gov.SOURCE_ID}[a.source]
+    source = SourceRegistry.load(REG).get(sid)  # fail-closed if unregistered / robots not reviewed
+    work = WORK / sid
+    store = RawStore(work)
+    fetcher = CachedFetcher(store, source)
+    cands = CandidateLog(work / "candidates.jsonl")
+    extracted = work / "extracted"
+    if a.source == "pmc":
+        stats = pmc.run(
+            fetcher, cands, extracted, windows=a.windows, per_window=a.per_window, target_chars=a.target_chars
+        )
+    elif a.source == "pydocs":
+        stats = pydocs.run(fetcher, cands, extracted, raw_byte_budget=a.target_chars)
+    elif a.source == "se":
+        stats = sebooks.run(fetcher, cands, extracted, works=a.works, inspect_max=a.inspect_max)
+    else:
+        stats = gov.run(fetcher, cands, extracted, total=a.total)
+    stats["network_requests_this_run"] = fetcher.network_requests
+    stats["store_problems"] = store.verify()
+    (work / f"run-{a.source}.json").write_text(json.dumps(stats, indent=1, sort_keys=True))
+    log(f"done {sid}: {stats}")
+    return 0
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    q = sub.add_parser("acquire")
+    q.add_argument("source", choices=["pmc", "pydocs", "se", "gov"])
+    q.add_argument("--windows", type=int, default=60)
+    q.add_argument("--per-window", type=int, default=6)
+    q.add_argument("--target-chars", type=int, default=7_000_000)
+    q.add_argument("--works", type=int, default=24)
+    q.add_argument("--inspect-max", type=int, default=90)
+    q.add_argument("--total", type=int, default=450)
+    q.set_defaults(fn=cmd_acquire)
+    a = ap.parse_args()
+    return a.fn(a)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

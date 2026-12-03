@@ -1,0 +1,62 @@
+name: f3-validate
+# No GPU, no Modal, no network acquisition. Validates workflow YAML, lint/format of the F3 files, the source registry,
+# imports and the F3 + existing data unit tests (CPU, test-only fixtures). Commits the log.
+on:
+  push:
+    branches: ["claude/dreamy-planck-uwqmrs"]
+    paths:
+      - ".github/workflows/f3-*.yml"
+      - "src/rina/data/**"
+      - "tests/unit/test_acquisition.py"
+      - "tests/unit/test_f3_*.py"
+      - "scripts/f3_*.py"
+      - "data/registry/sources.yaml"
+      - "src/rina/training/f3*.py"
+      - "configs/f3/**"
+permissions:
+  contents: write
+concurrency:
+  group: f3-validate
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install uv, then the environment pinned by uv.lock"
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra dev
+      - name: Validate
+        run: |
+          mkdir -p research/f3/corpus-20261203
+          set -o pipefail
+          {
+            echo "== workflow YAML"
+            uv run --frozen python -c "import glob, yaml; [print('yaml ok', p, bool(yaml.safe_load(open(p, encoding='utf-8')))) for p in sorted(glob.glob('.github/workflows/*.yml'))]"
+            echo "== ruff (F3 files)"
+            FILES="src/rina/data/scale src/rina/data/provenance/hetero_rule.py scripts/f3_corpus.py scripts/f3_process.py scripts/f3_review.py scripts/f3_summary.py scripts/f3_admit.py tests/unit/test_f3_scale.py tests/unit/test_f3_admission.py"
+            ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sed 's/^/present: /'
+            uv run --frozen ruff check $FILES $(ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sort -u)
+            uv run --frozen ruff format --check $FILES $(ls src/rina/training/f3*.py tests/unit/test_f3_*.py 2>/dev/null | sort -u)
+            echo "== source registry (fail-closed loader)"
+            uv run --frozen python -c "from pathlib import Path; from rina.data.acquisition.sources import SourceRegistry; r = SourceRegistry.load(Path('data/registry/sources.yaml')); print(len(r), 'sources'); [print(s, r.get(s).allowed_hosts, r.get(s).min_interval_seconds) for s in ('govinfo-bills', 'pmc-oa-cloud', 'cpython-docs-v3-10-0', 'standard-ebooks-github', 'govinfo-bills-118-scale')]"
+            echo "== imports"
+            uv run --frozen python -c "import importlib; [print('import ok', importlib.import_module(m).__name__) for m in ('rina.data.scale.common', 'rina.data.scale.pmc', 'rina.data.scale.pydocs', 'rina.data.scale.sebooks', 'rina.data.scale.gov', 'rina.data.scale.neardup', 'rina.data.scale.process', 'rina.data.scale.report', 'rina.data.scale.review', 'rina.data.scale.leakage', 'rina.data.scale.admission', 'rina.data.scale.curate', 'rina.data.provenance.hetero_rule')]"
+            echo "== unit tests (CPU, test-only fixtures)"
+            uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_f3_scale.py tests/unit/test_f3_admission.py
+            echo "== existing data tests (regression)"
+            uv run --frozen pytest -q -p no:cacheprovider --ignore=tests/unit/test_cell.py --ignore=tests/unit/test_foundation.py --ignore=tests/unit/test_rs01.py --ignore=tests/unit/test_rs01_infra.py --ignore=tests/unit/test_rs01_arm.py --ignore=tests/unit/test_f3_scale.py --ignore=tests/unit/test_f3_admission.py
+          } 2>&1 | tee research/f3/corpus-20261203/ci-validate.log
+      - name: Preserve validation log
+        if: always()
+        run: |
+          git config user.name "f3-ci"
+          git config user.email "f3-ci@users.noreply.github.com"
+          git add research/f3/corpus-20261203/ci-validate.log
+          git commit -m "test(f3): CI validation log (tests: see log)" || exit 0
+          git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"

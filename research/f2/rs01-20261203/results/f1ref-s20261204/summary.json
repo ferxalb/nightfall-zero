@@ -1,0 +1,226 @@
+{
+  "data_order_sha256": "804e0122c454394c194e5ef217323bfd8caf66e49f194fe7812e0183073bee67",
+  "diagnostic_points": {
+    "15": {
+      "validation": {
+        "bits_per_byte": 2.1479075107564713,
+        "ce": 8.370523452758789
+      }
+    },
+    "25": {
+      "validation": {
+        "bits_per_byte": 1.860820565589872,
+        "ce": 7.251728534698486
+      }
+    },
+    "30": {
+      "validation": {
+        "bits_per_byte": 1.7657910759828472,
+        "ce": 6.881392955780029
+      }
+    },
+    "35": {
+      "validation": {
+        "bits_per_byte": 1.7051644273535589,
+        "ce": 6.645127296447754
+      }
+    },
+    "40": {
+      "validation": {
+        "bits_per_byte": 1.6621735096146841,
+        "ce": 6.477589130401611
+      }
+    },
+    "5": {
+      "validation": {
+        "bits_per_byte": 2.2942165843683457,
+        "ce": 8.940698623657227
+      }
+    },
+    "60": {
+      "validation": {
+        "bits_per_byte": 1.5502484338190199,
+        "ce": 6.041410446166992
+      }
+    },
+    "75": {
+      "validation": {
+        "bits_per_byte": 1.504345635833357,
+        "ce": 5.862524509429932
+      }
+    }
+  },
+  "esa100": {
+    "ESA100_PASS": false,
+    "a_finite_and_every_expert_received_gradient_every_update": true,
+    "b_no_collapse_indicator_at_any_original_evaluation_point": false,
+    "c_fixed_subset_ce_reduction_at_least_20pct": true,
+    "collapse_indicators": [
+      {
+        "loop": 1,
+        "max_load": 0.4227895416030289,
+        "min_load": 0.0037359900106844098,
+        "normalized_entropy": 0.6758858323669408,
+        "set": "validation",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.4317906195859068,
+        "min_load": 0.0035367824561698567,
+        "normalized_entropy": 0.6708726144506622,
+        "set": "train_subset16",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.4221194930211346,
+        "min_load": 0.0026893254072245564,
+        "normalized_entropy": 0.664427217115689,
+        "set": "train_full",
+        "step": 20
+      }
+    ],
+    "d_validation_reduction_at_least_10pct_and_nonincreasing": true,
+    "fixed_subset_ce_reduction": 0.3986012114827495,
+    "validation_ce_reduction": 0.3645633454935242
+  },
+  "exposure": {
+    "passes_over_training_data": 8.35141796600967,
+    "repeated_exposures": 2735073,
+    "supervised_target_exposures": 3107120,
+    "unique_supervised_target_positions_per_epoch": 372047
+  },
+  "init_report": {
+    "batch_ce": 9.059891700744629,
+    "grad_norm": 0.5681318640708923,
+    "init_state_sha256": "72fc3e4783747c6a59f581b925f733701e844382a85f39af69b651562113498a",
+    "logit_max_abs": 4.01093053817749,
+    "logit_rms": 0.31946292519569397,
+    "name": "f1ref-s20261204",
+    "validation_ce": 9.053489685058594
+  },
+  "init_seeds": {
+    "data": 20261204,
+    "init": 20261204
+  },
+  "init_state_sha256": "72fc3e4783747c6a59f581b925f733701e844382a85f39af69b651562113498a",
+  "integrity": {
+    "all_loadable_finite": true,
+    "files": {
+      "checkpoint.pt": {
+        "bytes": 66983515,
+        "finite": true,
+        "sha256": "dae8f179124c296caf565f249b196abad7c9e38778ed4f6fe642823c51719d95",
+        "step": 100
+      }
+    },
+    "final_model_matches_live_state": true,
+    "parameters": 5575944,
+    "run_id": "ba78279a23e84a57f8cd3dd2e508177fdcdc96f0a49e151bb509230650574091"
+  },
+  "kind": "f1",
+  "name": "f1ref-s20261204",
+  "original_schedule": {
+    "0": {
+      "train_full": {
+        "bits_per_byte": 2.1919400838847705,
+        "ce": 9.059728405710654,
+        "perplexity": 8601.814133148777
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.2845015123379366,
+        "ce": 9.052753448486328,
+        "perplexity": 8542.025601137719
+      },
+      "validation": {
+        "bits_per_byte": 2.3231591910401357,
+        "ce": 9.053489685058594,
+        "perplexity": 8548.316868432861
+      }
+    },
+    "10": {
+      "train_full": {
+        "bits_per_byte": 2.100050463950721,
+        "ce": 8.679930159386767,
+        "perplexity": 5883.635660263945
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.1974442557595744,
+        "ce": 8.707773208618164,
+        "perplexity": 6049.755933362476
+      },
+      "validation": {
+        "bits_per_byte": 2.238123918533609,
+        "ce": 8.722102165222168,
+        "perplexity": 6137.066665568645
+      }
+    },
+    "100": {
+      "train_full": {
+        "bits_per_byte": 1.3165043456285468,
+        "ce": 5.441376752960309,
+        "perplexity": 230.7596639148319
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.3738964418858615,
+        "ce": 5.444314956665039,
+        "perplexity": 231.4386798693476
+      },
+      "validation": {
+        "bits_per_byte": 1.4762205042405145,
+        "ce": 5.7529191970825195,
+        "perplexity": 315.1091847692681
+      }
+    },
+    "20": {
+      "train_full": {
+        "bits_per_byte": 1.8596783308004077,
+        "ce": 7.686423877598439,
+        "perplexity": 2178.5697829188307
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.962533965037165,
+        "ce": 7.776898384094238,
+        "perplexity": 2384.8663978829136
+      },
+      "validation": {
+        "bits_per_byte": 1.9904495257887436,
+        "ce": 7.756900310516357,
+        "perplexity": 2337.6473825099793
+      }
+    },
+    "50": {
+      "train_full": {
+        "bits_per_byte": 1.4641839526995777,
+        "ce": 6.051766216140519,
+        "perplexity": 424.8627672278889
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.5421184212233767,
+        "ce": 6.110925197601318,
+        "perplexity": 450.755560268984
+      },
+      "validation": {
+        "bits_per_byte": 1.596549630076955,
+        "ce": 6.221848964691162,
+        "perplexity": 503.63357236455727
+      }
+    }
+  },
+  "parameters": 5575944,
+  "routing_train_collapse_loop_steps": 27,
+  "routing_train_collapse_loop_steps_10_35": 22,
+  "run_id": "ba78279a23e84a57f8cd3dd2e508177fdcdc96f0a49e151bb509230650574091",
+  "steps": 100,
+  "stop": "step_limit",
+  "throughput": {
+    "core_train_step_tokens_per_s_mean": 317856.274434255,
+    "core_train_step_tokens_per_s_median": 328779.9114125938,
+    "diagnostic_seconds_outside_step": 4.072101176000217,
+    "estimated_compute_usd_at_config_rate": 0.032311208896215506,
+    "evaluation_seconds": 2.0316157940001744,
+    "loop_wall_seconds": 40.85062316199998,
+    "note": "core = timed step minus in-step gradient statistics; diagnostics run outside the timed step"
+  }
+}

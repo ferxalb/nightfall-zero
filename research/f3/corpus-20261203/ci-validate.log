@@ -1,0 +1,43 @@
+== workflow YAML
+yaml ok .github/workflows/f2-dynamics-fetch.yml True
+yaml ok .github/workflows/f2-dynamics-validate.yml True
+yaml ok .github/workflows/f2-dynamics.yml True
+yaml ok .github/workflows/f2-rs01-validate.yml True
+yaml ok .github/workflows/f2-rs01.yml True
+yaml ok .github/workflows/f3-validate.yml True
+== ruff (F3 files)
+present: src/rina/training/f3_baselines.py
+present: tests/unit/test_f3_admission.py
+present: tests/unit/test_f3_scale.py
+All checks passed!
+22 files already formatted
+== source registry (fail-closed loader)
+5 sources
+govinfo-bills ('www.govinfo.gov',) 2.0
+pmc-oa-cloud ('pmc-oa-opendata.s3.amazonaws.com',) 1.0
+cpython-docs-v3-10-0 ('raw.githubusercontent.com',) 1.0
+standard-ebooks-github ('raw.githubusercontent.com', 'standardebooks.org') 1.0
+govinfo-bills-118-scale ('www.govinfo.gov',) 2.0
+== imports
+import ok rina.data.scale.common
+import ok rina.data.scale.pmc
+import ok rina.data.scale.pydocs
+import ok rina.data.scale.sebooks
+import ok rina.data.scale.gov
+import ok rina.data.scale.neardup
+import ok rina.data.scale.process
+import ok rina.data.scale.report
+import ok rina.data.scale.review
+import ok rina.data.scale.leakage
+import ok rina.data.scale.admission
+import ok rina.data.scale.curate
+import ok rina.data.provenance.hetero_rule
+== unit tests (CPU, test-only fixtures)
+..............................                                           [100%]
+30 passed in 0.79s
+== existing data tests (regression)
+........................................................................ [ 30%]
+....................................s..s................................ [ 61%]
+........................................................................ [ 92%]
+.................                                                        [100%]
+231 passed, 9 skipped in 4.22s

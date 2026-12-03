@@ -1,0 +1,77 @@
+{
+ "curation_rule_coverage": {
+  "cpython-docs-v3-10-0": {
+   "documents": 351
+  },
+  "govinfo-bills-118-scale": {
+   "all_footer": 449,
+   "doc_marker": 449,
+   "documents": 449,
+   "gpo_banner": 449,
+   "separator_rule": 449
+  },
+  "pmc-oa-cloud": {
+   "documents": 335
+  },
+  "standard-ebooks-github": {
+   "documents": 27
+  }
+ },
+ "documents": 1162,
+ "max_single_source_train_share": 0.3669,
+ "per_source": {
+  "cpython-docs-v3-10-0": {
+   "approved": 351,
+   "excluded": {
+    "not_in_signed_manifest": 57
+   }
+  },
+  "govinfo-bills-118-scale": {
+   "approved": 449,
+   "excluded": {
+    "not_in_signed_manifest": 1
+   }
+  },
+  "pmc-oa-cloud": {
+   "approved": 335,
+   "excluded": {
+    "not_in_signed_manifest": 17
+   }
+  },
+  "standard-ebooks-github": {
+   "approved": 27,
+   "excluded": {
+    "not_in_signed_manifest": 3
+   }
+  }
+ },
+ "removed_chars_total": 2245,
+ "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+ "train_domain_share": {
+  "legal": 0.1493,
+  "narrative_essays": 0.3669,
+  "natural_sciences": 0.2788,
+  "programming": 0.205
+ },
+ "train_source_share": {
+  "cpython-docs-v3-10-0": 0.205,
+  "govinfo-bills-118-scale": 0.1493,
+  "pmc-oa-cloud": 0.2788,
+  "standard-ebooks-github": 0.3669
+ },
+ "utf8_bytes_by_source_split": {
+  "cpython-docs-v3-10-0|test": 482721,
+  "cpython-docs-v3-10-0|train": 5593776,
+  "cpython-docs-v3-10-0|validation": 471945,
+  "govinfo-bills-118-scale|test": 531685,
+  "govinfo-bills-118-scale|train": 4073426,
+  "govinfo-bills-118-scale|validation": 371743,
+  "pmc-oa-cloud|test": 648234,
+  "pmc-oa-cloud|train": 7608040,
+  "pmc-oa-cloud|validation": 654599,
+  "standard-ebooks-github|test": 1411892,
+  "standard-ebooks-github|train": 10013520,
+  "standard-ebooks-github|validation": 1068392
+ },
+ "verify_problems": []
+}

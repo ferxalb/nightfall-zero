@@ -1,0 +1,72 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-wBcsAn5FJR83CaHcSqrZFM
+Building image im-WSSK41LpOUx7llxTLjat0x
+
+=> Step 0: FROM base
+
+=> Step 1: ENV NZ_IMAGE_VERSION=2026-12-03.rs01
+
+=> Step 2: ENV PYTHONHASHSEED=0
+
+=> Step 3: ENV PYTHONPATH=/repo/src:/repo
+
+=> Step 4: ENV PYTHONDONTWRITEBYTECODE=1
+
+=> Step 5: ENV OMP_NUM_THREADS=2
+
+=> Step 6: ENV MKL_NUM_THREADS=2
+
+=> Step 7: ENV CUBLAS_WORKSPACE_CONFIG=:4096:8
+Saving image...
+Image saved, took 936.54ms
+
+Built image im-WSSK41LpOUx7llxTLjat0x in 1.99s
+
+
+Building image im-SmgB4YnNvNVij8usIFzlTp
+
+=> Step 0: FROM base
+
+=> Step 1: WORKDIR /repo
+Saving image...
+Image saved, took 723.89ms
+
+Built image im-SmgB4YnNvNVij8usIFzlTp in 2.46s
+
+
+✓ Created objects.
+├── ✓ Uploaded 
+│   /home/runner/work/nightfall-zero/nightfall-zero/configs/f2/rs01-20261203
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/infra
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/src
+├── ✓ Created Function tier1_remote.
+├── ✓ Created Function tier2_remote.
+├── ✓ Created Function baselines_remote.
+└── ✓ Created Function integrity_remote.
+/.uv/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+/repo/src/rina/training/rs01.py:196: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  "ce": float(ce),
+{
+  "cublas_workspace_config": ":4096:8",
+  "cuda": "13.2",
+  "gpu": "NVIDIA A100-SXM4-80GB",
+  "gpu_memory_bytes": 85123137536,
+  "job_estimated_compute_usd_at_config_rate": 0.2963211594656168,
+  "job_wall_seconds": 374.63482283,
+  "protected_all_ok": true,
+  "tier": "tier1",
+  "torch": "2.15.0+cu132"
+}
+{
+  "f1ref-s20261202": "completed",
+  "f1ref-s20261203": "completed",
+  "f1ref-s20261204": "completed",
+  "f1rs01-s20261202": "completed",
+  "f1rs01-s20261203": "completed",
+  "f1rs01-s20261204": "completed"
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-wBcsAn5FJR83CaHcSqrZFM

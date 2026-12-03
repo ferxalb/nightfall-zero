@@ -27,6 +27,7 @@ DEFAULT_DOMAINS = frozenset(
         "natural_sciences",
         "interdisciplinary",
         "legal",  # owner decision ADR-0006 D1 (2026-12-01): statutes, bills, regulations
+        "narrative_essays",  # owner decision ADR-0007 (2026-12-03): public-domain narrative prose and essays
     }
 )
 

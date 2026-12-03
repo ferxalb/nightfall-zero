@@ -1,0 +1,24 @@
+{
+ "train": {
+  "different_seed_differs": true,
+  "digest": "2e5929cb34542bf297b58a5a965cbb1ba2c88608d854ae6dd49b394de629508d",
+  "doc_bytes": 27288762,
+  "documents": 968,
+  "rows": 13035,
+  "same_seed_identical": true,
+  "supervised_positions": 6659600,
+  "target_bytes": 27286450,
+  "tokens": 6660568
+ },
+ "validation": {
+  "different_seed_differs": true,
+  "digest": "181dd7280eecf97c7d28c4beeedba99055e85a2dbac30ffad7433a447cf7dee6",
+  "doc_bytes": 2566679,
+  "documents": 105,
+  "rows": 1283,
+  "same_seed_identical": true,
+  "supervised_positions": 655450,
+  "target_bytes": 2566377,
+  "tokens": 655555
+ }
+}

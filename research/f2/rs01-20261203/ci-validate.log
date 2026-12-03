@@ -1,0 +1,327 @@
+== workflow YAML
+yaml ok .github/workflows/f2-dynamics-fetch.yml
+yaml ok .github/workflows/f2-dynamics-validate.yml
+yaml ok .github/workflows/f2-dynamics.yml
+yaml ok .github/workflows/f2-rs01-validate.yml
+yaml ok .github/workflows/f2-rs01.yml
+== ruff (new files)
+All checks passed!
+8 files already formatted
+== imports
+/home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+import ok rina.training.rs01
+import ok rina.training.rs01_controls
+import ok rina.training.rs01_ngram
+import ok rina.training.dynamics
+import ok infra.modal.rs01_plan
+import ok infra.modal.rs01
+== unit tests (CPU, test-only tensors)
+.....................                                                    [100%]
+=============================== warnings summary ===============================
+.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377
+  /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+
+tests/unit/test_rs01.py::test_embedding_and_position_scale_follow_the_registered_rule
+  /home/runner/work/nightfall-zero/nightfall-zero/tests/unit/test_rs01.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+  Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+    assert float(model.embedding.weight.std()) == pytest.approx(control_embed_std(width), rel=0.01)
+
+tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedule_multiplier
+  /home/runner/work/nightfall-zero/nightfall-zero/tests/unit/test_rs01.py:165: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+    sch.step()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+21 passed, 3 warnings in 11.85s
+== initial-scale gate on CPU
+/home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{
+  "bounds": {
+    "ce_abs_high": 9.160913347279289,
+    "ce_abs_low": 8.960913347279288,
+    "ce_vs_f1_abs": 0.1,
+    "grad_norm_ratio_vs_f1": [
+      0.2,
+      5.0
+    ],
+    "logit_rms_abs": [
+      0.25,
+      0.4
+    ],
+    "logit_rms_ratio_vs_f1": [
+      0.8,
+      1.25
+    ],
+    "max_abs_logit_factor": 1.5,
+    "max_abs_logit_floor": 2.0
+  },
+  "seeds": {
+    "20261202": {
+      "dense-corrected": {
+        "batch_ce": 9.054039001464844,
+        "failed_checks": [],
+        "gate_passed": true,
+        "grad_norm": 2.072787284851074,
+        "logit_max_abs": 1.6196908950805664,
+        "logit_rms": 0.3207872807979584,
+        "validation_ce": 9.054039001464844
+      },
+      "dense-old": {
+        "batch_ce": 203.18496704101562,
+        "failed_checks": [
+          {
+            "check": "validation_ce_vs_uniform",
+            "high": 9.160913347279289,
+            "low": 8.960913347279288,
+            "pass": false,
+            "value": 203.18496704101562
+          },
+          {
+            "check": "validation_ce_vs_f1",
+            "high": 0.1,
+            "low": -0.1,
+            "pass": false,
+            "value": 194.13540649414062
+          },
+          {
+            "check": "logit_rms_absolute",
+            "high": 0.4,
+            "low": 0.25,
+            "pass": false,
+            "value": 17.19696617126465
+          },
+          {
+            "check": "logit_rms_ratio_vs_f1",
+            "high": 1.25,
+            "low": 0.8,
+            "pass": false,
+            "value": 53.68713044617391
+          },
+          {
+            "check": "max_abs_logit",
+            "high": 5.180575847625732,
+            "low": 0.0,
+            "pass": false,
+            "value": 248.75621032714844
+          },
+          {
+            "check": "grad_norm_ratio_vs_f1",
+            "high": 5.0,
+            "low": 0.2,
+            "pass": false,
+            "value": 12.685652300794365
+          }
+        ],
+        "gate_passed": false,
+        "grad_norm": 27.83770179748535,
+        "logit_max_abs": 248.75621032714844,
+        "logit_rms": 17.19696617126465,
+        "validation_ce": 203.18496704101562
+      },
+      "f1": {
+        "batch_ce": 9.049560546875,
+        "grad_norm": 2.1944241523742676,
+        "logit_max_abs": 3.4537172317504883,
+        "logit_rms": 0.32031822204589844,
+        "validation_ce": 9.049560546875
+      },
+      "gru-corrected": {
+        "batch_ce": 9.063652038574219,
+        "failed_checks": [],
+        "gate_passed": true,
+        "grad_norm": 1.3204165697097778,
+        "logit_max_abs": 1.2775187492370605,
+        "logit_rms": 0.32007312774658203,
+        "validation_ce": 9.063652038574219
+      },
+      "gru-old": {
+        "batch_ce": 59.26116180419922,
+        "failed_checks": [
+          {
+            "check": "validation_ce_vs_uniform",
+            "high": 9.160913347279289,
+            "low": 8.960913347279288,
+            "pass": false,
+            "value": 59.26116180419922
+          },
+          {
+            "check": "validation_ce_vs_f1",
+            "high": 0.1,
+            "low": -0.1,
+            "pass": false,
+            "value": 50.21160125732422
+          },
+          {
+            "check": "logit_rms_absolute",
+            "high": 0.4,
+            "low": 0.25,
+            "pass": false,
+            "value": 15.863199234008789
+          },
+          {
+            "check": "logit_rms_ratio_vs_f1",
+            "high": 1.25,
+            "low": 0.8,
+            "pass": false,
+            "value": 49.52324951321611
+          },
+          {
+            "check": "max_abs_logit",
+            "high": 5.180575847625732,
+            "low": 0.0,
+            "pass": false,
+            "value": 87.50772094726562
+          },
+          {
+            "check": "grad_norm_ratio_vs_f1",
+            "high": 5.0,
+            "low": 0.2,
+            "pass": false,
+            "value": 32.82320692058154
+          }
+        ],
+        "gate_passed": false,
+        "grad_norm": 72.02803802490234,
+        "logit_max_abs": 87.50772094726562,
+        "logit_rms": 15.863199234008789,
+        "validation_ce": 59.26116180419922
+      }
+    },
+    "20261203": {
+      "dense-corrected": {
+        "batch_ce": 9.057211875915527,
+        "failed_checks": [],
+        "gate_passed": true,
+        "grad_norm": 2.0547268390655518,
+        "logit_max_abs": 1.5707100629806519,
+        "logit_rms": 0.3200465142726898,
+        "validation_ce": 9.057211875915527
+      },
+      "dense-old": {
+        "batch_ce": 202.94406127929688,
+        "failed_checks": [
+          {
+            "check": "validation_ce_vs_uniform",
+            "high": 9.160913347279289,
+            "low": 8.960913347279288,
+            "pass": false,
+            "value": 202.94406127929688
+          },
+          {
+            "check": "validation_ce_vs_f1",
+            "high": 0.1,
+            "low": -0.1,
+            "pass": false,
+            "value": 193.89507007598877
+          },
+          {
+            "check": "logit_rms_absolute",
+            "high": 0.4,
+            "low": 0.25,
+            "pass": false,
+            "value": 17.230112075805664
+          },
+          {
+            "check": "logit_rms_ratio_vs_f1",
+            "high": 1.25,
+            "low": 0.8,
+            "pass": false,
+            "value": 53.77106237786578
+          },
+          {
+            "check": "max_abs_logit",
+            "high": 4.516228437423706,
+            "low": 0.0,
+            "pass": false,
+            "value": 249.8824920654297
+          },
+          {
+            "check": "grad_norm_ratio_vs_f1",
+            "high": 5.0,
+            "low": 0.2,
+            "pass": false,
+            "value": 12.960536537411251
+          }
+        ],
+        "gate_passed": false,
+        "grad_norm": 28.289249420166016,
+        "logit_max_abs": 249.8824920654297,
+        "logit_rms": 17.230112075805664,
+        "validation_ce": 202.94406127929688
+      },
+      "f1": {
+        "batch_ce": 9.048991203308105,
+        "grad_norm": 2.1827220916748047,
+        "logit_max_abs": 3.0108189582824707,
+        "logit_rms": 0.32043465971946716,
+        "validation_ce": 9.048991203308105
+      },
+      "gru-corrected": {
+        "batch_ce": 9.061022758483887,
+        "failed_checks": [],
+        "gate_passed": true,
+        "grad_norm": 1.3554092645645142,
+        "logit_max_abs": 1.325272798538208,
+        "logit_rms": 0.3178651034832001,
+        "validation_ce": 9.061022758483887
+      },
+      "gru-old": {
+        "batch_ce": 61.206031799316406,
+        "failed_checks": [
+          {
+            "check": "validation_ce_vs_uniform",
+            "high": 9.160913347279289,
+            "low": 8.960913347279288,
+            "pass": false,
+            "value": 61.206031799316406
+          },
+          {
+            "check": "validation_ce_vs_f1",
+            "high": 0.1,
+            "low": -0.1,
+            "pass": false,
+            "value": 52.1570405960083
+          },
+          {
+            "check": "logit_rms_absolute",
+            "high": 0.4,
+            "low": 0.25,
+            "pass": false,
+            "value": 15.882560729980469
+          },
+          {
+            "check": "logit_rms_ratio_vs_f1",
+            "high": 1.25,
+            "low": 0.8,
+            "pass": false,
+            "value": 49.56567664648159
+          },
+          {
+            "check": "max_abs_logit",
+            "high": 4.516228437423706,
+            "low": 0.0,
+            "pass": false,
+            "value": 83.92282104492188
+          },
+          {
+            "check": "grad_norm_ratio_vs_f1",
+            "high": 5.0,
+            "low": 0.2,
+            "pass": false,
+            "value": 32.848477116329875
+          }
+        ],
+        "gate_passed": false,
+        "grad_norm": 71.6990966796875,
+        "logit_max_abs": 83.92282104492188,
+        "logit_rms": 15.882560729980469,
+        "validation_ce": 61.206031799316406
+      }
+    }
+  }
+}
+INIT GATE CHECK OK: corrected controls pass G1-G5, old controls fail
+== bindings
+PREFLIGHT OK: plans {"baselines": "cf0a8eae8f56ae78d783f60e56b9eb466e786095d39128668c7be38dd2725ce1", "integrity": "a73a77a54f68ae07140245ae2439fc65db01af2bf191743a970fd887eabe6a5e", "tier1": "b719b0f5d10065346436284c14e7bc1fb954cc7479969fbe09e8dac969d69a79", "tier2": "7f1bfbb4480bda22f69871912bf83eafa6c185acd6a1cecae0aef757132ec2eb"} | worst-case USD 1.7192 | expected USD 1.1062 | limit 2.00

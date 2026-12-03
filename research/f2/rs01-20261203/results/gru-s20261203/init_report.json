@@ -1,0 +1,10 @@
+{
+  "name": "gru-s20261203",
+  "init_state_sha256": "eb6bfb3e33637dccca2dbd9cbe5fba418358676726c3c8d73b419c695306227c",
+  "validation_ce": 9.057626724243164,
+  "logit_rms": 0.31795620918273926,
+  "logit_max_abs": 1.3767602443695068,
+  "batch_ce": 9.0589599609375,
+  "grad_norm": 2.566228151321411,
+  "embed_std": 0.020158105227158784
+}

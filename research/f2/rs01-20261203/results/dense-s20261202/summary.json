@@ -1,0 +1,126 @@
+{
+  "data_order_sha256": "0de79270fc8bc58dae8cec07ca01a3f1d9d0476bcd925b60920f8fe56405d19b",
+  "diagnostic_points": {},
+  "exposure": {
+    "passes_over_training_data": 8.351369585025548,
+    "repeated_exposures": 2735055,
+    "supervised_target_exposures": 3107102,
+    "unique_supervised_target_positions_per_epoch": 372047
+  },
+  "init_report": {
+    "batch_ce": 9.045660972595215,
+    "embed_std": 0.018726583551380894,
+    "grad_norm": 2.4994215965270996,
+    "init_state_sha256": "6c8549b8eb3c5ef7e6e97c582afe604b82637ff40176f0195c49840269a14865",
+    "logit_max_abs": 1.866152048110962,
+    "logit_rms": 0.32089975476264954,
+    "name": "dense-s20261202",
+    "validation_ce": 9.045717239379883
+  },
+  "init_seeds": {
+    "data": 20261202,
+    "init": 20261202
+  },
+  "init_state_sha256": "6c8549b8eb3c5ef7e6e97c582afe604b82637ff40176f0195c49840269a14865",
+  "integrity": {
+    "all_loadable_finite": true,
+    "files": {
+      "checkpoint.pt": {
+        "bytes": 66940085,
+        "finite": true,
+        "sha256": "069311d0d59c4d94bd986ea6f05f394f034fa41490082be7a0a2fb8e8cd82fc8",
+        "step": 100
+      }
+    },
+    "final_model_matches_live_state": true,
+    "parameters": 5575959,
+    "run_id": "d4668bdb9105389b39c29d8e4c8dfdcd134d7795d7ed6f142ddc3b327fc18bf7"
+  },
+  "kind": "control",
+  "name": "dense-s20261202",
+  "original_schedule": {
+    "0": {
+      "train_full": {
+        "bits_per_byte": 2.189206748872144,
+        "ce": 9.04843098337768,
+        "perplexity": 8505.182677010147
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.2841058609830474,
+        "ce": 9.051185607910156,
+        "perplexity": 8528.643559992333
+      },
+      "validation": {
+        "bits_per_byte": 2.3211647525149384,
+        "ce": 9.045717239379883,
+        "perplexity": 8482.133078071183
+      }
+    },
+    "10": {
+      "train_subset16": {
+        "bits_per_byte": 2.058446688315341,
+        "ce": 8.156970024108887,
+        "perplexity": 3487.6032244802996
+      },
+      "validation": {
+        "bits_per_byte": 2.0848864346732205,
+        "ce": 8.124926567077637,
+        "perplexity": 3377.6198940671293
+      }
+    },
+    "100": {
+      "train_full": {
+        "bits_per_byte": 1.4007511802243733,
+        "ce": 5.789585833167604,
+        "perplexity": 326.8776144705944
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.4748407240914487,
+        "ce": 5.844325065612793,
+        "perplexity": 345.2694289115605
+      },
+      "validation": {
+        "bits_per_byte": 1.5236860610509515,
+        "ce": 5.93789529800415,
+        "perplexity": 379.1361206558527
+      }
+    },
+    "20": {
+      "train_subset16": {
+        "bits_per_byte": 1.8449838777906171,
+        "ce": 7.311084747314453,
+        "perplexity": 1496.799958620326
+      },
+      "validation": {
+        "bits_per_byte": 1.8576111102207968,
+        "ce": 7.239221096038818,
+        "perplexity": 1393.0085283329108
+      }
+    },
+    "50": {
+      "train_subset16": {
+        "bits_per_byte": 1.6323373990151533,
+        "ce": 6.4684343338012695,
+        "perplexity": 644.473905639762
+      },
+      "validation": {
+        "bits_per_byte": 1.657565989546903,
+        "ce": 6.4596333503723145,
+        "perplexity": 638.8267880209557
+      }
+    }
+  },
+  "parameters": 5575959,
+  "run_id": "d4668bdb9105389b39c29d8e4c8dfdcd134d7795d7ed6f142ddc3b327fc18bf7",
+  "steps": 100,
+  "stop": "step_limit",
+  "throughput": {
+    "core_train_step_tokens_per_s_mean": 47985.027257699214,
+    "core_train_step_tokens_per_s_median": 47981.17472765352,
+    "diagnostic_seconds_outside_step": 0.0,
+    "estimated_compute_usd_at_config_rate": 0.07367950348305222,
+    "evaluation_seconds": 7.8015592879999645,
+    "loop_wall_seconds": 93.15199691899997,
+    "note": "core = timed step minus in-step gradient statistics; diagnostics run outside the timed step"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "validation_ce_vs_uniform",
+      "value": 9.086387634277344,
+      "low": 8.960913347279288,
+      "high": 9.160913347279289,
+      "pass": true
+    },
+    {
+      "check": "validation_ce_vs_f1",
+      "value": 0.034336090087890625,
+      "low": -0.1,
+      "high": 0.1,
+      "pass": true
+    },
+    {
+      "check": "logit_rms_absolute",
+      "value": 0.3196619749069214,
+      "low": 0.25,
+      "high": 0.4,
+      "pass": true
+    },
+    {
+      "check": "logit_rms_ratio_vs_f1",
+      "value": 0.9975557917208292,
+      "low": 0.8,
+      "high": 1.25,
+      "pass": true
+    },
+    {
+      "check": "max_abs_logit",
+      "value": 1.8663386106491089,
+      "low": 0.0,
+      "high": 5.494660377502441,
+      "pass": true
+    },
+    {
+      "check": "grad_norm_ratio_vs_f1",
+      "value": 3.9649711036276605,
+      "low": 0.2,
+      "high": 5.0,
+      "pass": true
+    }
+  ],
+  "comparator": {
+    "name": "f1ref-s20261203",
+    "init_state_sha256": "67b94fb65cc31728ff5a6bdc754e16ce0e6d71625336a663638f8111e0761e0d",
+    "validation_ce": 9.052051544189453,
+    "logit_rms": 0.3204452097415924,
+    "logit_max_abs": 3.663106918334961,
+    "batch_ce": 9.057046890258789,
+    "grad_norm": 0.6837036609649658
+  }
+}

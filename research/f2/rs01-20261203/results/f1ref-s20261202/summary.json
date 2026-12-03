@@ -1,0 +1,282 @@
+{
+  "data_order_sha256": "0de79270fc8bc58dae8cec07ca01a3f1d9d0476bcd925b60920f8fe56405d19b",
+  "diagnostic_points": {
+    "15": {
+      "validation": {
+        "bits_per_byte": 2.1498145855327735,
+        "ce": 8.377955436706543
+      }
+    },
+    "25": {
+      "validation": {
+        "bits_per_byte": 1.871338108676399,
+        "ce": 7.292716026306152
+      }
+    },
+    "30": {
+      "validation": {
+        "bits_per_byte": 1.7786058941191027,
+        "ce": 6.931333065032959
+      }
+    },
+    "35": {
+      "validation": {
+        "bits_per_byte": 1.718835141040965,
+        "ce": 6.6984028816223145
+      }
+    },
+    "40": {
+      "validation": {
+        "bits_per_byte": 1.6764481833364693,
+        "ce": 6.5332183837890625
+      }
+    },
+    "5": {
+      "validation": {
+        "bits_per_byte": 2.294105483130255,
+        "ce": 8.940265655517578
+      }
+    },
+    "60": {
+      "validation": {
+        "bits_per_byte": 1.5623053653157004,
+        "ce": 6.088397026062012
+      }
+    },
+    "75": {
+      "validation": {
+        "bits_per_byte": 1.5171961825615978,
+        "ce": 5.912603855133057
+      }
+    }
+  },
+  "esa100": {
+    "ESA100_PASS": false,
+    "a_finite_and_every_expert_received_gradient_every_update": true,
+    "b_no_collapse_indicator_at_any_original_evaluation_point": false,
+    "c_fixed_subset_ce_reduction_at_least_20pct": true,
+    "collapse_indicators": [
+      {
+        "loop": 0,
+        "max_load": 0.29358655487733476,
+        "min_load": 0.01816106232033169,
+        "normalized_entropy": 0.8837998462235374,
+        "set": "validation",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.6452885110861197,
+        "min_load": 0.006122872547939306,
+        "normalized_entropy": 0.5957261432789996,
+        "set": "validation",
+        "step": 20
+      },
+      {
+        "loop": 0,
+        "max_load": 0.30178859717477635,
+        "min_load": 0.019098626378556242,
+        "normalized_entropy": 0.8821800852328473,
+        "set": "train_subset16",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.6337914363561663,
+        "min_load": 0.007225141277126993,
+        "normalized_entropy": 0.6109176316481818,
+        "set": "train_subset16",
+        "step": 20
+      },
+      {
+        "loop": 0,
+        "max_load": 0.3126176479228717,
+        "min_load": 0.01976383031294382,
+        "normalized_entropy": 0.8744822111093048,
+        "set": "train_full",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.6464872275937151,
+        "min_load": 0.004780750659359145,
+        "normalized_entropy": 0.589041859091558,
+        "set": "train_full",
+        "step": 20
+      },
+      {
+        "loop": 1,
+        "max_load": 0.25808408567960467,
+        "min_load": 0.018088117039708976,
+        "normalized_entropy": 0.8956833476054269,
+        "set": "train_subset16",
+        "step": 50
+      },
+      {
+        "loop": 0,
+        "max_load": 0.16640926401587533,
+        "min_load": 0.01877175215566897,
+        "normalized_entropy": 0.955963817489674,
+        "set": "train_full",
+        "step": 50
+      },
+      {
+        "loop": 1,
+        "max_load": 0.2553585663104645,
+        "min_load": 0.017404291065606467,
+        "normalized_entropy": 0.8957095719835133,
+        "set": "train_full",
+        "step": 50
+      },
+      {
+        "loop": 0,
+        "max_load": 0.18191786990590084,
+        "min_load": 0.019610996631909274,
+        "normalized_entropy": 0.9443974474479989,
+        "set": "train_full",
+        "step": 100
+      }
+    ],
+    "d_validation_reduction_at_least_10pct_and_nonincreasing": true,
+    "fixed_subset_ce_reduction": 0.3958558284180498,
+    "validation_ce_reduction": 0.3587945631773082
+  },
+  "exposure": {
+    "passes_over_training_data": 8.351369585025548,
+    "repeated_exposures": 2735055,
+    "supervised_target_exposures": 3107102,
+    "unique_supervised_target_positions_per_epoch": 372047
+  },
+  "init_report": {
+    "batch_ce": 9.055655479431152,
+    "grad_norm": 0.6287696957588196,
+    "init_state_sha256": "3eb00f4fa075f7774281ea5e08ae2c7e7891488016fcb07d61ce7b36c23762e2",
+    "logit_max_abs": 3.837331771850586,
+    "logit_rms": 0.32022953033447266,
+    "name": "f1ref-s20261202",
+    "validation_ce": 9.055167198181152
+  },
+  "init_seeds": {
+    "data": 20261202,
+    "init": 20261202
+  },
+  "init_state_sha256": "3eb00f4fa075f7774281ea5e08ae2c7e7891488016fcb07d61ce7b36c23762e2",
+  "integrity": {
+    "all_loadable_finite": true,
+    "files": {
+      "checkpoint.pt": {
+        "bytes": 66983515,
+        "finite": true,
+        "sha256": "3db16a332b2081fb248a0004052d8518801693ab9dc12213251cf60275b09751",
+        "step": 100
+      }
+    },
+    "final_model_matches_live_state": true,
+    "parameters": 5575944,
+    "run_id": "d28b0e3bcea279128e65b0b065773262067f67adf649463d7aec9ad1b1a15be8"
+  },
+  "kind": "f1",
+  "name": "f1ref-s20261202",
+  "original_schedule": {
+    "0": {
+      "train_full": {
+        "bits_per_byte": 2.1909785143982408,
+        "ce": 9.055754045984662,
+        "perplexity": 8567.695274706419
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.283685661916359,
+        "ce": 9.049520492553711,
+        "perplexity": 8514.454201368875
+      },
+      "validation": {
+        "bits_per_byte": 2.3235896471586415,
+        "ce": 9.055167198181152,
+        "perplexity": 8562.668816580532
+      }
+    },
+    "10": {
+      "train_full": {
+        "bits_per_byte": 2.0974400622225464,
+        "ce": 8.669140844997688,
+        "perplexity": 5820.496492040377
+      },
+      "train_subset16": {
+        "bits_per_byte": 2.1991464711081936,
+        "ce": 8.714518547058105,
+        "perplexity": 6090.701525299146
+      },
+      "validation": {
+        "bits_per_byte": 2.2361343743360806,
+        "ce": 8.714348793029785,
+        "perplexity": 6089.667691931102
+      }
+    },
+    "100": {
+      "train_full": {
+        "bits_per_byte": 1.316460743380302,
+        "ce": 5.441196536115022,
+        "perplexity": 230.71808088327563
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.3796753823720362,
+        "ce": 5.467215061187744,
+        "perplexity": 236.79980065660908
+      },
+      "validation": {
+        "bits_per_byte": 1.4898983147030411,
+        "ce": 5.806222438812256,
+        "perplexity": 332.36123638664304
+      }
+    },
+    "20": {
+      "train_full": {
+        "bits_per_byte": 1.8687869267338055,
+        "ce": 7.724071533171073,
+        "perplexity": 2262.1512796901775
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.972459062179074,
+        "ce": 7.81622838973999,
+        "perplexity": 2480.5321425244892
+      },
+      "validation": {
+        "bits_per_byte": 1.9995869908307489,
+        "ce": 7.79250955581665,
+        "perplexity": 2422.3890812347045
+      }
+    },
+    "50": {
+      "train_full": {
+        "bits_per_byte": 1.4687982403576407,
+        "ce": 6.070837993364367,
+        "perplexity": 433.04341707827086
+      },
+      "train_subset16": {
+        "bits_per_byte": 1.552898235997213,
+        "ce": 6.153642177581787,
+        "perplexity": 470.4276513938431
+      },
+      "validation": {
+        "bits_per_byte": 1.6107161391572509,
+        "ce": 6.277056694030762,
+        "perplexity": 532.219870317205
+      }
+    }
+  },
+  "parameters": 5575944,
+  "routing_train_collapse_loop_steps": 82,
+  "routing_train_collapse_loop_steps_10_35": 25,
+  "run_id": "d28b0e3bcea279128e65b0b065773262067f67adf649463d7aec9ad1b1a15be8",
+  "steps": 100,
+  "stop": "step_limit",
+  "throughput": {
+    "core_train_step_tokens_per_s_mean": 315325.3847118746,
+    "core_train_step_tokens_per_s_median": 328785.4199047104,
+    "diagnostic_seconds_outside_step": 4.148115362000048,
+    "estimated_compute_usd_at_config_rate": 0.03295574164000128,
+    "evaluation_seconds": 2.0175555449999933,
+    "loop_wall_seconds": 41.665497167999995,
+    "note": "core = timed step minus in-step gradient statistics; diagnostics run outside the timed step"
+  }
+}
