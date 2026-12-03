@@ -3,7 +3,9 @@
 Admission readiness (this update): heterogeneous family rule (`rina.data.provenance.hetero_rule`), `narrative_essays` domain, held-out leakage analysis, one consolidated review interface, four UNSIGNED rule drafts, deterministic curation, private archive. What the owner does next: [`ADMISSION-SIGNING.md`](ADMISSION-SIGNING.md). Archive/recovery: [`ARCHIVE.md`](ARCHIVE.md).
 
 F1 is canonical, OPT-05 is closed, RS01 is **not supported**, no RS02. This directory holds the F3 corpus pipeline evidence and the F3-A pre-registration draft.
-**Approved corpus size: 0.** Nothing is reviewed, admitted or frozen. Every document below is *acquired into quarantine* and, at most, *eligible for a human to review*.
+**Update (owner approval, 2026-12-03):** the owner stated in conversation that they reviewed the corpus, that the model is for the United States only, and that they sign and approve all of it. Recorded verbatim, with item-level checklist attestation marked *not supplied* (no interface export), in `corpus-20261203/review/*/decisions.jsonl` and `corpus-20261203/admission/signed/*.rule.json`; 1,162 documents were admitted by the four signed rules and frozen in one snapshot (`freeze-report.json`; snapshot data is local/gitignored). The table below is the state before that approval.
+
+**Approved corpus size before approval: 0.**
 
 | state | documents | what it means |
 |---|---|---|

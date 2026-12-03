@@ -1,0 +1,71 @@
+{
+  "chosen_alpha": {
+    "bigram": 1.0,
+    "trigram": 1.0,
+    "unigram": 1.0
+  },
+  "protocol": "unigram add-a, Witten-Bell bigram/trigram; a tuned on held-out TRAIN documents; TRAIN only",
+  "test_split_read": false,
+  "train_documents": 968,
+  "trigram_tuning_ce_by_alpha": {
+    "0.001": 5.561927188300918,
+    "0.01": 5.558980856880934,
+    "0.1": 5.556000168530948,
+    "0.5": 5.553778303385661,
+    "1.0": 5.552694065387657
+  },
+  "validation": {
+    "bigram": {
+      "bits_per_byte": 2.040601165387735,
+      "ce": 5.538146986269641,
+      "perplexity": 254.20651459760802,
+      "targets": 655450
+    },
+    "trigram": {
+      "bits_per_byte": 1.926036999974637,
+      "ce": 5.22722234397361,
+      "perplexity": 186.27467728514162,
+      "targets": 655450
+    },
+    "uniform": {
+      "bits_per_byte": 3.320186395061988,
+      "ce": 9.010913347279288,
+      "perplexity": 8191.9999999999945,
+      "targets": 655450
+    },
+    "unigram": {
+      "bits_per_byte": 2.8060316655914184,
+      "ce": 7.615508643120615,
+      "perplexity": 2029.4267502570688,
+      "targets": 655450
+    }
+  },
+  "validation_by_source_ce": {
+    "bigram": {
+      "cpython-docs-v3-10-0": 5.717140673145121,
+      "govinfo-bills-118-scale": 4.929543819921322,
+      "pmc-oa-cloud": 6.014376566712146,
+      "standard-ebooks-github": 5.364951485982816
+    },
+    "trigram": {
+      "cpython-docs-v3-10-0": 5.341113796897628,
+      "govinfo-bills-118-scale": 4.308351674960261,
+      "pmc-oa-cloud": 5.804410204418262,
+      "standard-ebooks-github": 5.105732688107624
+    },
+    "uniform": {
+      "cpython-docs-v3-10-0": 9.01091334727929,
+      "govinfo-bills-118-scale": 9.010913347279288,
+      "pmc-oa-cloud": 9.010913347279288,
+      "standard-ebooks-github": 9.010913347279288
+    },
+    "unigram": {
+      "cpython-docs-v3-10-0": 7.797456186205143,
+      "govinfo-bills-118-scale": 7.733589151971222,
+      "pmc-oa-cloud": 7.933457174141283,
+      "standard-ebooks-github": 7.3394257625214046
+    }
+  },
+  "validation_documents": 105,
+  "validation_unseen_trigram_context_fraction": 0.12783583797391104
+}

@@ -1,0 +1,9 @@
+# F3-A frozen corpus: measured results (2026-12-03)
+State: owner-approved (blanket in-conversation statement, US-only scope, see ADR-0007 update), **admitted 1,162 documents, frozen as snapshot `1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb`** (`verify_snapshot` clean). Text is not in Git (archive: `../../ARCHIVE.md`). Item-level checklist attestation was not supplied; authorship basis is the 2022-11-30 date convention plus the owner's review.
+* Splits (documents): train 968 / validation 105 / test 89; family-isolated, source-aware. Exact duplicate audit of the reference loader (quadratic, 1,162 documents): 281-293 s, 0 near-duplicate pairs >= 0.8 spanning splits.
+* Tokenizer: SentencePiece 0.2.1 BPE, vocab 8192, fitted on the train split only. Measured tokens: train **6,660,568**, validation 655,555, test 776,958 (4.10 / 3.92 / 3.96 bytes per token). Unknown tokens 0, round-trip failures 0, character coverage 1.0 on all splits. F3-A target (~4 M unique supervised train positions) is exceeded by the measured train token count.
+* Train token share by domain: narrative_essays 40.5 %, natural_sciences 26.8 %, programming 20.4 %, legal 12.3 % (byte shares 36.7 / 27.9 / 20.5 / 14.9). Provisional design target was 35/30/20/15; narrative is above its 30 % target and, by tokens, marginally above the 40 % convention cap (by bytes under it).
+* Baselines on validation (fit on train only, 655,450 targets): uniform CE 9.011 nats (3.320 bpb); unigram 7.616 (2.806); bigram 5.538 (2.041); trigram 5.227 (1.926). Test split not read.
+* Curation: only GovInfo wrapper text removed (2,245 characters in total across 449 documents).
+Files: `baselines-validation.json`, `tokenizer-measure.json`, `tokenizer-manifest.json`, `snapshot-manifest.json`, `../freeze-report.json`.
+Not done: packing determinism check G4, control init gates G5 (need torch), F3-A training. No GPU job was launched; F3-A needs a numeric cost cap from the owner.
