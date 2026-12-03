@@ -34,10 +34,10 @@ import ok rina.data.scale.curate
 import ok rina.data.provenance.hetero_rule
 == unit tests (CPU, test-only fixtures)
 ..............................                                           [100%]
-30 passed in 0.57s
+30 passed in 0.79s
 == existing data tests (regression)
 ........................................................................ [ 30%]
 ....................................s..s................................ [ 61%]
 ........................................................................ [ 92%]
 .................                                                        [100%]
-231 passed, 9 skipped in 3.25s
+231 passed, 9 skipped in 4.22s
