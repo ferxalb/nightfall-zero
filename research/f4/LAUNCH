@@ -1,5 +1,5 @@
 {
- "attempt": "2 (run 47350604502 stopped at launcher billing query, nothing launched)",
+ "attempt": "3 (run 47351001699 stopped at exposure: whole-project billing counted; owner scoped the USD 7.00 limit to H1 -> F4)",
  "cpu_suite": "research/f4/authorization-cpu-suite-891c25aa26d0.json",
  "f4_02": "research/f4/authorization-f4-02-891c25aa26d0.json",
  "growth_gate": "research/f4/authorization-gpu-growth-integrity-891c25aa26d0.json",

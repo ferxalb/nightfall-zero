@@ -2,7 +2,8 @@
 or the projected cumulative spend of this line of work exceeds the registered limit. Changes no limit.
 
 billed = union of research/f4/results/billing.json and live Modal billing (`modal billing report`), per (app id, interval),
-taking the larger cost, over apps named nightfall-zero*. F4-02's own spend is bounded by its worst case and counted once.
+taking the larger cost, over the H1 -> F4 campaign's apps (CAMPAIGN_APPS, billing.json ids, generic app from
+CAMPAIGN_START); the global NIGHTFALL ZERO spend is reported separately and not limited here. F4-02's own spend is bounded by its worst case and counted once.
 Before F4-02 it also requires prior spend (excluding F4-02) + delayed-billing margin
 <= the prior spend stated in the signed F4-02 authorization, which is the amount the authorization binds.
 
@@ -24,6 +25,17 @@ from infra.modal.jobs import JOBS
 
 ROOT = Path(__file__).resolve().parents[2]
 MARGIN = Decimal("0.20")
+# H1 -> F4 campaign (owner, 2026-12-04: the USD 7.00 cumulative limit covers this line only, per the registered basis).
+CAMPAIGN_APPS = {
+    "nightfall-zero-h1",
+    "nightfall-zero-h1b",
+    "nightfall-zero-h1c",
+    "nightfall-zero-f4-01",
+    "nightfall-zero-f4-01-publish",
+    "nightfall-zero-f4-02",
+}
+GENERIC_APP = "nightfall-zero"  # infra/modal/app.py: CPU validation, CPU suite and A100 gate of this campaign
+CAMPAIGN_START = "2026-12-04"  # first billing interval of H1 (billing.json); earlier generic-app spend is F2/F3
 
 
 def _report(*args: str) -> list[dict]:
@@ -62,19 +74,38 @@ def main() -> int:
         print(f"billing unreadable, refusing to launch: {exc}", file=sys.stderr)
         Path(a.out).write_text(json.dumps({"ok": False, "billing_error": str(exc)}, indent=1) + "\n")
         return 1
-    best: dict[tuple, Decimal] = {}
+    best: dict[tuple, Decimal] = {}  # one entry per (app id, billing interval): no double counting across sources
+    desc: dict[str, str] = {}
     for r in [*rows, *live]:
-        if not str(r.get("description", "")).startswith("nightfall-zero"):
+        d = str(r.get("description", ""))
+        if not d.startswith("nightfall-zero"):
             continue
         k = (r["object_id"], r["interval_start"])
         best[k] = max(best.get(k, Decimal(0)), Decimal(str(r["cost"])))
-    billed = sum(best.values(), Decimal(0))
-    f4_02_ids = {r["object_id"] for r in live if str(r.get("description", "")).startswith("nightfall-zero-f4-02")}
-    f4_02_billed = sum((v for (oid, _), v in best.items() if oid in f4_02_ids), Decimal(0))
+        desc[r["object_id"]] = d
+    registered_ids = {r["object_id"] for r in rows}  # research/f4/results/billing.json: the registered USD 2.30 basis
+
+    def in_campaign(oid: str, interval: str) -> bool:
+        d = desc[oid]
+        if oid in registered_ids or d in CAMPAIGN_APPS:
+            return True
+        return d == GENERIC_APP and interval >= CAMPAIGN_START  # CPU validation/suite/gate jobs of this campaign
+
+    campaign = {k: v for k, v in best.items() if in_campaign(*k)}
+    billed = sum(campaign.values(), Decimal(0))
+    global_billed = sum(best.values(), Decimal(0))
+    f4_02_billed = sum((v for (oid, _), v in campaign.items() if desc[oid] == "nightfall-zero-f4-02"), Decimal(0))
     prior = billed - f4_02_billed  # F4-02's own spend is bounded by its worst case, counted once below
     other = sum(
         (Decimal(str(r["cost"])) for r in live if not str(r.get("description", "")).startswith("nightfall-zero")),
         Decimal(0),
+    )
+    campaign_apps = sorted(
+        (
+            {"object_id": oid, "interval_start": iv, "description": desc[oid], "cost": str(v)}
+            for (oid, iv), v in campaign.items()
+        ),
+        key=lambda x: (x["interval_start"], x["description"], x["object_id"]),
     )
     f4w = Decimal(str(plan.budget_report()["worst_case_total_usd"]))
     steps = {
@@ -89,7 +120,12 @@ def main() -> int:
     pending_worst = Decimal(str(round(sum(steps[x] for x in remaining), 4)))
     projected = prior + MARGIN + pending_worst + f4w
     rec = {
-        "billed_nightfall_zero_usd": str(billed),
+        "scope": "H1 -> F4 campaign only (owner, 2026-12-04): billing.json app ids + apps "
+        + ", ".join(sorted(CAMPAIGN_APPS))
+        + f" + generic app '{GENERIC_APP}' from {CAMPAIGN_START}",
+        "billed_campaign_usd": str(billed),
+        "global_nightfall_zero_usd_reported_not_limited": str(global_billed),
+        "campaign_rows": campaign_apps,
         "billed_f4_02_so_far_usd": str(f4_02_billed),
         "prior_spend_excluding_f4_02_usd": str(prior),
         "other_workspace_apps_usd_not_counted": str(other),
