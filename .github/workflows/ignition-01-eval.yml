@@ -44,6 +44,10 @@ jobs:
           "$modal" volume get nz-fi ignition-01-20261204/manifest.json after/manifest.json
           "$modal" volume get nz-tokenizers tokenizer-bpe8192-f3/tokenizer.model tokenizer/tokenizer.model
           "$modal" volume get nz-tokenizers tokenizer-bpe8192-f3/manifest.json tokenizer/manifest.json
+          app=$(jq -r '.app_id // empty' "$GITHUB_WORKSPACE/research/ignition-01/EVAL")
+          if [[ "$app" =~ ^ap-[A-Za-z0-9]+$ ]] && "$modal" billing report --for today --json > "$RUNNER_TEMP/modal-report.json"; then
+            jq --arg app "$app" '{app_id: $app, rows: [.[] | select(.object_id == $app)]}' "$RUNNER_TEMP/modal-report.json" > "$RUNNER_TEMP/ignition-billing.json"
+          fi
       - name: Evaluate fixed public development probes
         run: |
           .venv/bin/python scripts/ignition_dev_eval.py "$RUNNER_TEMP/ignition" "$RUNNER_TEMP/ignition-development.json"
@@ -51,5 +55,7 @@ jobs:
         if: always()
         with:
           name: ignition-01-development-aggregate
-          path: ${{ runner.temp }}/ignition-development.json
+          path: |
+            ${{ runner.temp }}/ignition-development.json
+            ${{ runner.temp }}/ignition-billing.json
           if-no-files-found: warn
