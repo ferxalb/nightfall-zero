@@ -1,0 +1,10 @@
+{
+ "action": "gpu-growth-integrity (F4-00-R functional-preservation gate on ONE A100-80GB, before any F4-02 training)",
+ "approver": "Fernando Albornoz (owner; approved via Claude Code AskUserQuestion owner-approval prompt 2026-12-04, answer 'Approve and sign': CPU suite, F4-01 publish, A100-80GB gate, F4-02; F4-02 USD 3.50, cumulative USD 7.00; recorded by Claude on the owner's explicit approval)",
+ "expected_usd": 0.1941,
+ "launcher": "modal run -m infra.modal.app::run_job --job gpu_growth_integrity --authorization <signed copy>",
+ "plan_sha256": "e16023ea68f071beb331a5e86f8c4cd6995727c567acb9ec5ae0b8105a9093d8",
+ "signed_on": "2026-12-04",
+ "source_tree_sha256": "891c25aa26d0378ad6bc97e7493319d4e6738b37ac113712f2b31f87c77dbf7f",
+ "worst_case_usd": 0.4852
+}

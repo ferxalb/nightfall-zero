@@ -1,0 +1,82 @@
+{
+ "action": "f4-02-elastic-continual-learning",
+ "approver": "Fernando Albornoz (owner; approved via Claude Code AskUserQuestion owner-approval prompt 2026-12-04, answer 'Approve and sign': CPU suite, F4-01 publish, A100-80GB gate, F4-02; F4-02 USD 3.50, cumulative USD 7.00; recorded by Claude on the owner's explicit approval)",
+ "budget": {
+  "basis": "A100-80GB 0.000747 USD/s x 1.15 region multiplier, CPU/memory per infra/modal/plan.py; worst case = every timeout hit; durations are ESTIMATES (nothing of F4-02 has run)",
+  "cumulative_limit_usd": "7.00",
+  "expected_total_usd": 1.7873,
+  "jobs": {
+   "20261210": {
+    "est_duration_s": 600,
+    "expected_usd": 0.5958,
+    "plan_sha256": "c86fd6fff9f1b02d3861730e46bddf6f3b748c5816fd8fb2f451a85b099fc37a",
+    "timeout_s": 1200,
+    "worst_case_usd": 1.1415
+   },
+   "20261211": {
+    "est_duration_s": 600,
+    "expected_usd": 0.5958,
+    "plan_sha256": "9f265e695bdaeaf1814143a29dc9d4b653492de3ebfbd6de07feb71af3872fd3",
+    "timeout_s": 1200,
+    "worst_case_usd": 1.1415
+   },
+   "20261212": {
+    "est_duration_s": 600,
+    "expected_usd": 0.5958,
+    "plan_sha256": "64caea4928ca6977a3b8f47a39b3fe44aeb0b776073768daa9fb4537eb8b2885",
+    "timeout_s": 1200,
+    "worst_case_usd": 1.1415
+   }
+  },
+  "limit_usd": "3.50",
+  "prior_spend_basis_usd": "2.30",
+  "worst_case_total_usd": 3.4246
+ },
+ "cumulative_limit_usd": "7.00",
+ "execution_sources": {
+  "infra/modal/f4_02.py": "db903cd270134e29db8903f9aeff93fd99ddf1962b42cbbf4a9e7c997cee07a2",
+  "infra/modal/f4_02_plan.py": "405934979313d13dc379ad0f48dcc30e021c3a0dfc1460998c62d7946fc8b779",
+  "research/f3a/results/f1-s20261210/summary.json": "a635260e180d4033f9fa94717580cee313c3f5c81fe49e3687bc45f3fae4c91e",
+  "research/f3a/results/f1-s20261211/summary.json": "1f8081c4faed0a9ac7d4b593f1a705053242bf350c9ff6e3ccf27af0bd14636d",
+  "research/f3a/results/f1-s20261212/summary.json": "e537e61ddae08ecc027eb81c7603f526d813c8c1be7d03e4f999f18eb1cb83ce",
+  "research/f4/results/s20261210/f4-01-result.json": "60f9bf58db89490c7e7393eb5bd31936c49005eb9c5636df77aa84d0f209a871",
+  "research/f4/results/s20261211/f4-01-result.json": "fa134659f6bef43a776b4a789eb3554ce37a60d53b2e22bf3b4dd938376f1981",
+  "research/f4/results/s20261212/f4-01-result.json": "a5374f66701d4eb091f323f77f8739b105b522ab23c97186452953f2b16cd665",
+  "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
+  "src/rina/architecture/dispatch.py": "87f94f53573160f5fdfbf6f655d7262497b74eb8c969967e1b351e13633548bd",
+  "src/rina/architecture/foundation.py": "2003b9164740d1f1fecd990b09e31c1a3d4013fbb772b2114878674d3e27c2a6",
+  "src/rina/architecture/growth.py": "24d1132ffda26a1c2d32f0a401a597ae001067639b5b8b4233606bd9362ad998",
+  "src/rina/architecture/subrouter.py": "6a53b4c1532938f4270d01804bbd8247cd41bd00183e889dc2e9642abd356c6f",
+  "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",
+  "src/rina/architecture/topology.py": "2132b52f41a1daeb1624829251bbaf9e9432e3efbf3bb8c1d31fff8f7dc02b9e",
+  "src/rina/data/learning/fast.py": "97f2c06e2adaa862c2832c73f76e13503fb7c00a1ca1565eba854f5b44fd7a27",
+  "src/rina/data/learning/packing.py": "0e697118f5bbc329484a0620bb344c92d85b5dc66a688be1503b475e25740c9f",
+  "src/rina/data/learning/tokenizer.py": "db901001996b9b9d72123525eb567a1fca8c010c422b54788545b14639c2ac14",
+  "src/rina/training/engine.py": "9fdac983ee713a1fe6833b00fd9af078c2e4f67a2567429d8fe5d7e669839ff1",
+  "src/rina/training/f3a.py": "860388af500a114ad615a6013373059a3461420a21173e95aae0454ae480f405",
+  "src/rina/training/f4_01.py": "dc43186f59bcc245b912cd65c0b741e4ff65ecc4d15cc38985df82056de9b013",
+  "src/rina/training/f4_02.py": "6daf176864df91e3c6a5ab09ab475f193b58ac5fb92f22bc3bb803543ba1f719",
+  "src/rina/training/f4_02_criteria.py": "58a8ac5260937a8956fb4fa1fadf815a3e810cddbfe82be14d090a3c3dabc6f9",
+  "src/rina/training/h1.py": "1f1dca838f6f34e1da43ec2e5d2b495bf411c40c9ff1a386f98c5dfc37c4a5fa",
+  "src/rina/training/h1b.py": "feb8c6fad85b2772d0075b99460094c8b63aa7e86ca521910c38cef385fb5045",
+  "src/rina/training/h1c.py": "a93691c47b5318591f52fe6f17e9592993efbdfbb5a16410e27d3415c9688481",
+  "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c"
+ },
+ "f3a_checkpoint_sha256": {
+  "20261210": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+  "20261211": "a36bdd03d34ecdda854626366725b9450b5c3cb1f07f00ea500d85a1eca40216",
+  "20261212": "caabb869febe176cf0455609769dea8a2d92c89c253ca4079ff02927755ad79f"
+ },
+ "owner": "Fernando Albornoz",
+ "plans": {
+  "20261210": "c86fd6fff9f1b02d3861730e46bddf6f3b748c5816fd8fb2f451a85b099fc37a",
+  "20261211": "9f265e695bdaeaf1814143a29dc9d4b653492de3ebfbd6de07feb71af3872fd3",
+  "20261212": "64caea4928ca6977a3b8f47a39b3fe44aeb0b776073768daa9fb4537eb8b2885"
+ },
+ "prior_spend_basis": "Modal billing report (research/f4/results/billing.json, may lag): H1 0.6239 + H1b 0.3533 + H1c 0.3754 + F4-01 0.9375 + CPU validation 0.0091 = 2.2992, plus WORST CASE of the jobs that must run before F4-02 (cpu_test_suite, f4_01_publish, gpu_growth_integrity; research/f4/growth-integrity/evidence/budget-preflight.json) plus USD 0.20 delayed-billing margin, rounded up. Re-check against real billing before signing.",
+ "prior_spend_usd_with_margin": "3.10",
+ "signed_on": "2026-12-04",
+ "spend_limit_usd": "3.50",
+ "tag": "20261204",
+ "thresholds_digest": "ff16ad24ae93311f5b439fd9a5a6ac8980e1468d0be5c7cb762bcf6820f61338"
+}

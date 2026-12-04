@@ -1,0 +1,7 @@
+{
+ "action": "cpu-test-suite (F4-02 pre-launch validation, after the F4-00-R growth-integrity and evidence-mount fix)",
+ "approver": "Fernando Albornoz (owner; approved via Claude Code AskUserQuestion owner-approval prompt 2026-12-04, answer 'Approve and sign': CPU suite, F4-01 publish, A100-80GB gate, F4-02; F4-02 USD 3.50, cumulative USD 7.00; recorded by Claude on the owner's explicit approval)",
+ "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+ "signed_on": "2026-12-04",
+ "source_tree_sha256": "891c25aa26d0378ad6bc97e7493319d4e6738b37ac113712f2b31f87c77dbf7f"
+}
