@@ -3,7 +3,10 @@
 
 * ``grow_rank``: function-preserving rank growth of every expert's plastic path, ``A' = [A; A_new]``, ``B' = [B, 0]``. The logits of the grown model
   equal those of the original bit-for-bit; ``Parameter`` objects keep their identity and optimizer moments are kept (zero for the new rows), so
-  training continues without a restart.
+  training continues without a restart. Bit-for-bit on ANY BLAS because the new rank is a separate segment (``RinaExpert.rank_segments``) computed
+  after the original GEMMs, never a wider reduction (F4-00-R, research/f4/growth-integrity/ROOT-CAUSE.md).
+* ``grow_experts``: appended experts are registered but neither routable nor executable (``dispatch.ExpertPlan``), so the router GEMM, softmax and
+  dispatch keep the ungrown model's shapes exactly.
 * ``branch_expert``: recursive branching. A trainable clone (child) of an expert takes a fixed share of the parent's traffic through a hard gate; the router
   (probabilities, rows, offsets) is untouched, so the function is preserved. ``set_child_only`` trains only the given children.
 * ``set_plastic_only``: the plasticity schedule. Only the plastic paths train; the stable weights, router, memory and embeddings are frozen.
@@ -49,6 +52,7 @@ def grow_rank(model, new_rank: int, optimizer=None, init_std: float = 0.02, seed
         raise ValueError(f"new_rank must be in ({old}, {model.cfg.width}]")
     g = torch.Generator().manual_seed(seed)
     for e in model.experts:
+        e.rank_segments = (*(e.rank_segments or (old,)), new_rank)
         a, b = e.plastic_a.weight, e.plastic_b.weight  # a [r, d], b [d, r]
         extra = torch.randn(new_rank - old, a.shape[1], generator=g) * init_std
         _replace(a, torch.cat([a.data, extra.to(a)], 0), 0, optimizer)
@@ -70,6 +74,8 @@ def grow_experts(model, n_new: int, optimizer=None, seed: int = 0) -> list[int]:
         model.router_offset = torch.zeros(old, device=device)
     torch.manual_seed(seed)
     new = [RinaExpert(cfg).to(device) for _ in range(n_new)]
+    for e in new:  # same rank segmentation as the existing experts (dispatch stacks them together)
+        e.rank_segments = model.experts[0].rank_segments
     model.experts.extend(new)
     _replace(
         model.router.weight,

@@ -33,10 +33,107 @@ residual stream or to any gradient (R4). Only rounding differs from the oracle (
 
 from __future__ import annotations
 
+import math
+from dataclasses import dataclass
+
 import torch
 from torch.nn import functional as F
 
 EXPERT_BACKENDS = ("loop", "loop_fused", "grouped")
+
+
+@dataclass(frozen=True)
+class ExpertPlan:
+    """Three nested expert sets (F4-00-R, research/f4/growth-integrity/ROOT-CAUSE.md):
+
+    * registered — every expert in ``model.experts`` (parameters, checkpoints, ``load`` columns);
+    * routable   — router offset finite: the router GEMM, softmax, argmax and balance statistic run over these ONLY;
+    * executable — routable plus the branch children their hard gates can reach (``branch_route``): the only experts
+      the dispatch stacks or visits.
+
+    An inert expert (offset ``-inf``, not a reachable child) is in none of the computed shapes, so growing one leaves
+    the computational plan (GEMM shapes, kernel choice, accumulation order, block bound) of the ungrown model
+    unchanged, bit for bit, on any BLAS. ``*_prefix`` marks the common case where a set is ``range(k)``: the router
+    then reads the view ``W[:k]`` and no index remapping is done at all.
+    """
+
+    registered: int
+    routable: tuple[int, ...]
+    executable: tuple[int, ...]
+    routable_prefix: bool
+    executable_prefix: bool
+    routable_index: torch.Tensor | None  # [k] global ids (None when prefix)
+    inert_index: torch.Tensor | None  # [E-k] global ids of non-routable experts (None when all routable)
+    column_order: torch.Tensor | None  # [E] position of each global column in cat(routable, inert) (None when prefix)
+    executable_position: torch.Tensor | None  # [E] global -> executable-local (-1 elsewhere; None when prefix)
+    routable_offset: torch.Tensor | None  # [k] offsets of routable experts; None when absent or all exactly zero
+
+    @property
+    def all_routable(self) -> bool:
+        return len(self.routable) == self.registered
+
+
+def build_expert_plan(registered: int, router_offset, branch_child, branch_depth: int, device) -> ExpertPlan:
+    """Derive the sets from the structural tensors. Host reads happen here only (once per topology change)."""
+    if router_offset is None:
+        routable = tuple(range(registered))
+        offsets = None
+    else:
+        values = router_offset.tolist()
+        if len(values) != registered:
+            raise ValueError(f"router_offset covers {len(values)} experts, model has {registered}")
+        if any(math.isnan(v) or v == math.inf for v in values):
+            raise ValueError("router_offset must be finite or -inf (NaN/+inf would poison the softmax)")
+        routable = tuple(i for i, v in enumerate(values) if v != -math.inf)
+        offsets = [values[i] for i in routable]
+    if not routable:
+        raise ValueError("no routable expert (every router offset is -inf)")
+    reach = set(routable)
+    if branch_child is not None:
+        child = branch_child.tolist()
+        frontier = set(routable)
+        for _ in range(branch_depth):  # branch_route descends at most branch_depth levels
+            frontier = {child[e] for e in frontier if child[e] >= 0} - reach
+            reach |= frontier
+    executable = tuple(sorted(reach))
+    routable_prefix = routable == tuple(range(len(routable)))
+    executable_prefix = executable == tuple(range(len(executable)))
+    inert = tuple(i for i in range(registered) if i not in set(routable))
+
+    def ids(xs):
+        return torch.tensor(xs, dtype=torch.long, device=device)
+
+    column_order = None
+    if not routable_prefix:
+        order = [0] * registered
+        for pos, e in enumerate((*routable, *inert)):
+            order[e] = pos
+        column_order = ids(order)
+    position = None
+    if not executable_prefix:
+        pos = [-1] * registered
+        for i, e in enumerate(executable):
+            pos[e] = i
+        position = ids(pos)
+    routable_offset = None
+    if offsets is not None and any(v != 0.0 for v in offsets):
+        routable_offset = (
+            router_offset.index_select(0, ids(routable)) if not routable_prefix else router_offset[: len(routable)]
+        )
+    return ExpertPlan(
+        registered=registered,
+        routable=routable,
+        executable=executable,
+        routable_prefix=routable_prefix,
+        executable_prefix=executable_prefix,
+        routable_index=None if routable_prefix else ids(routable),
+        inert_index=ids(inert) if inert else None,
+        column_order=column_order,
+        executable_position=position,
+        routable_offset=routable_offset,
+    )
+
+
 GROUPED_SELECTS = ("onehot", "index")
 GROUPED_LAYOUTS = ("v1", "v2")
 
@@ -63,11 +160,66 @@ def block_bound(n_tokens: int, experts: int, block: int, layout: str = "v1") -> 
     return -(-n_tokens // block) + experts
 
 
-def stacked_expert_weights(experts):
-    """W1 [E, 2*hidden + r, d] = [gate; up; A], W2 [E, d, hidden + r] = [down | B]. Built from the live parameters."""
-    w1 = torch.stack([torch.cat((e.gate.weight, e.up.weight, e.plastic_a.weight), 0) for e in experts])
-    w2 = torch.stack([torch.cat((e.down.weight, e.plastic_b.weight), 1) for e in experts])
+def segment_bounds(segments) -> list[tuple[int, int]]:
+    """Rank segment boundaries (r0, r1, ..., R) -> [(0, r0), (r0, r1), ...]."""
+    lows = (0, *segments[:-1])
+    return list(zip(lows, segments, strict=True))
+
+
+def _segments(experts) -> tuple[int, ...] | None:
+    segs = {getattr(e, "rank_segments", None) for e in experts}
+    if len(segs) != 1:
+        raise ValueError(f"experts disagree on rank segments: {segs}")
+    return segs.pop()
+
+
+def _base_rank(e) -> int:
+    segs = getattr(e, "rank_segments", None)
+    return e.plastic_a.weight.shape[0] if segs is None else segs[0]
+
+
+def fused_expert_weights(expert):
+    """One expert's own fused weights over its ORIGINAL rank segment: W1 [2*hidden + r0, d] = [gate; up; A0],
+    W2 [d, hidden + r0] = [down | B0]. (r0 = the whole rank for a never-grown expert.)"""
+    r0 = _base_rank(expert)
+    a, b = expert.plastic_a.weight, expert.plastic_b.weight
+    w1 = torch.cat((expert.gate.weight, expert.up.weight, a if r0 == a.shape[0] else a[:r0]), 0)
+    w2 = torch.cat((expert.down.weight, b if r0 == b.shape[1] else b[:, :r0]), 1)
     return w1, w2
+
+
+def plastic_extras(expert) -> list[tuple[torch.Tensor, torch.Tensor]]:
+    """Grown rank segments of one expert: [(A_s [w, d], B_s [d, w])], empty for a never-grown expert."""
+    segs = getattr(expert, "rank_segments", None)
+    if segs is None:
+        return []
+    a, b = expert.plastic_a.weight, expert.plastic_b.weight
+    return [(a[lo:hi], b[:, lo:hi].contiguous()) for lo, hi in segment_bounds(segs)[1:]]
+
+
+def stacked_expert_weights(experts):
+    """W1 [E, 2*hidden + r0, d] = [gate; up; A0], W2 [E, d, hidden + r0] = [down | B0], from the live parameters.
+    r0 is the original rank segment (the whole rank unless grown); grown segments: :func:`stacked_plastic_extras`."""
+    _segments(experts)
+    w1, w2 = zip(*(fused_expert_weights(e) for e in experts), strict=True)
+    return torch.stack(w1), torch.stack(w2)
+
+
+def stacked_plastic_extras(experts) -> list[tuple[torch.Tensor, torch.Tensor]]:
+    """Per grown rank segment: (A_s [E, w, d], B_s [E, d, w]). Empty if the experts were never rank-grown."""
+    if _segments(experts) is None:
+        return []
+    per = [plastic_extras(e) for e in experts]
+    return [(torch.stack([p[s][0] for p in per]), torch.stack([p[s][1] for p in per])) for s in range(len(per[0]))]
+
+
+def _add_extras(out, blocks, extra, block_expert, select):
+    """out [NB, M, d] += sum_s B_s (A_s z) per block, in segment order (exactly +0 for a segment whose B_s is zero)."""
+    for a_s, b_s in extra:
+        ba = _select_block_weights(a_s, block_expert, select)
+        bb = _select_block_weights(b_s, block_expert, select)
+        out = out + torch.bmm(torch.bmm(blocks, ba.transpose(1, 2)), bb.transpose(1, 2))
+    return out
 
 
 def route_onehot(index: torch.Tensor, experts: int, dtype=torch.float32) -> torch.Tensor:
@@ -138,11 +290,13 @@ def grouped_expert_update(
     select: str = "onehot",
     layout: str = "v1",
     blocks_per_expert: int = 8,
+    extra=(),
 ):
     """Top-1 dropless expert output ``weight * F_index(z)`` (zero where ``~valid``). z [N,d]; index/weight/valid [N].
 
     w1, w2 from :func:`stacked_expert_weights`. No host synchronisation. ``select``/``layout``/``blocks_per_expert``
-    are performance-only (module docstring); defaults reproduce the A100-validated OPT-02 path.
+    are performance-only (module docstring); defaults reproduce the A100-validated OPT-02 path. ``extra``: grown rank
+    segments from :func:`stacked_plastic_extras`, added after the original fused GEMM (never widen its reduction).
     """
     if select not in GROUPED_SELECTS or layout not in GROUPED_LAYOUTS:
         raise ValueError(f"select must be one of {GROUPED_SELECTS} and layout one of {GROUPED_LAYOUTS}")
@@ -161,7 +315,8 @@ def grouped_expert_update(
         bw2 = _select_block_weights(w2, block_expert, select)
         gua = torch.bmm(blocks, bw1.transpose(1, 2))
         g, u, a = gua.split((hidden, hidden, gua.shape[-1] - 2 * hidden), -1)
-        out = torch.bmm(torch.cat((F.silu(g) * u, a), -1), bw2.transpose(1, 2)).reshape(nb * m, d)
+        out = torch.bmm(torch.cat((F.silu(g) * u, a), -1), bw2.transpose(1, 2))
+        out = _add_extras(out, blocks, extra, block_expert, select).reshape(nb * m, d)
         values = out.index_select(0, slot) * weight[:, None].to(z.dtype)
         return torch.where(valid[:, None], values, torch.zeros_like(values))
     onehot = route_onehot(index, e_count, torch.int64)  # [N, E]
@@ -179,7 +334,8 @@ def grouped_expert_update(
     bw2 = _select_block_weights(w2, block_expert, select)
     gua = torch.bmm(blocks, bw1.transpose(1, 2))  # [NB, M, 2*hidden + r]
     g, u, a = gua.split((hidden, hidden, gua.shape[-1] - 2 * hidden), -1)
-    out = torch.bmm(torch.cat((F.silu(g) * u, a), -1), bw2.transpose(1, 2)).reshape(nb * m, d)
+    out = torch.bmm(torch.cat((F.silu(g) * u, a), -1), bw2.transpose(1, 2))
+    out = _add_extras(out, blocks, extra, block_expert, select).reshape(nb * m, d)
     values = out[slot] * weight[:, None].to(z.dtype)
     return torch.where(valid[:, None], values, torch.zeros_like(values))
 
@@ -195,13 +351,6 @@ def loop_expert_update(z, index, weight, valid, experts):
     return update
 
 
-def fused_expert_weights(expert):
-    """One expert's own fused weights: W1 [2*hidden + r, d] = [gate; up; A], W2 [d, hidden + r] = [down | B]."""
-    w1 = torch.cat((expert.gate.weight, expert.up.weight, expert.plastic_a.weight), 0)
-    w2 = torch.cat((expert.down.weight, expert.plastic_b.weight), 1)
-    return w1, w2
-
-
 def loop_fused_expert_update(z, index, weight, valid, experts, hidden: int, cache: dict | None = None):
     """The oracle loop (same rows, same order, same ``nonzero``/``index_copy``) with two fused projections per routed
     expert. ``cache`` (one dict per forward call) shares an expert's fused weights between loops; it is filled only
@@ -212,9 +361,13 @@ def loop_fused_expert_update(z, index, weight, valid, experts, hidden: int, cach
         rows = ((index == i) & valid).nonzero(as_tuple=True)[0]
         if rows.numel():
             if i not in cache:
-                cache[i] = fused_expert_weights(expert)
-            w1, w2 = cache[i]
-            g, u, a = F.linear(z[rows], w1).split((hidden, hidden, w1.shape[0] - 2 * hidden), -1)
-            values = F.linear(torch.cat((F.silu(g) * u, a), -1), w2) * weight[rows, None].to(z.dtype)
+                cache[i] = (*fused_expert_weights(expert), plastic_extras(expert))
+            w1, w2, extras = cache[i]
+            zr = z[rows]
+            g, u, a = F.linear(zr, w1).split((hidden, hidden, w1.shape[0] - 2 * hidden), -1)
+            out = F.linear(torch.cat((F.silu(g) * u, a), -1), w2)
+            for a_s, b_s in extras:  # grown rank segments, after the original GEMM (F4-00-R)
+                out = out + F.linear(F.linear(zr, a_s), b_s)
+            values = out * weight[rows, None].to(z.dtype)
             update = update.index_copy(0, rows, values.to(z.dtype))
     return update

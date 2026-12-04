@@ -13,7 +13,7 @@ Subagent reads are second-hand model reports of pages; numbers are quoted as rep
 |---|---|---|---|---|---|---|---|
 | dohare2024 | Loss of plasticity in deep continual learning | S. Dohare … R. Sutton (6) | 2024-08-21 | doi:10.1038/s41586-024-07711-7 | **Yes — Nature** (Crossref type journal-article) | ✔ | **C** here; **B+** since 2026-12-02 via PMC11338828 (see §OPT) |
 | titans2025 | Titans: Learning to Memorize at Test Time | A. Behrouz, P. Zhong, V. Mirrokni | 2024-12-31 (v1) | arXiv:2501.00663 | **Preprint** (no venue on arXiv; none found) | ✔ | **A−** (HTML v1 §1–5.9; Table 5/appendices unread) |
-| ibrahim2024 | Simple and Scalable Strategies to Continually Pre-train Large Language Models | A. Ibrahim, B. Thérien … I. Rish (8) | 2024-03-13 (v1) | arXiv:2403.08763 | *Reviewed on OpenReview per paper text; venue (TMLR?) **unconfirmed*** | ✔ | **A−** (first ~40k of 208k chars verbatim) |
+| ibrahim2024 | Simple and Scalable Strategies to Continually Pre-train Large Language Models | A. Ibrahim, B. Thérien … I. Rish (8) | 2024-03-13 (v1) | arXiv:2403.08763 | TMLR, June 2024 (owner correction 2026-12-04, F4-00-R; OpenReview/TMLR pages blocked automated reading — not independently verified) | ✔ | **A−** (first ~40k of 208k chars verbatim) |
 | hu2021lora | LoRA: Low-Rank Adaptation of Large Language Models | E. Hu, Y. Shen … (8) | 2021-06-17 | arXiv:2106.09685 | ICLR 2022 expected; **unconfirmed** (OpenReview blocked) | ✔ | B |
 | cho2014gru | Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation | K. Cho … Y. Bengio (7) | 2014-06-03 | arXiv:1406.1078; doi:10.3115/v1/D14-1179 | **Yes — EMNLP 2014** (ACL Anthology read) | ✔ | B |
 | pascanu2013 | On the difficulty of training Recurrent Neural Networks | R. Pascanu, T. Mikolov, Y. Bengio | 2012-11-21 | arXiv:1211.5063 | **Yes — ICML 2013, PMLR 28(3):1310–1318** | ✔ | **C+** (PMLR abstract only; body PDF unreadable) |
@@ -44,7 +44,7 @@ RINA hypotheses (`research/hypotheses.md`): **H1** localized plasticity reduces 
 - **RINA relevance:** closest prior art to RINA's "stable + fast-weight memory" idea: persistent (fixed at test time) vs long-term memory updated at test time, with explicit forgetting. Does not address catastrophic forgetting or state reset as such.
 - **Hypotheses:** *challenges novelty of* RINA's separate stable/adaptive-memory mechanism; *weakly supports plausibility* of H1-style localization (a fast component can be updated while a persistent one is frozen) but provides no forgetting metric — H1 untested by it.
 
-### ibrahim2024 (read A−; venue unconfirmed)
+### ibrahim2024 (read A−; venue TMLR June 2024 per owner correction 2026-12-04, not independently verified)
 - **Question:** can LR re-warming + re-decaying + small replay match full re-training on the union of data?
 - **Math/recipe:** cosine schedule η_max→η_min=0.1η_max; re-warm/re-decay on new data; replay fraction compute-equivalent; "infinite" constant-LR schedules. (Numerical settings 3e-4, replay 5%/25% come from the *unverified summary* part.)
 - **Setting:** 405M and 10B decoder transformers; Pile→SlimPajama (weak shift) and Pile→German (strong shift); hundreds of billions of tokens; **no multiple seeds** (summary, not verbatim).
@@ -108,7 +108,7 @@ Verified directly by me (arXiv API metadata + arXiv HTML body text fetched and s
 | bae2025mor | Mixture-of-Recursions (Bae, Kim, Bayat, …; 11 authors) | arXiv:2507.10524v3, 2025-07-14 | none found (no venue in arXiv comment) | Body §2: recursive transformer parameter sharing (Cycle/Middle-Cycle), attention at every recursion, token-choice routing over recursion depth, expert-choice causality leakage |
 | fedus2021switch | (already registered) | arXiv:2101.03961v3 | JMLR (arXiv comment; registry confirmed) | Body: top-1 routing in FP32, balance loss `α·N·Σ f_i P_i` (Eq. 4–5), α=10⁻² |
 | hayou2024loracinit | The Impact of Initialization on LoRA Finetuning Dynamics (Hayou, Ghosh, Yu) | arXiv:2406.08447v1, 2024-06-12 | none found | Abstract only: B=0/A random is generally better than the reverse |
-| chen2015net2net | Net2Net: Accelerating Learning via Knowledge Transfer (Chen, Goodfellow, Shlens) | arXiv:1511.05641v4 | arXiv comment "ICLR 2016 submission" only | Abstract only (function-preserving transformations); **not** relied on in F1 |
+| chen2015net2net | Net2Net: Accelerating Learning via Knowledge Transfer (Chen, Goodfellow, Shlens) | arXiv:1511.05641v4 | ICLR 2016 (arXiv comment "ICLR 2016 submission"; Google Research publication page lists ICLR 2016 — seen via search 2026-12-04, ICLR archive URLs 404) | Abstract read ("function-preserving transformations between neural network specifications"); F4-00-R uses it for the definition of function-preserving growth, not for any number |
 
 Local diagnostic (random fixtures, numpy, not a corpus): embedding-only cross-entropy with tied head and RMS-normalised input, V=8192, d=256: σ=1 → 255.05; σ=0.02 → 9.07 (ln V = 9.011). Script was in the session scratchpad; trivially reproducible from the description.
 

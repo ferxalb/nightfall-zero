@@ -30,6 +30,29 @@ EVIDENCE_DIRS = (
     "research/f3b/license-evidence",
     "research/f3/corpus-20261203/admission/signed",
 )
+# F4 evidence the suite and the F4 plans read (F4-00-R, 2026-12-04). EXACTLY these files, never the research/f4
+# directory: it also holds authorization files (signed and draft) that carry ``source_tree_sha256``, the digest of the
+# tree they would then be part of (no fixed point). Files bound by a draft's own digests (execution_sources,
+# manifest_sha256) are fine; files that bind the TREE digest are refused by source_manifest.
+# tests/unit/test_infra_evidence.py pins this list to what infra.modal.f4_02_plan / f4_01_publish_plan read.
+F4_SEEDS = (20261210, 20261211, 20261212)
+F4_01_ARMS = (
+    "a1_h1c_child_lr3e-4",
+    "a1b_h1c_child_lr1e-3",
+    "a2_subrouter_lr3e-4",
+    "a2b_subrouter_lr1e-3",
+    "a3_subrouter_explore_lr3e-4",
+    "a3b_subrouter_explore_lr1e-3",
+    "a4_global_replay_lr1e-4",
+)
+F4_EVIDENCE_FILES = (
+    "research/f4/results/billing.json",
+    *(f"research/f4/results/s{s}/f4-01-result.json" for s in F4_SEEDS),
+    *(f"research/f4/results/s{s}/{arm}/integrity.json" for s in F4_SEEDS for arm in F4_01_ARMS),
+    "research/f4/f4-02-authorization.draft.json",
+    "research/f4/f4-01-publish-authorization.draft.json",
+)
+TREE_DIGEST_KEYS = ("source_tree_sha256",)  # a shipped file must never bind the digest of the tree that contains it
 SOURCE_FILES = (
     "pyproject.toml",
     "uv.lock",
@@ -41,6 +64,7 @@ SOURCE_FILES = (
     "research/foundation/init_report.py",
     "research/foundation/gpu/gpu_fp32_sweep.json",
     "research/foundation/bf16_thresholds.json",
+    *F4_EVIDENCE_FILES,
 )
 _SKIP_PARTS = {"__pycache__", ".DS_Store"}
 
@@ -63,8 +87,23 @@ def source_manifest(root: Path) -> dict[str, str]:
             continue
         if rel in manifest:
             raise ValueError(f"duplicate source/resource: {rel}")
-        manifest[rel] = hashlib.sha256(path.read_bytes()).hexdigest()
+        data = path.read_bytes()
+        if rel.startswith("research/") and rel.endswith(".json"):
+            _refuse_tree_digest_binding(rel, data)
+        manifest[rel] = hashlib.sha256(data).hexdigest()
     return dict(sorted(manifest.items()))
+
+
+def _refuse_tree_digest_binding(rel: str, data: bytes) -> None:
+    """Fail closed on a circular binding: a shipped evidence file recording the digest of the tree it is part of."""
+    try:
+        obj = json.loads(data)
+    except ValueError:
+        return
+    if isinstance(obj, dict) and any(k in obj for k in TREE_DIGEST_KEYS):
+        raise ValueError(
+            f"{rel} binds the source-tree digest and cannot be part of that tree (circular); do not ship it"
+        )
 
 
 def source_digest(root: Path) -> dict:
@@ -104,7 +143,23 @@ def env_report() -> dict:
         "packages": pkgs,
         "image_version": os.environ.get("NZ_IMAGE_VERSION"),
         "cpu_count": os.cpu_count(),
+        "cpu_model": cpu_model(),
+        "blas_env": {
+            k: os.environ.get(k)
+            for k in ("MKL_CBWR", "MKL_ENABLE_INSTRUCTIONS", "ATEN_CPU_CAPABILITY", "OMP_NUM_THREADS")
+        },
     }
+
+
+def cpu_model() -> str | None:
+    """CPU model string (Linux). F4-00-R: BLAS kernel choice, hence FP32 rounding, depends on it; record it."""
+    try:
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith("model name"):
+                return line.split(":", 1)[1].strip()
+    except OSError:
+        return None
+    return None
 
 
 def run_pytest(repo: Path, args: list[str]) -> dict:

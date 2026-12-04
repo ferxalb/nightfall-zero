@@ -33,7 +33,7 @@ def capture_topology(model, base_cfg) -> dict:
     base = base_cfg.architecture_dict()
     if cfg.experts < base["experts"] or cfg.rank < base["rank"]:
         raise ValueError("a model cannot be smaller than its base architecture")
-    return {
+    topo = {
         "format": TOPOLOGY_FORMAT,
         "base_architecture": base,
         "architecture": cfg.architecture_dict(),
@@ -42,6 +42,15 @@ def capture_topology(model, base_cfg) -> dict:
         "branch_depth": int(model.branch_depth),
         **{k: _cpu(getattr(model, k)) for k in _TENSORS},
     }
+    segments = model.experts[0].rank_segments
+    if segments is not None and tuple(segments) != _default_segments(base["rank"], cfg.rank):
+        topo["rank_segments"] = list(segments)  # only for repeated rank growth; absent = (base rank, rank)
+    return topo
+
+
+def _default_segments(base_rank: int, rank: int):
+    """Rank segments that one ``grow_rank`` from the base produces (what ``apply_topology`` rebuilds by default)."""
+    return None if rank == base_rank else (base_rank, rank)
 
 
 def topology_digest(topo: dict) -> str:
@@ -93,6 +102,16 @@ def apply_topology(model, topo: dict) -> None:
         t = topo[k]
         setattr(model, k, None if t is None else t.to(dev))
     model.branch_depth = int(topo["branch_depth"])
+    if "rank_segments" in topo:
+        segments = tuple(int(x) for x in topo["rank_segments"])
+        if (
+            segments[0] != topo["base_architecture"]["rank"]
+            or segments[-1] != topo["rank"]
+            or list(segments) != sorted(set(segments))
+        ):
+            raise ValueError(f"invalid rank_segments {segments}")
+        for e in model.experts:
+            e.rank_segments = segments
     model.cfg = dataclasses.replace(model.cfg, experts=topo["experts"], rank=topo["rank"])
     if model.cfg.architecture_dict() != topo["architecture"]:
         raise ValueError("rebuilt architecture differs from the recorded one")

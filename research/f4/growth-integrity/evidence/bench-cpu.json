@@ -1,0 +1,47 @@
+{
+ "note": "CPU only (4-vCPU Xeon AVX-512 container, OMP/MKL threads=2), torch 2.15.0 pinned lock; median of 15 reps fwd+bwd, B=4 T=256 default-size Foundation; two interleaved rounds old/new. Not an A100 measurement.",
+ "before_fix": [
+  {
+   "torch": "2.15.0+cu132",
+   "threads": 2,
+   "median_seconds": {
+    "grouped/+0 inert": 0.522,
+    "grouped/+8 inert": 0.5635,
+    "loop/+0 inert": 0.2346,
+    "loop/+8 inert": 0.2559
+   }
+  },
+  {
+   "torch": "2.15.0+cu132",
+   "threads": 2,
+   "median_seconds": {
+    "grouped/+0 inert": 0.521,
+    "grouped/+8 inert": 0.6221,
+    "loop/+0 inert": 0.2346,
+    "loop/+8 inert": 0.2483
+   }
+  }
+ ],
+ "after_fix": [
+  {
+   "torch": "2.15.0+cu132",
+   "threads": 2,
+   "median_seconds": {
+    "grouped/+0 inert": 0.5146,
+    "grouped/+8 inert": 0.5144,
+    "loop/+0 inert": 0.2474,
+    "loop/+8 inert": 0.2583
+   }
+  },
+  {
+   "torch": "2.15.0+cu132",
+   "threads": 2,
+   "median_seconds": {
+    "grouped/+0 inert": 0.5117,
+    "grouped/+8 inert": 0.5063,
+    "loop/+0 inert": 0.2501,
+    "loop/+8 inert": 0.2466
+   }
+  }
+ ]
+}

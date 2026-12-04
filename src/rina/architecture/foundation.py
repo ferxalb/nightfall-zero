@@ -1,5 +1,6 @@
 """Foundation (canonical F1, research/architecture.md). Expert dispatch: `expert_backend` (loop = oracle, loop_fused,
-grouped); all backends compute the same function (see dispatch.py)."""
+grouped); all backends compute the same function (see dispatch.py). Registered / routable / executable experts:
+dispatch.ExpertPlan (F4-00-R: an inert grown expert must not change any computed shape)."""
 
 import torch
 from torch import nn
@@ -7,16 +8,21 @@ from torch.nn import functional as F
 
 from rina.architecture.config import FoundationConfig
 from rina.architecture.dispatch import (
+    ExpertPlan,
+    build_expert_plan,
     grouped_expert_update,
     loop_expert_update,
     loop_fused_expert_update,
     route_onehot,
+    segment_bounds,
     stacked_expert_weights,
+    stacked_plastic_extras,
 )
 from rina.architecture.temporal import gated_delta
 
 __all__ = [
     "ExpertActivity",
+    "ExpertRouter",
     "Foundation",
     "FoundationConfig",
     "foundation_loss",
@@ -36,10 +42,35 @@ def multiscale_half_lives(heads: int) -> list[float]:
     return [HALF_LIFE_MIN * ratio ** (i / (heads - 1)) for i in range(heads)]
 
 
-def fp32_apply(module, x):
+def fp32_apply(module, x, **kwargs):
     """Run `module` in FP32 even inside torch.autocast (spec section 5: gates and router logits are FP32)."""
     with torch.autocast(device_type=x.device.type, enabled=False):
-        return module(x.float())
+        return module(x.float(), **kwargs)
+
+
+class ExpertRouter(nn.Linear):
+    """The router: ``nn.Linear(width, experts, bias=False)`` (same parameter, same ``router.weight`` name/checkpoint).
+
+    With a :class:`ExpertPlan` whose experts are not all routable, the logits of the ROUTABLE rows come from a GEMM
+    over exactly those rows (the view ``W[:k]`` when they are a prefix), i.e. the same GEMM shape, kernel and FP32
+    accumulation order as a model that never had the other rows. A BLAS may pick its kernel (and its reduction
+    blocking over ``width``) from the output width, so ``z @ [W; 0].T`` need not equal ``z @ W.T`` bit for bit on the
+    shared columns (measured: MKL non-AVX2 path, research/f4/growth-integrity/). The non-routable columns are a second,
+    detached GEMM, kept only so forward hooks still observe full-width raw logits ``[N, E]``; they carry no gradient
+    and feed nothing back into routing.
+    """
+
+    def forward(self, z, plan: ExpertPlan | None = None):
+        if plan is None or plan.all_routable:
+            return F.linear(z, self.weight)
+        w = self.weight
+        if plan.routable_prefix:
+            k = len(plan.routable)
+            routed, rest = F.linear(z, w[:k]), F.linear(z.detach(), w[k:].detach())
+            return torch.cat((routed, rest), 1)
+        routed = F.linear(z, w.index_select(0, plan.routable_index))
+        rest = F.linear(z.detach(), w.detach().index_select(0, plan.inert_index))
+        return torch.cat((routed, rest), 1).index_select(1, plan.column_order)
 
 
 class TemporalCore(nn.Module):
@@ -84,10 +115,21 @@ class RinaExpert(nn.Module):
         self.plastic_a = nn.Linear(cfg.width, cfg.rank, bias=False)
         self.plastic_b = nn.Linear(cfg.rank, cfg.width, bias=False)
         nn.init.zeros_(self.plastic_b.weight)
+        # Rank segment boundaries set by growth.grow_rank, e.g. (4, 8): plastic rank columns [0,4) then [4,8). None =
+        # one segment. Each segment is its own GEMM pair, added in order after the original one, so a grown segment
+        # (B columns exactly zero) adds an exact zero and never changes the original GEMM's reduction length (F4-00-R).
+        self.rank_segments: tuple[int, ...] | None = None
 
     def forward(self, x):
         stable = self.down(F.silu(self.gate(x)) * self.up(x))
-        return stable + self.plastic_b(self.plastic_a(x))
+        if self.rank_segments is None:
+            return stable + self.plastic_b(self.plastic_a(x))
+        a, b = self.plastic_a.weight, self.plastic_b.weight
+        plastic = None
+        for lo, hi in segment_bounds(self.rank_segments):
+            part = F.linear(F.linear(x, a[lo:hi]), b[:, lo:hi].contiguous())
+            plastic = part if plastic is None else plastic + part
+        return stable + plastic
 
 
 class ExpertActivity:
@@ -143,7 +185,7 @@ class Foundation(nn.Module):
         self.temporal_norm = nn.RMSNorm(cfg.width)
         self.temporal = TemporalCore(cfg)
         self.experts = nn.ModuleList(RinaExpert(cfg) for _ in range(cfg.experts))
-        self.router = nn.Linear(cfg.width, cfg.experts, bias=False)
+        self.router = ExpertRouter(cfg.width, cfg.experts, bias=False)
         self.loop_norm = nn.RMSNorm(cfg.width)
         self.depth = nn.Parameter(torch.zeros(cfg.loops, cfg.width))
         self.final_norm = nn.RMSNorm(cfg.width)
@@ -164,6 +206,7 @@ class Foundation(nn.Module):
         self.branch_explore_eps = 0.0
         self.branch_explore_gen = None
         self.branch_trace = None
+        self._plan_cache = None  # (key, ExpertPlan); see expert_plan()
         self._init_canonical()
 
     def _init_canonical(self):
@@ -199,6 +242,36 @@ class Foundation(nn.Module):
                 go = ((go | (draw < self.branch_explore_eps)) & (child >= 0)) if not self.branch_force else go
             index = torch.where(go, child, index)
         return index
+
+    def expert_plan(self) -> ExpertPlan:
+        """Registered / routable / executable experts for the current topology (dispatch.ExpertPlan).
+
+        Cached on the identity and in-place version counter of ``router_offset`` and ``branch_child`` (so
+        ``set_expert_offset``, ``grow_experts``, ``branch_expert`` and ``apply_topology`` all invalidate it), the
+        expert count, branch depth and device. Steady state: no host synchronisation per forward call.
+        """
+        off, child = self.router_offset, self.branch_child
+        device = self.depth.device  # not router.weight: the router is replaceable by any module (tests do)
+        key = (
+            len(self.experts),
+            self.branch_depth,
+            None if off is None else off._version,
+            None if child is None else child._version,
+            device,
+        )
+        cached = self._plan_cache
+        if cached is not None and cached[0] == key and cached[1] is off and cached[2] is child:
+            return cached[3]
+        plan = build_expert_plan(len(self.experts), off, child, self.branch_depth, device)
+        self._plan_cache = (key, off, child, plan)  # holds off/child: their ids cannot be reused while cached
+        return plan
+
+    def routable_logits(self, rl, plan: ExpertPlan):
+        """Router output (full width, as hooks see it) -> the routable columns, contiguous, offsets applied."""
+        if not plan.all_routable:
+            k = len(plan.routable)
+            rl = rl[:, :k].contiguous() if plan.routable_prefix else rl.index_select(1, plan.routable_index)
+        return rl if plan.routable_offset is None else rl + plan.routable_offset
 
     def release_unrouted_expert_grads(self, activity):
         """Restore the loop oracle's ``grad=None`` for experts that received no valid token in the WHOLE effective
@@ -237,8 +310,12 @@ class Foundation(nn.Module):
         n_valid = flat_valid.sum().clamp(min=1)
         h = self.embedding(ids)
         new_states, balances, loads = [], [], []
+        plan = self.expert_plan()
+        n_routable = len(plan.routable)
+        executable = [self.experts[i] for i in plan.executable]
         grouped = cfg.expert_backend == "grouped"
-        stacked = stacked_expert_weights(self.experts) if grouped else None  # once per call, shared by all loops
+        stacked = stacked_expert_weights(executable) if grouped else None  # once per call, shared by all loops
+        extras = stacked_plastic_extras(executable) if grouped else ()  # grown rank segments (empty if never grown)
         fused_cache: dict = {}  # loop_fused: per routed expert, built on first use, shared by all loops
         for r in range(cfg.loops):
             if cfg.temporal_schedule == "interleaved" or r == 0:
@@ -247,16 +324,19 @@ class Foundation(nn.Module):
                 h = h + memory
                 new_states.append(ns)
             z = self.loop_norm(h + self.depth[r]).reshape(-1, cfg.width)
-            rl = fp32_apply(self.router, z)
-            p = (rl if self.router_offset is None else rl + self.router_offset).softmax(-1)
-            weight, index = p.max(-1)
-            route_index = index  # what the router chose; branching only changes which clone computes it
+            # hooks see [N, E] raw logits; an all-routable model calls the router as before (any nn.Module)
+            rl = fp32_apply(self.router, z) if plan.all_routable else fp32_apply(self.router, z, plan=plan)
+            p = self.routable_logits(rl, plan).softmax(-1)  # [N, k]: inert experts are not in the softmax
+            weight, local = p.max(-1)
+            route_index = local if plan.routable_prefix else plan.routable_index[local]
+            index = route_index  # what the router chose; branching only changes which clone computes it
             if self.branch_child is not None:
                 index = self.branch_route(z, index)
+            exec_index = index if plan.executable_prefix else plan.executable_position[index]
             if grouped:
                 update = grouped_expert_update(
                     z,
-                    index,
+                    exec_index,
                     weight,
                     flat_valid,
                     *stacked,
@@ -264,25 +344,24 @@ class Foundation(nn.Module):
                     select=cfg.grouped_select,
                     layout=cfg.grouped_layout,
                     blocks_per_expert=cfg.grouped_blocks_per_expert,
+                    extra=extras,
                 )
                 onehot = route_onehot(index, cfg.experts) * flat_valid[:, None]
             else:
                 if cfg.expert_backend == "loop_fused":
                     update = loop_fused_expert_update(
-                        z, index, weight, flat_valid, self.experts, cfg.hidden, fused_cache
+                        z, exec_index, weight, flat_valid, executable, cfg.hidden, fused_cache
                     )
                 else:
-                    update = loop_expert_update(z, index, weight, flat_valid, self.experts)
+                    update = loop_expert_update(z, exec_index, weight, flat_valid, executable)
                 onehot = F.one_hot(index, cfg.experts).float() * flat_valid[:, None]
             load = onehot.sum(0) / n_valid
-            route_load = (
-                load
-                if self.branch_child is None
-                else (F.one_hot(route_index, cfg.experts).float() * flat_valid[:, None]).sum(0) / n_valid
-            )  # balance statistic stays on the router's own choice
+            if self.branch_child is None and plan.all_routable:
+                route_load = load
+            else:  # balance statistic stays on the router's own choice, over the routable experts only
+                route_load = (route_onehot(local, n_routable) * flat_valid[:, None]).sum(0) / n_valid
             mean_p = (p * flat_valid[:, None]).sum(0) / n_valid
-            n_active = cfg.experts if self.router_offset is None else int(torch.isfinite(self.router_offset).sum())
-            balances.append(n_active * (route_load * mean_p).sum())
+            balances.append(n_routable * (route_load * mean_p).sum())
             loads.append(load.detach())
             h = h + update.reshape_as(h) / cfg.loops
         logits = F.linear(self.final_norm(h), self.embedding.weight)

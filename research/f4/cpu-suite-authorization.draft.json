@@ -1,7 +1,7 @@
 {
- "action": "cpu-test-suite (F4-02 pre-launch validation, after the CPU-image fix)",
+ "action": "cpu-test-suite (F4-02 pre-launch validation, after the F4-00-R growth-integrity and evidence-mount fix)",
  "approver": "",
  "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
  "signed_on": "",
- "source_tree_sha256": "355ab64a78553d05a189ff9b120e2d04dcd17438abf6423ee39f20f71a194deb"
+ "source_tree_sha256": "ad776f4f0e342a204c99ec6d59c23ac3e6dec431f8d9adc79d90511acabd9972"
 }

@@ -1,0 +1,2339 @@
+{
+ "torch": "2.15.0+cu132",
+ "python": "3.11.18",
+ "cpu_capability": "AVX512",
+ "env": {
+  "MKL_CBWR": null,
+  "MKL_ENABLE_INSTRUCTIONS": "SSE4_2",
+  "ATEN_CPU_CAPABILITY": null,
+  "OMP_NUM_THREADS": "2"
+ },
+ "primitives": {
+  "router_gemm_N3_vs_N5_bit_identical": false,
+  "router_gemm_max_abs_diff": 1.430511474609375e-06
+ },
+ "runs": [
+  {
+   "backend": "loop",
+   "seed": 0,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 2.980232238769531e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 2.2351741790771484e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.30385160446167e-08
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.6530975699424744e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 1.9208528101444244e-09
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1175870895385742e-08
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.939486876130104e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.190951585769653e-09
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.587935447692871e-09
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.820766091346741e-11
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.820766091346741e-11
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.820766091346741e-11
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.637978807091713e-12
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.8044374883174896e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.0477378964424133e-09
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.313225746154785e-10
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop",
+   "seed": 1,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 2.384185791015625e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 8.940696716308594e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539062e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539062e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.2351741790771484e-08
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.30385160446167e-08
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.89530235528946e-10
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3387762010097504e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.280568540096283e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.259629011154175e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1175870895385742e-08
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-08
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 6.51925802230835e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.153683453798294e-09
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 6.51925802230835e-09
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.587935447692871e-09
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1641532182693481e-09
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop",
+   "seed": 2,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-09
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 8.940696716308594e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 3.5762786865234375e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 6.705522537231445e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 4.842877388000488e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 2.60770320892334e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 6.984919309616089e-09
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.30385160446167e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.423782229423523e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 6.984919309616089e-10
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.0244548320770264e-08
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.6298145055770874e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.280568540096283e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.6298145055770874e-09
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.3283064365386963e-09
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.587935447692871e-09
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.561137080192566e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.979060471057892e-09
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.0477378964424133e-09
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop_fused",
+   "seed": 0,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 2.980232238769531e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 2.9802322387695312e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.384185791015625e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.955777406692505e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 6.51925802230835e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 3.026798367500305e-09
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1175870895385742e-08
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.979060471057892e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.587935447692871e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.153683453798294e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.820766091346741e-11
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.820766091346741e-11
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.820766091346741e-11
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.637978807091713e-12
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1641532182693481e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.280568540096283e-09
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.313225746154785e-10
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop_fused",
+   "seed": 1,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 2.384185791015625e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 8.940696716308594e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539062e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.8743019104003906e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.9802322387695312e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 6.51925802230835e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.30385160446167e-08
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.5133991837501526e-09
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-09
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.313225746154785e-09
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.190951585769653e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.0954757928848267e-09
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 8.381903171539307e-09
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.026798367500305e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1641532182693481e-09
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop_fused",
+   "seed": 2,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-09
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 8.940696716308594e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 3.5762786865234375e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 6.705522537231445e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 4.842877388000488e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 2.9802322387695312e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 6.984919309616089e-09
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.3283064365386963e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 6.05359673500061e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 4.656612873077393e-10
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1175870895385742e-08
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1641532182693481e-09
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.3283064365386963e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1350493878126144e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.57160684466362e-09
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.313225746154785e-10
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.0477378964424133e-09
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "grouped",
+   "seed": 0,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 2.980232238769531e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 2.60770320892334e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.6391277313232422e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-09
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.5832483768463135e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 8.381903171539307e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 8.381903171539307e-09
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.7462298274040222e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.122274160385132e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.005858838558197e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.9103830456733704e-11
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 5.820766091346741e-11
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.9103830456733704e-11
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.4551915228366852e-11
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1641532182693481e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.313225746154785e-10
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "grouped",
+   "seed": 1,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 2.9802322387695312e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-08
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 3.5762786865234375e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.7881393432617188e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 8.940696716308594e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 5.21540641784668e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 4.76837158203125e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 7.450580596923828e-08
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 5.8673322200775146e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 7.152557373046875e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.9802322387695312e-08
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.190951585769653e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1175870895385742e-08
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.4551915228366852e-09
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1641532182693481e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.423782229423523e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1175870895385742e-08
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1175870895385742e-08
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 8.381903171539307e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.444721758365631e-09
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 8.381903171539307e-09
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.313225746154785e-10
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "grouped",
+   "seed": 2,
+   "first_divergent_op": "router_logits",
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 5.960464477539063e-08
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 1.1175870895385742e-08
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": false,
+     "max_abs_diff": 8.940696716308594e-08
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": false,
+     "max_abs_diff": 3.5762786865234375e-07
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": false,
+     "max_abs_diff": 2.3096799850463867e-07
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": false,
+     "max_abs_diff": 8.940696716308594e-08
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": false,
+     "max_abs_diff": 3.5762786865234375e-07
+    },
+    {
+     "op": "logits",
+     "bit_identical": false,
+     "max_abs_diff": 4.470348358154297e-08
+    },
+    {
+     "op": "state",
+     "bit_identical": false,
+     "max_abs_diff": 1.1920928955078125e-07
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [
+    "depth",
+    "embedding.weight",
+    "temporal_norm.weight",
+    "temporal.qkv.weight",
+    "temporal.gates.weight",
+    "temporal.gates.bias",
+    "temporal.out.weight",
+    "experts.0.gate.weight",
+    "experts.0.up.weight",
+    "experts.0.down.weight",
+    "experts.0.plastic_b.weight",
+    "experts.1.gate.weight",
+    "experts.1.up.weight",
+    "experts.1.down.weight",
+    "experts.1.plastic_b.weight",
+    "experts.2.gate.weight",
+    "experts.2.up.weight",
+    "experts.2.down.weight",
+    "experts.2.plastic_b.weight",
+    "router.weight",
+    "loop_norm.weight",
+    "final_norm.weight"
+   ],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-08
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.980232238769531e-07
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.4901161193847656e-08
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": false,
+     "max_abs_diff": 3.725290298461914e-09
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": false,
+     "max_abs_diff": 3.026798367500305e-09
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.313225746154785e-09
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.6298145055770874e-09
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.0954757928848267e-09
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 4.6566128730773926e-09
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.1641532182693481e-09
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.3283064365386963e-09
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.862645149230957e-09
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": false,
+     "max_abs_diff": 2.7939677238464355e-09
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.5133991837501526e-09
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 1.3969838619232178e-09
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": false,
+     "max_abs_diff": 9.313225746154785e-10
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  }
+ ]
+}

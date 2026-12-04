@@ -64,7 +64,7 @@ def main() -> None:
     write(
         ROOT / "research/f4/cpu-suite-authorization.draft.json",
         {
-            "action": "cpu-test-suite (F4-02 pre-launch validation, after the CPU-image fix)",
+            "action": "cpu-test-suite (F4-02 pre-launch validation, after the F4-00-R growth-integrity and evidence-mount fix)",
             "approver": "",
             "plan_sha256": JOBS["cpu_test_suite"].digest(),
             "signed_on": "",

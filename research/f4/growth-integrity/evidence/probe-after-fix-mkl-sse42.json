@@ -1,0 +1,2132 @@
+{
+ "torch": "2.15.0+cu132",
+ "python": "3.11.18",
+ "cpu_capability": "AVX512",
+ "env": {
+  "MKL_CBWR": null,
+  "MKL_ENABLE_INSTRUCTIONS": "SSE4_2",
+  "ATEN_CPU_CAPABILITY": null,
+  "OMP_NUM_THREADS": "2"
+ },
+ "primitives": {
+  "router_gemm_N3_vs_N5_bit_identical": false,
+  "router_gemm_max_abs_diff": 1.430511474609375e-06
+ },
+ "runs": [
+  {
+   "backend": "loop",
+   "seed": 0,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop",
+   "seed": 1,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop",
+   "seed": 2,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop_fused",
+   "seed": 0,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop_fused",
+   "seed": 1,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "loop_fused",
+   "seed": 2,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [loop_fused_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "grouped",
+   "seed": 0,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "grouped",
+   "seed": 1,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  },
+  {
+   "backend": "grouped",
+   "seed": 2,
+   "first_divergent_op": null,
+   "ops": [
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.memory",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "temporal.state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_input z",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "router_logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_weight (max prob)",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "route_index",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "expert_update [grouped_expert_update]",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "final_norm",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "logits",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "state",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "balance",
+     "bit_identical": true,
+     "max_abs_diff": null
+    },
+    {
+     "op": "CE",
+     "bit_identical": true,
+     "max_abs_diff": null
+    }
+   ],
+   "grads_differ": [],
+   "new_expert_nonzero_grads": [],
+   "grads": [
+    {
+     "param": "depth",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "embedding.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.qkv.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.gates.bias",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "temporal.out.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.0.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.1.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.gate.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.up.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.down.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_a.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "experts.2.plastic_b.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "loop_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "final_norm.weight",
+     "bit_identical": true,
+     "max_abs_diff": 0.0
+    },
+    {
+     "param": "router.weight[new rows]",
+     "bit_identical": true
+    }
+   ]
+  }
+ ]
+}
