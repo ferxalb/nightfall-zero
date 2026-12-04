@@ -1,0 +1,70 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-juQm5yIq7xEZQNyNrBEAYR
+✓ Created objects.
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/infra
+└── ✓ Created Function publish_remote.
+Traceback (most recent call last):
+  File "/pkg/modal/_runtime/container_io_manager.py", line 987, in handle_input_exception
+    yield
+  File "/pkg/modal/_container_entrypoint.py", line 189, in run_input_sync
+    values = io_context.call_function_sync()
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/pkg/modal/_runtime/container_io_manager.py", line 266, in call_function_sync
+    expected_value_or_values = self.finalized_function.callable(*args, **kwargs)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/root/infra/modal/f4_02_publish.py", line 73, in publish_remote
+    raise RuntimeError(f"tag {TAG} already exists; history is append-only, use a new version tag")
+RuntimeError: tag f4-02-20261204 already exists; history is append-only, use a new version tag
+Stopping app - uncaught exception raised locally: RuntimeError('tag f4-02-20261204 already exists; history is append-only, use a new version tag').
+╭───────────────────── Traceback (most recent call last) ──────────────────────╮
+│ /home/runner/work/nightfall-zero/nightfall-zero/infra/modal/f4_02_publish.py │
+│ :129 in publish                                                              │
+│                                                                              │
+│   128 │   require_approval(authorization, root)  # local preflight: no Modal │
+│ ❱ 129 │   result = json.loads(publish_remote.remote(json.dumps(expected_chec │
+│   130 │   print(json.dumps(result, indent=1))                                │
+│                                                                              │
+│ /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-pa │
+│ ckages/modal/_object.py:49 in wrapped                                        │
+│                                                                              │
+│    48 │   │   await self.hydrate()                                           │
+│ ❱  49 │   │   return await method(self, *args, **kwargs)                     │
+│    50                                                                        │
+│                                                                              │
+│ /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-pa │
+│ ckages/modal/_functions.py:2115 in remote                                    │
+│                                                                              │
+│   2114 │   │                                                                 │
+│ ❱ 2115 │   │   return await self._call_function(args, kwargs)                │
+│   2116                                                                       │
+│                                                                              │
+│ /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-pa │
+│ ckages/modal/_functions.py:2050 in _call_function                            │
+│                                                                              │
+│   2049 │   │                                                                 │
+│ ❱ 2050 │   │   return await invocation.run_function()                        │
+│   2051                                                                       │
+│                                                                              │
+│ /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-pa │
+│ ckages/modal/_functions.py:527 in run_function                               │
+│                                                                              │
+│    526 │   │   │   # No more retries left.                                   │
+│ ❱  527 │   │   │   return await _process_result(                             │
+│    528 │   │   │   │   await_response.output.result, await_response.output.d │
+│                                                                              │
+│ /home/runner/work/nightfall-zero/nightfall-zero/.venv/lib/python3.11/site-pa │
+│ ckages/modal/_utils/function_utils.py:572 in _process_result                 │
+│                                                                              │
+│   571 │   │   │                                                              │
+│ ❱ 572 │   │   │   raise exc_with_hints(exc)                                  │
+│   573                                                                        │
+│                                                                              │
+│     ...Remote call to Modal Function (ta-01M91BG2BKZA5CACN6AXWF61QR)...      │
+│                                                                              │
+│ /root/infra/modal/f4_02_publish.py:73 in publish_remote                      │
+│                                                                              │
+│ ❱ 73 raise RuntimeError(f"tag {TAG} already exists; history is append-only,  │
+│                                                                              │
+╰──────────────────────────────────────────────────────────────────────────────╯
+RuntimeError: tag f4-02-20261204 already exists; history is append-only, use a 
+new version tag
