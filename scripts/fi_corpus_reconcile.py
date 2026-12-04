@@ -962,25 +962,10 @@ def tranche_tokens(p: Paths, sources: Iterable[str], defer_flagged: bool = True)
     return {k: dict(v) if isinstance(v, Counter) else v for k, v in out.items()}
 
 
-def record_approval(
-    p: Paths,
-    *,
-    signer: str,
-    statement: str,
-    basis: str,
-    checklist: bool,
-    rejects: Mapping[str, str],
-    sources: set[str] | None = None,
-    defer_flagged: bool = False,
-    extra_evidence: Iterable[str] = (),
-) -> dict:
-    """OWNER ONLY: write decisions, signed rules and the signed consolidated approval from the owner's own words.
-
-    ``sources``: approve only these sources now (each source is admitted by its own signed rule; the others stay pending and
-    can be approved later in a NEW batch). ``defer_flagged``: leave every deferrable flagged document (``deferrable``) out of
-    this approval; they stay candidates. Documents of a selected source in its review sample must all be decided."""
-    if not all(_filled(x) for x in (signer, statement, basis)):
-        raise SystemExit("signer, statement and basis must be the owner's own non-placeholder words")
+def approval_selection(
+    p: Paths, *, rejects: Mapping[str, str], sources: set[str] | None, defer_flagged: bool
+) -> tuple[dict, dict, set[str]]:
+    """Verify the draft and select the same documents for unsigned preview or owner approval."""
     draft = json.loads((p.out / "consolidated-approval.UNSIGNED.json").read_text())
     if digest_of(draft["documents"]) != draft["documents_sha256"]:
         raise SystemExit("the approval draft changed after reconcile; re-run reconcile")
@@ -996,6 +981,30 @@ def record_approval(
     unknown = sorted(set(rejects) - set(listed))
     if unknown:
         raise SystemExit(f"rejections for documents not in the draft: {unknown[:5]}")
+    return draft, listed, deferred
+
+
+def record_approval(
+    p: Paths,
+    *,
+    signer: str,
+    statement: str,
+    basis: str,
+    checklist: bool,
+    rejects: Mapping[str, str],
+    sources: set[str] | None = None,
+    defer_flagged: bool = False,
+    extra_evidence: Iterable[str] = (),
+    expected_snapshot_id: str | None = None,
+) -> dict:
+    """OWNER ONLY: write decisions, signed rules and the signed consolidated approval from the owner's own words.
+
+    ``sources``: approve only these sources now (each source is admitted by its own signed rule; the others stay pending and
+    can be approved later in a NEW batch). ``defer_flagged``: leave every deferrable flagged document (``deferrable``) out of
+    this approval; they stay candidates. Documents of a selected source in its review sample must all be decided."""
+    if not all(_filled(x) for x in (signer, statement, basis)):
+        raise SystemExit("signer, statement and basis must be the owner's own non-placeholder words")
+    draft, listed, deferred = approval_selection(p, rejects=rejects, sources=sources, defer_flagged=defer_flagged)
     now = datetime.now(UTC).replace(microsecond=0).isoformat()
     signed_dir = p.out / "admission" / "signed"
     signed_dir.mkdir(parents=True, exist_ok=True)
@@ -1037,6 +1046,8 @@ def record_approval(
               "signed_rules_sha256": rules, "statement": statement, "not_synthetic_basis": basis, "signer": signer,
               "signed_on": now, "checklist_attested": checklist, "sources": sorted({a["source_id"] for a in approved}),
               "deferred": sorted(d for d in deferred if draft_ids_source(draft, d) in {a["source_id"] for a in listed.values()})}  # fmt: skip
+    if expected_snapshot_id:
+        signed["predicted_snapshot_id"] = expected_snapshot_id
     (p.out / "consolidated-approval.json").write_text(json.dumps(signed, indent=1, sort_keys=True) + "\n")
     return {"approved": len(approved), "rejected": len(rejects), "rules": rules}
 
