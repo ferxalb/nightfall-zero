@@ -3,13 +3,12 @@
 Long documents overlap one token at row boundaries so every within-document
 next-token target appears exactly once. No BOS/EOS or generated text is added.
 """
-from dataclasses import dataclass
 import hashlib
 import json
+from dataclasses import dataclass
 from pathlib import Path
 
 from rina.data.deduplication.dedup import brute_force_pairs, normalized_key, shingles
-
 from rina.data.snapshots import load_snapshot
 
 
