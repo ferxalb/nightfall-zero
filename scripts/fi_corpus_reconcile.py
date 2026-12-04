@@ -972,6 +972,7 @@ def record_approval(
     rejects: Mapping[str, str],
     sources: set[str] | None = None,
     defer_flagged: bool = False,
+    extra_evidence: Iterable[str] = (),
 ) -> dict:
     """OWNER ONLY: write decisions, signed rules and the signed consolidated approval from the owner's own words.
 
@@ -999,6 +1000,7 @@ def record_approval(
     signed_dir = p.out / "admission" / "signed"
     signed_dir.mkdir(parents=True, exist_ok=True)
     ev = [f"owner_statement:{statement}", "scope:united_states_only", f"checklist_attestation:{'supplied' if checklist else 'not_supplied'}"]  # fmt: skip
+    ev += list(extra_evidence)
     rules = {}
     for sid in sorted({a["source_id"] for a in listed.values()}):
         log_path = p.out / "review" / sid / "decisions.jsonl"

@@ -723,6 +723,9 @@ def run(device: str = "cuda", arms=None, *, batch=BATCH, seq=SEQ, warmup=WARMUP,
             row = {"arm": arm.name, **asdict(arm), "status": "error", "error": f"{type(exc).__name__}: {exc}"[:800]}
         row["arm_wall_s"] = time.monotonic() - t0
         rows.append(row)
+        # Stream every finished arm to the log at once: a provider timeout can no longer discard measured arms
+        # (run 47411773222 lost every arm that way). The CI log (a0.out) keeps these lines as evidence.
+        print("A0_ARM " + json.dumps(row, default=str, allow_nan=True), flush=True)
         set_precision("fp32")
         if arm.compile:
             torch._dynamo.reset()

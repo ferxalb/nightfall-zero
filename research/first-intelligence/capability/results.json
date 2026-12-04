@@ -1,0 +1,1673 @@
+{
+ "corpus_eligible": false,
+ "results": {
+  "best_f3a": {
+   "checkpoint": "data/f3/checkpoints-hub/49f2485926f5/f3a-20261210/f1-s20261212/checkpoint.pt",
+   "code": {
+    "k": 10,
+    "n": 30,
+    "pass_at_1_greedy": 0.0,
+    "pass_at_k_sampled": 0.0,
+    "tasks": [
+     {
+      "greedy_completion": "\n",
+      "greedy_pass": false,
+      "name": "add",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                            if's ____________________________________________________________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "subtract",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                                if's name.py.py\n    if a file.py\n    if __init________________________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "multiply",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if_t_t_st_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_\n",
+      "greedy_pass": false,
+      "name": "square",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "            if_f(self, ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''' or\n        ''''s name's name\n",
+      "greedy_pass": false,
+      "name": "is_even",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "\n",
+      "greedy_pass": false,
+      "name": "negate",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                if.py(self.name, '______________________________________________________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "first",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                            if_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_\n",
+      "greedy_pass": false,
+      "name": "last",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                                if.h.py(b, '''''''''''''''''''''''''''''''''''''''''''''''''''' or\n    ' and name's name's\n     print(x,,,,,,,,,,,,\n",
+      "greedy_pass": false,
+      "name": "length",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                if(b)\n        if a list.py.py.py\n    if the name is True\n    if the __get________________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "total",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "        if.f(self.name, '__' |\n",
+      "greedy_pass": false,
+      "name": "largest",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                    if a file.py\n    it(self, b, b, and\n     print(self, '''''''''''''''''''''''''''''''''''''''' or\n    ' and ''''''''''''''''''''''''\n",
+      "greedy_pass": false,
+      "name": "smallest",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "        # The module is\n        ifted.py.py.py.py.py.py.py.py\n        isp.get_path.get_path.get_path.get_path.get_path.get_path.get_path.get_path.get_path.get_path.get_path.get_path\n  P_t_t_store_store_stderr\n\n   On\n",
+      "greedy_pass": false,
+      "name": "reverse_string",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                if(self, b, or\n    #: ''''''''''''''''':\n           print(self, 's''''''''''''''''''''''''''''''''''''''''''''''''''''''''\n",
+      "greedy_pass": false,
+      "name": "to_upper",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if_store(self, 's' | '*'\n    ':\n            ''''''''''''''''''''''''''''''''''''''''''''''''''''''''s\n            '''''''''''''''''\n",
+      "greedy_pass": false,
+      "name": "to_lower",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "            if.h.get_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_\n",
+      "greedy_pass": false,
+      "name": "absolute",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                            if.f(a, ''''''''''''''''''''''''''''''''''''''''''''' or\n    ' and '''''''''''''''''''''' or\n    ' and ''''''\n",
+      "greedy_pass": false,
+      "name": "is_empty",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if.get_name(x,, ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''' or\n    's name.tttttttttttttttt\n",
+      "greedy_pass": false,
+      "name": "contains",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "            if.p.py(b, ''\n    # The default is\n    if the __get______________________________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "average",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                                    if '' and ''''''''''''''''''''''''''''''''''''' and\n     print(a,,, '''''''''''''''''''''''''''''''''''''\n",
+      "greedy_pass": false,
+      "name": "double_all",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "            if.get_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store\n",
+      "greedy_pass": false,
+      "name": "keep_positive",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "\n",
+      "greedy_pass": false,
+      "name": "count_char",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "        #: '''''''''''''''''''''''''''''\n        ' | '' |\n",
+      "greedy_pass": false,
+      "name": "factorial",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                #.py(a, '''''''''''''s\n    #.get_tttttttttttttttty_tttttttttttttttty_ttttttttttttttty_tttttttttttttty_t\n",
+      "greedy_pass": false,
+      "name": "fibonacci",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                if.f(self.name)\n\n    The module is created, and set the\n    if a file.  However, the Python module is\n    if a file, the module is created, the\n    if a file, the module is\n    ifted, the __get____ method is\n    ifted.  However, the __get________________________ method is\n  n'\n",
+      "greedy_pass": false,
+      "name": "is_palindrome",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                    if.h.py(self)\n\n    The same object, the object is\n    if a tuple of __get______________________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "join_words",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                                                            (b)\n        if:\n        if's '''''''''''''''''''''''''''''''''''''''''''''''' or\n        ' or ''''''''''''''''''\n",
+      "greedy_pass": false,
+      "name": "split_words",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    #.py(self.name, '__'''''''''''''                ''''''''''''''''''''''''' or\n",
+      "greedy_pass": false,
+      "name": "get_key",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "                if a __init________________________________________________________________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "sort_numbers",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "\n",
+      "greedy_pass": false,
+      "name": "max_of_two",
+      "sampled_passes": 0
+     }
+    ]
+   },
+   "code_tasks_sha256": "66f84ec8445b4750d1f683d6241ff8814eddf8743ca66536047db16753b1f041",
+   "coherence": {
+    "accuracy": 0.98,
+    "by_domain": {
+     "legal": {
+      "accuracy": 1.0,
+      "n": 17
+     },
+     "narrative_essays": {
+      "accuracy": 1.0,
+      "n": 1
+     },
+     "natural_sciences": {
+      "accuracy": 0.9230769230769231,
+      "n": 13
+     },
+     "programming": {
+      "accuracy": 1.0,
+      "n": 19
+     }
+    },
+    "chance": 0.5,
+    "ci95": [
+     0.8950431352816304,
+     0.9964608319110235
+    ],
+    "n": 50,
+    "p_vs_chance": 4.529709940470639e-14
+   },
+   "coherence_pairs": [
+    [
+     "govinfo-bills-118-scale--BILLS-118sres857is",
+     "govinfo-bills-118-scale--BILLS-118s3958is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s4051is",
+     "govinfo-bills-118-scale--BILLS-118hr3563ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr9471ih",
+     "govinfo-bills-118-scale--BILLS-118sjres41is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118sconres24is",
+     "govinfo-bills-118-scale--BILLS-118sjres50is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s3448is",
+     "govinfo-bills-118-scale--BILLS-118s1022is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s3786is",
+     "govinfo-bills-118-scale--BILLS-118s2354is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr9184ih",
+     "govinfo-bills-118-scale--BILLS-118hjres200ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s4254is",
+     "govinfo-bills-118-scale--BILLS-118s317is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr6069ih",
+     "govinfo-bills-118-scale--BILLS-118hr6065ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hjres127ih",
+     "govinfo-bills-118-scale--BILLS-118hjres159ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr5315ih",
+     "govinfo-bills-118-scale--BILLS-118s3112is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s1601is",
+     "govinfo-bills-118-scale--BILLS-118hjres166ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr8380ih",
+     "govinfo-bills-118-scale--BILLS-118hr4149ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hjres39ih",
+     "govinfo-bills-118-scale--BILLS-118hr5764ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hjres219ih",
+     "govinfo-bills-118-scale--BILLS-118hr1348ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s1510is",
+     "govinfo-bills-118-scale--BILLS-118hr7911ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr9636ih",
+     "govinfo-bills-118-scale--BILLS-118hr7457ih"
+    ],
+    [
+     "standard-ebooks-github--william-shakespeare_henry-iv-part-i",
+     "standard-ebooks-github--f-marion-crawford_khaled"
+    ],
+    [
+     "pmc-oa-cloud--PMC8110757.1",
+     "pmc-oa-cloud--PMC7427656.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC9099035.1",
+     "pmc-oa-cloud--PMC6988316.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC2658743.1",
+     "pmc-oa-cloud--PMC4932009.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC6110884.1",
+     "pmc-oa-cloud--PMC8184697.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC2690602.1",
+     "pmc-oa-cloud--PMC9816028.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC8742416.1",
+     "pmc-oa-cloud--PMC9334708.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC4168153.1",
+     "pmc-oa-cloud--PMC5513738.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC6111627.1",
+     "pmc-oa-cloud--PMC9197453.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC9042796.1",
+     "pmc-oa-cloud--PMC3980060.2"
+    ],
+    [
+     "pmc-oa-cloud--PMC2657152.1",
+     "pmc-oa-cloud--PMC4169084.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC6789837.1",
+     "pmc-oa-cloud--PMC9622777.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC9264603.1",
+     "pmc-oa-cloud--PMC7083048.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC7794739.1",
+     "pmc-oa-cloud--PMC6508740.1"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/set.rst",
+     "cpython-docs-v3-10-0--Doc/library/collections.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/reprlib.rst",
+     "cpython-docs-v3-10-0--Doc/library/http.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/number.rst",
+     "cpython-docs-v3-10-0--Doc/library/codeop.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/fcntl.rst",
+     "cpython-docs-v3-10-0--Doc/c-api/stable.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/tk.rst",
+     "cpython-docs-v3-10-0--Doc/library/os.path.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/array.rst",
+     "cpython-docs-v3-10-0--Doc/library/trace.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/howto/argparse.rst",
+     "cpython-docs-v3-10-0--Doc/library/zipimport.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/xmlrpc.server.rst",
+     "cpython-docs-v3-10-0--Doc/tutorial/stdlib2.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/reflection.rst",
+     "cpython-docs-v3-10-0--Doc/using/mac.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/plistlib.rst",
+     "cpython-docs-v3-10-0--Doc/library/cgi.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/tutorial/interactive.rst",
+     "cpython-docs-v3-10-0--Doc/library/importlib.metadata.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/functools.rst",
+     "cpython-docs-v3-10-0--Doc/library/unittest.mock-examples.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/slice.rst",
+     "cpython-docs-v3-10-0--Doc/library/subprocess.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/zipfile.rst",
+     "cpython-docs-v3-10-0--Doc/library/binascii.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/constants.rst",
+     "cpython-docs-v3-10-0--Doc/library/pickletools.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/bool.rst",
+     "cpython-docs-v3-10-0--Doc/library/errno.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/faq/installed.rst",
+     "cpython-docs-v3-10-0--Doc/library/cgitb.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/fractions.rst",
+     "cpython-docs-v3-10-0--Doc/library/tkinter.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/pkgutil.rst",
+     "cpython-docs-v3-10-0--Doc/library/xml.sax.handler.rst"
+    ]
+   ],
+   "knowledge": {
+    "accuracy": 0.34545454545454546,
+    "by_domain": {
+     "legal": {
+      "accuracy": 0.7,
+      "n": 10
+     },
+     "narrative_essays": {
+      "accuracy": 0.26666666666666666,
+      "n": 15
+     },
+     "natural_sciences": {
+      "accuracy": 0.2,
+      "n": 15
+     },
+     "programming": {
+      "accuracy": 0.3333333333333333,
+      "n": 15
+     }
+    },
+    "chance": 0.25,
+    "ci95": [
+     0.23362533364154048,
+     0.4774634198933736
+    ],
+    "items": [
+     {
+      "chosen": " nitrogen",
+      "correct": false,
+      "prefix": "Water is made of hydrogen and"
+     },
+     {
+      "chosen": " Na",
+      "correct": true,
+      "prefix": "The chemical symbol for sodium is"
+     },
+     {
+      "chosen": " Newton",
+      "correct": false,
+      "prefix": "At sea level, pure water boils at 100 degrees"
+     },
+     {
+      "chosen": " comet",
+      "correct": false,
+      "prefix": "The Earth revolves around the"
+     },
+     {
+      "chosen": " protein",
+      "correct": false,
+      "prefix": "DNA is short for deoxyribonucleic"
+     },
+     {
+      "chosen": " acids",
+      "correct": true,
+      "prefix": "Proteins are built from amino"
+     },
+     {
+      "chosen": " respiration",
+      "correct": false,
+      "prefix": "Plants use sunlight to make sugar in a process called"
+     },
+     {
+      "chosen": " stomach",
+      "correct": false,
+      "prefix": "The heart pumps blood through the"
+     },
+     {
+      "chosen": " light",
+      "correct": false,
+      "prefix": "Red blood cells carry"
+     },
+     {
+      "chosen": " electrons",
+      "correct": false,
+      "prefix": "An atom has a nucleus made of protons and"
+     },
+     {
+      "chosen": " hour",
+      "correct": false,
+      "prefix": "The speed of light in a vacuum is about 300,000 kilometers per"
+     },
+     {
+      "chosen": " insulin",
+      "correct": false,
+      "prefix": "Bacteria can be killed by"
+     },
+     {
+      "chosen": " Mercury",
+      "correct": false,
+      "prefix": "The largest planet in the solar system is"
+     },
+     {
+      "chosen": " water",
+      "correct": true,
+      "prefix": "Ice is the solid form of"
+     },
+     {
+      "chosen": " three",
+      "correct": false,
+      "prefix": "Two plus two equals"
+     },
+     {
+      "chosen": " function",
+      "correct": false,
+      "prefix": "In Python, a function is defined with the keyword"
+     },
+     {
+      "chosen": " function",
+      "correct": false,
+      "prefix": "In Rust, a function is defined with the keyword"
+     },
+     {
+      "chosen": " SELECT",
+      "correct": true,
+      "prefix": "In SQL, rows are read from a table with the"
+     },
+     {
+      "chosen": " length",
+      "correct": false,
+      "prefix": "In Python, the built-in function that returns the number of items in a list is"
+     },
+     {
+      "chosen": " except",
+      "correct": false,
+      "prefix": "In Python, an exception is raised with the keyword"
+     },
+     {
+      "chosen": " import",
+      "correct": true,
+      "prefix": "In Python, a module is loaded with the"
+     },
+     {
+      "chosen": " undefined",
+      "correct": false,
+      "prefix": "In Python, the value that means nothing is"
+     },
+     {
+      "chosen": " static",
+      "correct": false,
+      "prefix": "In Rust, a variable that can be changed is declared with let"
+     },
+     {
+      "chosen": "array",
+      "correct": true,
+      "prefix": "In NumPy, a new array is created with np."
+     },
+     {
+      "chosen": " FILTER",
+      "correct": false,
+      "prefix": "In SQL, rows are filtered with a"
+     },
+     {
+      "chosen": " break",
+      "correct": true,
+      "prefix": "The Python statement that leaves a loop early is"
+     },
+     {
+      "chosen": " string",
+      "correct": false,
+      "prefix": "In Python, text values have the type"
+     },
+     {
+      "chosen": " values",
+      "correct": true,
+      "prefix": "In Python, a dictionary maps keys to"
+     },
+     {
+      "chosen": " print_line!",
+      "correct": false,
+      "prefix": "In Rust, the macro that prints a line to standard output is"
+     },
+     {
+      "chosen": " FILE",
+      "correct": false,
+      "prefix": "In PostgreSQL, a new table is made with CREATE"
+     },
+     {
+      "chosen": " Congress",
+      "correct": true,
+      "prefix": "In the United States, federal laws are passed by"
+     },
+     {
+      "chosen": " Senate",
+      "correct": true,
+      "prefix": "The United States Congress has two chambers: the House of Representatives and the"
+     },
+     {
+      "chosen": " committee",
+      "correct": true,
+      "prefix": "A bill introduced in the Senate is referred to a"
+     },
+     {
+      "chosen": " Office",
+      "correct": false,
+      "prefix": "The highest court in the United States is the Supreme"
+     },
+     {
+      "chosen": " President",
+      "correct": true,
+      "prefix": "The head of the executive branch of the United States is the"
+     },
+     {
+      "chosen": " Exchange",
+      "correct": false,
+      "prefix": "The first ten amendments to the United States Constitution are called the Bill of"
+     },
+     {
+      "chosen": " judge",
+      "correct": false,
+      "prefix": "A person accused of a crime is called the"
+     },
+     {
+      "chosen": " years",
+      "correct": true,
+      "prefix": "Members of the House of Representatives serve terms of two"
+     },
+     {
+      "chosen": " bill",
+      "correct": true,
+      "prefix": "A proposed law is called a"
+     },
+     {
+      "chosen": " Washington",
+      "correct": true,
+      "prefix": "The capital of the United States is"
+     },
+     {
+      "chosen": " fast",
+      "correct": false,
+      "prefix": "The opposite of hot is"
+     },
+     {
+      "chosen": " night",
+      "correct": true,
+      "prefix": "The opposite of day is"
+     },
+     {
+      "chosen": " kitten",
+      "correct": true,
+      "prefix": "A baby cat is called a"
+     },
+     {
+      "chosen": " January",
+      "correct": false,
+      "prefix": "Monday, Tuesday, Wednesday, Thursday,"
+     },
+     {
+      "chosen": " December",
+      "correct": false,
+      "prefix": "January, February, March,"
+     },
+     {
+      "chosen": " ran away from the food",
+      "correct": false,
+      "prefix": "She was very hungry, so she"
+     },
+     {
+      "chosen": " book",
+      "correct": false,
+      "prefix": "It was raining, so he opened his"
+     },
+     {
+      "chosen": " south",
+      "correct": false,
+      "prefix": "The sun rises in the"
+     },
+     {
+      "chosen": " months",
+      "correct": false,
+      "prefix": "A week has seven"
+     },
+     {
+      "chosen": " Penn",
+      "correct": false,
+      "prefix": "Romeo and Juliet was written by William"
+     },
+     {
+      "chosen": " one",
+      "correct": false,
+      "prefix": "One, two, three, four,"
+     },
+     {
+      "chosen": " water",
+      "correct": true,
+      "prefix": "Fish live in"
+     },
+     {
+      "chosen": " wheels",
+      "correct": false,
+      "prefix": "Birds fly with their"
+     },
+     {
+      "chosen": " black",
+      "correct": false,
+      "prefix": "The color of grass is"
+     },
+     {
+      "chosen": " house",
+      "correct": true,
+      "prefix": "He put on his shoes and walked out of the"
+     }
+    ],
+    "n": 55,
+    "p_vs_chance": 0.07291927447899897
+   },
+   "knowledge_sha256": "2949fe9d37af00694769f0dd2c90f00d86f9831cd9487a1fd22ccf2b7c2ebd10",
+   "local_coherence": {
+    "accuracy": 0.9722222222222222,
+    "by_domain": {
+     "legal": {
+      "accuracy": 1.0,
+      "n": 15
+     },
+     "narrative_essays": {
+      "accuracy": 1.0,
+      "n": 3
+     },
+     "natural_sciences": {
+      "accuracy": 0.96,
+      "n": 25
+     },
+     "programming": {
+      "accuracy": 0.9655172413793104,
+      "n": 29
+     }
+    },
+    "chance": 0.5,
+    "ci95": [
+     0.9042564183109327,
+     0.9923491385338594
+    ],
+    "n": 72,
+    "p_vs_chance": 5.567124045828889e-19
+   },
+   "local_documents": [
+    "govinfo-bills-118-scale--BILLS-118s2354is",
+    "govinfo-bills-118-scale--BILLS-118sres857is",
+    "govinfo-bills-118-scale--BILLS-118sconres24is",
+    "govinfo-bills-118-scale--BILLS-118hr5764ih",
+    "govinfo-bills-118-scale--BILLS-118s317is",
+    "govinfo-bills-118-scale--BILLS-118hr6069ih",
+    "govinfo-bills-118-scale--BILLS-118hr8380ih",
+    "govinfo-bills-118-scale--BILLS-118s1510is",
+    "govinfo-bills-118-scale--BILLS-118hr6065ih",
+    "govinfo-bills-118-scale--BILLS-118hr5315ih",
+    "govinfo-bills-118-scale--BILLS-118hr9184ih",
+    "govinfo-bills-118-scale--BILLS-118hr9471ih",
+    "govinfo-bills-118-scale--BILLS-118s1022is",
+    "govinfo-bills-118-scale--BILLS-118s3786is",
+    "govinfo-bills-118-scale--BILLS-118s1601is",
+    "standard-ebooks-github--william-shakespeare_henry-iv-part-i",
+    "standard-ebooks-github--f-marion-crawford_khaled",
+    "standard-ebooks-github--edith-wharton_the-age-of-innocence",
+    "pmc-oa-cloud--PMC5513738.1",
+    "pmc-oa-cloud--PMC8742416.1",
+    "pmc-oa-cloud--PMC9197453.1",
+    "pmc-oa-cloud--PMC7427656.1",
+    "pmc-oa-cloud--PMC8184697.1",
+    "pmc-oa-cloud--PMC7794739.1",
+    "pmc-oa-cloud--PMC4932009.1",
+    "pmc-oa-cloud--PMC2690602.1",
+    "pmc-oa-cloud--PMC9622777.1",
+    "pmc-oa-cloud--PMC4169084.1",
+    "pmc-oa-cloud--PMC6988316.1",
+    "pmc-oa-cloud--PMC6508740.1",
+    "pmc-oa-cloud--PMC9042796.1",
+    "pmc-oa-cloud--PMC4168153.1",
+    "pmc-oa-cloud--PMC6789837.1",
+    "pmc-oa-cloud--PMC9334708.1",
+    "pmc-oa-cloud--PMC9816028.1",
+    "pmc-oa-cloud--PMC6110884.1",
+    "pmc-oa-cloud--PMC6111627.1",
+    "pmc-oa-cloud--PMC2658743.1",
+    "pmc-oa-cloud--PMC9264603.1",
+    "pmc-oa-cloud--PMC9099035.1",
+    "pmc-oa-cloud--PMC2657152.1",
+    "pmc-oa-cloud--PMC8110757.1",
+    "pmc-oa-cloud--PMC7083048.1",
+    "cpython-docs-v3-10-0--Doc/library/zipfile.rst",
+    "cpython-docs-v3-10-0--Doc/tutorial/stdlib2.rst",
+    "cpython-docs-v3-10-0--Doc/library/reprlib.rst",
+    "cpython-docs-v3-10-0--Doc/c-api/stable.rst",
+    "cpython-docs-v3-10-0--Doc/library/xmlrpc.server.rst",
+    "cpython-docs-v3-10-0--Doc/library/os.path.rst",
+    "cpython-docs-v3-10-0--Doc/c-api/set.rst",
+    "cpython-docs-v3-10-0--Doc/c-api/slice.rst",
+    "cpython-docs-v3-10-0--Doc/library/functools.rst",
+    "cpython-docs-v3-10-0--Doc/library/subprocess.rst",
+    "cpython-docs-v3-10-0--Doc/library/xml.sax.handler.rst",
+    "cpython-docs-v3-10-0--Doc/library/fcntl.rst",
+    "cpython-docs-v3-10-0--Doc/library/tkinter.rst",
+    "cpython-docs-v3-10-0--Doc/library/importlib.metadata.rst",
+    "cpython-docs-v3-10-0--Doc/library/http.rst",
+    "cpython-docs-v3-10-0--Doc/library/unittest.mock-examples.rst",
+    "cpython-docs-v3-10-0--Doc/library/plistlib.rst",
+    "cpython-docs-v3-10-0--Doc/howto/argparse.rst",
+    "cpython-docs-v3-10-0--Doc/using/mac.rst",
+    "cpython-docs-v3-10-0--Doc/library/errno.rst",
+    "cpython-docs-v3-10-0--Doc/library/zipimport.rst",
+    "cpython-docs-v3-10-0--Doc/library/binascii.rst",
+    "cpython-docs-v3-10-0--Doc/library/cgi.rst",
+    "cpython-docs-v3-10-0--Doc/c-api/number.rst",
+    "cpython-docs-v3-10-0--Doc/library/fractions.rst",
+    "cpython-docs-v3-10-0--Doc/library/trace.rst",
+    "cpython-docs-v3-10-0--Doc/library/collections.rst",
+    "cpython-docs-v3-10-0--Doc/library/array.rst",
+    "cpython-docs-v3-10-0--Doc/library/pkgutil.rst"
+   ],
+   "seconds": 119.3,
+   "sha256": "caabb869febe176cf0455609769dea8a2d92c89c253ca4079ff02927755ad79f",
+   "suite": "nz-fi-capability-v1",
+   "weights_unchanged": true
+  },
+  "selected": {
+   "checkpoint": "data/f3/checkpoints-hub/49f2485926f5/f4-01-20261204/s20261212/a4_global_replay_lr1e-4/checkpoint.pt",
+   "code": {
+    "k": 10,
+    "n": 30,
+    "pass_at_1_greedy": 0.0,
+    "pass_at_k_sampled": 0.0,
+    "tasks": [
+     {
+      "greedy_completion": "    if a_f(self, b) is True:\n    if __init__(self, b) is '':\n           print(a, b)\n           print(self, ''''''''''''''''''''''''''''''''''\n   >>> print(self, ''''''''''''''' | '' |\n",
+      "greedy_pass": false,
+      "name": "add",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if.h(b's ''' | '' | '' | '' | '' | '' | \"\" | \"\" or '' | \"' or '' | \"' or '' | \"\" or '' | \"' or '' | \"\" or '' | \"' or '' | \"\" or '' | \"\" or '' | \"\" or '' | \"\" or '' |\n",
+      "greedy_pass": false,
+      "name": "subtract",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if.how_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_\n",
+      "greedy_pass": false,
+      "name": "multiply",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if ____ == '__':\n    if '' | '' | '' | \"' | \"' | \"' | \"\" | \"\" or '' | \"' in range(a, '' | '' | '' | \"' | \"' | \"' | \"' | \"\" or '' | \"' or '' | \"' or '' | \"' or '' | \"' or '' |\n",
+      "greedy_pass": false,
+      "name": "square",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    #.py(self.e.e.'x)\n     print(x, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, y, and\n     print_div(a\n",
+      "greedy_pass": false,
+      "name": "is_even",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if: ''\n    \": '\"\"\"\"\"\"\n    \": '\"\"\"\"\"\"\"\n    \"\"\"\"\"\"\"\"\"\"\"\"\"\n    \"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\"\n",
+      "greedy_pass": false,
+      "name": "negate",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a_name(self.add_name, '__' | \"______________________________________________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "first",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a_f(self, b) is\n    if a list.  They is True\n    if a tuple.  They is always set the\n     print(s, b, b, and\n     print_s, return_s, and\n     print_store_store_store_stderr\n\n     print(self, b, b, and\n     print_store_store_store_store\n",
+      "greedy_pass": false,
+      "name": "last",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store_store\n",
+      "greedy_pass": false,
+      "name": "length",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if.add_typed(self.add_args)\n\n        if a tuple of __init__ is True, return\n    if a tuple.  However, the __get__ method is always\n    if not a tuple.  They is always returned to set the\n    if not a string, and __get__ method, the object\n    if not a string, and return a string, and\n    if not a string, and return\n",
+      "greedy_pass": false,
+      "name": "total",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a_f(self, b) is\n    if a list.  They is True\n    if not a tuple.  They is True\n    if not a tuple, or '\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\\x''\n",
+      "greedy_pass": false,
+      "name": "largest",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a_f(self, b) is\n     printed.add_name(self.name, b, b, b, and\n    if_name, b'a's 'd' and 'a' and 'a' and 'a' and 'a' and 'a' and 'a' and 'a' and 'a' and 'a' and 'a' and 'a' and 'a' and 'a\n",
+      "greedy_pass": false,
+      "name": "smallest",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if (most recent callThe module's __get__ method is\n    if not not a tuple.  However, the __get__ method's not\n    if not a function, the object's name is\n    if not a tuple.  The default is True, the value\n    if not a tuple of __get__ method, the object's\n    if not a tuple of __get__ method, and __get__ method's\n",
+      "greedy_pass": false,
+      "name": "reverse_string",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if ('\n    if a list: '':\n          '\n          ' | `f' | `f' | `f' | `f_tttl_t_t_t_t_t_t_t_t_tl_t_ttl_tttttl_ttttar_t_t_tl_t_ttar_t_t_t_\n",
+      "greedy_pass": false,
+      "name": "to_upper",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a class object.  However, the __init__ is created.  However, the\n    if not a tuple of __init__ method, the object's\n    if not a tuple of __get__ method, and __get__ method\n    if not a function, the object's name is\n    if not a tuple.  The default is True, the\n    if not a tuple of __get__ method, the object's\n",
+      "greedy_pass": false,
+      "name": "to_lower",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if ('\n    if a_name_name, b, b, b, b, b, or\n    it.m.add_name, return_name, return_name, b\n    if_name, return_name, b, and\n    if_name_name_name_name, b, return_name, b, b, or\n    if (if a_name, b) is 'b' and '\n",
+      "greedy_pass": false,
+      "name": "absolute",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if ('b'b'>\", line=None)\n\n   Note that this module is True, the module is\n   not called.  Note that this module is created.  Note that\n   arguments, the module is created.  Note that\n   arguments, the module is created.  Note that\n   arguments, the module is created.  The default is\n   not used.\n\n   set_check(self, int)\n\n   Note that this module is True if no argument\n",
+      "greedy_pass": false,
+      "name": "is_empty",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    #.py_args(x, 0)\n    True:\n    #.add_args(x)\n    True\n    True\n\n    The module is True, the __init__ is\n    if not a __init__ method.  An example, the\n     print_s_store_store_store_store_store_store_store_store_store_store_store_store\n",
+      "greedy_pass": false,
+      "name": "contains",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a_typed(a, b, b, b, and\n     prints, and __init__ == '__':\n         print(a, b)\n         print(a, b)\n        #.get_name(self.get_name, b)\n\n         print(self.add_name, b)\n\n         print(self.add_name, b)\n\n         print_module(self.add_name, b)\n",
+      "greedy_pass": false,
+      "name": "average",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "         print(a,x,x, y)\n     print(x, y)\n     print(x, y)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n     print(x)\n    # 'f'\n",
+      "greedy_pass": false,
+      "name": "double_all",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if (most recent callThe module's __get__ method is\n    if not not a tuple.  They is always returned to\n    if not a tuple.  These module's not set the\n    if not a string, the value is created.  The default is\n    if not a tuple, the value is\n    ifted, the value is created.  The default is\n    ifted, the value is set to None.\n\n    Py_ssize_\n",
+      "greedy_pass": false,
+      "name": "keep_positive",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    #.py\n    if a class is True:\n    if __init__(self, name=None)\n\n   Only the object is True, the object is\n   not a tuple of __init__ is set to None.\n\n   set(self, b)\n\n   Note that a tuple of __init__ method, and __init__ is\n   not None, the object's name is set to None.\n\n   set(self, b)\n\n      First the object,\n",
+      "greedy_pass": false,
+      "name": "count_char",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "         print(b's '' | \"\" | \"\" or '' | \"\" or '' | \"\" or '' | \"\" or '' | \"\" or '' | \"' in range(a, b, b, b, b, b, b, b, b, b, b, b, b, b, b, b's\n     printed, and __get________________\n",
+      "greedy_pass": false,
+      "name": "factorial",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    #.org(x, b) is\n     print(a, b) is 'b'\n   >>> print(a, b)\n     print(a, b)\n     print(b'(b's 'a''''''''''''''''''''''''''\n   >>> print(a, b)\n     print(d, b)\n     print(d, b)\n     print\n",
+      "greedy_pass": false,
+      "name": "fibonacci",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a_name(self, b, name, name, or\n    if_name, name, name, and\n    if __name__.get_name________________________________________________________________________________________________________________________\n",
+      "greedy_pass": false,
+      "name": "is_palindrome",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if not a __init__ == '__':\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n     print(self, b)\n",
+      "greedy_pass": false,
+      "name": "join_words",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if ('b', '' | '' | '' | '' | '' | '' | '' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `f' | `\n",
+      "greedy_pass": false,
+      "name": "split_words",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    #.py_args_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name_name, name_name, name=None)\n\n   Item.add_ttker_args(PyObject *\n",
+      "greedy_pass": false,
+      "name": "get_key",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a __init__ == '__'.\n\n    Cal(self, '__':\n         print(self.name, '__':\n         print(self.name, '__':\n         print(self.name, '__':\n         print(self.name(self.name, '__':\n         print(self.name(self.name, '__':\n         print(self.name(self.name, '\n",
+      "greedy_pass": false,
+      "name": "sort_numbers",
+      "sampled_passes": 0
+     },
+     {
+      "greedy_completion": "    if a class.  If a class, the object is created.  However, the\n    if not set the module is created.  The default is\n    if not a tuple of __init__ is set to None.\n\n    definformation, the value is created as\n    if not a tuple of __init__ is set to None.\n\n    definformation, the value is created as\n    if not a tuple of __init__ is set to None.\n\n    defin\n",
+      "greedy_pass": false,
+      "name": "max_of_two",
+      "sampled_passes": 0
+     }
+    ]
+   },
+   "code_tasks_sha256": "66f84ec8445b4750d1f683d6241ff8814eddf8743ca66536047db16753b1f041",
+   "coherence": {
+    "accuracy": 0.98,
+    "by_domain": {
+     "legal": {
+      "accuracy": 1.0,
+      "n": 17
+     },
+     "narrative_essays": {
+      "accuracy": 1.0,
+      "n": 1
+     },
+     "natural_sciences": {
+      "accuracy": 0.9230769230769231,
+      "n": 13
+     },
+     "programming": {
+      "accuracy": 1.0,
+      "n": 19
+     }
+    },
+    "chance": 0.5,
+    "ci95": [
+     0.8950431352816304,
+     0.9964608319110235
+    ],
+    "n": 50,
+    "p_vs_chance": 4.529709940470639e-14
+   },
+   "coherence_pairs": [
+    [
+     "govinfo-bills-118-scale--BILLS-118sres857is",
+     "govinfo-bills-118-scale--BILLS-118s3958is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s4051is",
+     "govinfo-bills-118-scale--BILLS-118hr3563ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr9471ih",
+     "govinfo-bills-118-scale--BILLS-118sjres41is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118sconres24is",
+     "govinfo-bills-118-scale--BILLS-118sjres50is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s3448is",
+     "govinfo-bills-118-scale--BILLS-118s1022is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s3786is",
+     "govinfo-bills-118-scale--BILLS-118s2354is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr9184ih",
+     "govinfo-bills-118-scale--BILLS-118hjres200ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s4254is",
+     "govinfo-bills-118-scale--BILLS-118s317is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr6069ih",
+     "govinfo-bills-118-scale--BILLS-118hr6065ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hjres127ih",
+     "govinfo-bills-118-scale--BILLS-118hjres159ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr5315ih",
+     "govinfo-bills-118-scale--BILLS-118s3112is"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s1601is",
+     "govinfo-bills-118-scale--BILLS-118hjres166ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr8380ih",
+     "govinfo-bills-118-scale--BILLS-118hr4149ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hjres39ih",
+     "govinfo-bills-118-scale--BILLS-118hr5764ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hjres219ih",
+     "govinfo-bills-118-scale--BILLS-118hr1348ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118s1510is",
+     "govinfo-bills-118-scale--BILLS-118hr7911ih"
+    ],
+    [
+     "govinfo-bills-118-scale--BILLS-118hr9636ih",
+     "govinfo-bills-118-scale--BILLS-118hr7457ih"
+    ],
+    [
+     "standard-ebooks-github--william-shakespeare_henry-iv-part-i",
+     "standard-ebooks-github--f-marion-crawford_khaled"
+    ],
+    [
+     "pmc-oa-cloud--PMC8110757.1",
+     "pmc-oa-cloud--PMC7427656.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC9099035.1",
+     "pmc-oa-cloud--PMC6988316.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC2658743.1",
+     "pmc-oa-cloud--PMC4932009.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC6110884.1",
+     "pmc-oa-cloud--PMC8184697.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC2690602.1",
+     "pmc-oa-cloud--PMC9816028.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC8742416.1",
+     "pmc-oa-cloud--PMC9334708.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC4168153.1",
+     "pmc-oa-cloud--PMC5513738.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC6111627.1",
+     "pmc-oa-cloud--PMC9197453.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC9042796.1",
+     "pmc-oa-cloud--PMC3980060.2"
+    ],
+    [
+     "pmc-oa-cloud--PMC2657152.1",
+     "pmc-oa-cloud--PMC4169084.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC6789837.1",
+     "pmc-oa-cloud--PMC9622777.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC9264603.1",
+     "pmc-oa-cloud--PMC7083048.1"
+    ],
+    [
+     "pmc-oa-cloud--PMC7794739.1",
+     "pmc-oa-cloud--PMC6508740.1"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/set.rst",
+     "cpython-docs-v3-10-0--Doc/library/collections.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/reprlib.rst",
+     "cpython-docs-v3-10-0--Doc/library/http.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/number.rst",
+     "cpython-docs-v3-10-0--Doc/library/codeop.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/fcntl.rst",
+     "cpython-docs-v3-10-0--Doc/c-api/stable.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/tk.rst",
+     "cpython-docs-v3-10-0--Doc/library/os.path.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/array.rst",
+     "cpython-docs-v3-10-0--Doc/library/trace.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/howto/argparse.rst",
+     "cpython-docs-v3-10-0--Doc/library/zipimport.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/xmlrpc.server.rst",
+     "cpython-docs-v3-10-0--Doc/tutorial/stdlib2.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/reflection.rst",
+     "cpython-docs-v3-10-0--Doc/using/mac.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/plistlib.rst",
+     "cpython-docs-v3-10-0--Doc/library/cgi.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/tutorial/interactive.rst",
+     "cpython-docs-v3-10-0--Doc/library/importlib.metadata.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/functools.rst",
+     "cpython-docs-v3-10-0--Doc/library/unittest.mock-examples.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/slice.rst",
+     "cpython-docs-v3-10-0--Doc/library/subprocess.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/zipfile.rst",
+     "cpython-docs-v3-10-0--Doc/library/binascii.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/constants.rst",
+     "cpython-docs-v3-10-0--Doc/library/pickletools.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/c-api/bool.rst",
+     "cpython-docs-v3-10-0--Doc/library/errno.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/faq/installed.rst",
+     "cpython-docs-v3-10-0--Doc/library/cgitb.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/fractions.rst",
+     "cpython-docs-v3-10-0--Doc/library/tkinter.rst"
+    ],
+    [
+     "cpython-docs-v3-10-0--Doc/library/pkgutil.rst",
+     "cpython-docs-v3-10-0--Doc/library/xml.sax.handler.rst"
+    ]
+   ],
+   "knowledge": {
+    "accuracy": 0.36363636363636365,
+    "by_domain": {
+     "legal": {
+      "accuracy": 0.7,
+      "n": 10
+     },
+     "narrative_essays": {
+      "accuracy": 0.3333333333333333,
+      "n": 15
+     },
+     "natural_sciences": {
+      "accuracy": 0.2,
+      "n": 15
+     },
+     "programming": {
+      "accuracy": 0.3333333333333333,
+      "n": 15
+     }
+    },
+    "chance": 0.25,
+    "ci95": [
+     0.24930349342940838,
+     0.49577481851316285
+    ],
+    "items": [
+     {
+      "chosen": " nitrogen",
+      "correct": false,
+      "prefix": "Water is made of hydrogen and"
+     },
+     {
+      "chosen": " Ni",
+      "correct": false,
+      "prefix": "The chemical symbol for sodium is"
+     },
+     {
+      "chosen": " Newton",
+      "correct": false,
+      "prefix": "At sea level, pure water boils at 100 degrees"
+     },
+     {
+      "chosen": " comet",
+      "correct": false,
+      "prefix": "The Earth revolves around the"
+     },
+     {
+      "chosen": " protein",
+      "correct": false,
+      "prefix": "DNA is short for deoxyribonucleic"
+     },
+     {
+      "chosen": " acids",
+      "correct": true,
+      "prefix": "Proteins are built from amino"
+     },
+     {
+      "chosen": " respiration",
+      "correct": false,
+      "prefix": "Plants use sunlight to make sugar in a process called"
+     },
+     {
+      "chosen": " stomach",
+      "correct": false,
+      "prefix": "The heart pumps blood through the"
+     },
+     {
+      "chosen": " light",
+      "correct": false,
+      "prefix": "Red blood cells carry"
+     },
+     {
+      "chosen": " electrons",
+      "correct": false,
+      "prefix": "An atom has a nucleus made of protons and"
+     },
+     {
+      "chosen": " second",
+      "correct": true,
+      "prefix": "The speed of light in a vacuum is about 300,000 kilometers per"
+     },
+     {
+      "chosen": " insulin",
+      "correct": false,
+      "prefix": "Bacteria can be killed by"
+     },
+     {
+      "chosen": " Mercury",
+      "correct": false,
+      "prefix": "The largest planet in the solar system is"
+     },
+     {
+      "chosen": " water",
+      "correct": true,
+      "prefix": "Ice is the solid form of"
+     },
+     {
+      "chosen": " three",
+      "correct": false,
+      "prefix": "Two plus two equals"
+     },
+     {
+      "chosen": " function",
+      "correct": false,
+      "prefix": "In Python, a function is defined with the keyword"
+     },
+     {
+      "chosen": " function",
+      "correct": false,
+      "prefix": "In Rust, a function is defined with the keyword"
+     },
+     {
+      "chosen": " SELECT",
+      "correct": true,
+      "prefix": "In SQL, rows are read from a table with the"
+     },
+     {
+      "chosen": " length",
+      "correct": false,
+      "prefix": "In Python, the built-in function that returns the number of items in a list is"
+     },
+     {
+      "chosen": " except",
+      "correct": false,
+      "prefix": "In Python, an exception is raised with the keyword"
+     },
+     {
+      "chosen": " import",
+      "correct": true,
+      "prefix": "In Python, a module is loaded with the"
+     },
+     {
+      "chosen": " undefined",
+      "correct": false,
+      "prefix": "In Python, the value that means nothing is"
+     },
+     {
+      "chosen": " static",
+      "correct": false,
+      "prefix": "In Rust, a variable that can be changed is declared with let"
+     },
+     {
+      "chosen": "array",
+      "correct": true,
+      "prefix": "In NumPy, a new array is created with np."
+     },
+     {
+      "chosen": " FILTER",
+      "correct": false,
+      "prefix": "In SQL, rows are filtered with a"
+     },
+     {
+      "chosen": " break",
+      "correct": true,
+      "prefix": "The Python statement that leaves a loop early is"
+     },
+     {
+      "chosen": " string",
+      "correct": false,
+      "prefix": "In Python, text values have the type"
+     },
+     {
+      "chosen": " values",
+      "correct": true,
+      "prefix": "In Python, a dictionary maps keys to"
+     },
+     {
+      "chosen": " print_line!",
+      "correct": false,
+      "prefix": "In Rust, the macro that prints a line to standard output is"
+     },
+     {
+      "chosen": " FILE",
+      "correct": false,
+      "prefix": "In PostgreSQL, a new table is made with CREATE"
+     },
+     {
+      "chosen": " Congress",
+      "correct": true,
+      "prefix": "In the United States, federal laws are passed by"
+     },
+     {
+      "chosen": " Senate",
+      "correct": true,
+      "prefix": "The United States Congress has two chambers: the House of Representatives and the"
+     },
+     {
+      "chosen": " committee",
+      "correct": true,
+      "prefix": "A bill introduced in the Senate is referred to a"
+     },
+     {
+      "chosen": " Office",
+      "correct": false,
+      "prefix": "The highest court in the United States is the Supreme"
+     },
+     {
+      "chosen": " President",
+      "correct": true,
+      "prefix": "The head of the executive branch of the United States is the"
+     },
+     {
+      "chosen": " Exchange",
+      "correct": false,
+      "prefix": "The first ten amendments to the United States Constitution are called the Bill of"
+     },
+     {
+      "chosen": " judge",
+      "correct": false,
+      "prefix": "A person accused of a crime is called the"
+     },
+     {
+      "chosen": " years",
+      "correct": true,
+      "prefix": "Members of the House of Representatives serve terms of two"
+     },
+     {
+      "chosen": " bill",
+      "correct": true,
+      "prefix": "A proposed law is called a"
+     },
+     {
+      "chosen": " Washington",
+      "correct": true,
+      "prefix": "The capital of the United States is"
+     },
+     {
+      "chosen": " fast",
+      "correct": false,
+      "prefix": "The opposite of hot is"
+     },
+     {
+      "chosen": " night",
+      "correct": true,
+      "prefix": "The opposite of day is"
+     },
+     {
+      "chosen": " kitten",
+      "correct": true,
+      "prefix": "A baby cat is called a"
+     },
+     {
+      "chosen": " January",
+      "correct": false,
+      "prefix": "Monday, Tuesday, Wednesday, Thursday,"
+     },
+     {
+      "chosen": " December",
+      "correct": false,
+      "prefix": "January, February, March,"
+     },
+     {
+      "chosen": " ran away from the food",
+      "correct": false,
+      "prefix": "She was very hungry, so she"
+     },
+     {
+      "chosen": " book",
+      "correct": false,
+      "prefix": "It was raining, so he opened his"
+     },
+     {
+      "chosen": " south",
+      "correct": false,
+      "prefix": "The sun rises in the"
+     },
+     {
+      "chosen": " days",
+      "correct": true,
+      "prefix": "A week has seven"
+     },
+     {
+      "chosen": " Penn",
+      "correct": false,
+      "prefix": "Romeo and Juliet was written by William"
+     },
+     {
+      "chosen": " one",
+      "correct": false,
+      "prefix": "One, two, three, four,"
+     },
+     {
+      "chosen": " water",
+      "correct": true,
+      "prefix": "Fish live in"
+     },
+     {
+      "chosen": " wheels",
+      "correct": false,
+      "prefix": "Birds fly with their"
+     },
+     {
+      "chosen": " black",
+      "correct": false,
+      "prefix": "The color of grass is"
+     },
+     {
+      "chosen": " house",
+      "correct": true,
+      "prefix": "He put on his shoes and walked out of the"
+     }
+    ],
+    "n": 55,
+    "p_vs_chance": 0.04047660458056181
+   },
+   "knowledge_sha256": "2949fe9d37af00694769f0dd2c90f00d86f9831cd9487a1fd22ccf2b7c2ebd10",
+   "local_coherence": {
+    "accuracy": 0.9722222222222222,
+    "by_domain": {
+     "legal": {
+      "accuracy": 1.0,
+      "n": 15
+     },
+     "narrative_essays": {
+      "accuracy": 1.0,
+      "n": 3
+     },
+     "natural_sciences": {
+      "accuracy": 0.96,
+      "n": 25
+     },
+     "programming": {
+      "accuracy": 0.9655172413793104,
+      "n": 29
+     }
+    },
+    "chance": 0.5,
+    "ci95": [
+     0.9042564183109327,
+     0.9923491385338594
+    ],
+    "n": 72,
+    "p_vs_chance": 5.567124045828889e-19
+   },
+   "local_documents": [
+    "govinfo-bills-118-scale--BILLS-118s2354is",
+    "govinfo-bills-118-scale--BILLS-118sres857is",
+    "govinfo-bills-118-scale--BILLS-118sconres24is",
+    "govinfo-bills-118-scale--BILLS-118hr5764ih",
+    "govinfo-bills-118-scale--BILLS-118s317is",
+    "govinfo-bills-118-scale--BILLS-118hr6069ih",
+    "govinfo-bills-118-scale--BILLS-118hr8380ih",
+    "govinfo-bills-118-scale--BILLS-118s1510is",
+    "govinfo-bills-118-scale--BILLS-118hr6065ih",
+    "govinfo-bills-118-scale--BILLS-118hr5315ih",
+    "govinfo-bills-118-scale--BILLS-118hr9184ih",
+    "govinfo-bills-118-scale--BILLS-118hr9471ih",
+    "govinfo-bills-118-scale--BILLS-118s1022is",
+    "govinfo-bills-118-scale--BILLS-118s3786is",
+    "govinfo-bills-118-scale--BILLS-118s1601is",
+    "standard-ebooks-github--william-shakespeare_henry-iv-part-i",
+    "standard-ebooks-github--f-marion-crawford_khaled",
+    "standard-ebooks-github--edith-wharton_the-age-of-innocence",
+    "pmc-oa-cloud--PMC5513738.1",
+    "pmc-oa-cloud--PMC8742416.1",
+    "pmc-oa-cloud--PMC9197453.1",
+    "pmc-oa-cloud--PMC7427656.1",
+    "pmc-oa-cloud--PMC8184697.1",
+    "pmc-oa-cloud--PMC7794739.1",
+    "pmc-oa-cloud--PMC4932009.1",
+    "pmc-oa-cloud--PMC2690602.1",
+    "pmc-oa-cloud--PMC9622777.1",
+    "pmc-oa-cloud--PMC4169084.1",
+    "pmc-oa-cloud--PMC6988316.1",
+    "pmc-oa-cloud--PMC6508740.1",
+    "pmc-oa-cloud--PMC9042796.1",
+    "pmc-oa-cloud--PMC4168153.1",
+    "pmc-oa-cloud--PMC6789837.1",
+    "pmc-oa-cloud--PMC9334708.1",
+    "pmc-oa-cloud--PMC9816028.1",
+    "pmc-oa-cloud--PMC6110884.1",
+    "pmc-oa-cloud--PMC6111627.1",
+    "pmc-oa-cloud--PMC2658743.1",
+    "pmc-oa-cloud--PMC9264603.1",
+    "pmc-oa-cloud--PMC9099035.1",
+    "pmc-oa-cloud--PMC2657152.1",
+    "pmc-oa-cloud--PMC8110757.1",
+    "pmc-oa-cloud--PMC7083048.1",
+    "cpython-docs-v3-10-0--Doc/library/zipfile.rst",
+    "cpython-docs-v3-10-0--Doc/tutorial/stdlib2.rst",
+    "cpython-docs-v3-10-0--Doc/library/reprlib.rst",
+    "cpython-docs-v3-10-0--Doc/c-api/stable.rst",
+    "cpython-docs-v3-10-0--Doc/library/xmlrpc.server.rst",
+    "cpython-docs-v3-10-0--Doc/library/os.path.rst",
+    "cpython-docs-v3-10-0--Doc/c-api/set.rst",
+    "cpython-docs-v3-10-0--Doc/c-api/slice.rst",
+    "cpython-docs-v3-10-0--Doc/library/functools.rst",
+    "cpython-docs-v3-10-0--Doc/library/subprocess.rst",
+    "cpython-docs-v3-10-0--Doc/library/xml.sax.handler.rst",
+    "cpython-docs-v3-10-0--Doc/library/fcntl.rst",
+    "cpython-docs-v3-10-0--Doc/library/tkinter.rst",
+    "cpython-docs-v3-10-0--Doc/library/importlib.metadata.rst",
+    "cpython-docs-v3-10-0--Doc/library/http.rst",
+    "cpython-docs-v3-10-0--Doc/library/unittest.mock-examples.rst",
+    "cpython-docs-v3-10-0--Doc/library/plistlib.rst",
+    "cpython-docs-v3-10-0--Doc/howto/argparse.rst",
+    "cpython-docs-v3-10-0--Doc/using/mac.rst",
+    "cpython-docs-v3-10-0--Doc/library/errno.rst",
+    "cpython-docs-v3-10-0--Doc/library/zipimport.rst",
+    "cpython-docs-v3-10-0--Doc/library/binascii.rst",
+    "cpython-docs-v3-10-0--Doc/library/cgi.rst",
+    "cpython-docs-v3-10-0--Doc/c-api/number.rst",
+    "cpython-docs-v3-10-0--Doc/library/fractions.rst",
+    "cpython-docs-v3-10-0--Doc/library/trace.rst",
+    "cpython-docs-v3-10-0--Doc/library/collections.rst",
+    "cpython-docs-v3-10-0--Doc/library/array.rst",
+    "cpython-docs-v3-10-0--Doc/library/pkgutil.rst"
+   ],
+   "seconds": 135.5,
+   "sha256": "c839636f0a215fb534cee805c5f1cebc2a783173c12fbe5003bf83cf16b3ac50",
+   "suite": "nz-fi-capability-v1",
+   "weights_unchanged": true
+  }
+ }
+}

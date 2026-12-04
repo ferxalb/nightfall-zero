@@ -69,7 +69,16 @@ authorization.
 4. greedy outputs over 96 tokens:
    - maximum identical-token run ≤ 8;
    - mean distinct-bigram fraction ≥ 0.6 (today 0.217);
-5. context use: CE(32) − CE(512) ≥ 0.1.
+5. context use: CE(32) − CE(512) ≥ 0.1;
+6. **independent capability suite** (`rina.inference.capability`, `capability/`, declared 2026-12-04 before any campaign
+   checkpoint exists):
+   - basic knowledge (55 hand-written 4-option items, chance 0.25): accuracy ≥ **0.60**, and no domain below 0.40;
+   - verifiable code (30 hand-written Python functions, run with their tests in `python -I` inside a network-less namespace):
+     greedy pass@1 ≥ **0.10** and sampled pass@10 ≥ **0.20**;
+   - coherence pair probes (cross-document and within-document): ≥ 0.95. These are regression floors only, because both
+     current checkpoints already score 0.97–0.98, so they cannot separate models.
+
+Beating the trigram does not make a model usable: all six conditions must hold.
 
 The F3-A fits extrapolate to about 1.80 bpb at 8 passes on v1 (an upper bound on the benefit). Reaching 1.733 therefore
 probably needs v2 data, a wider model, or both. A failure is reported as a failure.
@@ -85,3 +94,25 @@ probably needs v2 data, a wider model, or both. A failure is reported as a failu
    `UNIQUE_TRAIN_TOKENS`) and re-run `make_authorization.py`.
 4. **Then sign the campaign** (limit USD 12.00, or lower after A0). Running it now on v1 alone is possible but would spend the
    signature on half the data.
+
+## Execution status (2026-12-04, second pass)
+
+| item | result |
+|---|---|
+| F4-02 publication | **done**: 12/12 checkpoints on `ferxalb/nightfall-zero-checkpoints` (hub commit `8c418505`), sha256 = hub LFS sha256, protected history unchanged (run 47411773182) |
+| A0-deep | **failed, no data**: provider timeout at 840 s (run 47411773222), about USD 0.68 billed. Arm results were returned only at the end, so all were lost. Fixed: each arm now streams an `A0_ARM` JSON line as it finishes. A rerun needs a new signature (the source tree changed, and only about USD 0.32 of the 1.00 limit remains) |
+| capability suite, selected / best F3-A | knowledge **0.364** (p = 0.04 against chance) / 0.345; code pass@1 **0/30**, pass@10 **0/30** for both; coherence pairs 0.98 / 0.98, within-document 0.97 / 0.97 (saturated) |
+| corpus v2 batch A1 | reviewed: 4 reviewer agents read every sample document (376), plus a scan of non-sample documents (`corpus/review-a1/review-report.json`). **Admit:** cpython, django, pmc, devguide, rust-reference, standard-ebooks (385 documents, 3.22M train tokens, 10 rejections). **Held:** numpy and python-peps ([rights] rejections in the sample quarantine the source; asterisks stripped from code), rust-book (`{{#include}}` listings come out empty), postgresql (cross-references dropped on almost every page), GovInfo (scope). Not recorded: the admission must be signed by the owner, see below |
+| campaign cost at v1 + A1 (9.88M tokens, F1-measured throughput) | ladder expected USD 3.43, worst case for the whole campaign **USD 14.45** (above the provisional 12.00). Not yet re-costed from A0 |
+
+**Owner steps, in order:**
+1. `PYTHONPATH=scripts:src:. python scripts/fi_corpus_a1.py --go --signer "<your name>"`, then
+   `python scripts/fi_corpus_reconcile.py freeze`. Commit and push the files they write.
+2. Re-sign A0 at the new tree with a new limit: `research/first-intelligence/a0/make_draft.py`, then `sign_bundle.py sign`.
+3. After A0: re-cost the campaign, bind v2 in `fi_plan.py`, then sign `authorization.draft.json` and write `LAUNCH`.
+
+The v1 BPE tokenizer is bound to the v1 snapshot (`Tokenizer` refuses any other snapshot). Training on v2 therefore needs one of:
+- refit the tokenizer on v2 train (bits/byte stays comparable across tokenizers);
+- an explicit binding that applies the frozen v1 tokenizer to v2.
+
+Recommendation: keep the v1 tokenizer, so that existing checkpoints and the interactive runtime stay compatible.
