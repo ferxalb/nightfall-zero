@@ -67,9 +67,6 @@ def _job(approval: dict, seed: int) -> str:
         raise RuntimeError("expected an A100-80GB; refusing any substitution")
     if not os.environ.get("MODAL_REGION", "").lower().startswith("us"):
         raise RuntimeError("not a United States region")
-    require_approval_remote = (
-        require_approval  # signed file is passed as JSON; re-check bindings against the remote sources
-    )
     Path("/tmp/h1-approval.json").write_text(json.dumps(approval), encoding="utf-8")  # noqa: S108
     require_approval("/tmp/h1-approval.json", seed, Path("/repo"))  # noqa: S108
     from rina.training import h1
