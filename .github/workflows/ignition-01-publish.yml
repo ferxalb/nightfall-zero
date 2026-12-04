@@ -1,0 +1,35 @@
+name: ignition-01-publish
+on:
+  push:
+    branches: [ignition-01]
+    paths: [research/ignition-01/HF-PUBLISH.json]
+permissions:
+  contents: write
+concurrency:
+  group: ignition-01-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Publish privately and verify
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python -m pip install uv
+          uv sync --frozen --extra cloud
+          uv run --frozen python -m modal run -m infra.modal.ignition_publish
+      - name: Preserve the verification receipt
+        run: |
+          git config user.name "ignition-ci"
+          git config user.email "ignition-ci@users.noreply.github.com"
+          git add research/ignition-01/results/hugging-face.json
+          git commit -m "Record the verified private IGNITION-01 Hugging Face revision"
+          git push origin HEAD:ignition-01
