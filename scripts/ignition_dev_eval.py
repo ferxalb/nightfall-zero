@@ -2,6 +2,7 @@
 
 import json
 import sys
+import traceback
 from pathlib import Path
 
 from infra.modal.ignition_plan import PARENT_SHA, SNAPSHOT, TOKENIZER_MANIFEST_SHA256
@@ -34,4 +35,19 @@ def main(workdir: Path, output: Path, lock_path: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
+    output = Path(sys.argv[2])
+    try:
+        main(Path(sys.argv[1]), output, Path(sys.argv[3]))
+    except Exception as exc:
+        frames = traceback.extract_tb(exc.__traceback__)
+        output.with_name("ignition-dev-error.json").write_text(
+            json.dumps(
+                {
+                    "error_type": type(exc).__name__,
+                    "frames": [[Path(frame.filename).name, frame.lineno, frame.name] for frame in frames],
+                },
+                indent=2,
+            )
+            + "\n"
+        )
+        raise
