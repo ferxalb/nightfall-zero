@@ -190,7 +190,7 @@ def acquisition_gaps(snapshot, tokenizer_dir):
         raise ValueError("expected the unchanged IGNITION-01 tokenizer")
     counts = document_counts(verified_rows_scalable(snapshot, "train"), tokenizer)
     by_domain = counts["unique_tokens"]
-    shares = {"narrative and essays": 45, "programming": 35, "natural sciences": 18, "legal": 2}
+    shares = {"narrative_essays": 45, "programming": 35, "natural_sciences": 18, "legal": 2}
     return {
         "snapshot": snapshot.name,
         "tokenizer_manifest_sha256": TOKENIZER_MANIFEST_SHA256,
