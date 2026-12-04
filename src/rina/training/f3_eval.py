@@ -430,15 +430,15 @@ def routing_study(
 # ----------------------------------------------------------------------------------------------------------------
 # 1b. Generation (incremental, recurrent state) and 6. latency
 # ----------------------------------------------------------------------------------------------------------------
-def generation_prompts(validation_docs, tokenizer, domains: dict):
+def generation_prompts(validation_docs, tokenizer, domains: dict, *, new_tokens=GEN_NEW_TOKENS):
     """Fixed stratified prompts from VALIDATION documents: the 3 per domain with the smallest hash; first 32 tokens."""
     chosen = []
     for domain in sorted(set(domains.values())):
         pool = [d for d in validation_docs if domains[d["source_id"]] == domain]
         for doc in sorted(pool, key=lambda r: identity([EVAL_ID, r["document_id"]]))[:GEN_PROMPTS_PER_DOMAIN]:
             ids = tokenizer.encode(doc["text"])
-            if len(ids) >= GEN_PROMPT_TOKENS + GEN_NEW_TOKENS:
-                chosen.append({"domain": domain, "document_id": doc["document_id"], "prompt_ids": ids[:GEN_PROMPT_TOKENS], "reference_ids": ids[GEN_PROMPT_TOKENS : GEN_PROMPT_TOKENS + GEN_NEW_TOKENS]})  # fmt: skip
+            if len(ids) >= GEN_PROMPT_TOKENS + new_tokens:
+                chosen.append({"domain": domain, "document_id": doc["document_id"], "prompt_ids": ids[:GEN_PROMPT_TOKENS], "reference_ids": ids[GEN_PROMPT_TOKENS : GEN_PROMPT_TOKENS + new_tokens]})  # fmt: skip
     return chosen
 
 
@@ -468,12 +468,12 @@ def _repetition(ids) -> dict:
     return {"distinct_bigram_fraction": len(set(grams)) / max(len(grams), 1), "max_identical_token_run": best}
 
 
-def generation_study(model, prompts, tokenizer, device):
+def generation_study(model, prompts, tokenizer, device, *, new_tokens=GEN_NEW_TOKENS):
     banned = (tokenizer.pad_id, tokenizer.sp.unk_id())
     rows, reproducible = [], True
     for p in prompts:
-        first, _ = generate_incremental(model, p["prompt_ids"], GEN_NEW_TOKENS, device, banned)
-        second, _ = generate_incremental(model, p["prompt_ids"], GEN_NEW_TOKENS, device, banned)
+        first, _ = generate_incremental(model, p["prompt_ids"], new_tokens, device, banned)
+        second, _ = generate_incremental(model, p["prompt_ids"], new_tokens, device, banned)
         reproducible &= first == second
         ref = p["reference_ids"]
         rows.append({

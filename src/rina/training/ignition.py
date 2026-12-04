@@ -57,7 +57,7 @@ def restore_parent(path, model, cfg, *, sha256, topology_sha256, validation_ce):
 
 
 @torch.no_grad()
-def paired_diagnostics(parent, candidate, snapshot, tokenizer_dir, output, cfg, persist):
+def paired_diagnostics(parent, candidate, snapshot, tokenizer_dir, output, cfg, persist, *, new_tokens=64):
     """Keep raw validation continuations and their references on the private volume."""
     import json
 
@@ -73,7 +73,7 @@ def paired_diagnostics(parent, candidate, snapshot, tokenizer_dir, output, cfg, 
     tok = Tokenizer(tokenizer_dir, snapshot)
     docs = fast.verified_rows(snapshot, "validation")
     domains = fast.domain_map(docs)
-    prompts = generation_prompts(docs, tok, domains)
+    prompts = generation_prompts(docs, tok, domains, new_tokens=new_tokens)
     batches = list(pack(docs, tok, cfg["seq_len"]))[:128]
     # EvalSet requires a matching complete document set for its byte accounting.
     full_set = EvalSet("validation", list(pack(docs, tok, cfg["seq_len"])), tok, docs, domains, device)
@@ -88,7 +88,7 @@ def paired_diagnostics(parent, candidate, snapshot, tokenizer_dir, output, cfg, 
         raw = {"checkpoint_sha256": file_sha256(path), "context_32": short, "context_512": long, "items": []}
         private = output / f"diagnostics-{role}.private.json"
         for prompt in prompts:
-            row = generation_study(model, [prompt], tok, device)["items"][0]
+            row = generation_study(model, [prompt], tok, device, new_tokens=new_tokens)["items"][0]
             row["reference_continuation"] = tok.decode(prompt["reference_ids"])
             raw["items"].append(row)
             private.write_text(json.dumps(raw, indent=1) + "\n")
