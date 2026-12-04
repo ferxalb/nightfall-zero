@@ -1,0 +1,8 @@
+{
+  "repo": "ferxalb/nightfall-zero-checkpoints",
+  "revision": "8062760eac1e2afb99fe66bc3dec7bd64a480053",
+  "path": "ignition-01-20261204/checkpoint.pt",
+  "sha256": "b7acae501ffd0ed863487ee1ca38ee9bbe148252c2a3201ec6f7e13f2efeab99",
+  "manifest": "ignition-01-20261204/manifest.json",
+  "private": true
+}
