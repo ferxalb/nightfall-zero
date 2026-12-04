@@ -62,7 +62,7 @@ jobs:
           EOF
           uv run --frozen python -m modal app list --json > "$EV/modal-apps-before.json"
       - name: Exposure before step 1
-        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-1-cpu-suite.json"
+        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-1-cpu-suite.json" --remaining cpu_suite,publish,growth_gate
       - name: 1 — canonical CPU suite (pinned image)
         run: |
           uv run --frozen python -m modal run -m infra.modal.app::run_job --job cpu_test_suite --authorization "$AUTH_CPU_SUITE" 2>&1 | tee "$EV/1-cpu-suite.log"
@@ -78,13 +78,27 @@ jobs:
           sys.exit(0 if ok else 1)
           EOF
       - name: Exposure before step 2
-        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-2-publish.json"
+        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-2-publish.json" --remaining publish,growth_gate
       - name: 2 — publish the 21 F4-01 checkpoints (CPU, own authorization)
         run: uv run --frozen python -m modal run -m infra.modal.f4_01_publish --authorization "$AUTH_PUBLISH" 2>&1 | tee "$EV/2-publish.log"
       - name: Exposure before step 3
-        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-3-growth-gate.json"
+        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-3-growth-gate.json" --remaining growth_gate
       - name: 3 — growth-integrity gate on ONE A100-80GB
-        run: uv run --frozen python -m modal run -m infra.modal.app::run_job --job gpu_growth_integrity --authorization "$AUTH_GROWTH_GATE" 2>&1 | tee "$EV/3-growth-gate.log"
+        run: |
+          uv run --frozen python -m modal run -m infra.modal.app::run_job --job gpu_growth_integrity --authorization "$AUTH_GROWTH_GATE" 2>&1 | tee "$EV/3-growth-gate.log"
+          uv run --frozen python - <<'EOF'
+          import json, sys
+          from pathlib import Path
+          from infra.modal import checks
+          tree = checks.source_digest(Path("."))["sha256"]
+          files = sorted(Path("research/f4/results").glob(f"gpu_growth_integrity-{tree[:12]}-*.json"))
+          if not files:
+              sys.exit("no gpu_growth_integrity evidence written: STOP")
+          r = json.loads(files[-1].read_text())
+          ok = bool(r.get("ok")) and bool(r.get("result", {}).get("result", {}).get("ok"))
+          print(files[-1], "gate ok:", ok, r.get("result", {}).get("result", {}).get("failures"))
+          sys.exit(0 if ok else 1)  # explicit stop: F4-02 never starts after a failed gate
+          EOF
       - name: 4 — F4-02, three seeds sequentially, exposure re-checked before each, stop on first failure
         run: |
           for S in 20261210 20261211 20261212; do

@@ -6,7 +6,9 @@ taking the larger cost, over apps named nightfall-zero*. F4-02's own spend is bo
 Before F4-02 it also requires prior spend (excluding F4-02) + delayed-billing margin
 <= the prior spend stated in the signed F4-02 authorization, which is the amount the authorization binds.
 
-Usage: python research/f4/ci_exposure.py --out <json> [--f4-02-authorization <signed.json>]
+Projected = prior spend + margin + WORST CASE of every step still to run (--remaining) + F4-02 worst case.
+
+Usage: python research/f4/ci_exposure.py --out <json> --remaining cpu_suite,publish,growth_gate [--f4-02-authorization <signed.json>]
 """
 
 import argparse
@@ -38,6 +40,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--f4-02-authorization")
+    ap.add_argument("--remaining", default="", help="comma list of steps not yet run: cpu_suite,publish,growth_gate")
     a = ap.parse_args()
     rows = json.loads((ROOT / "research/f4/results/billing.json").read_text())
     try:
@@ -60,8 +63,17 @@ def main() -> int:
         Decimal(0),
     )
     f4w = Decimal(str(plan.budget_report()["worst_case_total_usd"]))
-    pending_worst = Decimal(str(round(pub.PLAN.worst_case_usd() + JOBS["gpu_growth_integrity"].worst_case_usd(), 4)))
-    projected = prior + MARGIN + f4w
+    steps = {
+        "cpu_suite": JOBS["cpu_test_suite"].worst_case_usd(),
+        "publish": pub.PLAN.worst_case_usd(),
+        "growth_gate": JOBS["gpu_growth_integrity"].worst_case_usd(),
+    }
+    remaining = [x for x in a.remaining.split(",") if x]
+    if unknown := set(remaining) - set(steps):
+        print(f"unknown remaining steps {unknown}", file=sys.stderr)
+        return 1
+    pending_worst = Decimal(str(round(sum(steps[x] for x in remaining), 4)))
+    projected = prior + MARGIN + pending_worst + f4w
     rec = {
         "billed_nightfall_zero_usd": str(billed),
         "billed_f4_02_so_far_usd": str(f4_02_billed),
@@ -69,7 +81,8 @@ def main() -> int:
         "other_workspace_apps_usd_not_counted": str(other),
         "delayed_billing_margin_usd": str(MARGIN),
         "f4_02_worst_case_usd": str(f4w),
-        "upper_bound_remaining_cpu_publish_and_gate_worst_usd": str(pending_worst),
+        "remaining_steps": remaining,
+        "remaining_steps_worst_case_usd": str(pending_worst),
         "projected_cumulative_usd": str(projected),
         "cumulative_limit_usd": str(plan.CUMULATIVE_LIMIT_USD),
         "f4_02_limit_usd": str(plan.LIMIT_USD),
