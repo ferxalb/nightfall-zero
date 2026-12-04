@@ -10,7 +10,16 @@ from pathlib import Path
 from rina.training import f4_02_criteria as C
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else "research/f4/results-f4-02")
-results = {int(p.parent.name[1:]): json.loads(p.read_text()) for p in sorted(root.glob("s*/f4-02-result.json"))}
+results = {}
+for p in sorted(root.glob("s*/f4-02-result.json")):
+    res = json.loads(p.read_text())
+    job = p.parent / "f4-02-job.json"  # infra/modal/f4_02.py writes the job-level integrity fields here, after run_seed
+    if job.exists():
+        for k, v in json.loads(job.read_text()).items():
+            if k in res and res[k] != v:
+                sys.exit(f"{job}: {k} conflicts with f4-02-result.json")
+            res[k] = v
+    results[int(p.parent.name[1:])] = res
 if not results:
     sys.exit(f"no results under {root}")
 j = C.judge(results)
