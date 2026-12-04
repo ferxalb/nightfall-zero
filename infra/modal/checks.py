@@ -22,6 +22,14 @@ A100_80GB_MIN_BYTES = 75 * 2**30  # an A100-40GB reports ~40 GiB; 80 GB parts re
 
 
 SOURCE_DIRS = ("tests", "src", "infra", "scripts")
+# Committed evidence the test-suite reads (read-only, hashed with the sources, shipped in the image). Added 2026-12-04 (F4-02 CPU fix): without
+# them the image failed test_f3b_pyrepos / test_f3b_signatures / test_f3eval_plan with FileNotFoundError. No corpus text: manifests, frames, statuses.
+EVIDENCE_DIRS = (
+    "research/f3a/results",
+    "research/f3b/frames",
+    "research/f3b/license-evidence",
+    "research/f3/corpus-20261203/admission/signed",
+)
 SOURCE_FILES = (
     "pyproject.toml",
     "uv.lock",
@@ -46,7 +54,7 @@ def source_manifest(root: Path) -> dict[str, str]:
     """Enumerate every executable source and required resource once, without importing project code."""
     root = Path(root)
     paths = [root / f for f in SOURCE_FILES]
-    for directory in SOURCE_DIRS:
+    for directory in (*SOURCE_DIRS, *EVIDENCE_DIRS):
         paths.extend(p for p in (root / directory).rglob("*") if p.is_file())
     manifest = {}
     for path in paths:
@@ -223,6 +231,11 @@ NEURAL_MODULES = (
     "test_train_step",
     "test_opt05_jobs",
 )
+# Tests that cannot run in the image by construction (no git history is shipped). Reported explicitly (``environment_skips``), never counted as
+# passed, and still run in every checkout with history (local, CI). Any OTHER skip fails the acceptance run.
+ENVIRONMENT_SKIPS = {
+    "test_h1_history": "verifies signed source digests against git history at the authorization commit; the image ships files, not .git",
+}
 # Minimum executed tests per neural module (observed locally at registration time); guards against silent shrinkage.
 MIN_EXECUTED = {
     "test_cell": 1,
@@ -341,8 +354,9 @@ def neural_suite(repo: Path, expected_source_sha256: str | None = None) -> dict:
         summarize_junit(xml_path.read_text()) if xml_path.exists() else {"per_module": {}, "skipped": [], "failed": []}
     )
     problems = neural_problems(summary, torch.__version__)
-    if summary["skipped"]:
-        problems.append(f"acceptance requires zero skipped tests: {summary['skipped']}")
+    unexpected = [x for x in summary["skipped"] if x.split("::")[0] not in ENVIRONMENT_SKIPS]
+    if unexpected:
+        problems.append(f"acceptance requires zero skipped tests (other than the declared ENVIRONMENT_SKIPS): {unexpected}")
     src = source_digest(repo)
     if expected_source_sha256 is not None and src["sha256"] != expected_source_sha256:
         problems.append(f"source tree digest {src['sha256']} != expected {expected_source_sha256}")
@@ -373,6 +387,9 @@ def neural_suite(repo: Path, expected_source_sha256: str | None = None) -> dict:
         "totals": {k: sum(d[k] for d in summary["per_module"].values()) for k in ("executed", "skipped", "failed")},
         "summary": summary["per_module"],
         "non_neural_skips": [x for x in summary["skipped"] if x.split("::")[0] not in NEURAL_MODULES],
+        "environment_skips": {
+            x: ENVIRONMENT_SKIPS[x.split("::")[0]] for x in summary["skipped"] if x.split("::")[0] in ENVIRONMENT_SKIPS
+        },
         "pytest_stdout": proc.stdout,
         "pytest_stderr": proc.stderr,
         "junit_xml": xml_path.read_text() if xml_path.exists() else None,

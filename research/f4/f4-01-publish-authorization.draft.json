@@ -1,0 +1,107 @@
+{
+ "action": "f4-01-publish-checkpoints-hf",
+ "approver": "",
+ "checkpoints": {
+  "s20261210/a1_h1c_child_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "b18d089d2c589aaaa1098fbf78ef7ffffdc562baa96b1448eb4fc1cd30be6797"
+  },
+  "s20261210/a1b_h1c_child_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "36d95563e8dacedb6ddc297c32d84ba09677dc66c146f0450fe2c5aa7dba2620"
+  },
+  "s20261210/a2_subrouter_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "26cf4c378ff2154cdd9a20eb75d29d8a9107148215656e6ac3afb9a48a3634a6"
+  },
+  "s20261210/a2b_subrouter_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "16e6b24a40bcad16ce228eafdb8d3cc43af2076734a3f2c671d2197e173a4257"
+  },
+  "s20261210/a3_subrouter_explore_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "36ce0c1ea6d72812678a4e9f422c5dcbdf45bc052a8e74fde077d1b3f829a5ce"
+  },
+  "s20261210/a3b_subrouter_explore_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "bfd9356ea3869b337a0c00e4050471a7ff8052450f5e640f1fbc2576c71e15ba"
+  },
+  "s20261210/a4_global_replay_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "6e0cad4db09c6dfe7df65e9d0c72eff0fddf88bec5126e8f9fa6f23cb3ad5e32"
+  },
+  "s20261211/a1_h1c_child_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "a0d633147e1c7461ac7afa5ebe04984377287b37555d33d05b8a8e7270db336d"
+  },
+  "s20261211/a1b_h1c_child_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "811f45d362a7217bf1598844d75ae1db16939fcfb9049d7d4eb9936daa14f8a1"
+  },
+  "s20261211/a2_subrouter_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "2018ce127d3657af92c5f76df8ed93c23537cbbd5c01c0cd98243ee0fca89fb5"
+  },
+  "s20261211/a2b_subrouter_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "f36225a67986f6178e1db8db684527c7e893f8a726f604b63c76ac081b3f3515"
+  },
+  "s20261211/a3_subrouter_explore_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "bf56affb8a72d5e5017e227189d0e619396aa12c78da08b0fb1bb5f3f9a7d0d7"
+  },
+  "s20261211/a3b_subrouter_explore_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "c5875146b66c8781b04b005dc6f2d8c6a5cd7da94a02b9376e07cb21c05104fd"
+  },
+  "s20261211/a4_global_replay_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "e4e1ce31d1a19ad0d2c7cde6525434d546dd9bc1d27100412c66acf3320ff68f"
+  },
+  "s20261212/a1_h1c_child_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "3aefab50d6c20ca5baafd1048265f495cc664de11b532c43d5d763dc37004660"
+  },
+  "s20261212/a1b_h1c_child_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "4bb7a84555d537095af757193f806d894690d1a35adb8b8220af7c81eef98683"
+  },
+  "s20261212/a2_subrouter_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "41f1161be140c89ac735561c29c8a5d1aca1191f7f7cadb4d08bd92d59eda8d5"
+  },
+  "s20261212/a2b_subrouter_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "df4b21538f597e0b611db34d8a1885ab5ec718790f1c6447d591d85ca2080f5d"
+  },
+  "s20261212/a3_subrouter_explore_lr3e-4": {
+   "bytes": 31989237,
+   "sha256": "e163ea3924271098539128ed23aff7e35019d2be05085d78002c13e04109537c"
+  },
+  "s20261212/a3b_subrouter_explore_lr1e-3": {
+   "bytes": 31989237,
+   "sha256": "71661cbf4747265da42a4c2fbc98f5c40775bdf9ecb89eb23228b560b1f8f1e4"
+  },
+  "s20261212/a4_global_replay_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "c839636f0a215fb534cee805c5f1cebc2a783173c12fbe5003bf83cf16b3ac50"
+  }
+ },
+ "execution_sources": {
+  "infra/modal/f4_01_publish.py": "c2e2e4cbd0f756ea634acc3bcbb1704213cc20f7c3a601bd487b5ec7356db24e",
+  "infra/modal/f4_01_publish_plan.py": "fe030fbd4e4fb99a0a8bf963c13eb0d52ba8c1843e3754b8c79801e4ef8e3340"
+ },
+ "expected_usd": 0.021,
+ "manifest_sha256": "bd867d6240a9c0ad06cc6395a9c36a19b66cf703fe1106927fd799e1403c4497",
+ "owner": "Fernando Albornoz",
+ "plan_sha256": "3bdb6c577da5b19a8ac06ddd5f9488bbc655dc3817a82a6d5c614b9717763bb9",
+ "protected_f3a": {
+  "f3a-20261210/f1-s20261210/checkpoint.pt": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+  "f3a-20261210/f1-s20261211/checkpoint.pt": "a36bdd03d34ecdda854626366725b9450b5c3cb1f07f00ea500d85a1eca40216",
+  "f3a-20261210/f1-s20261212/checkpoint.pt": "caabb869febe176cf0455609769dea8a2d92c89c253ca4079ff02927755ad79f"
+ },
+ "repo": "ferxalb/nightfall-zero-checkpoints",
+ "signed_on": "",
+ "tag": "f4-01-20261204",
+ "worst_case_usd": 0.0631
+}

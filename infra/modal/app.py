@@ -31,7 +31,12 @@ _REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo
 if modal.is_local():
     image = (
         modal.Image.debian_slim(python_version="3.11")
-        .uv_sync(str(_REPO), extras=["neural", "dev", "tokenizer"], frozen=True, extra_options="--no-install-project")
+        .uv_sync(
+            str(_REPO),
+            extras=["neural", "dev", "tokenizer", "scale"],
+            frozen=True,
+            extra_options="--no-install-project",
+        )
         .run_commands("rm -f /.uv/pyproject.toml /.uv/uv.lock")  # build inputs; runtime copies live only in /repo
         .env({"NZ_IMAGE_VERSION": IMAGE_VERSION, "PYTHONHASHSEED": "0", "PYTHONPATH": "/repo/src:/repo",
               "PYTHONDONTWRITEBYTECODE": "1", "OMP_NUM_THREADS": "2", "MKL_NUM_THREADS": "2"})
@@ -39,7 +44,7 @@ if modal.is_local():
     )
     # One explicit destination per source/resource. The digest and mount exclusions share this contract.
     # No add_local_python_source: it resolves local installations and duplicates packages under /root.
-    for directory in checks.SOURCE_DIRS:
+    for directory in (*checks.SOURCE_DIRS, *checks.EVIDENCE_DIRS):
         image = image.add_local_dir(_REPO / directory, f"/repo/{directory}", ignore=checks.source_ignored)
     for resource in checks.SOURCE_FILES:
         image = image.add_local_file(_REPO / resource, f"/repo/{resource}")

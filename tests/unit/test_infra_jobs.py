@@ -142,7 +142,7 @@ def test_image_file_set_matches_source_digest_scope():
     src = (Path(__file__).resolve().parents[2] / "infra" / "modal" / "app.py").read_text()
     assert "for resource in checks.SOURCE_FILES:" in src
     assert 'image.add_local_file(_REPO / resource, f"/repo/{resource}")' in src
-    assert "for directory in checks.SOURCE_DIRS:" in src
+    assert "for directory in (*checks.SOURCE_DIRS, *checks.EVIDENCE_DIRS):" in src
     assert 'image.add_local_dir(_REPO / directory, f"/repo/{directory}", ignore=checks.source_ignored)' in src
     assert "include_source=False" in src
     assert '.add_local_python_source(' not in src
@@ -227,7 +227,7 @@ def test_recovery_packages_review_sources_template_and_recorded_sweep():
     root = Path(__file__).resolve().parents[2]
     assert (root / "scripts/f2_review_packet.html").is_file()
     src = (root / "infra/modal/app.py").read_text()
-    assert "for directory in checks.SOURCE_DIRS:" in src
+    assert "for directory in (*checks.SOURCE_DIRS, *checks.EVIDENCE_DIRS):" in src
     assert '.add_local_python_source("rina"' not in src
 
 
@@ -239,3 +239,54 @@ def test_remote_preflight_collects_full_suite_before_execution():
     assert "scripts.f2_review" in src and "scripts/f2_review_packet.html" in src
     suite = inspect.getsource(checks.neural_suite)
     assert suite.index("verify_source(") < suite.index("remote_preflight(") < suite.index("proc =")
+
+
+# ---- F4-02 CPU-suite fix (2026-12-04): evidence in the image, numpy declared, history-only tests declared -------------
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def test_image_ships_the_committed_evidence_the_suite_reads():
+    for rel in (
+        "research/f3b/frames/python-peps-02d07ca.json",
+        "research/f3b/license-evidence/texts",
+        "research/f3a/results/f1-s20261210/status.json",
+        "research/f3/corpus-20261203/admission/signed",
+    ):
+        assert (ROOT / rel).exists() and any(rel == d or rel.startswith(d + "/") for d in checks.EVIDENCE_DIRS), rel
+    assert all((ROOT / d).is_dir() and any((ROOT / d).rglob("*.*")) for d in checks.EVIDENCE_DIRS)
+    assert not set(checks.EVIDENCE_DIRS) & set(checks.SOURCE_DIRS)
+    manifest = checks.source_manifest(ROOT)
+    assert any(k.startswith("research/f3a/results/") for k in manifest) and "research/f3b/frames/python-peps-02d07ca.json" in manifest
+
+
+def test_source_digest_covers_the_evidence_dirs(tmp_path):
+    for d in (*checks.SOURCE_DIRS, *checks.EVIDENCE_DIRS):
+        (tmp_path / d).mkdir(parents=True, exist_ok=True)
+        (tmp_path / d / "m.json").write_text(d)
+    for rel in checks.SOURCE_FILES:
+        f = tmp_path / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(rel)
+    d1 = checks.source_digest(tmp_path)
+    (tmp_path / checks.EVIDENCE_DIRS[0] / "m.json").write_text("changed")
+    assert checks.source_digest(tmp_path)["sha256"] != d1["sha256"]
+    assert d1["files"] == len(checks.SOURCE_FILES) + len(checks.SOURCE_DIRS) + len(checks.EVIDENCE_DIRS)
+
+
+def test_numpy_is_declared_locked_and_installed_in_the_image():
+    pyproject = (ROOT / "pyproject.toml").read_text()
+    assert 'scale = ["numpy' in pyproject
+    assert 'name = "numpy"' in (ROOT / "uv.lock").read_text()
+    assert '"scale"' in (ROOT / "infra/modal/app.py").read_text()
+
+
+def test_only_declared_environment_skips_are_tolerated_and_they_are_reported():
+    import inspect
+
+    assert set(checks.ENVIRONMENT_SKIPS) == {"test_h1_history"} and (ROOT / "tests/unit/test_h1_history.py").exists()
+    suite = inspect.getsource(checks.neural_suite)
+    assert "ENVIRONMENT_SKIPS" in suite and '"environment_skips"' in suite and "unexpected" in suite
+    xml = '<testsuite><testcase classname="tests.unit.test_h1_history" name="t[h1b]"><skipped message="git"/></testcase><testcase classname="tests.unit.test_other" name="o"><skipped message="x"/></testcase></testsuite>'
+    sm = checks.summarize_junit(xml)
+    unexpected = [x for x in sm["skipped"] if x.split("::")[0] not in checks.ENVIRONMENT_SKIPS]
+    assert unexpected == ["test_other::o"]

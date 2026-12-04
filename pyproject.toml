@@ -21,6 +21,8 @@ neural = ["torch>=2.5,<3"]
 dev = ["pytest>=8,<10", "ruff>=0.9,<1"]
 cloud = ["modal>=1.6,<2"]
 tokenizer = ["sentencepiece==0.2.1"]
+# Imported by rina.data.scale (audit, near-duplicate, F3-B design) and its tests; undeclared before 2026-12-04, so the pinned image skipped them.
+scale = ["numpy>=1.26,<3"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

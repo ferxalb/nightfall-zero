@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -12,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[2]
 
 @pytest.mark.parametrize("series", ["h1b", "h1c"])
 def test_signed_digests_match_git_history(series):
+    if shutil.which("git") is None:
+        pytest.skip("git is not installed (the pinned image ships files, not history); declared in infra.modal.checks.ENVIRONMENT_SKIPS")
     auth = ROOT / f"research/{series}/authorization.json"
     commit = subprocess.run(
         ["git", "log", "-1", "--format=%H", "--", str(auth)], cwd=ROOT, capture_output=True, text=True

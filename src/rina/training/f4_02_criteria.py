@@ -32,11 +32,18 @@ GROWTH_UPDATES = 60  # A3 only: child-only updates before the global phase
 GROWTH_LR = 3e-4  # H1c / F4-01 a1 child-only lr
 GLOBAL_LR = 1e-4  # F4-01 a4
 REPLAY_FRACTION_REDUCED = 0.25  # A2: rows of the replay microbatch relative to the full replay microbatch
-CALIBRATION_BATCHES = 4  # growth: adaptation train batches used to choose the branched experts and the gate bias (as F4-01)
+CALIBRATION_BATCHES = (
+    4  # growth: adaptation train batches used to choose the branched experts and the gate bias (as F4-01)
+)
 EVAL_EVERY = 30  # intermediate evaluation cadence, in optimizer updates; the final update is always evaluated
 PROBE_EVERY = 30  # gradient-interference probe cadence (global phase)
-GROWTH_STREAM_OFFSET = 600  # adaptation stream index of the growth phase (> every global-phase index of every arm; disjoint from them)
-TRAIN_UNITS = {"child_only": 2.0, "global": 3.0}  # forward + activation gradients (+ weight gradients of everything): the H1 / F4-01 convention
+GROWTH_STREAM_OFFSET = (
+    600  # adaptation stream index of the growth phase (> every global-phase index of every arm; disjoint from them)
+)
+TRAIN_UNITS = {
+    "child_only": 2.0,
+    "global": 3.0,
+}  # forward + activation gradients (+ weight gradients of everything): the H1 / F4-01 convention
 
 THRESHOLDS = {
     # H0 reproduction: A1 replicates F4-01 a4 (same checkpoint, batches, optimizer, schedule)
@@ -61,7 +68,9 @@ THRESHOLDS = {
 
 
 def thresholds_digest() -> str:
-    return hashlib.sha256(json.dumps({"thresholds": THRESHOLDS, "arms": ARM_NAMES}, sort_keys=True).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps({"thresholds": THRESHOLDS, "arms": ARM_NAMES}, sort_keys=True).encode()
+    ).hexdigest()
 
 
 # ------------------------------------------------------------------------------------------------------------------- planning
@@ -86,9 +95,15 @@ def planned_budget(arm: str) -> dict:
     if arm == A4:  # no growth, full replay, the smallest number of updates whose analytic budget is >= A3's
         n = math.ceil(a3 / per_update_batch_units(1.0, "global"))
         return {"growth_updates": 0, "global_updates": n, "budget_units": n * per_update_batch_units(1.0, "global")}
-    if arm == A2:  # reduced replay, cheaper per update: run until the budget reaches A3's, which also passes A1's (equal-data point is at update 300)
+    if (
+        arm == A2
+    ):  # reduced replay, cheaper per update: run until the budget reaches A3's, which also passes A1's (equal-data point is at update 300)
         n = math.ceil(a3 / per_update_batch_units(REPLAY_FRACTION_REDUCED, "global"))
-        return {"growth_updates": 0, "global_updates": n, "budget_units": n * per_update_batch_units(REPLAY_FRACTION_REDUCED, "global")}
+        return {
+            "growth_updates": 0,
+            "global_updates": n,
+            "budget_units": n * per_update_batch_units(REPLAY_FRACTION_REDUCED, "global"),
+        }
     raise KeyError(arm)
 
 
@@ -132,7 +147,14 @@ def gains(run: dict, step: int, adapt_domain: str = ADAPT_DOMAIN) -> dict:
     per = {d: e0[d]["ce"] - e1[d]["ce"] for d in e0}
     others = [d for d in per if d != adapt_domain]
     g = sum(per[d] for d in others) / len(others)
-    return {"learning": per[adapt_domain], "generic_gain": g, "specific_gain": per[adapt_domain] - g, "forgetting": -g, "per_domain_gain": per, "global_ce_gain": _at(run["eval"], 0)["ce"] - _at(run["eval"], step)["ce"]}
+    return {
+        "learning": per[adapt_domain],
+        "generic_gain": g,
+        "specific_gain": per[adapt_domain] - g,
+        "forgetting": -g,
+        "per_domain_gain": per,
+        "global_ce_gain": _at(run["eval"], 0)["ce"] - _at(run["eval"], step)["ce"],
+    }
 
 
 def final_step(run: dict) -> int:
@@ -190,10 +212,17 @@ def judge_seed(res: dict) -> dict:
         out["reproduction"] = {"available": False, "ok": None}
     else:
         diffs = {
-            str(s): max(abs(_at(r1["eval"], s)["by_domain"][d]["ce"] - _at(ref["eval"], s)["by_domain"][d]["ce"]) for d in _at(ref["eval"], s)["by_domain"])
+            str(s): max(
+                abs(_at(r1["eval"], s)["by_domain"][d]["ce"] - _at(ref["eval"], s)["by_domain"][d]["ce"])
+                for d in _at(ref["eval"], s)["by_domain"]
+            )
             for s in (60, 120, 180, 240, 300)
         }
-        out["reproduction"] = {"available": True, "max_abs_ce_diff_by_step": diffs, "ok": max(diffs.values()) <= t["reproduction_max_abs_ce_diff"]}
+        out["reproduction"] = {
+            "available": True,
+            "max_abs_ce_diff_by_step": diffs,
+            "ok": max(diffs.values()) <= t["reproduction_max_abs_ce_diff"],
+        }
     # H1 reduced replay at equal new-data batches (update 300)
     g1, g2 = gains(r1, REFERENCE_UPDATES), gains(r2, REFERENCE_UPDATES)
     ratio = g2["learning"] / g1["learning"] if g1["learning"] > 0 else float("inf") if g2["learning"] > 0 else 0.0
@@ -250,8 +279,14 @@ def judge_seed(res: dict) -> dict:
         }  # fmt: skip
     integ["f3a_unchanged"] = bool(res["f3a_checkpoint_unchanged"])
     out["integrity"] = integ
-    out["integrity_ok"] = integ["f3a_unchanged"] and all(all(v for k, v in x.items() if k.endswith("_ok") or k.startswith("originals")) for a, x in integ.items() if a in ARM_NAMES)
-    out["compute_matched_a2"] = float(_at(r2["ledger"], final_step(r2))["train_flops"]) >= float(_at(r1["ledger"], REFERENCE_UPDATES)["train_flops"])
+    out["integrity_ok"] = integ["f3a_unchanged"] and all(
+        all(v for k, v in x.items() if k.endswith("_ok") or k.startswith("originals"))
+        for a, x in integ.items()
+        if a in ARM_NAMES
+    )
+    out["compute_matched_a2"] = float(_at(r2["ledger"], final_step(r2))["train_flops"]) >= float(
+        _at(r1["ledger"], REFERENCE_UPDATES)["train_flops"]
+    )
     out["gradient_interference"] = {a: gradient_summary(runs[a]) for a in ARM_NAMES}
     return out
 
@@ -266,13 +301,22 @@ def judge(results: dict[int, dict]) -> dict:
     rr = [p["reduced_replay"]["ok"] for p in per.values()]
     gr = per.values()
     adv = [
-        p["growth"]["learning_ok"] and p["growth"]["specific_ok"] and p["growth"]["forgetting_ok"] and p["growth"]["memorisation_ok"] and p["growth"]["compute_matched"] and p["integrity_ok"]
+        p["growth"]["learning_ok"]
+        and p["growth"]["specific_ok"]
+        and p["growth"]["forgetting_ok"]
+        and p["growth"]["memorisation_ok"]
+        and p["growth"]["compute_matched"]
+        and p["integrity_ok"]
         for p in gr
     ]
     none = [p["growth"]["learning_gain"] <= 0 and p["growth"]["specific_gain"] <= 0 for p in gr]
     verdict = {
-        "reproduction": "reproduced" if all(p["reproduction"]["ok"] for p in per.values()) else ("not checked" if any(p["reproduction"]["ok"] is None for p in per.values()) else "NOT reproduced"),
+        "reproduction": "reproduced"
+        if all(p["reproduction"]["ok"] for p in per.values())
+        else ("not checked" if any(p["reproduction"]["ok"] is None for p in per.values()) else "NOT reproduced"),
         "reduced_replay": "viable" if n_ok and all(rr) else "not viable",
-        "growth": "advantage supported" if n_ok and all(adv) else ("no advantage (growth <= continued training)" if n_ok and all(none) else "not supported (mixed)"),
+        "growth": "advantage supported"
+        if n_ok and all(adv)
+        else ("no advantage (growth <= continued training)" if n_ok and all(none) else "not supported (mixed)"),
     }
     return {"thresholds_digest": thresholds_digest(), "seeds": sorted(per), "per_seed": per, "verdict": verdict}

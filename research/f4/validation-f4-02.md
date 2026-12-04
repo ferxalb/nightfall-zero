@@ -1,0 +1,7 @@
+# F4-02 CPU validation (2026-12-04, before any paid run)
+
+Environment: this Intel Mac, scratch venv with torch 2.2.2 + an `nn.RMSNorm` shim, numpy 1.26, pyarrow 16.1: NOT the pinned image. Test-only tensors, no corpus, no GPU, no spend. Nothing here replaces the pinned Linux CPU suite or the GPU run.
+
+- New tests: `test_f4_02_criteria.py` (11), `test_f4_02.py` (10: arms, exposure/FLOPs ledger, gradient probes leave weights and losses untouched, reduced replay, growth freeze + global phase, disjoint growth batches, until-FLOPs stop, utilisation by domain, persistence round trip, end-to-end `run_seed`), `test_f4_02_plan.py` (11: budget, authorization binding, append-only publication), `test_infra_jobs.py` (+4: evidence in image, digest, numpy, declared environment skips).
+- Image simulation: copying exactly the files Modal mounts (`checks.source_manifest`, 256 files, no `.git`) and running `pytest tests`: before the fix 3 failures (`FileNotFoundError` for `research/f3b/frames`, `research/f3a/results`, `research/f3/.../signed`); after: 916 passed, 3 skipped (2 `test_h1_history` = no git history, now a declared `ENVIRONMENT_SKIPS` entry that the CPU suite reports instead of failing on; 1 loopback alias on macOS). On the pinned image the earlier 2 numpy skips should now run (numpy declared as extra `scale` and locked); this is NOT verified until the owner re-signs the CPU-suite run.
+- NOT run: any GPU job, any CPU-suite job on Modal, any real-corpus measurement; the 600 s per-job duration is an estimate.
