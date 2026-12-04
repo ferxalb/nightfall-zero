@@ -49,7 +49,9 @@ def logits_of(model, batch) -> torch.Tensor:
         model.train(was)
 
 
-def branch_leaves(model, leaves: list[int] | None, calib_batches, share: float = SHARE, n_roots: int = N_ROOTS, seed: int = 0):
+def branch_leaves(
+    model, leaves: list[int] | None, calib_batches, share: float = SHARE, n_roots: int = N_ROOTS, seed: int = 0
+):
     """Branch the busiest ``n_roots`` experts (``leaves`` None) or the given leaves. Returns [(parent, child)]. Uses TRAIN tokens only."""
     z, rl = routing_stats(model, calib_batches)
     idx = route_indices(model, z, rl)
@@ -62,7 +64,17 @@ def branch_leaves(model, leaves: list[int] | None, calib_batches, share: float =
     return pairs
 
 
-def adapt_branch(model, arm: dict, batch_at, hp: dict, evaluate, calib_batches, share: float = SHARE, n_roots: int = N_ROOTS, warmup: int = 20) -> dict:
+def adapt_branch(
+    model,
+    arm: dict,
+    batch_at,
+    hp: dict,
+    evaluate,
+    calib_batches,
+    share: float = SHARE,
+    n_roots: int = N_ROOTS,
+    warmup: int = 20,
+) -> dict:
     """Branch at the scheduled updates, train only the newest children (earlier children and every original weight stay frozen) with a fresh optimizer per phase.
     Records at each branching: CE change and max |logit change| (function preservation), measured with the same weights on both sides."""
     updates, eval_at = arm["updates"], tuple(arm["eval_at"])
@@ -92,7 +104,14 @@ def adapt_branch(model, arm: dict, batch_at, hp: dict, evaluate, calib_batches, 
         clip = lambda m, ps=params: torch.nn.utils.clip_grad_norm_(ps, hp["clip_norm"], error_if_nonfinite=True)  # noqa: E731
         model.train()
         for u in range(u0 + 1, u1 + 1):
-            step = train_step(model, opt, [batch_at(u - 1)], loss_impl=hp["loss_impl"], balance_coef=hp["balance_coef"], before_optimizer=clip)
+            step = train_step(
+                model,
+                opt,
+                [batch_at(u - 1)],
+                loss_impl=hp["loss_impl"],
+                balance_coef=hp["balance_coef"],
+                before_optimizer=clip,
+            )
             sched.step()
             loss = float(step["ce"])
             if not math.isfinite(loss):
@@ -103,7 +122,8 @@ def adapt_branch(model, arm: dict, batch_at, hp: dict, evaluate, calib_batches, 
                 out["eval"][u] = evaluate(model)
     after = model.state_dict()
     out["frozen_unchanged"] = all(
-        torch.equal(v, after[k][: v.shape[0]]) if k == "router.weight" else torch.equal(v, after[k]) for k, v in base_state.items()
+        torch.equal(v, after[k][: v.shape[0]]) if k == "router.weight" else torch.equal(v, after[k])
+        for k, v in base_state.items()
     )  # every ORIGINAL tensor (router rows included) is bit-identical after training: only children were trained
     out["trainable_parameters_per_phase"] = phase_trainable
     out["supervised_tokens"] = supervised
@@ -136,7 +156,11 @@ def run_seed(f3a_cfg: str, snapshot: str, tokenizer_dir: str, checkpoint: str, o
 
     def evaluate(m):
         r = evaluate_f3(m, es, bs)
-        return {"ce": r["ce"], "by_domain": {d: {"ce": v["ce"]} for d, v in r["by_domain"].items()}, "router_load": r["router_load"]}
+        return {
+            "ce": r["ce"],
+            "by_domain": {d: {"ce": v["ce"]} for d, v in r["by_domain"].items()},
+            "router_load": r["router_load"],
+        }
 
     blob = torch.load(checkpoint, map_location="cpu", weights_only=False)  # hash-verified by the caller
     if blob["training"]["architecture"] != model_cfg.architecture_dict():
@@ -159,7 +183,12 @@ def run_seed(f3a_cfg: str, snapshot: str, tokenizer_dir: str, checkpoint: str, o
 
     hp = {k: cfg[k] for k in ("betas", "eps", "weight_decay", "clip_norm", "loss_impl", "balance_coef", "lr")}
     calib = [batch_at(i) for i in range(CALIBRATION_BATCHES)]
-    result: dict = {"adapt_domain": ADAPT_DOMAIN, "adapt_documents": len(adapt_docs), "share": SHARE, "n_roots": N_ROOTS}
+    result: dict = {
+        "adapt_domain": ADAPT_DOMAIN,
+        "adapt_documents": len(adapt_docs),
+        "share": SHARE,
+        "n_roots": N_ROOTS,
+    }
     runs = []
     for arm in ARMS:
         m = fresh()

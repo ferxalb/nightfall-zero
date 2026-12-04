@@ -16,7 +16,17 @@ from tests.unit.test_h1 import HP, V, batch  # noqa: E402
 
 def make(backend):
     torch.manual_seed(1)
-    cfg = FoundationConfig(vocab=V, width=16, heads=2, experts=3, hidden=32, rank=4, chunk_size=4, expert_backend=backend, temporal_backend="chunk_wy")
+    cfg = FoundationConfig(
+        vocab=V,
+        width=16,
+        heads=2,
+        experts=3,
+        hidden=32,
+        rank=4,
+        chunk_size=4,
+        expert_backend=backend,
+        temporal_backend="chunk_wy",
+    )
     m = Foundation(cfg)
     with torch.no_grad():
         for e in m.experts:
@@ -78,7 +88,8 @@ def test_child_only_training_freezes_every_original_tensor():
     after = m.state_dict()
     assert all(torch.equal(before[k], after[k]) for k in before if k != "router.weight")
     first_child = r["branch_trace"][0][1][0][1]  # trained in phase 1 only, frozen afterwards
-    assert any(not torch.equal(m.experts[first_child].up.weight, m.experts[r["branch_trace"][0][1][0][0]].up.weight) for _ in [0])
+    parent0 = r["branch_trace"][0][1][0][0]
+    assert not torch.equal(m.experts[first_child].up.weight, m.experts[parent0].up.weight)
     assert not any(p.requires_grad for p in m.parameters())
     assert len(h1c.summarise_rank([r], "a")) == 2
 
