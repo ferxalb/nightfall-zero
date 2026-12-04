@@ -23,3 +23,7 @@ Nothing here launches an experiment or spends money. Every paid job needs its ow
 - [ ] Gap 1 closed (branch state persisted) if branching is used; gaps 2-3 run on Linux/arm64 with results recorded.
 - [ ] Hypothesis, metric, thresholds and seeds pre-registered; controls named; cost plan printed (`budget_report`) with worst case under the proposed limit.
 - [ ] Owner-signed authorization written in `research/<run>/authorization.json`, bound to plan digest and source digests.
+
+
+## Update 2026-12-04: F4-01 executed
+See `research/f4/analysis.md` and ADR-0009. Topology persistence is adopted; the utility subrouter stays experimental; global replay was the strongest control. Checkpoints of the 21 F4-01 arms are in volume `nz-h1` (`rina-f4-01-20261204`), not yet published to the HF checkpoint repo.

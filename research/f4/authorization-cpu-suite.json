@@ -1,0 +1,7 @@
+{
+ "action": "cpu-test-suite (F4-01 pre-launch validation)",
+ "approver": "Fernando Albornoz (owner, written authorization in session: validate pending tests in the canonical pinned Linux environment before F4-01; budget USD 3.00 for F4-01, cumulative USD 5.00)",
+ "plan_sha256": "42c8af15803080439bbe20e61ac45e044e4fb1548208e47249ed4c64d590cdef",
+ "signed_on": "2026-12-04",
+ "source_tree_sha256": "637515aa38cf30126f03edd4abe83a32136ece3f1b40a7ffe8f020fccc989200"
+}

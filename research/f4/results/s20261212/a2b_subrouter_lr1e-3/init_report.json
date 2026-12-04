@@ -1,0 +1,28 @@
+{
+ "branch_trace": [
+  [
+   4,
+   8
+  ],
+  [
+   2,
+   9
+  ]
+ ],
+ "gate_initial": {
+  "2": {
+   "bias": 0.3856009244918823
+  },
+  "4": {
+   "bias": -0.33946990966796875
+  }
+ },
+ "preservation": [
+  {
+   "ce_delta": 0.0,
+   "max_abs_logit_delta": 0.0,
+   "max_domain_ce_delta": 0.0,
+   "update": 0
+  }
+ ]
+}

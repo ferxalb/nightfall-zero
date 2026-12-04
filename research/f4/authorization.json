@@ -1,0 +1,44 @@
+{
+ "action": "f4-01-utility-guided-elastic-moe",
+ "approver": "Fernando Albornoz (owner, written authorization in session: execute F4-01, seven arms x three registered seeds on A100-80GB, budget USD 3.00, cumulative USD 5.00 for this line of research, TRAIN-token counterfactual probes on other domains authorized, no additional experiments or publications)",
+ "cumulative_limit_usd": "5.00",
+ "execution_sources": {
+  "infra/modal/f4_01.py": "9419448e597a7e952bcf8ebc3542c558be04d0ff4b198cc9af5e980d952827bc",
+  "infra/modal/f4_01_plan.py": "35d36461799bd42eab0f58662725dcc2cec43707e3d2bf00460ffe2d02b808e6",
+  "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
+  "src/rina/architecture/dispatch.py": "ae3b7d34814c2df3f4eea30543f22304cff54bbc92a35f1745f1abbce289af1b",
+  "src/rina/architecture/foundation.py": "fb5fe7f4802b1ba8355383ce747b545caa206483ffa975f6fcc8b43d5dadc065",
+  "src/rina/architecture/growth.py": "ea622c317c86b15620bc016d322af4625a77c8a764044c97137440c711a38d57",
+  "src/rina/architecture/subrouter.py": "6a53b4c1532938f4270d01804bbd8247cd41bd00183e889dc2e9642abd356c6f",
+  "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",
+  "src/rina/architecture/topology.py": "fd21e50c11fd51fad14df4660aef8c6cfc1c95eec64dd79f39e38791149bc985",
+  "src/rina/data/learning/fast.py": "97f2c06e2adaa862c2832c73f76e13503fb7c00a1ca1565eba854f5b44fd7a27",
+  "src/rina/data/learning/packing.py": "0e697118f5bbc329484a0620bb344c92d85b5dc66a688be1503b475e25740c9f",
+  "src/rina/data/learning/tokenizer.py": "db901001996b9b9d72123525eb567a1fca8c010c422b54788545b14639c2ac14",
+  "src/rina/training/engine.py": "9fdac983ee713a1fe6833b00fd9af078c2e4f67a2567429d8fe5d7e669839ff1",
+  "src/rina/training/f3a.py": "860388af500a114ad615a6013373059a3461420a21173e95aae0454ae480f405",
+  "src/rina/training/f4_01.py": "dc43186f59bcc245b912cd65c0b741e4ff65ecc4d15cc38985df82056de9b013",
+  "src/rina/training/f4_01_criteria.py": "81d2490fd5c5278eb210f330879e32e6c513daf6972718fa93617f24405e3645",
+  "src/rina/training/h1.py": "1f1dca838f6f34e1da43ec2e5d2b495bf411c40c9ff1a386f98c5dfc37c4a5fa",
+  "src/rina/training/h1b.py": "feb8c6fad85b2772d0075b99460094c8b63aa7e86ca521910c38cef385fb5045",
+  "src/rina/training/h1c.py": "a93691c47b5318591f52fe6f17e9592993efbdfbb5a16410e27d3415c9688481",
+  "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c"
+ },
+ "f3a_checkpoint_sha256": {
+  "20261210": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+  "20261211": "a36bdd03d34ecdda854626366725b9450b5c3cb1f07f00ea500d85a1eca40216",
+  "20261212": "caabb869febe176cf0455609769dea8a2d92c89c253ca4079ff02927755ad79f"
+ },
+ "owner": "Fernando Albornoz",
+ "plans": {
+  "20261210": "11119f036905b5c937ee4ab6e3b8cf52c22a23c42f94cd9e2ddeca52368b42e1",
+  "20261211": "8137ef86129a418db04bd5c716a47ead9d373990c06e93e41f5c26b7a45ef4de",
+  "20261212": "043d6f9f750a6c6ad7a7798dea2f60a96d0e58c2a67da7619aa9bdcb02a6d88c"
+ },
+ "prior_spend_basis": "Modal billing report 2026-12-04: H1 0.6239 + H1b 0.3533 + H1c 0.3754 + CPU validation suite ~0.009 = ~1.36, rounded up with margin for delayed billing; whole-workspace spend since 2026-12-01 is 3.48 (earlier phases are not part of this line)",
+ "prior_spend_usd_with_margin": "1.50",
+ "signed_on": "2026-12-04",
+ "spend_limit_usd": "3.00",
+ "tag": "20261204",
+ "thresholds_digest": "0f3a58006d17105532a885948f1a7b589c972b023bf9176f1a317ae512ebdffb"
+}

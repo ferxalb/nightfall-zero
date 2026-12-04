@@ -26,13 +26,24 @@ CUMULATIVE_LIMIT_USD = Decimal(
 VOLUME = "nz-h1"  # existing volume; F4-01 writes only a NEW path (rina-f4-01-<tag>), earlier evidence is not touched
 OUTPUT_PREFIX = "rina-f4-01"
 SOURCES = (
-    "src/rina/architecture/growth.py",
+    "src/rina/architecture/config.py",
+    "src/rina/architecture/dispatch.py",
     "src/rina/architecture/foundation.py",
+    "src/rina/architecture/growth.py",
+    "src/rina/architecture/subrouter.py",
+    "src/rina/architecture/temporal.py",
+    "src/rina/architecture/topology.py",
+    "src/rina/data/learning/fast.py",
+    "src/rina/data/learning/packing.py",
+    "src/rina/data/learning/tokenizer.py",
+    "src/rina/training/engine.py",
+    "src/rina/training/f3a.py",
+    "src/rina/training/f4_01.py",
+    "src/rina/training/f4_01_criteria.py",
     "src/rina/training/h1.py",
     "src/rina/training/h1b.py",
     "src/rina/training/h1c.py",
-    "src/rina/training/f4_01.py",
-    "src/rina/training/f4_01_criteria.py",
+    "src/rina/training/step.py",
     "infra/modal/f4_01.py",
     "infra/modal/f4_01_plan.py",
 )

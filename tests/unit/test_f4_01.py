@@ -213,3 +213,21 @@ def test_run_seed_end_to_end_on_fake_data(tmp_path, monkeypatch):
     assert set(saved["runs"]) == set(r["runs"]) and saved["thresholds_digest"] == C.thresholds_digest()
     with pytest.raises(FileExistsError):  # a second run never overwrites the first
         f4_01.run_seed(str(tmp_path / "cfg.json"), "snap", "tok", str(tmp_path / "c.pt"), str(tmp_path / "out"))
+
+
+def test_identity_check_refuses_a_different_snapshot_or_tokenizer(tmp_path):
+    snap, tok = tmp_path / "abc", tmp_path / "tok"
+    snap.mkdir()
+    tok.mkdir()
+    (snap / "manifest.json").write_text("s")
+    (tok / "manifest.json").write_text("t")
+    good = {
+        "snapshot": "abc",
+        "snapshot_manifest_sha256": f4_01.sha256_file(snap / "manifest.json"),
+        "tokenizer_manifest_sha256": f4_01.sha256_file(tok / "manifest.json"),
+    }
+    assert f4_01.verify_identity(good, snap, tok) == good
+    with pytest.raises(PermissionError, match="tokenizer_manifest_sha256"):
+        f4_01.verify_identity({**good, "tokenizer_manifest_sha256": "0" * 64}, snap, tok)
+    with pytest.raises(PermissionError, match="snapshot"):
+        f4_01.verify_identity({**good, "snapshot": "other"}, snap, tok)

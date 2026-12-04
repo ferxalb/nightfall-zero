@@ -1,6 +1,6 @@
 # F4-01: utility-guided elastic MoE — pre-registration (2026-12-04)
 
-Status: **designed, implemented, CPU-tested. NOT launched.** No `authorization.json` exists; no paid job has run; no F4-01 result exists. Thresholds below are fixed before any training and bound by `rina.training.f4_01_criteria.thresholds_digest()` (the owner's authorization must carry it).
+Status: **EXECUTED 2026-12-04 under `authorization.json` (3 seeds x 7 arms). Verdict: a2 and a3 criteria NOT met (learning 1.31-1.49x, required 2.0x). Results: `analysis.md`.** (Original pre-launch text follows, unchanged.) Thresholds below are fixed before any training and bound by `rina.training.f4_01_criteria.thresholds_digest()` (the owner's authorization must carry it).
 
 ## Question
 Does a gate trained on the counterfactual utility of the child (instead of a fixed random hyperplane) let a branched expert learn more of a new domain without exceeding H1c's forgetting? H1c's established limit: child-only learning is small (0.032 CE at lr 3e-4) because the child sees 5-8% of tokens, selected at random (`research/h1/SERIES-CLOSURE.md`).

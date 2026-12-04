@@ -442,6 +442,19 @@ def persist_arm(
     return integrity
 
 
+def verify_identity(binding: dict, snapshot: Path, tokenizer_dir: Path) -> dict:
+    """Refuse unless the snapshot id and the snapshot/tokenizer manifests are exactly those bound by the F3-A run that trained the checkpoint."""
+    got = {
+        "snapshot": Path(snapshot).name,
+        "snapshot_manifest_sha256": sha256_file(Path(snapshot) / "manifest.json"),
+        "tokenizer_manifest_sha256": sha256_file(Path(tokenizer_dir) / "manifest.json"),
+    }
+    bad = [k for k, v in got.items() if binding.get(k) != v]
+    if bad:
+        raise PermissionError(f"identity differs from the F3-A binding: {bad}")
+    return got
+
+
 # ---------------------------------------------------------------------------------------------------------------- seed driver
 def run_seed(
     f3a_cfg: str, snapshot: str, tokenizer_dir: str, checkpoint: str, out: str, f3a_manifest: str | None = None
@@ -504,13 +517,14 @@ def run_seed(
     ]
     probe_batch = diag_batches[0]
     binding = json.loads(Path(f3a_manifest).read_text())["binding"] if f3a_manifest else None
+    identity = verify_identity(binding, snapshot, Path(tokenizer_dir)) if binding else None
     meta = {
         "experiment": "f4-01-utility-guided-elastic-moe", "snapshot": snapshot.name, "tokenizer": Path(tokenizer_dir).name, "f3a_binding": binding, "f3a_checkpoint": str(checkpoint),
         "f3a_config": cfg, "data_seed": cfg["data_seed"], "init_seed": cfg["init_seed"], "thresholds_digest": criteria.thresholds_digest(),
     }  # fmt: skip
     result: dict = {
         "adapt_domain": ADAPT_DOMAIN, "adapt_documents": len(adapt_docs), "replay_documents": len(replay_docs), "share": SHARE, "n_roots": N_ROOTS, "baseline": evaluate(fresh()),
-        "thresholds_digest": criteria.thresholds_digest(), "arms": [a["name"] for a in ARMS],
+        "thresholds_digest": criteria.thresholds_digest(), "arms": [a["name"] for a in ARMS], "identity": identity,
     }  # fmt: skip
     out_dir.mkdir(parents=True, exist_ok=False)
     runs = {}

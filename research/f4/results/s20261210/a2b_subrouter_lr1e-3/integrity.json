@@ -1,0 +1,31 @@
+{
+ "causality_max_abs_diff": 0.0,
+ "checkpoint_bytes": 31989237,
+ "checkpoint_sha256": "16e6b24a40bcad16ce228eafdb8d3cc43af2076734a3f2c671d2197e173a4257",
+ "eval_deterministic": true,
+ "roundtrip_bit_identical": true,
+ "roundtrip_step": true,
+ "topology": {
+  "base_experts": 8,
+  "branch_depth": 2,
+  "branched_pairs": [
+   [
+    1,
+    9
+   ],
+   [
+    5,
+    8
+   ]
+  ],
+  "digest": "126c083839b31ac8282478294d2d0faa730a82f2661a054867018adb003aef39",
+  "experts": 10,
+  "inactive_router_experts": [
+   8,
+   9
+  ],
+  "rank": 16
+ },
+ "topology_digest": "126c083839b31ac8282478294d2d0faa730a82f2661a054867018adb003aef39",
+ "topology_digest_verified": true
+}
