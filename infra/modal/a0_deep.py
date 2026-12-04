@@ -502,7 +502,7 @@ def _graph_breaks():
 
 
 def measure(arm: Arm, device: str, *, batch=BATCH, seq=SEQ, warmup=WARMUP, steps=STEPS, cfg_overrides=None,
-            chunk_rows=4096, bf16_thresholds=None, rates=None) -> dict:  # fmt: skip
+            chunk_rows=4096, bf16_thresholds=None, rates=None, persist=None) -> dict:  # fmt: skip
     import torch
     from torch.profiler import ProfilerActivity, profile, record_function
     from torch.utils.flop_counter import FlopCounterMode
@@ -543,6 +543,8 @@ def measure(arm: Arm, device: str, *, batch=BATCH, seq=SEQ, warmup=WARMUP, steps
         m = parity_metrics(ref_out, first, batches[0][1])
         parity = {"metrics": m, **judge_parity(m, arm.precision, bf16_thresholds or load_bf16_thresholds())}
         del ref_out
+        if persist is not None:
+            persist("parity", {"parity": parity, "first_call_s": row["first_call_s"]})
     del first
     obj.zero_grad(set_to_none=True)
     with FlopCounterMode(display=False) as fc:  # eager: the same math the compiled graph runs
@@ -604,6 +606,9 @@ def measure(arm: Arm, device: str, *, batch=BATCH, seq=SEQ, warmup=WARMUP, steps
         "loss_first_last": [float(losses[0]), float(losses[-1])],
         "parity": parity,
     })  # fmt: skip
+    row["eligible"] = eligible(row)
+    if persist is not None:
+        persist("timing", row)
     if arm.detail:
         acts = [ProfilerActivity.CPU] + ([ProfilerActivity.CUDA] if cuda else [])
         _sync(device)
@@ -613,7 +618,6 @@ def measure(arm: Arm, device: str, *, batch=BATCH, seq=SEQ, warmup=WARMUP, steps
             _sync(device)
             wall_ms = (time.perf_counter() - t0) * 1000.0
         row["profile"] = analyze_profile(list(prof.events()), device, cfg.vocab, wall_ms)
-    row["eligible"] = eligible(row)
     return row
 
 

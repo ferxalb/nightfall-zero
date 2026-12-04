@@ -1,0 +1,19 @@
+{
+  "action": "ignition-profile",
+  "owner": "Fernando Albornoz",
+  "approver": "",
+  "signed_on": "",
+  "source_tree_sha256": "",
+  "campaign": "ignition-profile-01",
+  "plan_sha256": "024b1d10f527c9c73ddad31295cd359336b9ffe0ea4c0366fd3b16b4bd59c9c4",
+  "limit_usd": "1.00",
+  "tasks": [
+    "fp32",
+    "tf32",
+    "bf16-selective",
+    "fused-loss",
+    "wy32",
+    "compile"
+  ],
+  "implies_no_training_authorization": true
+}

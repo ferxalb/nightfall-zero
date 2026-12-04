@@ -10,7 +10,7 @@ Three probes beyond bits/byte, each with a known chance level:
 * ``knowledge``: hand-written 4-option cloze items (``research/first-intelligence/capability/knowledge.json``), scored by the
   per-byte log-likelihood of each option after the prefix (the usual length-normalized accuracy). Chance 0.25.
 * ``code``: hand-written Python functions (signature + docstring) that the model completes. The completion runs with its
-  tests in a fresh isolated interpreter (``python -I``, temp dir, time limit). Greedy pass@1 and sampled pass@k.
+  tests in a resource-limited Bubblewrap sandbox. Greedy pass@1 and sampled pass@k.
 
 The test split is never read (``fast.verified_rows`` refuses it).
 """
@@ -20,12 +20,12 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-import os
+import secrets
 import shutil
-import subprocess  # noqa: S404 - runs model-written code in an isolated child interpreter with a time limit
-import sys
+import subprocess  # noqa: S404 - model code runs inside Bubblewrap
 import tempfile
 from collections.abc import Mapping, Sequence
+from functools import lru_cache
 from pathlib import Path
 
 import torch
@@ -146,11 +146,10 @@ def knowledge(rina: Rina, items: Sequence[Mapping]) -> dict:
                 cut += 1
             cut = max(1, min(cut, len(full) - 1))
             scores.append(cont_logprob(rina, full[:cut], full[cut:]) / max(len(opt.encode()), 1))
-        correct = int(max(range(len(scores)), key=scores.__getitem__) == 0)
+        chosen = max(range(len(scores)), key=scores.__getitem__)
+        correct = int(chosen == it.get("answer", 0))
         by_domain.setdefault(it["domain"], []).append(correct)
-        rows.append(
-            {"prefix": it["prefix"], "correct": bool(correct), "chosen": it["options"][scores.index(max(scores))]}
-        )
+        rows.append({"prefix": it["prefix"], "correct": bool(correct), "chosen": it["options"][chosen]})
     allv = [v for vs in by_domain.values() for v in vs]
     k, n = sum(allv), len(allv)
     return {
@@ -169,44 +168,68 @@ def cut_completion(text: str) -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
-def _isolation() -> list[str]:
-    """Command prefix that removes network access (a new, empty network namespace). Refuses to run without it."""
-    unshare = shutil.which("unshare")
-    if unshare and subprocess.run([unshare, "-rn", "true"], capture_output=True).returncode == 0:  # noqa: S603
-        return [unshare, "-rn"]
-    raise RuntimeError("no network isolation available (unshare -rn); model-written code is never run without it")
+@lru_cache(maxsize=1)
+def _isolation() -> tuple[str, ...]:
+    """Require private filesystem, PID, user and network namespaces before executing generated code."""
+    bwrap = shutil.which("bwrap")
+    if not bwrap or not Path("/usr/bin/python3").is_file() or not Path("/usr/bin/prlimit").is_file():
+        raise RuntimeError("code evaluation requires Bubblewrap, /usr/bin/python3 and /usr/bin/prlimit")
+    cmd = (
+        bwrap, "--unshare-user", "--unshare-all", "--disable-userns", "--die-with-parent", "--new-session",
+        "--clearenv", "--ro-bind", "/usr/lib", "/usr/lib", "--ro-bind-try", "/lib", "/lib",
+        "--ro-bind-try", "/lib64", "/lib64", "--ro-bind", "/usr/bin/python3", "/usr/bin/python3",
+        "--ro-bind", "/usr/bin/prlimit", "/usr/bin/prlimit", "--proc", "/proc", "--dev", "/dev",
+        "--size", "8388608", "--tmpfs", "/tmp", "--chdir", "/tmp",  # noqa: S108 - private mount
+        "--", "/usr/bin/prlimit", "--as=536870912", "--cpu=5", "--fsize=65536",
+        "--nofile=64", "--nproc=32", "--", "/usr/bin/python3", "-I",
+    )  # fmt: skip
+    probe = subprocess.run([*cmd, "-c", "pass"], capture_output=True, timeout=5)  # noqa: S603
+    if probe.returncode != 0:
+        raise RuntimeError("Bubblewrap could not start an isolated code evaluation process")
+    return cmd
 
 
 def run_python(source: str, timeout: float = CODE_TIMEOUT_S) -> bool:
-    """Run ``source`` in a fresh isolated interpreter (``python -I``), with no network, in an empty temp dir.
-
-    True when it exits 0 within ``timeout``."""
-    with tempfile.TemporaryDirectory() as tmp:
-        path = Path(tmp) / "task.py"
-        path.write_text(source)
-        env = {"PATH": os.environ.get("PATH", ""), "PYTHONHASHSEED": "0"}
-        cmd = [*_isolation(), sys.executable, "-I", str(path)]
+    """Accept a zero exit only if control reached the end of the tests."""
+    marker = secrets.token_hex(16)
+    program = f"{source}\nprint({marker!r})\n".encode()
+    with tempfile.TemporaryFile() as output:
         try:
-            r = subprocess.run(cmd, cwd=tmp, env=env, capture_output=True, timeout=timeout)  # noqa: S603
+            result = subprocess.run(  # noqa: S603
+                [*_isolation(), "-"],
+                input=program,
+                stdout=output,
+                stderr=subprocess.DEVNULL,
+                timeout=timeout,
+            )
         except subprocess.TimeoutExpired:
             return False
-        return r.returncode == 0
+        output.seek(0)
+        return result.returncode == 0 and output.read().endswith(f"{marker}\n".encode())
 
 
-def code(rina: Rina, tasks: Sequence[Mapping], samples: int = CODE_SAMPLES) -> dict:
+def code(rina: Rina, tasks: Sequence[Mapping], samples: int = CODE_SAMPLES, *, retain_samples: bool = False) -> dict:
+    _isolation()
     rows = []
     for t in tasks:
         greedy = rina.generate(t["prompt"], GenerationConfig(max_new_tokens=CODE_NEW_TOKENS, temperature=0))
         g_body = cut_completion(greedy["text"])
         g_pass = run_python(t["prompt"] + g_body + "\n" + t["tests"] + "\n")
-        s_pass = []
+        sampled = []
         for seed in range(1, samples + 1):
             cfg = GenerationConfig(max_new_tokens=CODE_NEW_TOKENS, temperature=0.8, top_p=0.95, seed=seed)
             body = cut_completion(rina.generate(t["prompt"], cfg)["text"])
-            s_pass.append(run_python(t["prompt"] + body + "\n" + t["tests"] + "\n"))
-        rows.append(
-            {"name": t["name"], "greedy_pass": g_pass, "greedy_completion": g_body, "sampled_passes": sum(s_pass)}
-        )
+            passed = run_python(t["prompt"] + body + "\n" + t["tests"] + "\n")
+            sampled.append({"seed": seed, "completion": body, "pass": passed})
+        row = {
+            "name": t["name"],
+            "greedy_pass": g_pass,
+            "greedy_completion": g_body,
+            "sampled_passes": sum(sample["pass"] for sample in sampled),
+        }
+        if retain_samples:
+            row["sampled"] = sampled
+        rows.append(row)
     n = len(rows)
     return {
         "pass_at_1_greedy": sum(r["greedy_pass"] for r in rows) / max(n, 1),

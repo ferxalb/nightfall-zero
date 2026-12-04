@@ -1,10 +1,8 @@
 import math
-import shutil
-import subprocess
 
 import pytest
 
-from rina.inference.capability import binom_tail, cut_completion, load_items, run_python, wilson
+from rina.inference.capability import _isolation, binom_tail, cut_completion, load_items, run_python, wilson
 
 
 def test_cut_completion_keeps_only_the_body():
@@ -26,14 +24,15 @@ def test_items_are_well_formed():
         assert "assert" in t["tests"] and t["prompt"].startswith("def ")
 
 
-needs_unshare = pytest.mark.skipif(
-    shutil.which("unshare") is None or subprocess.run(["unshare", "-rn", "true"], capture_output=True).returncode != 0,  # noqa: S603, S607
-    reason="no network namespace isolation on this host",
-)
-
-
-@needs_unshare
-def test_sandbox_pass_fail_timeout_and_no_network():
+def test_sandbox_pass_fail_timeout_and_no_network(tmp_path):
+    try:
+        _isolation()
+    except RuntimeError as error:
+        pytest.skip(str(error))
+    secret = tmp_path / "canary"
+    secret.write_text("fixture")
+    assert not run_python(f"from pathlib import Path\nPath({str(secret)!r}).read_text()")
+    assert not run_python("raise SystemExit(0)\n")
     assert run_python("assert 1 + 1 == 2\n")
     assert not run_python("assert False\n")
     assert not run_python("while True:\n    pass\n", timeout=1.0)

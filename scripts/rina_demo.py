@@ -6,6 +6,9 @@ Prompts: (a) 3 VALIDATION documents per domain, first 32 tokens, chosen by the f
 Decoding: greedy, and nucleus sampling (T 0.8, top-p 0.95) with seeds 1..3; each run is repeated once to prove determinism.
 
     python scripts/rina_demo.py --out data/f3/first-intelligence/generations.json   # gitignored: holds corpus text
+    python scripts/rina_demo.py --candidate checkpoint.pt --candidate-sha256 SHA256 \
+        --baseline baseline.pt --baseline-sha256 BASELINE_SHA256 \
+        --out data/f3/ignition-01/generations.json
 """
 
 from __future__ import annotations
@@ -56,16 +59,36 @@ def run_one(rina: Rina, prompt_ids: list[int] | None, prompt: str, cfg: Generati
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="data/f3/first-intelligence/generations.json")
+    ap.add_argument("--candidate", type=Path, help="compare a new checkpoint to a baseline")
+    ap.add_argument("--candidate-sha256", help="expected SHA256 of --candidate")
+    ap.add_argument("--baseline", type=Path, help="override the registered baseline for --candidate")
+    ap.add_argument("--baseline-sha256", help="expected SHA256 of --baseline")
     args = ap.parse_args()
+    if bool(args.candidate) != bool(args.candidate_sha256):
+        ap.error("--candidate and --candidate-sha256 must be used together")
+    if bool(args.baseline) != bool(args.baseline_sha256) or (args.baseline and not args.candidate):
+        ap.error("--baseline and --baseline-sha256 must be used together with --candidate")
+    out_path = Path(args.out)
+    if args.candidate and out_path.resolve() == Path(ap.get_default("out")).resolve():
+        ap.error("provide a separate --out for the candidate comparison")
     sel = json.loads(Path("research/first-intelligence/selection.json").read_text())
-    f3a = min((c for c in sel["candidates"] if c["family"] == "f3a"), key=lambda c: c["validation"]["bits_per_byte"])
-    models = {
-        "selected": (sel["selection"]["chosen"], sel["selection"]["chosen_sha256"]),
-        "best_f3a": (f3a["checkpoint"], f3a["sha256"]),
+    chosen = sel["selection"]
+    baseline = (HUB / chosen["chosen"] / "checkpoint.pt", chosen["chosen_sha256"])
+    if args.candidate:
+        if args.baseline:
+            baseline = (args.baseline, args.baseline_sha256)
+        models = {"before": baseline, "after": (args.candidate, args.candidate_sha256)}
+    else:
+        f3a = min(
+            (c for c in sel["candidates"] if c["family"] == "f3a"), key=lambda c: c["validation"]["bits_per_byte"]
+        )
+        models = {"selected": baseline, "best_f3a": (HUB / f3a["checkpoint"] / "checkpoint.pt", f3a["sha256"])}
+    rinas = {
+        role: Rina.from_paths(path, TOKENIZER, SNAPSHOT_ID, expected_sha256=sha) for role, (path, sha) in models.items()
     }
-    tok_probe = Rina.from_paths(
-        HUB / models["selected"][0] / "checkpoint.pt", TOKENIZER, SNAPSHOT_ID, expected_sha256=models["selected"][1]
-    )
+    tok_probe = next(iter(rinas.values()))
+    if args.candidate and rinas["before"].info["weights_sha256"] == rinas["after"].info["weights_sha256"]:
+        ap.error("candidate and baseline have the same model weights")
     train = fast.verified_rows(SNAPSHOT, "train")
     val = fast.verified_rows(SNAPSHOT, "validation")
     domains = fast.domain_map([*train, *val])
@@ -75,20 +98,29 @@ def main() -> int:
     sampled = [GenerationConfig(max_new_tokens=NEW_TOKENS, temperature=0.8, top_p=0.95, seed=s) for s in SEEDS]
     out = {"corpus_eligible": False, "snapshot": SNAPSHOT_ID, "split_for_prompts": "validation (test never read)", "torch": torch.__version__,
            "decoding": {"greedy": config_to_dict(greedy), "sampled": [config_to_dict(c) for c in sampled]}, "models": {}, "items": []}  # fmt: skip
-    rinas = {}
-    for role, (ck, sha) in models.items():
-        r = (
-            tok_probe
-            if role == "selected"
-            else Rina.from_paths(HUB / ck / "checkpoint.pt", TOKENIZER, SNAPSHOT_ID, expected_sha256=sha)
-        )
-        rinas[role] = r
-        out["models"][role] = {"checkpoint": ck, "sha256": sha, "weights_sha256_before": r.info["weights_sha256"]}
+    for role, r in rinas.items():
+        path, sha = models[role]
+        checkpoint = str(path.relative_to(HUB).parent) if path.is_relative_to(HUB) else str(path)
+        out["models"][role] = {
+            "checkpoint": checkpoint,
+            "sha256": sha,
+            "step": r.info["step"],
+            "weights_sha256_before": r.info["weights_sha256"],
+        }
     items = [{"kind": "validation", "domain": p["domain"], "document_id": p["document_id"], "prompt_ids": p["prompt_ids"],
               "reference_ids": p["reference_ids"], "prompt": tok_probe.tok.decode(p["prompt_ids"])} for p in vprompts]  # fmt: skip
     items += [
         {"kind": "open", "domain": None, "prompt": p, "prompt_ids": None, "reference_ids": None} for p in OPEN_PROMPTS
     ]
+    out["items_planned"] = len(items)
+    out["complete"] = False
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    partial = out_path.with_name(out_path.name + ".tmp")
+
+    def persist() -> None:
+        partial.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+        partial.replace(out_path)
+
     for it in items:
         row = {k: it[k] for k in ("kind", "domain", "prompt")} | (
             {"document_id": it["document_id"]} if "document_id" in it else {}
@@ -106,15 +138,14 @@ def main() -> int:
             for v in (row[role]["greedy"], *row[role]["sampled"]):
                 v.pop("ids")
         out["items"].append(row)
-        print(
-            json.dumps({"prompt": row["prompt"][:60], "selected_greedy": row["selected"]["greedy"]["text"][:120]}),
-            flush=True,
-        )
+        persist()
+        print(json.dumps({"kind": row["kind"], "completed": len(out["items"]), "total": len(items)}), flush=True)
     for role, r in rinas.items():
         out["models"][role]["weights_unchanged"] = (
             weights_sha256(r.model) == out["models"][role]["weights_sha256_before"]
         )
-    Path(args.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+    out["complete"] = True
+    persist()
     return 0
 
 

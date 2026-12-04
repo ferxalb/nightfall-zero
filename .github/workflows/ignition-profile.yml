@@ -1,0 +1,87 @@
+name: ignition-profile
+on:
+  push:
+    paths:
+      - research/first-intelligence/ignition-profile/LAUNCH
+permissions:
+  contents: read
+concurrency:
+  group: ignition-profile
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  PYTHONPATH: src:.
+jobs:
+  run:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Check source-bound profile authorization
+        run: |
+          mkdir -p artifacts/ignition-profile
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          from infra.modal import checks, ignition_profile_plan as plan
+
+          launch = json.loads(Path("research/first-intelligence/ignition-profile/LAUNCH").read_text())
+          authorization = Path(launch["authorization"]).resolve(strict=True)
+          required_root = Path("research/first-intelligence/ignition-profile").resolve()
+          if not authorization.is_relative_to(required_root) or "\n" in str(authorization):
+              raise PermissionError("authorization is outside the campaign directory or has an invalid filename")
+          campaign = launch["campaign"]
+          tree = checks.source_digest(Path("."))["sha256"]
+          tasks = plan.require_plan_approval(authorization, tree, campaign)
+          print(json.dumps({"campaign": campaign, "tasks": tasks, "source_tree_sha256": tree,
+                            "plan_sha256": plan.PLAN.digest(),
+                            "worst_case_estimate_usd": str(plan.estimate_worst_case(tasks))}))
+          with open(os.environ["GITHUB_ENV"], "a") as output:
+              output.write(f"AUTHORIZATION={authorization}\nCAMPAIGN={campaign}\n")
+          PY
+      - name: Set up locked Modal client
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "Modal token secrets missing"
+            exit 1
+          fi
+          python -m pip install uv
+          uv sync --frozen --extra cloud
+      - name: Run independently bounded A100 tasks
+        run: |
+          set -o pipefail
+          uv run --frozen python -m modal run -m infra.modal.ignition_profile::run \
+            --authorization "$AUTHORIZATION" --campaign "$CAMPAIGN" 2>&1 | tee artifacts/ignition-profile/runner.log
+      - name: Recover committed stages and billing evidence
+        if: always() && env.CAMPAIGN != ''
+        run: |
+          uv run --frozen python -m modal volume get nz-ignition-profile "/$CAMPAIGN" \
+            artifacts/ignition-profile/measurements || true
+          raw_billing="$(mktemp)"
+          if uv run --frozen python -m modal billing report --for today --json > "$raw_billing"; then
+            python - "$raw_billing" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          out = Path("artifacts/ignition-profile")
+          runner = out / "runner.log"
+          claims = [json.loads(line.split(" ", 1)[1]) for line in runner.read_text().splitlines()
+                    if line.startswith("PROFILE_DISPATCH ")] if runner.exists() else []
+          app_ids = {claim["modal_app_id"] for claim in claims}
+          rows = [row for row in json.loads(Path(sys.argv[1]).read_text()) if row["object_id"] in app_ids]
+          (out / "modal-billing-today.json").write_text(json.dumps(rows, indent=2) + "\n")
+          PY
+          fi
+          rm -f "$raw_billing"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ignition-profile-${{ github.run_id }}
+          path: artifacts/ignition-profile/
