@@ -80,14 +80,14 @@ def validate_config(cfg: dict) -> FoundationConfig:
     return model_cfg
 
 
-def check_authorization(auth: dict | None, cfg: dict, binding: dict, smoke: bool) -> None:
+def check_authorization(auth: dict | None, cfg: dict, binding: dict, smoke: bool, action: str = ACTION) -> None:
     if smoke:
         if torch.device(cfg["device"]).type != "cpu" or cfg["max_steps"] > SMOKE_MAX_STEPS:
             raise PermissionError(f"a smoke run is CPU-only and at most {SMOKE_MAX_STEPS} updates")
         return
     if not auth or not auth.get("owner") or not str(auth.get("approver", "")).strip() or not auth.get("signed_on"):
         raise PermissionError("owner-signed first-intelligence authorization required")
-    if auth.get("action") != ACTION:
+    if auth.get("action") != action:
         raise PermissionError("authorization is for another action")
     if binding["config_sha256"] not in (auth.get("configs") or {}).values():
         raise PermissionError("authorization does not bind this config")
@@ -119,7 +119,18 @@ class Stopper:
         return None
 
 
-def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | None = None, smoke: bool = False) -> dict:
+def run(
+    config: dict,
+    snapshot,
+    tokenizer_dir,
+    output,
+    authorization: dict | None = None,
+    smoke: bool = False,
+    *,
+    continuation=None,
+    persist=None,
+    action=ACTION,
+) -> dict:
     cfg = dict(config)
     model_cfg = validate_config(cfg)
     snapshot, tokenizer_dir, output = Path(snapshot), Path(tokenizer_dir), Path(output)
@@ -129,7 +140,7 @@ def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | Non
         "snapshot_manifest_sha256": digest(snapshot / "manifest.json"),
         "tokenizer_manifest_sha256": digest(tokenizer_dir / "manifest.json"),
     }
-    check_authorization(authorization, cfg, binding, smoke)
+    check_authorization(authorization, cfg, binding, smoke, action)
     device = cfg["device"]
 
     train_docs = fast.verified_rows(snapshot, "train")
@@ -142,6 +153,17 @@ def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | Non
     domains = fast.domain_map([*train_docs, *val_docs])
     seq = cfg["seq_len"]
     eval_set = EvalSet("validation", list(pack(val_docs, tok, seq)), tok, val_docs, domains, device)
+    probe_set = None
+    if continuation:
+        probe_docs = [
+            doc
+            for domain in eval_set.domain_names
+            for doc in sorted(
+                (d for d in train_docs if domains[d["source_id"]] == domain),
+                key=lambda d: d["document_id"],
+            )[:4]
+        ]
+        probe_set = EvalSet("train-probe", list(pack(probe_docs, tok, seq)), tok, probe_docs, domains, device)
     unique_per_epoch = sum(max(0, len(tok.encode(d["text"])) - 1) for d in train_docs)
 
     if torch.device(device).type == "cuda":
@@ -151,19 +173,20 @@ def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | Non
     torch.manual_seed(cfg["seed"])
     model = Foundation(model_cfg).to(device)
     n_params = sum(p.numel() for p in model.parameters())
-    optimizer = make_optimizer(model, cfg)
+    optimizer, parent = continuation(model, cfg) if continuation else (make_optimizer(model, cfg), None)
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, make_schedule(cfg))
     grouped = model_cfg.expert_backend == "grouped"
 
     output.mkdir(parents=True, exist_ok=False)  # append-only: never reuse a directory
     manifest = {
-        "action": ACTION,
+        "action": action,
         "binding": binding,
         "config": cfg,
         "smoke": smoke,
         "authorization": {k: authorization.get(k) for k in ("approver", "signed_on", "plan_sha256")}
         if authorization
         else None,
+        "parent": parent,
         "torch": str(torch.__version__),
         "cuda": str(torch.version.cuda),
         "parameters": n_params,
@@ -183,18 +206,69 @@ def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | Non
 
     stopper = Stopper(cfg["patience"], cfg["min_delta_bpb"], cfg["diverge_margin_bpb"])
     evals: dict[int, dict] = {}
+    memorization_warnings = 0
 
     def evaluate(step: int) -> str | None:
+        nonlocal memorization_warnings
         res = evaluate_f3(model, eval_set, cfg["batch_size"])
+        if parent and step == 0 and abs(res["ce"] - parent["validation_ce"]) > 1e-5:
+            raise ValueError("parent validation loss failed reproduction before training")
+        if not math.isfinite(res["bits_per_byte"]):
+            log({"step": step, "failure": "nonfinite_validation"})
+            if persist:
+                persist()
+            return "nonfinite_validation"
         evals[step] = {k: res[k] for k in ("ce", "bits_per_byte", "by_domain", "router_load")}
+        if probe_set is not None:
+            probe_ce = evaluate_f3(model, probe_set, cfg["batch_size"])["ce"]
+            evals[step]["train_probe_ce"] = probe_ce
+            if step:
+                previous = evals[max(i for i in evals if i < step)]
+                widening = res["ce"] - previous["ce"] >= 0.005 and previous["train_probe_ce"] - probe_ce >= 0.01
+                memorization_warnings = memorization_warnings + 1 if widening else 0
         path = output / f"step-{step:06d}.pt"
-        torch.save({"step": step, "architecture": model_cfg.architecture_dict(), "model": model.state_dict()}, path)
-        log({"step": step, "evaluation": evals[step], "checkpoint": path.name})
-        return stopper.update(step, res["bits_per_byte"])
+        torch.save(
+            {
+                "step": step,
+                "architecture": model_cfg.architecture_dict(),
+                "model": model.state_dict(),
+                **(
+                    {
+                        "binding": binding,
+                        "training": checkpoint_state(model, optimizer, step),
+                        "scheduler": scheduler.state_dict(),
+                        "supervised": supervised,
+                        "epoch": epoch,
+                        "next_batch_offset": next_offset,
+                        "python_rng": random.getstate(),
+                    }
+                    if continuation
+                    else {}
+                ),
+            },
+            path,
+        )
+        log(
+            {
+                "step": step,
+                "evaluation": evals[step],
+                "checkpoint": path.name,
+                "checkpoint_sha256": file_sha256(path),
+                "supervised_tokens": supervised,
+            }
+        )
+        if persist:
+            persist()
+        signal = stopper.update(step, res["bits_per_byte"])
+        return "validation_train_gap_widening" if memorization_warnings >= 2 else signal
 
     started = time.monotonic()
-    step = supervised = epoch = 0
+    step = supervised = epoch = next_offset = 0
+    if persist:
+        persist()
     stop = evaluate(0)
+    if not evals:
+        raise FloatingPointError("invalid initial validation")
     train_seconds, losses = 0.0, []
     while stop is None:
         if epoch >= cfg["max_epochs"]:
@@ -226,16 +300,20 @@ def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | Non
             if grouped:
                 model.release_unrouted_expert_grads(activity.add(load))
             grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip_norm"]))
+            loss = float(ce.detach())
+            if not math.isfinite(loss) or not math.isfinite(grad_norm):
+                stop = "nonfinite_loss"
+                log({"step": step, "failure": stop, "discarded_supervised_tokens": n})
+                break
             optimizer.step()
             scheduler.step()
-            loss = float(ce)
+            if continuation and torch.device(device).type == "cuda":
+                torch.cuda.synchronize()
             train_seconds += time.monotonic() - t0
             step += 1
             supervised += n
             losses.append(loss)
-            if not math.isfinite(loss) or not math.isfinite(grad_norm):
-                stop = "nonfinite_loss"
-                break
+            next_offset = offset + cfg["batch_size"]
             log({"step": step, "ce": loss, "grad_norm": grad_norm, "lr": scheduler.get_last_lr()[0], "epoch": epoch,
                  "supervised_tokens": supervised, "tokens_per_second": n / max(time.monotonic() - t0, 1e-9)})  # fmt: skip
             if step % cfg["eval_every"] == 0:
@@ -244,14 +322,18 @@ def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | Non
                     break
         else:
             epoch += 1
+            next_offset = 0
             continue
         break
-    if step not in evals and stop not in ("nonfinite_loss",):
-        evaluate(step)  # final point (its stop signal is irrelevant: we already stopped)
+    if step not in evals and stop not in ("nonfinite_loss", "nonfinite_validation"):
+        final_stop = evaluate(step)
+        if final_stop == "nonfinite_validation":
+            stop = final_stop
     wall = time.monotonic() - started
 
-    torch.save({"action": ACTION, "binding": binding, "training": checkpoint_state(model, optimizer, step),
-                "scheduler": scheduler.state_dict(), "epoch": epoch, "supervised": supervised}, output / "checkpoint.pt")  # fmt: skip
+    torch.save({"action": action, "binding": binding, "training": checkpoint_state(model, optimizer, step),
+                "scheduler": scheduler.state_dict(), "epoch": epoch, "supervised": supervised,
+                "next_batch_offset": next_offset, "python_rng": random.getstate()}, output / "checkpoint.pt")  # fmt: skip
     integrity = {p.name: {"sha256": file_sha256(p), "bytes": p.stat().st_size} for p in sorted(output.glob("*.pt"))}
     (output / "integrity.json").write_text(json.dumps({"files": integrity, "binding": binding}, indent=1) + "\n")
     best = min(evals, key=lambda s: evals[s]["bits_per_byte"])
@@ -262,6 +344,15 @@ def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | Non
         "steps": step,
         "epochs_completed": epoch,
         "supervised_tokens": supervised,
+        "unique_supervised_positions_per_epoch": unique_per_epoch,
+        "parent": parent,
+        "cumulative_supervised_exposures": parent["historical_supervised_exposures"] + supervised
+        if parent
+        else supervised,
+        "peak_cuda_memory_bytes": int(torch.cuda.max_memory_allocated())
+        if torch.device(device).type == "cuda"
+        else None,
+        "end_to_end_tokens_per_second": supervised / max(wall, 1e-9),
         "passes_over_train": supervised / max(unique_per_epoch, 1),
         "best_step": best,
         "best_validation_bits_per_byte": evals[best]["bits_per_byte"],
@@ -278,4 +369,6 @@ def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | Non
     (output / "status.json").write_text(
         json.dumps({"ok": stop not in ("nonfinite_loss", "nonfinite_validation"), "stop": stop}) + "\n"
     )
+    if persist:
+        persist()
     return summary

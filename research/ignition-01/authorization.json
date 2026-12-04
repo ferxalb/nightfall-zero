@@ -1,0 +1,53 @@
+{
+  "action": "ignition-01",
+  "approver": "Fernando Albornoz",
+  "configs": {
+    "ignition-01-20261204": "953cec902538828737a158bb5243408278e6aa8401af25b37369cfb92bfcbc62"
+  },
+  "execution_sources": {
+    "configs/fi/F1-d256-s20261219.json": "207eac628d144f17e6449c8ba8f801c7230d542e0d4b98ba9ee2434ee7d7763e",
+    "infra/modal/ignition.py": "525d036cc074ac3a8e2bdbde852c8ccce2b74f07cbcc384f53720fe873d4a664",
+    "infra/modal/ignition_plan.py": "4a63bce03352419b7cf17cc10cba59050a235e5ff55b9f2c55041e3ca79612c1",
+    "pyproject.toml": "f1af85d38ab37ec2c71affd0a5a26e2371352effcdff2b99475c382e962747d9",
+    "src/rina/architecture/__init__.py": "190223428d7b88aed99906967c21fbe928d986287819bdeb99b06f1187001e9d",
+    "src/rina/architecture/cell.py": "c8b3f0370bc253c6ff5935bbb7ffdcda4015a6dd0948882d7cbba133ab0e9e92",
+    "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
+    "src/rina/architecture/dispatch.py": "87f94f53573160f5fdfbf6f655d7262497b74eb8c969967e1b351e13633548bd",
+    "src/rina/architecture/elastic.py": "d044b39a1e38cab814fa4528c56ac3629a65e9e342654d0e80f92cc20ae748ed",
+    "src/rina/architecture/foundation.py": "2003b9164740d1f1fecd990b09e31c1a3d4013fbb772b2114878674d3e27c2a6",
+    "src/rina/architecture/growth.py": "24d1132ffda26a1c2d32f0a401a597ae001067639b5b8b4233606bd9362ad998",
+    "src/rina/architecture/policy.py": "17bcf7d5a6bb34c93653ae0043cc53b3ebb60712b522c30fd693a3b0115e93d8",
+    "src/rina/architecture/subrouter.py": "6a53b4c1532938f4270d01804bbd8247cd41bd00183e889dc2e9642abd356c6f",
+    "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",
+    "src/rina/architecture/topology.py": "2132b52f41a1daeb1624829251bbaf9e9432e3efbf3bb8c1d31fff8f7dc02b9e",
+    "src/rina/data/learning/__init__.py": "8c15a8b866ebb8a266e01056778f46fe3891f521edde4fd6104e1e5cb4df3239",
+    "src/rina/data/learning/fast.py": "97f2c06e2adaa862c2832c73f76e13503fb7c00a1ca1565eba854f5b44fd7a27",
+    "src/rina/data/learning/packing.py": "0e697118f5bbc329484a0620bb344c92d85b5dc66a688be1503b475e25740c9f",
+    "src/rina/data/learning/scalable.py": "2d7fe27dda6f60e5b2ddb62e8244d3a7016a5e552f52942ae07d1ab9f4fc0392",
+    "src/rina/data/learning/tokenizer.py": "db901001996b9b9d72123525eb567a1fca8c010c422b54788545b14639c2ac14",
+    "src/rina/training/engine.py": "9fdac983ee713a1fe6833b00fd9af078c2e4f67a2567429d8fe5d7e669839ff1",
+    "src/rina/training/f3a.py": "860388af500a114ad615a6013373059a3461420a21173e95aae0454ae480f405",
+    "src/rina/training/fi.py": "b40b493e0bbb456728c7244597c1149bb365f1e4eef88c7359c08166486fa348",
+    "src/rina/training/ignition.py": "0a921ef84dad3a47a95f753f9c74e886d6d47324098e5d562536a8021b0dc489",
+    "src/rina/training/rs01.py": "e438cb90a21d383b31a77339e8cd9caa5e178b65267c8f1e25b31fb830223bdd",
+    "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c",
+    "uv.lock": "add190d9d19f3f5a671e1d31d76881e65f21de0d4ee592834ef0ca2e66e94222"
+  },
+  "expected_usd": 0.904518,
+  "owner": "Fernando Albornoz",
+  "owner_statement": "Authorize IGNITION-01 up to USD 3.00",
+  "parent_path": "rina-f4-02-20261204/s20261212/g4_global_no_growth_matched_lr1e-4",
+  "parent_sha256": "0881c9b65b7ffe7e8a647e8c1ef70846e3313c9c3b2f407a209671156329fd05",
+  "plan_sha256": "40e99751a16a6af6b58e2a0245357cecbd9ed00a8813e45c0a1f26af0ebbf323",
+  "region": [
+    "us"
+  ],
+  "signed_on": "2026-12-04",
+  "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+  "spend_limit_usd": "3.00",
+  "tag": "ignition-01-20261204",
+  "tokenizer": "tokenizer-bpe8192-f3",
+  "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
+  "worst_case_usd": 1.97405
+}

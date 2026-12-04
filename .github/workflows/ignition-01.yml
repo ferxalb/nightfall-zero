@@ -1,0 +1,69 @@
+name: ignition-01
+on:
+  push:
+    branches: [ignition-01]
+    paths: [research/ignition-01/authorization.json]
+permissions:
+  contents: read
+concurrency:
+  group: ignition-01-owner-approved
+  cancel-in-progress: false
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      PYTHONPATH: src:.
+      TAG: ignition-01-20261204
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify authorization and install pinned tooling
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test -n "$MODAL_TOKEN_ID" && test -n "$MODAL_TOKEN_SECRET"
+          python -c 'from infra.modal.ignition_plan import AUTH, require_approval; a = require_approval(AUTH); print(a["tag"], a["worst_case_usd"])'
+          python -m pip install uv
+          uv sync --frozen --extra cloud
+          mkdir -p evidence
+      - name: Train once on A100
+        run: |
+          set -o pipefail
+          uv run --frozen python -m modal run -m infra.modal.ignition 2>&1 | tee evidence/run.log
+      - name: Recover aggregate evidence
+        if: always() && github.run_attempt == 1
+        run: |
+          mkdir -p evidence
+          for f in metrics.jsonl summary.json status.json integrity.json diagnostics-before.json diagnostics-after.json; do
+            uv run --frozen python -m modal volume get nz-fi "$TAG/$f" "evidence/$f" || true
+          done
+      - name: Recover app-scoped billing
+        if: always() && github.run_attempt == 1
+        run: |
+          if [[ ! -f evidence/run.log ]]; then exit 0; fi
+          ap=$(sed -nE 's@.*https://modal.com/apps/[^ /]+/[^ /]+/(ap-[A-Za-z0-9]+).*@\1@p' evidence/run.log | head -1)
+          if [[ -z "$ap" ]]; then exit 0; fi
+          for attempt in 1 2 3; do
+            if uv run --frozen python -m modal billing report --for today --json > "$RUNNER_TEMP/modal-billing.json"; then
+              jq --arg app "$ap" '{app_id: $app, rows: [.[] | select(.object_id == $app)]}' "$RUNNER_TEMP/modal-billing.json" > evidence/billing.json
+              if jq -e '.rows | length > 0' evidence/billing.json >/dev/null; then break; fi
+            fi
+            if [[ "$attempt" != 3 ]]; then sleep 25; fi
+          done
+      - uses: actions/upload-artifact@v4
+        if: always() && github.run_attempt == 1
+        with:
+          name: ignition-01-aggregate
+          path: |
+            evidence/billing.json
+            evidence/metrics.jsonl
+            evidence/summary.json
+            evidence/status.json
+            evidence/integrity.json
+            evidence/diagnostics-before.json
+            evidence/diagnostics-after.json
+          if-no-files-found: warn
