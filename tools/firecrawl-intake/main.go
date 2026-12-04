@@ -1,5 +1,4 @@
-// firecrawl-intake converts an already captured Firecrawl response into a
-// quarantine-only research record. It does not fetch URLs or admit documents.
+// firecrawl-intake imports Firecrawl captures and archives registered pinned files.
 package main
 
 import (
@@ -10,6 +9,7 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"net/http"
 	"os"
 	"time"
 )
@@ -51,9 +51,45 @@ func run(input io.Reader, output io.Writer, source string) error {
 }
 func main() {
 	source := flag.String("source-id", "", "registered source identifier (not independently verified)")
+	framePath := flag.String("pinned-frame", "", "registered pinned programming frame JSON")
+	work := flag.String("work", "data/f3/go-intake", "quarantine directory")
+	baseline := flag.String("inventory-reference", "", "admitted JSONL directory for a local quarantine inventory")
+	limit := flag.Int("limit", 25, "maximum new pinned documents per run")
 	flag.Parse()
-	if err := run(os.Stdin, os.Stdout, *source); err != nil {
+	var err error
+	switch {
+	case *baseline != "" && *framePath != "":
+		err = errors.New("inventory and pinned intake are separate commands")
+	case *baseline != "":
+		err = inventory(*work, *baseline, os.Stdout)
+	case *framePath != "":
+		err = runPinned(*framePath, *work, *source, *limit)
+	default:
+		err = run(os.Stdin, os.Stdout, *source)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+func runPinned(framePath, work, source string, limit int) error {
+	data, err := os.ReadFile(framePath)
+	if err != nil {
+		return err
+	}
+	if digest(data) != registeredFrames[source] {
+		return errors.New("frame does not match the registered digest")
+	}
+	var frame pinnedFrame
+	if err := json.Unmarshal(data, &frame); err != nil {
+		return err
+	}
+	intake := pinnedIntake{client: &http.Client{
+		Timeout:       30 * time.Second,
+		CheckRedirect: func(_ *http.Request, _ []*http.Request) error { return http.ErrUseLastResponse },
+	}}
+	count, err := intake.collect(work, source, frame, limit)
+	fmt.Printf("%s: %d new documents in quarantine\n", source, count)
+	return err
 }

@@ -1,47 +1,58 @@
-# Firecrawl intake para Nightfall Zero
+# Firecrawl intake for Nightfall Zero
 
-Firecrawl aporta Markdown para fuentes HTML registradas. El archivador de F3 guarda
-el HTML original con sus controles de robots, redirecciones, host, tamaño y frecuencia.
-Conserva los adaptadores especializados para fuentes estructuradas y archivos fijados
-por revisión.
+Use this Go module to acquire documentation pinned in Git, import saved
+Firecrawl responses, and audit the local candidate inventory. It uses the Go
+standard library. Run these commands from the repository root:
 
-## Importar una captura
+```sh
+mkdir -p data/f3
+(cd tools/firecrawl-intake && go build -o ../../data/f3/go-firecrawl .)
+```
 
-Desde la raíz del proyecto, con el paquete instalado y una fuente HTML registrada
-en `data/registry/sources.yaml`:
+## Acquire pinned documentation
+
+```sh
+source_id=rust-book-72b2348
+data/f3/go-firecrawl -source-id "$source_id" \
+  -pinned-frame "research/f3b/frames/$source_id.json" -limit 25
+```
+
+Other supported frames are `rust-reference-b17be54`, `postgresql-docs-d74a366`,
+`django-docs-0db8bf3`, and `numpy-docs-557a752`. Run one batch at a time to
+honor the registered host interval. The module verifies the frame hash, license
+files, and pinned Git blobs. It stores originals and evidence in
+`data/f3/go-intake/`. Repeating the command resumes at the next document.
+
+## Import a saved HTML capture
 
 ```sh
 mkdir -p data/f3/firecrawl
-python -m scripts.f3_firecrawl archive "$SOURCE_ID" "$URL"
-(cd tools/firecrawl-intake && go run . -source-id "$SOURCE_ID") \
+data/f3/go-firecrawl -source-id "$SOURCE_ID" \
   < data/f3/firecrawl/capture.json > data/f3/firecrawl/intake.jsonl
-python -m scripts.f3_firecrawl import data/f3/firecrawl/intake.jsonl \
-  data/f3/firecrawl/evidence.json
 ```
 
-`capture.json` es una respuesta de Firecrawl previamente guardada. El comando Go
-conserva el Markdown y los hashes de la respuesta y del texto. Antes de importar,
-una persona compara el Markdown con el HTML archivado y documenta la revisión en
-`evidence.json`. Sus campos son `raw_sha256`, `text_sha256`, `domain`, `title`,
-`family_key`, `publication_date`, `author`, `revision`, `license_id`, `language`,
-`attribution`, `rights_evidence` y `authorship_evidence` (listas de referencias),
-y `extraction_evidence` (quién revisó la correspondencia y dónde quedó registrada).
-El importador valida los hashes, la fuente y el par de URLs. Registra señales de
-datos personales y derechos de terceros antes de escribir el candidato.
+Keep the independently archived original HTML alongside the saved Firecrawl
+response. Verify the Markdown against that original during review. Intake
+records carry response and text hashes and are marked as quarantined.
 
-## Del candidato al entrenamiento
+## Audit the candidates
 
-Ejecuta el procesamiento F3 con el corpus histórico completo como referencia
-para calidad, duplicados, familias y fugas entre particiones. Para una ampliación
-con referencia fija a F3-A, usa `python -m scripts.f3b_process --tag <versión>`
-tras restaurar y verificar la referencia de Hugging Face. Una vez que el
-candidato supera esas comprobaciones, el flujo de F3 exige decisión humana,
-regla firmada y snapshot congelado. Los archivos locales de intake quedan
-bajo `data/f3/`, que Git ignora.
+```sh
+data/f3/go-firecrawl -work data/f3 -inventory-reference data/f3/hf/data \
+  > data/f3/go-corpus-audit.json
+```
 
-Publica cada versión aprobada en [ferxalb/nightfall-zero-corpus].
-El flujo de publicación exige que el repositorio sea privado. Los entrenamientos
-Genesis consumen snapshots congelados. Registra el commit de Hugging Face, el ID
-del snapshot y el tokenizer correspondiente para cada corrida.
+The audit verifies curated text against its recorded SHA-256 and checks every
+candidate it evaluates against all reference splits and earlier retained
+candidates. It reports exact and normalized duplicates and flags likely near
+duplicates using sampled 13-word shingles. The report records the matched
+document and its split. The similarity screen uses at least eight shared
+samples and 80% candidate containment after removing frequent shingles.
+Short matches and duplicates missed by sampling still require the full release
+audit. Remaining volumes are in UTF-8 bytes.
 
-[ferxalb/nightfall-zero-corpus]: https://huggingface.co/datasets/ferxalb/nightfall-zero-corpus
+The inventory reads candidate logs at `<work>/<source>/candidates.jsonl`.
+Pinned acquisitions are archived separately until converted to reviewed
+candidates. Release admission still requires family and leakage checks, signed
+approval, and a frozen snapshot. Publish approved versions only to
+[ferxalb/nightfall-zero-corpus](https://huggingface.co/datasets/ferxalb/nightfall-zero-corpus).

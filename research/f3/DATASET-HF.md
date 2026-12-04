@@ -22,17 +22,55 @@ Never edit a frozen snapshot or its shards in place. Each growth step is a **new
 2. `scripts/f3_process.py` (dedup against the *whole* admitted+candidate set, families, leakage isolation), then packets via `scripts/f3_review.py consolidated`, human review, new signed rules (`f3_admit.py draft`), `f3_freeze.py`.
 3. New snapshot id → `f3_hf.py build <snapshot>` then `push --message "v2: +N docs, snapshot <id>"`. Keep older versions reachable via HF git history (tag each version: `v1` = snapshot 1c148df3…); record the new id, counts and tokenizer in `corpus-<date>/frozen/`.
 4. Keep splits stable: documents already in validation/test never move to train; new families are assigned by the same source- and family-aware rule against the full set. A tokenizer refit changes token identities, so it starts a new training lineage (never mix checkpoints across tokenizers).
-5. Scale considerations: ~~the 5,000-document reference loader and its quadratic audit~~ (**done 2026-12-03**: `rina.data.scale.audit` / `rina.data.learning.scalable.verified_rows_scalable`, validated against the exact reference in `research/f3b/audit-validation.json`; PMC continuation must start at `--first-window 170`, F3-A used windows 0..169), pure-Python MinHash (≈ 10⁸ words), `GramStore`/leakage sqlite size, shard count (HF commit API via base64 is fine to ~100 MB per commit; use several commits or `huggingface_hub` + Xet beyond that, which needs a dependency decision), and the 40 % per-source/domain cap (narrative is 40.5 % of train tokens at v1; add scientific and legal sources first).
+5. Scale considerations: ~~the 5,000-document reference loader and its quadratic audit~~ (**done 2026-12-03**: `rina.data.scale.audit` / `rina.data.learning.scalable.verified_rows_scalable`, validated against the exact reference in `research/f3b/audit-validation.json`; PMC continuation must start at `--first-window 170`, F3-A used windows 0..169), pure-Python MinHash (≈ 10⁸ words), `GramStore`/leakage sqlite size, shard count (HF commit API via base64 is fine to ~100 MB per commit; use several commits or `huggingface_hub` + Xet beyond that, which needs a dependency decision), and the measured source and domain shares of each release.
 
 ## Expansion priorities for the next release
 
-The current frozen release has 1,162 admitted documents. Its train split contains approximately 6.66 million BPE tokens: 40.5% narrative, 26.8% natural sciences, 20.4% programming and 12.3% legal. The current release manifest lists 1,498 candidates pending technical admission. Reconcile that inventory with the acquisition workspace before collecting more material.
+The frozen reference has 1,162 admitted documents and 6,660,568 BPE tokens
+in train. The Genesis mix targets 45% narrative, 35% programming, 18% natural
+sciences and 2% legal. The table uses the same tokenizer and assumes all
+820,922 historical legal train tokens stay in train. That sets the minimum
+at 41,046,100 train tokens before any additional legal material.
 
-1. **Programming.** Process the existing Python PEP and Developer's Guide candidates first. Add pinned Rust Book and Rust Reference chapters, then NumPy and PostgreSQL documentation. These sources are already registered and cover language semantics, numerical computing, SQL and transactions. Use their registered adapters and measure how much unique training material each contributes after review.
-2. **Legal and natural sciences.** Process the 794 GovInfo and 558 PMC candidates already in the review inventory. Use a small batch of registered GovInfo HTML to compare Firecrawl with the existing adapter on text fidelity, section boundaries, and boilerplate. Keep the structured PMC acquisition path and check reuse terms at article level.
-3. **Narrative.** Pause bulk acquisition while narrative accounts for roughly 40% of train tokens. Reassess against the next frozen release before expanding it.
+| Domain | Current train tokens | Target at 41.05M | Additional train tokens |
+| --- | ---: | ---: | ---: |
+| Narrative and essays | 2,696,943 | 18,470,745 | 15,773,802 |
+| Programming | 1,357,950 | 14,366,135 | 13,008,185 |
+| Natural sciences | 1,784,753 | 7,388,298 | 5,603,545 |
+| Legal | 820,922 | 820,922 | 0 |
 
-Sources: [canonical release manifest](https://huggingface.co/datasets/ferxalb/nightfall-zero-corpus/blob/7422bfa80e31010daca29c901007f47abcf8232d/release-manifest.json), [tokenizer measurement](https://huggingface.co/datasets/ferxalb/nightfall-zero-corpus/blob/7422bfa80e31010daca29c901007f47abcf8232d/tokenizer-measure.json), [registered programming sources](../f3b/integration.md).
+1. **Narrative.** Review the existing Standard Ebooks candidates and expand the registered collection with US public-domain novels, stories and essays. Track author and work families, exclude duplicate editions and verify edition-level provenance.
+2. **Programming.** Review the existing Python PEP and Developer's Guide candidates. Acquire the registered Rust Book, Rust Reference, PostgreSQL, Django and NumPy frames with the [Go intake](../../tools/firecrawl-intake/README.md). Preserve file, revision and license evidence. Register further sources based on the remaining token gap after deduplication.
+3. **Natural sciences.** Start with the 558 PMC candidates already awaiting technical admission. Continue from the last inspected windows, with article-level reuse evidence and distinct subject and source families.
+4. **Legal.** Keep the existing train volume for this budget. A Firecrawl fidelity sample can use registered GovInfo HTML already represented in the review workflow. Additional legal train tokens increase the required total by 50 tokens per legal token at the 2% target.
+
+The release manifest lists 1,498 candidates pending technical admission. Measure their contribution after deduplication, review and split assignment. Sources: [canonical release manifest](https://huggingface.co/datasets/ferxalb/nightfall-zero-corpus/blob/7422bfa80e31010daca29c901007f47abcf8232d/release-manifest.json), [tokenizer measurement](https://huggingface.co/datasets/ferxalb/nightfall-zero-corpus/blob/7422bfa80e31010daca29c901007f47abcf8232d/tokenizer-measure.json), [registered programming sources](../f3b/integration.md).
+
+### Go inventory screening
+
+Against the 1,162 admitted documents, the refreshed local inventory flagged
+412 exact and six likely near duplicates. Fifty-five flags matched validation
+or test documents. The remaining candidate volumes below include the refreshed
+PEP log and a small additional PMC batch. These figures measure UTF-8 bytes
+before human review and split assignment.
+
+| Domain | Candidates remaining | UTF-8 MB |
+| --- | ---: | ---: |
+| Narrative and essays | 21 | 11.37 |
+| Programming | 670 | 9.45 |
+| Natural sciences | 565 | 15.92 |
+| Legal | 793 | 8.49 |
+
+The refreshed Python inventory changes the acquisition priority. Review the
+existing PEP material while expanding narrative across distinct authors, works
+and editions. Keep the legal pool available for review and keep new legal
+material outside the current training allocation. Verify each screened pool
+with the full release audit before counting it toward the mix.
+
+The Go pinned intake separately archived 100 documents across Rust Book,
+Rust Reference, PostgreSQL, Django and NumPy. These documents still need
+extraction and review before inclusion in the candidate totals above. See the
+[Go intake guide](../../tools/firecrawl-intake/README.md).
 
 ## Maintenance
 

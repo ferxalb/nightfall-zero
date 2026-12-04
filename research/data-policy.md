@@ -14,7 +14,16 @@ No generated training text. Require real source URL, immutable revision, documen
 ## Incremental updates for Genesis
 
 1. Start from the latest verified release in the canonical dataset. Record the Hugging Face commit and snapshot ID used as the reference, the incoming source families and the coverage gap the batch should address. Coordinate acquisition against the existing candidate inventory before fetching.
-2. Register each source with its reuse terms, robots review, scope and collection limits. Use [Firecrawl intake](../tools/firecrawl-intake/README.md) for registered HTML. Archive the original independently and bind it to the Markdown with hashes and human extraction evidence. Use the existing adapters for pinned files and structured formats. Preserve originals, provenance, attribution and extraction metadata in the acquisition workspace.
+2. Register each source with its reuse terms, robots review, scope and collection limits. Use the Go module [Firecrawl intake](../tools/firecrawl-intake/README.md) for registered HTML. Archive the original independently and bind it to the Markdown with hashes and human extraction evidence. Use the Go pinned-frame mode for registered programming files and retain original structured source evidence. Preserve originals, provenance, attribution and extraction metadata in the acquisition workspace.
 3. Measure unique material within the batch and against the full admitted corpus across all splits. Run quality, authorship, rights, personal-data, near-duplicate, family and leakage checks. Preserve historical held-out assignments. Record exclusions and review evidence, then require signed admission before freezing the next snapshot.
 4. Verify the frozen snapshot and measure its train split with the intended tokenizer. Publish the approved expansion as a tagged release in `ferxalb/nightfall-zero-corpus`, with counts by source, domain and split, validation results and artifact hashes. Check repository privacy before upload. Preserve previous releases by commit. See the [release runbook](f3/DATASET-HF.md).
 5. For every Genesis variant, load the admitted frozen snapshot and record the release tag, Hub commit, snapshot ID and tokenizer hash in the run evidence. Treat a tokenizer refit as a new training lineage.
+
+## Target training mix for Genesis
+
+Measure unique BPE tokens in the admitted train split using the release tokenizer.
+The target by domain is **45% narrative and essays, 35% programming, 18% natural sciences,
+and 2% legal**. Prioritize narrative and programming acquisition until their token
+gaps close. Within programming, prioritize Rust, Python and SQL, then measure the
+contribution of other technical sources. Measure and disclose the realized mix
+after applying whole-document admission and historical held-out assignments.
