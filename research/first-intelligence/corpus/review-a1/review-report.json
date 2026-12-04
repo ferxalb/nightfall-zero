@@ -1,0 +1,6346 @@
+{
+ "admitted_sources": [
+  "cpython-docs-v3-10-0",
+  "django-docs-0db8bf3",
+  "pmc-oa-cloud",
+  "python-devguide-7dcba58",
+  "rust-reference-b17be54",
+  "standard-ebooks-github"
+ ],
+ "corpus_text": "none (quoted fragments removed from reasons)",
+ "decisions": [
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/code.rst",
+   "in_batch_a1": true,
+   "reason": "CPython 3.10.0 library doc; real prose with API descriptions; minor residue (bare versionadded numbers)",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/collections.abc.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/configparser.rst",
+   "in_batch_a1": true,
+   "reason": "Python 3.10 configparser reference; real prose and examples; index-directive residue (\u2026) minor",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/getpass.rst",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/pyclbr.rst",
+   "in_batch_a1": true,
+   "reason": "CPython doc; real prose; bare '3.7' versionadded residue only",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/select.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: real docs; minor table-alignment residue in kqueue tables",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/selectors.rst",
+   "in_batch_a1": true,
+   "reason": "Python selectors docs with prose and echo-server example; clean",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/stat.rst",
+   "in_batch_a1": true,
+   "reason": "PSF docs at the v3.10.0 tag; English reference prose with constant lists, clean",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/tokenize.rst",
+   "in_batch_a1": true,
+   "reason": "CPython doc; prose and examples intact; minor 'sh' language-tag residue",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/warnings.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "cpython-docs-v3-10-0",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/faq/install.txt",
+   "in_batch_a1": true,
+   "reason": "Django install FAQ; prose plus version table; clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/howto/custom-lookups.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/howto/custom-template-tags.txt",
+   "in_batch_a1": true,
+   "reason": "Django how-to; prose and code intact; \u2026 language-tag residue only",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/asgi/hypercorn.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/howto/static-files/deployment.txt",
+   "in_batch_a1": true,
+   "reason": "Django static-files deployment how-to; clean prose",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/howto/static-files/index.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/howto/windows.txt",
+   "in_batch_a1": true,
+   "reason": "Django how-to; clean prose and commands",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/index.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: index page but substantive prose; trailing rst link targets",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/new-contributors.txt",
+   "in_batch_a1": true,
+   "reason": "Django new-contributor advice; clean prose",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/internals/release-process.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/intro/tutorial03.txt",
+   "in_batch_a1": true,
+   "reason": "Django tutorial; prose and code intact",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/intro/tutorial06.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/base.txt",
+   "in_batch_a1": true,
+   "reason": "Django base class-based views reference with code examples; clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/mixins-simple.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/mixins-single-object.txt",
+   "in_batch_a1": true,
+   "reason": "Django reference; real prose attribute descriptions",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/clickjacking.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/admin/actions.txt",
+   "in_batch_a1": true,
+   "reason": "Django admin actions guide with code; image filename lines minor",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/admin/admindocs.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/contenttypes.txt",
+   "in_batch_a1": true,
+   "reason": "Django reference; real prose",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/flatpages.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/gdal.txt",
+   "in_batch_a1": true,
+   "reason": "GeoDjango GDAL API reference; prose and examples; clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/measure.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/index.txt",
+   "in_batch_a1": true,
+   "reason": "Django contrib overview; short but every entry has descriptive prose, not a bare toctree",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/index.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: short real prose intro (toctree removed)",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/databases.txt",
+   "in_batch_a1": true,
+   "reason": "Django database notes; clean prose",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/exceptions.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/files/file.txt",
+   "in_batch_a1": true,
+   "reason": "Django reference; real prose and examples",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/middleware.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/conditional-expressions.txt",
+   "in_batch_a1": true,
+   "reason": "Django conditional expressions with ORM/SQL examples; clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/constraints.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/lookups.txt",
+   "in_batch_a1": true,
+   "reason": "Django reference; real prose",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/meta.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/paginator.txt",
+   "in_batch_a1": true,
+   "reason": "Django paginator reference; clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/template-response.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/templates/language.txt",
+   "in_batch_a1": true,
+   "reason": "Django topic guide; prose and template examples intact",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/urls.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/ref/views.txt",
+   "in_batch_a1": true,
+   "reason": "Django built-in views reference; clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/checks.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/class-based-views/index.txt",
+   "in_batch_a1": true,
+   "reason": "Django topic guide; prose and code intact",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/fixtures.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/instrumentation.txt",
+   "in_batch_a1": true,
+   "reason": "Django database instrumentation with code; clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/managers.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/multi-db.txt",
+   "in_batch_a1": true,
+   "reason": "Django topic guide; prose and code intact",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/search.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/install.txt",
+   "in_batch_a1": true,
+   "reason": "Django installation guide; clean prose",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/performance.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/serialization.txt",
+   "in_batch_a1": true,
+   "reason": "Django topic guide; prose and code intact",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/signals.txt",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/templates.txt",
+   "in_batch_a1": true,
+   "reason": "Django templates topic guide; clean",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "django-docs-0db8bf3--docs/topics/testing/index.txt",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "django-docs-0db8bf3",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/_templates/autosummary/class.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] Sphinx autosummary Jinja template ({% extends %}/{% block %}/{% for %} with a \u2026 comment); no documentation prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/dev/alignment.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/dev/depending_on_numpy.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy downstream-packaging guide; real prose; footnote text slightly displaced but readable",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/dev/development_advanced_debugging.rst",
+   "in_batch_a1": false,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/dev/development_gitpod.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy dev guide; real prose; image-path residue lines only",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/dev/gitwash/git_resources.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] page is almost entirely a bulleted list of git tutorial/link titles with link targets stripped; no substantive prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/dev/governance/governance.rst",
+   "in_batch_a1": false,
+   "reason": "[rights] text carries its own CC-0 waiver (differs from recorded license_id BSD-3-Clause) and states \u2026s governance document'; rights for that third-party source are not in the evidence",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/dev/internals.code-explanations.rst",
+   "in_batch_a1": false,
+   "reason": "short epigraph quotes (Santayana) are de minimis; long human-written internals prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/dev/internals.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy internals essay; clean prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/f2py/advanced.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] literalinclude\u2026the following signature file ... In Python this can then be used as:' / \u2026 with no code; incoherent as extracted",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/f2py/buildtools/cmake.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] extraction dropped the included CMakeLists.txt listing: walkthrough says \u2026 / \u2026 but no file content follows; link targets also dropped",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/f2py/buildtools/distutils.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] the page\u2026./../code/setup_example.py' remains); short page with its main code missing",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/f2py/buildtools/skbuild.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] literalinclude content dropped: text says \u2026 and \u2026 / \u2026 but the files are absent, so the walkthrough's core code is missing",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/f2py/windows/conda.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: short how-to (commands + prose); acceptable",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/arrays.classes.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy array subclasses reference; prose and doctests; autosummary residue minor",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/arrays.datetime.rst",
+   "in_batch_a1": false,
+   "reason": "clean reference prose and tables; footnote placement is slightly displaced but readable",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/arrays.dtypes.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy reference; substantial prose; index-entry residue (\u2026) and trailing autosummary lists are minor",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/arrays.nditer.cython.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/c-api/data_memory.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy memory management C-API doc; real prose; minor residue (C comment delimiters '/* */\u2026/ ... /', some role backticks) noted",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/c-api/deprecations.rst",
+   "in_batch_a1": false,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/c-api/generalized-ufuncs.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy C-API doc; clean technical prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/reference/c-api/ufunc.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] extraction stripped asterisks in C declarations (e.g. \u2026), corrupting C-API signatures that are the content of this reference; re-extract",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/random/bit_generators/index.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy bit generators doc; prose and examples; \u2026 residue minor",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/reference/random/extending.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] the numba/Cython example listings (literalinclude) were dropped, prose says \u2026 with no code, and the closing \u2026 section is an empty toctree; incomplete extraction",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/random/index.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy random overview; prose and doctests intact; empty toctree headings minor",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/random/new-or-different.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/random/upgrading-pcg64.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy PCG64DXSM upgrade discussion; clean technical prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/reference/routines.array-creation.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] autosummary stub: headings plus bare lists of function names (numpy.empty, zeros, ...) with essentially no prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/reference/routines.io.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] autosummary index page: section headings plus bare function-name lists (load, save, savez, ...) with essentially one sentence of prose (stopword ratio 0.05)",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/reference/routines.math.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] autosummary stub: section headings followed only by bare function names (sin, cos, tan...), no prose (stopword ratio 0.01)",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/reference/routines.other.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] autosummary stub: only section headings and bare function names (setbufsize, getbufsize, shares_memory...), no prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/routines.polynomials.classes.rst",
+   "in_batch_a1": false,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/reference/routines.testing.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] autosummary index page: lists of assert_*/dec.* names with two sentences of prose; ends at an empty \u2026 heading",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/simd/build-options.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/simd/how-it-works.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy CPU dispatcher explanation with C examples; clean apart from a figure path line",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/swig.testing.rst",
+   "in_batch_a1": false,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/reference/ufuncs.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy ufunc reference; substantial prose; trailing autosummary name lists minor",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/user/absolute_beginners.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] extraction stripped '**\u2026R = np.sqrt(X2 + Y2)' for X**2 + Y**2), producing wrong code; re-extract with literal blocks preserved",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/basics.broadcasting.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy broadcasting guide; prose and doctests; figure filename residue minor",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/basics.indexing.rst",
+   "in_batch_a1": false,
+   "reason": "\u2026 is the NumPy project's own BSD-licensed text; clean",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/basics.interoperability.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy user guide; clean prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/building.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/byteswapping.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy byte-swapping guide; clean prose and doctests",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/c-info.beyond-basics.rst",
+   "in_batch_a1": false,
+   "reason": "short epigraph quotations (Proust, Szent-Gyorgyi) are de minimis; clean C-API prose",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/c-info.how-to-extend.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy how-to; prose and C code intact; two short epigraph quotations only",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "numpy-docs-557a752--doc/source/user/c-info.ufunc-tutorial.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] C code examples (dominant content, 44% duplicate lines) corrupted by asterisk stripping: \u2026, \u2026, \u2026; re-extract",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/how-to-io.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy file I/O how-to; prose plus doctests (setup/teardown comment blocks acceptable)",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/numpy-for-matlab-users.rst",
+   "in_batch_a1": false,
+   "reason": "small html <style> residue and a MathWorks trademark notice (not a copyright restriction); content is a real comparison guide, acceptable",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/quickstart.rst",
+   "in_batch_a1": false,
+   "reason": "NumPy quickstart; prose and doctests intact",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "numpy-docs-557a752--doc/source/user/troubleshooting-importerror.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "numpy-docs-557a752",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC4592956.1",
+   "in_batch_a1": true,
+   "reason": "PMC CC BY 4.0 (Sci Rep 2015) research article; coherent prose; sub/superscripts flattened (e.g. \u2026) noted",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC4649749.1",
+   "in_batch_a1": true,
+   "reason": "CC BY 4.0 per PMC JSON and article XML; Macmillan copyright line is normal for Sci Rep CC BY; clean article text",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC4650607.1",
+   "in_batch_a1": true,
+   "reason": "PMC OA Sci Rep 2015, CC BY 4.0 in article XML (publisher copyright line is the normal CC BY notice); clean article prose",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC5363062.1",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC5450592.1",
+   "in_batch_a1": true,
+   "reason": "PMC CC BY 3.0 (Chem Sci 2016, RSC open access) research article; coherent prose; subscript flattening noted",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC5951329.1",
+   "in_batch_a1": true,
+   "reason": "CC BY 4.0 (MDPI Materials); clean article text",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC5951345.1",
+   "in_batch_a1": true,
+   "reason": "PMC OA Materials 2018, CC BY 4.0; clean prose (inline equations dropped, minor)",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC6353965.1",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "pmc-oa-cloud--PMC7579669.1",
+   "in_batch_a1": true,
+   "reason": "[quality] inline equations dropped in extraction, leaving empty values in key sentences (\u2026, \u2026); equation-dependent content not usable",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC7767228.1",
+   "in_batch_a1": true,
+   "reason": "CC BY 4.0 (MDPI Materials); clean article text",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC7966375.1",
+   "in_batch_a1": true,
+   "reason": "PMC OA Sci Rep 2021, CC BY 4.0; clean prose",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC7967153.1",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "pmc-oa-cloud--PMC8249455.1",
+   "in_batch_a1": true,
+   "reason": "PMC CC BY 4.0 (Sci Rep 2021) research article; coherent prose; citation markers stripped (',,.') minor",
+   "source_id": "pmc-oa-cloud",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/backup-manifest.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/catalogs.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL catalogs chapter; prose column descriptions readable despite flattened tables; dropped xrefs minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/contrib-spi.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/custom-scan.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL custom scan provider chapter; real prose; index-term residue at top noted",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/extend.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/func.sgml",
+   "in_batch_a1": false,
+   "reason": "[quality] garbled SGML extraction: <![CDATA[...]]> XML examples reduced to \u2026 (table_to_xml output examples now wrong), indexterm residue (\u2026), dropped xrefs (\u2026); 528k-char function tables flattened",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/indices.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: PostgreSQL xref targets dropped ('see .') systematically; minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/install-windows.sgml",
+   "in_batch_a1": false,
+   "reason": "[quality] dropped xref/ulink targets break many sentences (\u2026, \u2026, \u2026 repeated for each dependency)",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/parallel.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/pltcl.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL PL/Tcl chapter; real prose and examples; indexterm residue minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/rangetypes.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/alter_aggregate.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ALTER AGGREGATE reference; refentry header residue (\u2026) and empty \u2026 noted; prose usable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/alter_trigger.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/alter_tsparser.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ref page; short but complete prose; refmeta residue minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/alter_user_mapping.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/analyze.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ANALYZE reference; prose usable; two dropped xref targets ('in .') noted",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/cluster.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/clusterdb.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ref page; prose intact; dropped xrefs (\u2026) minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/comment.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/create_access_method.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL CREATE ACCESS METHOD reference; short real prose; dropped xref targets noted",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/create_function.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/create_publication.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ref page; prose and examples intact; dropped xrefs minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/create_tablespace.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/create_type.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL CREATE TYPE reference; long real prose; header residue noted",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/create_view.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/createuser.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ref page; prose and examples intact",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/do.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/drop_collation.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL DROP COLLATION reference; short real prose; one dropped xref noted",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/drop_event_trigger.sgml",
+   "in_batch_a1": false,
+   "reason": "short but complete reference page",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/drop_function.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ref page; prose and examples intact",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/drop_owned.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/drop_policy.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL DROP POLICY reference; short real prose; header residue only",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/drop_server.sgml",
+   "in_batch_a1": false,
+   "reason": "short but complete reference page",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/dropdb.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ref page; prose and examples intact; dropped xrefs minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/explain.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/pg_checksums.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL pg_checksums reference; prose usable; synopsis/xref residue noted",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/pg_config-ref.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/pg_dumpall.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ref page; prose and examples intact; dropped xrefs minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/pgtestfsync.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: short; xref removal leaves gaps (\u2026), still readable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/pgtesttiming.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL pg_test_timing; substantial prose; literal \u2026 markers before example output noted",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/release_savepoint.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/reset.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL ref page; short real prose; dropped xrefs (\u2026) minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/set_transaction.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/unlisten.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL UNLISTEN reference; short real prose; one dropped xref subject noted",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/ref/vacuumdb.sgml",
+   "in_batch_a1": false,
+   "reason": "real reference page; the synopsis block extracted as fragmented tokens and xref targets are blank, but most of the text is clean option documentation",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/rules.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL rule-system chapter; long clean prose and examples",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/start.sgml",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/syntax.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL SQL syntax chapter; long real prose with examples; index-term residue minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/xfunc.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL License docs at a commit dated 2022-11-30; real prose, though the extraction systematically blanks xref targets ('see .\u20267 / SQL - Language Statements'); acceptable",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "postgresql-docs-d74a366--doc/src/sgml/xindex.sgml",
+   "in_batch_a1": false,
+   "reason": "PostgreSQL extension-index chapter; prose and SQL intact (CDATA wrappers left but content kept); indexterm residue minor",
+   "source_id": "postgresql-docs-d74a366",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--README.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: very short README with badge substitution residue; real prose, low value",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--advanced-tools/clang.rst",
+   "in_batch_a1": true,
+   "reason": "devguide Clang sanitizer guide; prose and commands; clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--advanced-tools/gdb.rst",
+   "in_batch_a1": true,
+   "reason": "real gdb debugging guide; the long gdb output dump is a real example; mentions Python 3.12, which was the main development branch in 2022",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--core-developers/become-core-developer.rst",
+   "in_batch_a1": true,
+   "reason": "Python devguide; real prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--core-developers/developer-log.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: short real prose; referenced member list not present",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-devguide-7dcba58--core-developers/experts.rst",
+   "in_batch_a1": true,
+   "reason": "[quality] page is almost entirely a lookup table of module/area names mapped to GitHub handles; little prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--core-developers/responsibilities.rst",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--developer-workflow/c-api.rst",
+   "in_batch_a1": true,
+   "reason": "Python devguide; real prose (3.12 mention consistent with dev branch at 2022-11-28)",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--developer-workflow/communication-channels.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--developer-workflow/development-cycle.rst",
+   "in_batch_a1": true,
+   "reason": "devguide development cycle; mostly prose, one small roles table",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-devguide-7dcba58--developer-workflow/extension-modules.rst",
+   "in_batch_a1": true,
+   "reason": "[quality] near-empty page (508 chars) that is almost entirely a list of external links; two sentences of prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--developer-workflow/grammar.rst",
+   "in_batch_a1": true,
+   "reason": "Python devguide; real prose checklist",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--developer-workflow/lang-changes.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--developer-workflow/porting.rst",
+   "in_batch_a1": true,
+   "reason": "devguide porting guide; short real prose; clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--developer-workflow/stdlib.rst",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--documentation/devguide.rst",
+   "in_batch_a1": true,
+   "reason": "Python devguide; short real prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--documentation/style-guide.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-devguide-7dcba58--documentation/translating.rst",
+   "in_batch_a1": true,
+   "reason": "[quality] mostly a broken RST grid table of languages and personal contacts with dangling link markup (\u2026_, misaligned \u2026 cells); limited prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--getting-started/fixing-issues.rst",
+   "in_batch_a1": true,
+   "reason": "short but real prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--getting-started/getting-help.rst",
+   "in_batch_a1": true,
+   "reason": "Python devguide; real prose; grid-table residue minor",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--getting-started/pull-request-lifecycle.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--index.rst",
+   "in_batch_a1": true,
+   "reason": "devguide index; substantial prose despite a toctree-style table; link targets residue minor",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--internals/compiler.rst",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--internals/exploring.rst",
+   "in_batch_a1": true,
+   "reason": "Python devguide; prose layout guide plus reference list; not predominantly links",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--internals/garbage-collector.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--internals/parser.rst",
+   "in_batch_a1": true,
+   "reason": "devguide PEG parser guide; long prose; \u2026 role residue and stripped PEP numbers minor",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--testing/coverage.rst",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--testing/run-write-tests.rst",
+   "in_batch_a1": true,
+   "reason": "Python devguide; real prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--testing/silence-warnings.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--triage/github-bpo-faq.rst",
+   "in_batch_a1": true,
+   "reason": "devguide GitHub-for-bpo FAQ; clean prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--triage/issue-tracker.rst",
+   "in_batch_a1": true,
+   "reason": "human-written documentation at the pinned pre-cutoff commit; license and evidence match the source; clean English prose and code",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--triage/labels.rst",
+   "in_batch_a1": true,
+   "reason": "Python devguide; prose label descriptions; :gh-label: role and grid-table residue minor",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--triage/triage-team.rst",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-devguide-7dcba58--triage/triaging.rst",
+   "in_batch_a1": true,
+   "reason": "devguide triaging guide; clean prose",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-devguide-7dcba58--versions.rst",
+   "in_batch_a1": true,
+   "reason": "[quality] the version-status tables were dropped in extraction: \u2026/\u2026 sections are empty and the \u2026 lost its keys; near-empty, garbled stub",
+   "source_id": "python-devguide-7dcba58",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0006.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 6, public-domain notice in text; clean prose",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0204.txt",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "license_matches_source"
+   ],
+   "decision": "reject",
+   "document_id": "python-peps-02d07ca--pep-0205.txt",
+   "in_batch_a1": false,
+   "reason": "[rights] PEP includes Dianne Hackborn's \u2026 proposal reproduced as an Appendix (\u2026, signed \u2026); third-party text at length not covered by the author's public-domain dedication",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0231.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0234.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 234, public-domain notice in text; clean prose and code",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0237.txt",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0247.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 247 (2001); public domain; clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0255.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0264.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 264, public-domain notice in text; clean prose",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0282.txt",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0306.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 306 (2003); public domain; short real prose",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0321.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0327.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 327, public-domain notice in text; clean prose",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0352.txt",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0353.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 353 (2005); public domain; clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0358.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0361.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 361, public-domain notice in text; release-schedule prose and lists",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0383.txt",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0414.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 414 (2012); public domain; one-line BDFL acceptance quote is short; clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0436.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0445.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 445, public-domain notice in text; prose and C code intact",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-peps-02d07ca--pep-0448.txt",
+   "in_batch_a1": false,
+   "reason": "[quality] PEP is about * and ** unpacking but extraction stripped the operators from its examples (\u2026 -> '1 2 3', \u2026x\u2026z': 3})', \u2026), making the specification wrong; re-extract",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0449.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 449 (2013); public domain; stripped PEP-number roles minor",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0476.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-peps-02d07ca--pep-0482.txt",
+   "in_batch_a1": false,
+   "reason": "[quality] extraction corrupted code: '*\u2026math.sqrt(dx dx + dy dy)' (should be dx * dx + dy * dy)",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-peps-02d07ca--pep-0489.txt",
+   "in_batch_a1": false,
+   "reason": "[quality] asterisk stripping corrupts the C API specification (e.g. \u2026 for int (*PyModuleExecFunction)(PyObject *module)); re-extract",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0497.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 497 (2015); public domain; quotes are from other public-domain PEPs",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0512.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0518.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 518, public-domain notice in text; clean prose",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0519.txt",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0525.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 525 (2016); public domain; clean with code",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-peps-02d07ca--pep-0537.txt",
+   "in_batch_a1": false,
+   "reason": "[quality] release-schedule PEP that is mostly bullet lists of version/date pairs with little prose (alpha_frac 0.46); note: it also contains forward-looking dates to 2023-06, planned dates written before the pinned 2022-11-29 commit, so this is not a post-cutoff authorship finding",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0544.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 544, public-domain notice in text; prose and code intact in excerpt",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0557.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0570.rst",
+   "in_batch_a1": false,
+   "reason": "PEP 570 (2018); public domain; clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0605.rst",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-peps-02d07ca--pep-0630.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] extraction corrupted C code: '*\u2026my_struct state = (my_struct)PyModule_GetState(module);' (pointer declarator and cast lost) in a code-centric HOWTO",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "python-peps-02d07ca--pep-0654.rst",
+   "in_batch_a1": false,
+   "reason": "[quality] asterisk stripping corrupts the core syntax being specified: abstract bullet reads \u2026 (should be except*); re-extract",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0655.rst",
+   "in_batch_a1": false,
+   "reason": "PEP 655 (2021); CC0/public domain matches license_id; clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0659.rst",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0674.rst",
+   "in_batch_a1": false,
+   "reason": "PEP 674, PD/CC0 notice in text; prose and code intact; latest dated event Oct 2022",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-0677.rst",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-3109.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 3109 (2006); public domain; clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-3127.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-3138.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 3138, public-domain notice in text; clean prose",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-3141.txt",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-3151.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 3151 (2010); public domain; clean",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-3153.txt",
+   "in_batch_a1": false,
+   "reason": "PEP with a public-domain/CC0 dedication that matches license_id; human-written proposal prose; only trailing Emacs local-variables residue",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "python-peps-02d07ca--pep-3154.txt",
+   "in_batch_a1": false,
+   "reason": "PEP 3154, public-domain notice in text; clean prose",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "reject",
+   "document_id": "python-peps-02d07ca--pep-8016.rst",
+   "in_batch_a1": false,
+   "reason": "[rights] text states \u2026s governance document' and \u2026 (plus TODO noting Aymeric Augustin presumably holds copyright); mixed BSD-licensed third-party text not covered by license_id NZ-PEP-PUBLIC-DOMAIN-DEDICATION",
+   "source_id": "python-peps-02d07ca",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/appendix-01-keywords.md",
+   "in_batch_a1": false,
+   "reason": "Rust book Appendix A keywords; prose list with explanations; no missing listings",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/appendix-03-derivable-traits.md",
+   "in_batch_a1": false,
+   "reason": "appendix prose with no listings; clean",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/appendix-04-useful-development-tools.md",
+   "in_batch_a1": false,
+   "reason": "Rust book appendix; inline code blocks intact (no include directives); clean prose",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch01-01-installation.md",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch01-02-hello-world.md",
+   "in_batch_a1": false,
+   "reason": "Rust book Hello World; prose and inline code present; minor link-ref residue",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch01-03-hello-cargo.md",
+   "in_batch_a1": false,
+   "reason": "code fences have real content (console output), no stripped listings visible",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch02-00-guessing-game-tutorial.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}}/{{#rustdoc_include}} listings extracted as empty code fences (Cargo.toml and src/main.rs blocks empty); prose refers to listings that are missing",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch03-00-common-programming-concepts.md",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch03-04-comments.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}} listings dropped: two \u2026 code blocks are empty and <span class=\u2026> HTML residue remains; the short chapter's examples are missing",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch03-05-control-flow.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}}/{{#rustdoc_include}} listings were stripped: code fences referenced by the prose (\u2026, \u2026) are empty; defective extraction, re-extract with includes resolved",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch04-03-slices.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook include listings extracted as empty code fences (Listing 4-7 and the as_bytes/iter snippets are empty \u2026`rust blocks); prose refers to missing code",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch05-02-example-structs.md",
+   "in_batch_a1": false,
+   "reason": "[quality] all code listings came from mdBook {{#rustdoc_include}} and were emptied by extraction (6/6 fenced blocks in excerpt are empty, \u2026 etc. reference nothing); tutorial incoherent without them",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch05-03-method-syntax.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook listings dropped: \u2026 and other referenced code blocks are empty \u2026\u2026\u2026 fences with <span class=\u2026/\u2026> HTML residue; the explanation references code that is absent",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch06-00-enums.md",
+   "in_batch_a1": false,
+   "reason": "short but real chapter-intro prose",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch06-01-defining-an-enum.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook include listings extracted as empty code fences (IpAddrKind enum and Message::call blocks empty); prose refers to missing code",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch06-03-if-let.md",
+   "in_batch_a1": false,
+   "reason": "[quality] both code listings (Listing 6-6 and the if-let version) are empty fenced blocks after extraction; text discusses code that is absent",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",
+   "in_batch_a1": false,
+   "reason": "Rust book ch7 intro; clean prose",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch07-02-defining-modules-to-control-scope-and-privacy.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}}/{{#rustdoc_include}} listings were stripped: code fences referenced by the prose (\u2026, \u2026) are empty; defective extraction, re-extract with includes resolved",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook include listings extracted as empty code fences (Listing 7-7 empty \u2026`rust,noplayground block); prose refers to missing code",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch08-02-strings.md",
+   "in_batch_a1": false,
+   "reason": "[quality] code listings emptied by extraction (all fenced rust blocks in excerpt empty, e.g. tic-tac-toe concatenation examples); text refers to missing code",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch08-03-hash-maps.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook listings dropped: Listings 8-20..8-23 etc. are empty \u2026\u2026\u2026 fences with <span> caption residue; prose describes code that is absent",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch09-02-recoverable-errors-with-result.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}}/{{#rustdoc_include}} listings were stripped: code fences referenced by the prose (\u2026, \u2026) are empty; defective extraction, re-extract with includes resolved",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch10-00-generics.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook include listings extracted as empty code fences (Listing 10-1 empty); the chapter walks through code that is absent",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch10-02-traits.md",
+   "in_batch_a1": false,
+   "reason": "[quality] code listings emptied by extraction (Listing 10-12 onward; all 3 visible rust blocks empty); trait tutorial refers to absent code",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch12-05-working-with-environment-variables.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook listings dropped: Listings 12-20.. and test output are empty fenced blocks (\u2026\u2026\u2026 / \u2026\u2026\u2026 with no content) plus <span> residue",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch12-06-writing-to-stderr-instead-of-stdout.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}}/{{#rustdoc_include}} listings were stripped: code fences referenced by the prose (\u2026, \u2026) are empty; defective extraction, re-extract with includes resolved",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch13-00-functional-features.md",
+   "in_batch_a1": false,
+   "reason": "Rust book chapter intro; short clean prose, no listings",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch13-01-closures.md",
+   "in_batch_a1": false,
+   "reason": "[quality] code listings and their console outputs emptied by extraction (4/4 visible fences empty, Listings 13-5, 13-9 etc.)",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch13-04-performance.md",
+   "in_batch_a1": false,
+   "reason": "Rust book loops vs iterators; prose and inline code present",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch14-00-more-about-cargo.md",
+   "in_batch_a1": false,
+   "reason": "short but real chapter-intro prose",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch14-01-release-profiles.md",
+   "in_batch_a1": false,
+   "reason": "Rust book section; inline code intact; clean prose",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch14-03-cargo-workspaces.md",
+   "in_batch_a1": false,
+   "reason": "[quality] included listings (Cargo.toml / source files) emptied by extraction (e.g. \u2026 followed by empty toml block); walkthrough incomplete",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch14-05-extending-cargo.md",
+   "in_batch_a1": false,
+   "reason": "Rust book extending Cargo; short but real prose",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch15-00-smart-pointers.md",
+   "in_batch_a1": false,
+   "reason": "chapter intro with no listings; clean",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch15-04-rc.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook include listings extracted as empty code fences (Listing 15-18 empty); prose refers to missing code",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch15-06-reference-cycles.md",
+   "in_batch_a1": false,
+   "reason": "[quality] code listings emptied by extraction (Listing 15-25, Node struct etc. are empty rust blocks); text describes absent code",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch16-00-concurrency.md",
+   "in_batch_a1": false,
+   "reason": "Rust book concurrency intro; clean prose",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch16-01-threads.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}}/{{#rustdoc_include}} listings were stripped: code fences referenced by the prose (\u2026, \u2026) are empty; defective extraction, re-extract with includes resolved",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch16-02-message-passing.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook include listings extracted as empty code fences (Listing 16-8 empty); prose refers to missing code",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch17-01-what-is-oo.md",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: prose coherent in excerpt; listings 17-1/17-2 may be empty in full text (rust-book include stripping) - spot-check",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch17-02-trait-objects.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook listings dropped: Listing 17-6 and other referenced listings are empty fenced blocks with <span> filename/caption residue",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch17-03-oo-design-patterns.md",
+   "in_batch_a1": false,
+   "reason": "[quality] same source-wide mdBook include-stripping defect inferred, not seen in the excerpt: 46 HTML caption/filename spans point to Listings 17-x, and every rustdoc_include listing in other chapters of this snapshot extracted as an empty fence; re-extract and re-review",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch18-03-pattern-syntax.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook include listings extracted as empty code fences (literal-matching example, Listings 18-11 and 18-18 empty); the pattern-syntax section's examples are missing",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch19-00-advanced-features.md",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch19-01-unsafe-rust.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook listings dropped: Listing 19-5 compiler output and Listing 19-6 code are empty fenced blocks; prose explains code that is absent",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch19-05-advanced-functions-and-closures.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}}/{{#rustdoc_include}} listings were stripped: code fences referenced by the prose (\u2026, \u2026) are empty; defective extraction, re-extract with includes resolved (all code blocks in the excerpt are empty)",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch19-06-macros.md",
+   "in_batch_a1": false,
+   "reason": "Rust book macros section; prose and visible code intact in excerpt (but source uses include listings systematically; check full text)",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-book-72b2348--src/ch20-01-single-threaded.md",
+   "in_batch_a1": false,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: excerpt code blocks intact (inline console/text); referenced listings 20-x may be empty in full text (rust-book include stripping) - spot-check",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch20-02-multithreaded.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook listings dropped: Listings 20-10, 20-14 and others are empty fenced blocks with <span> filename/caption residue; the walkthrough depends on them",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-book-72b2348--src/ch20-03-graceful-shutdown-and-cleanup.md",
+   "in_batch_a1": false,
+   "reason": "[quality] mdBook {{#include}}/{{#rustdoc_include}} listings were stripped: code fences referenced by the prose (\u2026, \u2026) are empty; defective extraction, re-extract with includes resolved (all code blocks in the excerpt are empty)",
+   "source_id": "rust-book-72b2348",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/attributes.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference markdown source; prose, grammar and code intact",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/attributes/derive.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/attributes/diagnostics.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference diagnostics attributes; prose and inline code; link reference definitions at end are normal Markdown",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/attributes/testing.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/behavior-not-considered-unsafe.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; clean prose",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "text_read_by_script",
+    "grammar_line_ratio"
+   ],
+   "decision": "reject",
+   "document_id": "rust-reference-b17be54--src/comments.md",
+   "in_batch_a1": true,
+   "reason": "[quality] mostly grammar notation with &nbsp;/<sup> residue (33% of lines) (same criterion as range-expr.md)",
+   "source_id": "rust-reference-b17be54",
+   "stage": "non-sample scan"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/conditional-compilation.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/const_eval.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference const eval; clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/array-expr.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/block-expr.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; clean prose",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/call-expr.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/closure-expr.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference closure expressions; grammar block uses &nbsp;/<sup> source markup (native mdBook), prose clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/field-expr.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/grouped-expr.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; short but complete prose and code",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/if-expr.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/literal-expr.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference literal expressions; native grammar markup; clean prose",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/loop-expr.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/match-expr.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; prose and code intact",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/method-call-expr.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/operator-expr.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference operator expressions; tables/code/prose; clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-reference-b17be54--src/expressions/range-expr.md",
+   "in_batch_a1": true,
+   "reason": "[quality] page dominated by grammar notation with HTML-entity residue (&nbsp;, <sup>) and a markdown table; only about three sentences of prose (stopword ratio 0.06)",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "text_read_by_script",
+    "grammar_line_ratio"
+   ],
+   "decision": "reject",
+   "document_id": "rust-reference-b17be54--src/expressions/return-expr.md",
+   "in_batch_a1": true,
+   "reason": "[quality] about 46 words of prose; the rest is grammar notation (same criterion as range-expr.md)",
+   "source_id": "rust-reference-b17be54",
+   "stage": "non-sample scan"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/expressions/tuple-expr.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; prose, table and code intact",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/identifiers.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/inline-assembly.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference inline assembly; long prose with register tables; acceptable",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/interior-mutability.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/items/functions.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; prose and code intact",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/items/implementations.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/items/modules.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference modules; prose and code; trailing <script> redirect snippet residue noted (small)",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "reject",
+   "document_id": "rust-reference-b17be54--src/items/structs.md",
+   "in_batch_a1": true,
+   "reason": "[quality] about half the 2.3k-char page is grammar notation with &nbsp;/<sup> markup residue; prose is a few one-line sentences (stopword ratio 0.09)",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/items/type-aliases.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; real prose and code (low stopword flag from grammar block, acceptable)",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/items/use-declarations.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/lifetime-elision.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference lifetime elision; clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/macros-by-example.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/memory-allocation-and-lifetime.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; short but complete prose",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/notation.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: notation table plus prose; real reference text",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/paths.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference paths; prose and code; one <span class=parenthetical> residue minor",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/procedural-macros.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/runtime.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; prose and code intact",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/statements.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/tokens.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference tokens; prose, tables and examples; acceptable",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/trait-bounds.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/type-coercions.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; prose and code intact",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/types.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: stopword flag due to type list; prose fine",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/types/array.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference array types; short but real prose",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/types/function-item.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/types/never.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; short but complete prose",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "text_read_by_script",
+    "grammar_line_ratio"
+   ],
+   "decision": "reject",
+   "document_id": "rust-reference-b17be54--src/types/numeric.md",
+   "in_batch_a1": true,
+   "reason": "[quality] mostly grammar notation with &nbsp;/<sup> residue (41% of lines); little prose (same criterion as range-expr.md)",
+   "source_id": "rust-reference-b17be54",
+   "stage": "non-sample scan"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/types/pointer.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/types/tuple.md",
+   "in_batch_a1": true,
+   "reason": "Rust reference tuple types; real prose",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/unsafe-keyword.md",
+   "in_batch_a1": true,
+   "reason": "real reference prose with code examples; grammar blocks keep minor &nbsp;/<sup> markdown residue",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/unsafety.md",
+   "in_batch_a1": true,
+   "reason": "Rust Reference; short but complete prose",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "rust-reference-b17be54--src/visibility-and-privacy.md",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean",
+   "source_id": "rust-reference-b17be54",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--arnold-bennett_the-old-wives-tale",
+   "in_batch_a1": true,
+   "reason": "Bennett, The Old Wives' Tale (1908, US PD); clean literary prose; U+2060 word-joiners around em-dashes minor",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--e-nesbit_the-phoenix-and-the-carpet",
+   "in_batch_a1": true,
+   "reason": "US public domain (first published before 1931), Standard Ebooks edition modified before the cutoff; clean literary text",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--elizabeth-barrett-browning_sonnets-from-the-portuguese",
+   "in_batch_a1": true,
+   "reason": "Standard Ebooks, 1850 poetry, US PD; clean verse (blank-line doubling only)",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--hugh-walpole_the-secret-city",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: US-PD 1919 novel; epigraph translation part of the 1919 publication",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--jack-london_the-call-of-the-wild",
+   "in_batch_a1": true,
+   "reason": "London, The Call of the Wild (1903, US PD); clean; epigraph by J. M. O'Hara (1902, US PD)",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--john-locke_some-thoughts-concerning-education",
+   "in_batch_a1": true,
+   "reason": "US public domain (first published before 1931), Standard Ebooks edition modified before the cutoff; clean literary text",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--joseph-conrad_the-secret-agent",
+   "in_batch_a1": true,
+   "reason": "Standard Ebooks, Conrad 1907 (Author's Note 1920), US PD; clean prose",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--lew-wallace_ben-hur",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: US-PD 1880 novel",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--mark-twain_the-prince-and-the-pauper",
+   "in_batch_a1": true,
+   "reason": "Twain, The Prince and the Pauper (1881, US PD); clean; Shakespeare epigraph",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--oscar-wilde_lady-windermeres-fan",
+   "in_batch_a1": true,
+   "reason": "play with repeated speaker names (repeated_lines 0.48 is expected for drama); Standard Ebooks US-PD edition",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--p-g-wodehouse_psmith-journalist",
+   "in_batch_a1": true,
+   "reason": "Standard Ebooks, Wodehouse, US PD; clean prose. Metadata publication_date 1923 conflicts with the in-text \u2026 preface; pre-1931 either way, so fix the metadata",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--percy-marks_the-plastic-age",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: US-PD 1924 novel; period-typical prejudiced dialogue is literary content",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--r-h-tawney_the-acquisitive-society",
+   "in_batch_a1": true,
+   "reason": "Tawney, The Acquisitive Society (1920, US PD); clean prose",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--thomas-hardy_the-mayor-of-casterbridge",
+   "in_batch_a1": true,
+   "reason": "US public domain (first published before 1931), Standard Ebooks edition modified before the cutoff; clean literary text",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--voltairine-de-cleyre_poetry",
+   "in_batch_a1": true,
+   "reason": "Standard Ebooks, de Cleyre poetry (1914 collection), US PD; clean verse",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--william-faulkner_soldiers-pay",
+   "in_batch_a1": true,
+   "reason": "real human-written docs/text; license matches source and rights evidence present; pre-cutoff; read excerpt: clean; note: US-PD 1926 novel; dialogue/speaker-name passages are literary",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--william-makepeace-thackeray_vanity-fair",
+   "in_batch_a1": true,
+   "reason": "Thackeray, Vanity Fair (1848, US PD); clean prose",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  },
+  {
+   "checked": [
+    "license_matches_source",
+    "rights_evidence_present",
+    "date_le_2022-11-30",
+    "text_read",
+    "no_generated_markers",
+    "english",
+    "extraction_clean"
+   ],
+   "decision": "approve",
+   "document_id": "standard-ebooks-github--william-shakespeare_richard-ii",
+   "in_batch_a1": true,
+   "reason": "verse play with repeated speaker names; Standard Ebooks US-PD edition",
+   "source_id": "standard-ebooks-github",
+   "stage": "sample"
+  }
+ ],
+ "held_sources": {
+  "govinfo-bills-118-scale": "held: registered scope <= 450 documents; this batch would bring it to 1,242 (owner scope decision)",
+  "numpy-docs-557a752": "held: [rights] rejection in the review sample (gate failure: source quarantined) + code lost in extraction (asterisks stripped, includes dropped)",
+  "postgresql-docs-d74a366": "held: extraction drops <xref>/<ulink> text on nearly every page and leaves CDATA/index residue (re-extract, then review again)",
+  "python-peps-02d07ca": "held: 2 [rights] rejections in the review sample (third-party text: gate failure) + asterisks stripped from code by the RST extractor",
+  "rust-book-72b2348": "held: 30/50 sample chapters rejected; {{#include}} listings come out empty (re-extract with listings resolved, then review again)"
+ },
+ "kind": "corpus v2 batch A1 review (technical review of every sample document by 4 independent reviewer agents reading metadata + start/middle/end excerpts, plus a scripted defect scan of every non-sample document of the admitted sources)",
+ "limits": "reviewers saw excerpts (beginning, middle, end), not full texts; the non-sample scan is heuristic (empty code blocks, template/CDATA residue, dropped cross-references, prose lines, grammar ratio)",
+ "reviewed_on": "2026-12-04",
+ "tally": {
+  "cpython-docs-v3-10-0": {
+   "approve": 10
+  },
+  "django-docs-0db8bf3": {
+   "approve": 50
+  },
+  "numpy-docs-557a752": {
+   "approve": 34,
+   "reject": 16
+  },
+  "pmc-oa-cloud": {
+   "approve": 12,
+   "reject": 1
+  },
+  "postgresql-docs-d74a366": {
+   "approve": 48,
+   "reject": 2
+  },
+  "python-devguide-7dcba58": {
+   "approve": 31,
+   "reject": 4
+  },
+  "python-peps-02d07ca": {
+   "approve": 42,
+   "reject": 8
+  },
+  "rust-book-72b2348": {
+   "approve": 20,
+   "reject": 30
+  },
+  "rust-reference-b17be54": {
+   "approve": 48,
+   "reject": 5
+  },
+  "standard-ebooks-github": {
+   "approve": 18
+  }
+ }
+}

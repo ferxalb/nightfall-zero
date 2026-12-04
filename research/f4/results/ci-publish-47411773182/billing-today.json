@@ -1,0 +1,163 @@
+[
+  {
+    "object_id": "ap-1VqVMsaP79h6Bydrbn0MLs",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.11647604"
+  },
+  {
+    "object_id": "ap-2nT2WGgqY4hsJjO3ZwmQUM",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0E-8"
+  },
+  {
+    "object_id": "ap-5VX8Qm0U8nOibRYQsZuoEM",
+    "description": "nightfall-zero-h1c",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.13467660"
+  },
+  {
+    "object_id": "ap-6ii8VOIzCOgNIyq4nSVH3A",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.00705599"
+  },
+  {
+    "object_id": "ap-ALkaDa3EkEU1vbD4LUlQcK",
+    "description": "nightfall-zero-h1c",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.13649533"
+  },
+  {
+    "object_id": "ap-CaDugoGMajC7sx5akR08RC",
+    "description": "nightfall-zero-f4-01-publish",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.02367896"
+  },
+  {
+    "object_id": "ap-GI7jXbiZaiw9baMyYYF21t",
+    "description": "nightfall-zero-f4-02",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.57225707"
+  },
+  {
+    "object_id": "ap-JJ5l7Ww4rHxqElLP7xSHpZ",
+    "description": "nightfall-zero-f4-01",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.37663119"
+  },
+  {
+    "object_id": "ap-L8avgpB4ghLFnq4HqypNj6",
+    "description": "nightfall-zero-f4-01",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.31120999"
+  },
+  {
+    "object_id": "ap-O08SooL41X3X6p7KahKb33",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.00511045"
+  },
+  {
+    "object_id": "ap-RVBtkB1MA4mKWRyXnU9Gga",
+    "description": "nightfall-zero-f4-02",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.49627613"
+  },
+  {
+    "object_id": "ap-Rnv6ErWnTKggSaVTAbGK0I",
+    "description": "nightfall-zero-h1c",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.13103613"
+  },
+  {
+    "object_id": "ap-SS4bpTp7hThFETPny6F8Ua",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.24387152"
+  },
+  {
+    "object_id": "ap-XTVN1082lF3MjUyP4pyniU",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.14195493"
+  },
+  {
+    "object_id": "ap-Y707Cxg9d7bF3jTJlK7bSb",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.21084921"
+  },
+  {
+    "object_id": "ap-ZrUTYEZs8J7qgbbiK5l6tu",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.00502235"
+  },
+  {
+    "object_id": "ap-ZuNvovEw9UetbMW2QkqUXR",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.12011586"
+  },
+  {
+    "object_id": "ap-af8wUtZXmV1FEeUGTJ9oEL",
+    "description": "nightfall-zero-f4-01",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.31666922"
+  },
+  {
+    "object_id": "ap-cfjEjTiq6emn15Mj9jbl71",
+    "description": "nightfall-zero-f4-02",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.52778213"
+  },
+  {
+    "object_id": "ap-dqtDXNNSh7lsjEIy1Cs8oI",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.00240125"
+  },
+  {
+    "object_id": "ap-tQJfn9aLOZvBnbi4bdmrQn",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.00399044"
+  },
+  {
+    "object_id": "ap-xCHFJFhkU7TnT3XrqZukuY",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.21377867"
+  },
+  {
+    "object_id": "ap-yLiGqBWlHC894EW09EQfvy",
+    "description": "nightfall-zero",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "cost": "0.03111846"
+  }
+]

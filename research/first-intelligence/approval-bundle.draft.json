@@ -1,0 +1,66 @@
+{
+ "approver": "",
+ "components": {
+  "a0_deep": {
+   "draft": "research/first-intelligence/a0/authorization-a0-deep.draft.json",
+   "draft_sha256": "9076ca72717d2736adf1c2c31fe30afb3e4c60a92fd47fdd0f0400f5c42543fa",
+   "expected_usd": 0.7616,
+   "limit_usd": "1.00",
+   "source_tree_sha256": "fa31b137996b0f7da4c4b082d44c6236f67d9238186b313f7cd6255559c38792",
+   "worst_case_usd": 0.9663
+  },
+  "corpus_v2_tranche_a": {
+   "command_after_review": "python scripts/fi_corpus_reconcile.py record-approval --signer \"<owner>\" --statement \"<own words>\" --not-synthetic-basis \"<own words>\" --sources cpython-docs-v3-10-0,django-docs-0db8bf3,numpy-docs-557a752,postgresql-docs-d74a366,python-devguide-7dcba58,python-peps-02d07ca,rust-book-72b2348,rust-reference-b17be54,standard-ebooks-github,pmc-oa-cloud --defer-flagged [--reject DOC_ID=\"[rights|authorship|quality|other] reason\" ...] && python scripts/fi_corpus_reconcile.py freeze",
+   "documents_admitted_after_review": 1416,
+   "documents_to_review": 376,
+   "flagged_deferred": 45,
+   "held_back": {
+    "govinfo-bills-118-scale": {
+     "admitted_after_review": 789,
+     "deferrable_flagged": 4,
+     "documents": 793,
+     "split_test": 7,
+     "split_train": 727,
+     "split_validation": 59,
+     "to_review": 50
+    }
+   },
+   "sources": [
+    "cpython-docs-v3-10-0",
+    "django-docs-0db8bf3",
+    "numpy-docs-557a752",
+    "postgresql-docs-d74a366",
+    "python-devguide-7dcba58",
+    "python-peps-02d07ca",
+    "rust-book-72b2348",
+    "rust-reference-b17be54",
+    "standard-ebooks-github",
+    "pmc-oa-cloud"
+   ],
+   "tokens_frozen_v1_tokenizer": {
+    "by_split": {
+     "test": 840263,
+     "train": 6753998,
+     "validation": 446201
+    },
+    "documents": 1416,
+    "train_by_domain": {
+     "narrative_essays": 2169132,
+     "natural_sciences": 80584,
+     "programming": 4504282
+    }
+   }
+  },
+  "f4_02_publish": {
+   "draft": "research/f4/f4-02-publish-authorization.draft.json",
+   "draft_sha256": "0644cd5bb5106fa2cc75ee65dd0f53cc1f0601e8cab40bc923e663a22c551b35",
+   "expected_usd": 0.021,
+   "worst_case_usd": 0.0631
+  }
+ },
+ "kind": "nightfall-zero consolidated owner approval bundle",
+ "not_included": "First Intelligence campaign (research/first-intelligence/authorization.draft.json, USD 12.00 proposed): separate signature after the A0 results",
+ "signed_on": "",
+ "status": "UNSIGNED DRAFT",
+ "worst_case_total_usd": 1.0294
+}

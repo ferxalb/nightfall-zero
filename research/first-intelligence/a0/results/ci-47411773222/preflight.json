@@ -1,0 +1,34 @@
+{
+ "launch": {
+  "a0": "research/first-intelligence/a0/authorization-a0-deep.signed.json"
+ },
+ "source_tree_sha256": "fa31b137996b0f7da4c4b082d44c6236f67d9238186b313f7cd6255559c38792",
+ "plan": {
+  "name": "gpu-a0-deep",
+  "kind": "gpu",
+  "gpu": "A100-80GB",
+  "gpu_count": 1,
+  "cpu_cores": 4.0,
+  "memory_gib": 24.0,
+  "est_duration_s": 600,
+  "timeout_s": 840,
+  "max_retries": 0,
+  "est_extra_infra_usd": 0.25,
+  "est_storage_gib": 0.0,
+  "termination": "SEPARATE A0 authorization, implies NO training: infra.modal.a0_deep.run on cuda; throwaway random-init models, torch.randint test tensors, no data, no snapshot, no checkpoint, nothing kept but the returned JSON; arms start only within a 700 s internal budget, a per-arm alarm stops any arm at 760 s, failed/OOM/timed-out arms are recorded, never retried; 60 GiB allocator cap; hard timeout 840 s; no retries",
+  "plan_sha256": "df30a275c84b57bf4c143102e8c2032595fe1e899325d86c68ba418671fa69c3",
+  "expected_usd": 0.7616,
+  "worst_case_usd": 0.9663,
+  "pricing_source": "https://modal.com/pricing",
+  "pricing_verified_on": "2026-12-02",
+  "note": "estimate only; not a spending cap; re-verify pricing",
+  "dry_run": true
+ },
+ "envelope": {
+  "plan_sha256": "df30a275c84b57bf4c143102e8c2032595fe1e899325d86c68ba418671fa69c3",
+  "expected_usd": 0.7616,
+  "worst_case_usd": 0.9663,
+  "a0_limit_usd": "1.00",
+  "within_limit": true
+ }
+}

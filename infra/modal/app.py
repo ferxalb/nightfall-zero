@@ -28,10 +28,16 @@ app = modal.App(APP_NAME, include_source=False)
 # Built from uv.lock (frozen): the lockfile, not a pip range, determines every package version.
 # Validation sources are explicit mounts; no project installation or automatic source discovery is required.
 _REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo")
-if modal.is_local():
+
+
+def _build_image(apt: tuple[str, ...] = ()):
+    """The lock-governed image. ``apt=()`` is the shared image exactly as before; the A0-deep image adds ``gcc``
+    (the Triton launcher that torch.compile builds needs a C compiler) as a separate, independently built image."""
+    base = modal.Image.debian_slim(python_version="3.11")
+    if apt:
+        base = base.apt_install(*apt)
     image = (
-        modal.Image.debian_slim(python_version="3.11")
-        .uv_sync(
+        base.uv_sync(
             str(_REPO),
             extras=["neural", "dev", "tokenizer", "scale"],
             frozen=True,
@@ -48,9 +54,15 @@ if modal.is_local():
         image = image.add_local_dir(_REPO / directory, f"/repo/{directory}", ignore=checks.source_ignored)
     for resource in checks.SOURCE_FILES:
         image = image.add_local_file(_REPO / resource, f"/repo/{resource}")
+    return image
 
+
+if modal.is_local():
+    image = _build_image()
+    a0_image = _build_image(("gcc",))
 else:  # module launcher imports /repo/infra/modal/app.py; image is already built
     image = modal.Image.debian_slim(python_version="3.11")
+    a0_image = image
 
 # One Volume per storage category; the training job gets only snapshots/tokenizers/checkpoints/metrics.
 volumes = {cat: modal.Volume.from_name(f"nz-{cat}", create_if_missing=True) for cat in VOLUME_CATEGORIES}
@@ -316,7 +328,21 @@ def gpu_f5_profile_remote(expected_source_sha256: str | None = None) -> dict:
     return {"source_tree": src, "hardware": hw, "environment": env, "result": checks.plain(f5_profile.run("cuda"))}
 
 
-RESULT_DIRS = {"gpu_f5_profile": "research/f5/results"}  # default research/f4/results (F4-00-R evidence)
+@_fn("gpu_a0_deep", image=a0_image)
+def gpu_a0_deep_remote(expected_source_sha256: str | None = None) -> dict:
+    import torch
+
+    from infra.modal import a0_deep
+
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    torch.backends.cuda.matmul.allow_tf32 = False  # every arm sets its own precision; FP32 between arms
+    torch.backends.cudnn.allow_tf32 = False
+    hw = checks.plain(checks.gpu_hardware(allow_bf16=True))  # BF16 arms: the BF16 kernel smoke test must pass too
+    env = checks.plain(checks.env_report())
+    return {"source_tree": src, "hardware": hw, "environment": env, "result": checks.plain(a0_deep.run("cuda"))}
+
+
+RESULT_DIRS = {"gpu_f5_profile": "research/f5/results", "gpu_a0_deep": "research/first-intelligence/a0/results"}  # default research/f4/results (F4-00-R evidence)
 
 
 def _save_result(job: str, source_sha256: str, payload: dict) -> Path:
@@ -387,6 +413,16 @@ def run_job(job: str, authorization: str) -> None:
         result = _run_recorded(job, gpu_f5_profile_remote, local["sha256"])
         assert result["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
         print(json.dumps({"hardware": result["hardware"], "rows": result["result"]["rows"]}, indent=2))
+    elif job == "gpu_a0_deep":
+        import json
+
+        from infra.modal import a0_deep_plan
+
+        local = checks.source_digest(_REPO)
+        a0_deep_plan.require_plan_approval(Path(authorization), local["sha256"])  # signed, tree-bound, within USD 1.00
+        result = _run_recorded(job, gpu_a0_deep_remote, local["sha256"])
+        assert result["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
+        print(json.dumps({"hardware": result["hardware"], "summary": result["result"]["summary"]}, indent=2))
     elif job == "gpu_growth_integrity":
         import json
 

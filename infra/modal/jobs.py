@@ -306,3 +306,9 @@ JOBS["gpu_f5_profile"] = JobPlan(
     "memory, forward FLOPs/token) and the SEI->dense-HiRes parity check; no data, no snapshot, no checkpoint, weights "
     "discarded; non-finite loss or failed parity raises; hard timeout 900 s; no retries",
 )
+
+# First Intelligence A0-deep profiling (prepared 2026-12-04; NOT launched). Body: infra/modal/a0_deep.py; plan, envelope
+# and the signed-approval check: infra/modal/a0_deep_plan.py; README: research/first-intelligence/a0/README.md.
+from infra.modal.a0_deep_plan import PLAN as _A0_DEEP_PLAN  # noqa: E402
+
+JOBS["gpu_a0_deep"] = _A0_DEEP_PLAN

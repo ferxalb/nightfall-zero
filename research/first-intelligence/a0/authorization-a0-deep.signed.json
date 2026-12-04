@@ -1,0 +1,16 @@
+{
+ "a0_limit_usd": "1.00",
+ "action": "gpu-a0-deep",
+ "approver": "Fernando Albornoz (owner, written authorization in session 2026-12-04: 'Procede con la aprobaci\u00f3n consolidada de A0 Deep y publicaci\u00f3n F4-02 mediante el mecanismo de permisos que funcion\u00f3 anteriormente'; A0 limit USD 1.00, F4-02 worst case USD 0.0631)",
+ "description": "gpu-a0-deep (First Intelligence A0-deep: kernel breakdown, achieved TFLOP/s, precision (FP32/TF32/selective BF16) with step-0 parity, fusion (torch.compile, fused AdamW, chunked CE), temporal/MoE backends and a size ladder d256..d768 + 4-loop variants on ONE A100-80GB; throwaway random-init models, torch.randint test tensors; NOT training, no data, no checkpoint)",
+ "expected_usd": 0.7616,
+ "gpu": "A100-80GB x1, no substitution; max_retries 0; hard timeout 840 s",
+ "implies_no_training_authorization": true,
+ "job": "gpu_a0_deep",
+ "launcher": "modal run -m infra.modal.app::run_job --job gpu_a0_deep --authorization <signed copy>",
+ "owner": "Fernando Albornoz",
+ "plan_sha256": "df30a275c84b57bf4c143102e8c2032595fe1e899325d86c68ba418671fa69c3",
+ "signed_on": "2026-12-04",
+ "source_tree_sha256": "fa31b137996b0f7da4c4b082d44c6236f67d9238186b313f7cd6255559c38792",
+ "worst_case_usd": 0.9663
+}

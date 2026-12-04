@@ -1,0 +1,303 @@
+{
+ "counts": {
+  "eligible": 2254,
+  "eligible_by_domain": {
+   "legal": 793,
+   "narrative_essays": 18,
+   "natural_sciences": 13,
+   "programming": 1430
+  },
+  "eligible_by_domain_split": {
+   "legal|test": 7,
+   "legal|train": 727,
+   "legal|validation": 59,
+   "narrative_essays|test": 2,
+   "narrative_essays|train": 16,
+   "natural_sciences|test": 1,
+   "natural_sciences|train": 11,
+   "natural_sciences|validation": 1,
+   "programming|test": 75,
+   "programming|train": 1243,
+   "programming|validation": 112
+  },
+  "eligible_by_source": {
+   "cpython-docs-v3-10-0": 10,
+   "django-docs-0db8bf3": 223,
+   "govinfo-bills-118-scale": 793,
+   "numpy-docs-557a752": 120,
+   "pmc-oa-cloud": 13,
+   "postgresql-docs-d74a366": 332,
+   "python-devguide-7dcba58": 35,
+   "python-peps-02d07ca": 510,
+   "rust-book-72b2348": 98,
+   "rust-reference-b17be54": 102,
+   "standard-ebooks-github": 18
+  },
+  "eligible_by_split": {
+   "test": 85,
+   "train": 1997,
+   "validation": 172
+  },
+  "eligible_with_normalized_language_tag": 0,
+  "needs_individual_decision_quality_flags": 63,
+  "promoted": 2483,
+  "quarantined": 229,
+  "quarantined_by_domain": {
+   "narrative_essays": 29,
+   "natural_sciences": 200
+  },
+  "quarantined_by_first_reason": {
+   "no_admission_rule_spec": 200,
+   "rule:required_rights_marker_missing": 29
+  },
+  "quarantined_by_reason_any": {
+   "no_admission_rule_spec": 200,
+   "rule:required_rights_marker_missing": 29,
+   "unregistered_source": 200
+  },
+  "quarantined_by_source": {
+   "openstax-physics-294b565": 39,
+   "openstax-university-physics-93d499e": 161,
+   "standard-ebooks-github": 29
+  }
+ },
+ "drafts": {
+  "consolidated_approval_documents_sha256": "92371bcbd6333671c163bb85455dde31b87656f8624c3ccc8327b8f447348131",
+  "decisions_to_make": 475,
+  "rules": {
+   "cpython-docs-v3-10-0": "a2310780555af3edef41c0a45322450663de0b29c09fcc42dfd1dc4d1e0fd967",
+   "django-docs-0db8bf3": "f5cf0dac7d4b1df24fb837b808fec8851e7e0755ab414e6d8c6ed45e674c55da",
+   "govinfo-bills-118-scale": "b6b9c160d8a316e4f58cb6c22336202aa11a849837e0c73f71ede8ede51ba7ec",
+   "numpy-docs-557a752": "12114dcd6caabdebb358a35142a6f2ae1798746122cbdbb7536c4f09f6fc7bbe",
+   "pmc-oa-cloud": "36895f96b41e697f604ec27f1c9ac7decbaf7d99ee5f3b42d1d288215c65bcb0",
+   "postgresql-docs-d74a366": "9f86e8d37d4743a398a2a94da8bc41826290f3d3909f4496dd30c25284119853",
+   "python-devguide-7dcba58": "387f2220aea57ca6a2211b39159c81f9af5775fe8bf1cecac34594835ec67ed3",
+   "python-peps-02d07ca": "8120814cc42a7130a0b2e110737d526f6007f0b362688d1a67c782fcb20bb771",
+   "rust-book-72b2348": "5a06c65f373453b7636a2ab51c284dd153072d29efc2eca11998a8a47b42f58c",
+   "rust-reference-b17be54": "f1597e3882751164c7e7ddeb6bc3bb57fbcbb44d65306b0e5b58705f6ab6d5c3",
+   "standard-ebooks-github": "ce7f5e6d66d4f4324500a7136a553cdd3b720357fedc8a82229e3d22506e558e"
+  }
+ },
+ "duplicates": {
+  "family_jaccard": 0.25,
+  "lsh": {
+   "family_candidates_verified": 41494,
+   "near_candidates_verified": 830,
+   "oversize_buckets": 1
+  },
+  "near_threshold": 0.8,
+  "of_v1": {
+   "exact_duplicate_of_v1": 0,
+   "near_duplicate_of_v1": 0,
+   "normalized_duplicate_of_v1": 0
+  },
+  "pairs": [],
+  "within_batch": {
+   "exact_duplicate_within_batch": 0,
+   "near_duplicate_within_batch": 0,
+   "normalized_duplicate_within_batch": 0
+  }
+ },
+ "generated_by": "scripts/fi_corpus_reconcile.py reconcile (deterministic; metadata only, no corpus text)",
+ "inputs": {
+  "documents_parquet_sha256": "4957706753cb566ce8daf2e50b1fb6d463067a09960501b3d4afa2ca94211a06",
+  "expansion_parquet_sha256": "b21576790853ca6fa443903d388a34d5b9236a4f9a757439d235075595c873f4",
+  "govinfo_archive_sha256": "14500bf86c37963ca0bf862569ec9f328f5d3ab16083f14eb8358408e58d849b",
+  "hf_commit": "c97e4f47de8cf87f57230045d98dcb9d2551fb2d",
+  "hf_dataset": "ferxalb/nightfall-zero-corpus",
+  "quarantine_dataset": "ferxalb/nightfall-zero-f3b-quarantine@9d16a910653e25389c3c788d0124700d2b306e12",
+  "release": "releases/2026-12-04-promoted-49577067",
+  "root_release_manifest_sha256": "8f7102e2d443bf76ac68df4ccaba9cb5580a33c82ddddef90811908de8d24061",
+  "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+  "v1_snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb"
+ },
+ "manifest_reconciliation": {
+  "explanation": "1,162 = the v1 frozen snapshot (unchanged). 1,498 = candidates/review-*.jsonl awaiting technical admission. The 2,483 promoted = documents from the owner-approved expansion parquet (quarantine repo) plus legacy pending candidates; pending ids that the expansion also holds were promoted in their expansion version. Pending rows not promoted stay pending. None of the 2,483 is a v1 document. The root manifest was not updated by the promotion commit; neither number is an admission.",
+  "pending_ids_also_in_expansion_promoted_from_expansion": 127,
+  "pending_not_promoted": 546,
+  "pending_not_promoted_by_source": {
+   "govinfo-bills-118-scale": 1,
+   "pmc-oa-cloud": 545
+  },
+  "pending_review_files": "candidates/review-000..005.jsonl (1,498 rows, all split=unassigned)",
+  "pending_review_rows": 1498,
+  "promoted": 2483,
+  "promoted_audit_json": 2483,
+  "promoted_by_pool": {
+   "expansion_owner_statement_2026-12-04": 1658,
+   "legacy_pending_review": 825
+  },
+  "promoted_by_pool_and_source": {
+   "expansion_owner_statement_2026-12-04|cpython-docs-v3-10-0": 10,
+   "expansion_owner_statement_2026-12-04|django-docs-0db8bf3": 223,
+   "expansion_owner_statement_2026-12-04|numpy-docs-557a752": 120,
+   "expansion_owner_statement_2026-12-04|openstax-physics-294b565": 39,
+   "expansion_owner_statement_2026-12-04|openstax-university-physics-93d499e": 161,
+   "expansion_owner_statement_2026-12-04|postgresql-docs-d74a366": 332,
+   "expansion_owner_statement_2026-12-04|python-devguide-7dcba58": 34,
+   "expansion_owner_statement_2026-12-04|python-peps-02d07ca": 510,
+   "expansion_owner_statement_2026-12-04|rust-book-72b2348": 98,
+   "expansion_owner_statement_2026-12-04|rust-reference-b17be54": 102,
+   "expansion_owner_statement_2026-12-04|standard-ebooks-github": 29,
+   "legacy_pending_review|govinfo-bills-118-scale": 793,
+   "legacy_pending_review|pmc-oa-cloud": 13,
+   "legacy_pending_review|python-devguide-7dcba58": 1,
+   "legacy_pending_review|standard-ebooks-github": 18
+  },
+  "promoted_in_v1": 0,
+  "root_admitted_equals_v1_snapshot": true,
+  "root_manifest": {
+   "admitted": 1162,
+   "pending_by_source": {
+    "govinfo-bills-118-scale": 794,
+    "pmc-oa-cloud": 558,
+    "python-devguide-7dcba58": 35,
+    "python-peps-02d07ca": 90,
+    "standard-ebooks-github": 21
+   },
+   "pending_review": 1498
+  }
+ },
+ "predicted_snapshot": {
+  "assumes": "every eligible document is approved by the signed rules exactly as listed, govinfo curated by curate_records",
+  "config_allowed_licenses": [
+   "0BSD",
+   "Apache-2.0",
+   "BSD-2-Clause",
+   "BSD-3-Clause",
+   "CC-BY-2.0",
+   "CC-BY-2.5",
+   "CC-BY-3.0",
+   "CC-BY-4.0",
+   "CC0-1.0",
+   "MIT",
+   "NZ-PEP-PUBLIC-DOMAIN-DEDICATION",
+   "PSF-2.0",
+   "PostgreSQL",
+   "US-GOV-17-USC-105",
+   "US-PD-pre-1931-publication"
+  ],
+  "documents": 3416,
+  "snapshot_id": "71a01c6cc01ffc769ac6171e8ec96c01c6594fe25e016874a7df3e6cf43793db"
+ },
+ "splits_and_leakage": {
+  "batch_documents_joined_v1_families": 74,
+  "family_split_leaks_v2": 0,
+  "leakage_rounds": [
+   {
+    "links": 0,
+    "material_heldout": 23,
+    "material_involving_batch": 22,
+    "round": 0
+   },
+   {
+    "links": 22,
+    "material_heldout": 5,
+    "material_involving_batch": 4,
+    "round": 1
+   },
+   {
+    "links": 26,
+    "material_heldout": 2,
+    "material_involving_batch": 1,
+    "round": 2
+   },
+   {
+    "links": 27,
+    "material_heldout": 1,
+    "material_involving_batch": 0,
+    "round": 3
+   }
+  ],
+  "scalable_audit_v2": {
+   "candidates_verified": 692,
+   "documents": 3416,
+   "documents_by_split": {
+    "test": 174,
+    "train": 2965,
+    "validation": 277
+   },
+   "exact_cross_split_pairs": 0,
+   "near_pairs_cross_split": 0,
+   "near_pairs_total": 0,
+   "ok": true,
+   "oversize_buckets": 0,
+   "sha256": "38bc1e47597195f677c3daec07d82844ed13e893fdd736b4c5d541cc29d369e4"
+  },
+  "v1_assignments_unchanged": true
+ },
+ "synthetic_exclusion": {
+  "curriculum_objective_sha256": [
+   "0c1e8ec942bd8cb1377ed694b4c5fcb4975a11c72af130576707c70a3287ece6",
+   "0d883031ae867e35aa0c6eb2129244a3330d15140bc28bb810e0e8dd5479c7f3",
+   "0edf1dfa42223e872285a0b95f6493d2c1680d8bba1419c925b3cd2cf70eff66",
+   "261f4bd106c3d72bd3ee7471c9056d83612a4f75b0d1f69a224d0ac24700aa61",
+   "382070592ebdf3a2f50860af4a23b7352a5fa6125e662e09c6eb6914f1bf6268",
+   "38627c121d36d7d24dee0b417727eba9774f6943e00f9a028fdd066cd6b6a00c",
+   "47c7bf61891546c8deb91603743f3182a917ef8fd7bf9b9157a046b36ba7af03",
+   "4bcb4c7b1efcf2428a42f6cbc771d0d3ceddee46ba40ff6a96e638cfef457ded",
+   "4cd76580e4a51c56438e75971259968cb7d2720c39ee49e12139b555f1d8170a",
+   "5f9b6c649c47c2e8da2b847795a6ce844fb6a48b5ae4e34590cb2ba561672a51",
+   "b25f8a66010dfd382bb3951ab43852d075e84d0ad5516c6218acf97fb0921dfe",
+   "b9a4c50933c662d116da468f969283f4b9bac58a234d8e771ed0d183623ffb16",
+   "bf0c4b94a26d5b953b1ec59eecf28aa1d1a0b4d57cf67e0638031ad140d16b60",
+   "c9cb6af25073d852ee04c9aa68a598e73fcb559d2485ad61718b2f7c9833bb40",
+   "d7f0da21fd80a2311bd91c59797fe572d39ad3f24eb8d58f8aa51d09bea65611",
+   "e074ad49af94b77d7335b8dec88fb705d6b3a20e3566e32ee921ce3ffc21dc39",
+   "f16b4500210a2fec18a33411845494535066991d2ba801830d552bf86ef8aab1",
+   "f46b4da2aa4b35c1d71fee891504a0dbc57c35fed1ee296ddfe908415eb99fac",
+   "f67a8ff2cacef78147fd789803104b76f40f0147aa706cdd6835ef845d467408",
+   "fc0b14c7abfd2d4be167661c9a4425ee27358d88b347a38ae118a585c0c3b71b",
+   "ff137d0b6e7a5b407c194bf0a3f228dbe48a3d3f2fa75d7c70a16b2899fea3e6"
+  ],
+  "curriculum_originals": {
+   "blob_and_text_reproduced": 21
+  },
+  "curriculum_records": 21,
+  "objective_found_in_any_batch_text": 0,
+  "possible_generated_text": [],
+  "project_authored_text": []
+ },
+ "tokens_frozen_v1_tokenizer": {
+  "batch_eligible_by_domain_split": {
+   "legal": {
+    "test": 165562,
+    "train": 1387382,
+    "validation": 128415
+   },
+   "narrative_essays": {
+    "test": 405736,
+    "train": 2169132
+   },
+   "natural_sciences": {
+    "test": 7806,
+    "train": 80584,
+    "validation": 7366
+   },
+   "programming": {
+    "test": 427706,
+    "train": 4671150,
+    "validation": 447216
+   }
+  },
+  "batch_eligible_by_split": {
+   "test": 1006810,
+   "train": 8308248,
+   "validation": 582997
+  },
+  "f5_train_tokens_non_v1": 8308248,
+  "genesis_train_tokens_v1_plus_v2": 14968816,
+  "unit": "SentencePiece pieces per curated document (tokenizer-bpe8192, no BOS/EOS), summed",
+  "v1_by_split": {
+   "test": 776958,
+   "train": 6660568,
+   "validation": 655555
+  },
+  "v1_train_by_domain": {
+   "legal": 820922,
+   "narrative_essays": 2696943,
+   "natural_sciences": 1784753,
+   "programming": 1357950
+  }
+ }
+}

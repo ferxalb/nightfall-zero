@@ -1,0 +1,281 @@
+# ruff: noqa: E501
+"""First Intelligence (FI) campaign trainer: the validated Foundation architecture at any size, trained on a frozen snapshot
+with validation-based stopping and an append-only checkpoint history. Design: research/first-intelligence/CAMPAIGN.md.
+
+Data: ONLY ``fast.verified_rows`` (``load_snapshot`` + content-address + provenance checks) of the bound snapshot's TRAIN
+split; VALIDATION for evaluation and stopping; the TEST split is never read. Packing is the F3-A packing (``pack``).
+Optimizer/schedule: the F3-A ones (AdamW, warmup + cosine, router group at the global lr). Loss: ``foundation_loss``
+(``ignore_index`` implementation). Grouped expert backend releases unrouted expert gradients every step (oracle parity).
+
+Stopping (first reached wins, all recorded): step / token / epoch limit; wall-clock or estimated-cost limit; non-finite
+loss; divergence (validation bits/byte above the best by ``diverge_margin_bpb``); early stop (no validation improvement
+larger than ``min_delta_bpb`` for ``patience`` consecutive evaluations).
+
+Outputs (a NEW directory; it must not exist): ``step-NNNNNN.pt`` (weights at every evaluation, append-only),
+``checkpoint.pt`` (full resumable state at the stop), ``manifest.json`` (snapshot / tokenizer / config / seed binding),
+``metrics.jsonl``, ``summary.json``, ``integrity.json`` (sha256 of every .pt), ``status.json``.
+
+Authorization: a GPU run needs an owner-signed authorization binding this config's sha256 and the snapshot / tokenizer
+manifests (checked here and, for the paid job, again by ``infra/modal/fi_plan.require_approval``). A CPU smoke run
+(``smoke=True``) needs none, is refused on CUDA and is capped at ``SMOKE_MAX_STEPS`` updates.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import math
+import random
+import time
+from pathlib import Path
+
+import torch
+
+from rina.architecture.config import FoundationConfig
+from rina.architecture.foundation import Foundation, foundation_loss
+from rina.data.learning import fast
+from rina.data.learning.packing import pack
+from rina.data.learning.tokenizer import Tokenizer, digest
+from rina.training.engine import tensors
+from rina.training.f3a import EvalSet, evaluate_f3
+from rina.training.rs01 import make_optimizer, make_schedule
+from rina.training.step import checkpoint_state
+
+ACTION = "first-intelligence-campaign"
+SMOKE_MAX_STEPS = 50
+REQUIRED = (
+    "name", "model", "seed", "data_seed", "batch_size", "seq_len", "lr", "router_lr", "min_lr_ratio", "warmup_steps",
+    "weight_decay", "betas", "eps", "clip_norm", "balance_coef", "precision", "max_steps", "max_epochs",
+    "max_supervised_tokens", "max_seconds", "max_cost_usd", "hourly_rate_usd", "eval_every", "patience",
+    "min_delta_bpb", "diverge_margin_bpb", "device",
+)  # fmt: skip
+PRECISIONS = ("fp32", "tf32")  # bf16 enters only after the A0 parity evidence (research/first-intelligence/a0/)
+
+
+def config_sha256(cfg: dict) -> str:
+    return hashlib.sha256(json.dumps(cfg, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def file_sha256(path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def validate_config(cfg: dict) -> FoundationConfig:
+    missing = [k for k in REQUIRED if k not in cfg]
+    if missing:
+        raise ValueError(f"missing config keys: {missing}")
+    if cfg["precision"] not in PRECISIONS:
+        raise ValueError(f"precision must be one of {PRECISIONS} until A0 validates selective BF16")
+    if not 0 <= cfg["warmup_steps"] < cfg["max_steps"] or cfg["eval_every"] < 1 or cfg["patience"] < 1:
+        raise ValueError("inconsistent schedule / evaluation settings")
+    if cfg["seq_len"] != cfg["model"].get("train_seq_len", 512):
+        raise ValueError("seq_len must equal model.train_seq_len")
+    model_cfg = FoundationConfig(**cfg["model"])
+    if model_cfg.vocab != 8192:
+        raise ValueError("the frozen tokenizer lineage has 8192 pieces")
+    return model_cfg
+
+
+def check_authorization(auth: dict | None, cfg: dict, binding: dict, smoke: bool) -> None:
+    if smoke:
+        if torch.device(cfg["device"]).type != "cpu" or cfg["max_steps"] > SMOKE_MAX_STEPS:
+            raise PermissionError(f"a smoke run is CPU-only and at most {SMOKE_MAX_STEPS} updates")
+        return
+    if not auth or not auth.get("owner") or not str(auth.get("approver", "")).strip() or not auth.get("signed_on"):
+        raise PermissionError("owner-signed first-intelligence authorization required")
+    if auth.get("action") != ACTION:
+        raise PermissionError("authorization is for another action")
+    if binding["config_sha256"] not in (auth.get("configs") or {}).values():
+        raise PermissionError("authorization does not bind this config")
+    for key in ("snapshot", "snapshot_manifest_sha256", "tokenizer_manifest_sha256"):
+        if auth.get(key) != binding[key]:
+            raise PermissionError(f"authorization does not bind {key}")
+
+
+class Stopper:
+    """Validation-based stopping. ``update`` returns a stop reason or None."""
+
+    def __init__(self, patience: int, min_delta: float, diverge_margin: float):
+        self.patience, self.min_delta, self.diverge_margin = patience, min_delta, diverge_margin
+        self.best, self.best_step, self.stale = math.inf, None, 0
+
+    def update(self, step: int, bpb: float) -> str | None:
+        if not math.isfinite(bpb):
+            return "nonfinite_validation"
+        if bpb < self.best - self.min_delta:
+            self.best, self.best_step, self.stale = bpb, step, 0
+            return None
+        if bpb < self.best:  # improvement below the threshold still moves the best, but counts as stale
+            self.best, self.best_step = bpb, step
+        self.stale += 1
+        if bpb > self.best + self.diverge_margin:
+            return "divergence"
+        if self.stale >= self.patience:
+            return "early_stop"
+        return None
+
+
+def run(config: dict, snapshot, tokenizer_dir, output, authorization: dict | None = None, smoke: bool = False) -> dict:
+    cfg = dict(config)
+    model_cfg = validate_config(cfg)
+    snapshot, tokenizer_dir, output = Path(snapshot), Path(tokenizer_dir), Path(output)
+    binding = {
+        "config_sha256": config_sha256(cfg),
+        "snapshot": snapshot.name,
+        "snapshot_manifest_sha256": digest(snapshot / "manifest.json"),
+        "tokenizer_manifest_sha256": digest(tokenizer_dir / "manifest.json"),
+    }
+    check_authorization(authorization, cfg, binding, smoke)
+    device = cfg["device"]
+
+    train_docs = fast.verified_rows(snapshot, "train")
+    val_docs = fast.verified_rows(snapshot, "validation")
+    if not train_docs or {d["document_id"] for d in train_docs} & {d["document_id"] for d in val_docs}:
+        raise ValueError("empty train split or train/validation overlap")
+    tok = fast.CachedTokenizer(Tokenizer(tokenizer_dir, snapshot.name))
+    if tok.manifest["snapshot_manifest_sha256"] != binding["snapshot_manifest_sha256"]:
+        raise ValueError("snapshot manifest changed after tokenizer fit")
+    domains = fast.domain_map([*train_docs, *val_docs])
+    seq = cfg["seq_len"]
+    eval_set = EvalSet("validation", list(pack(val_docs, tok, seq)), tok, val_docs, domains, device)
+    unique_per_epoch = sum(max(0, len(tok.encode(d["text"])) - 1) for d in train_docs)
+
+    if torch.device(device).type == "cuda":
+        torch.backends.cuda.matmul.allow_tf32 = cfg["precision"] == "tf32"
+        torch.backends.cudnn.allow_tf32 = cfg["precision"] == "tf32"
+    random.seed(cfg["seed"])
+    torch.manual_seed(cfg["seed"])
+    model = Foundation(model_cfg).to(device)
+    n_params = sum(p.numel() for p in model.parameters())
+    optimizer = make_optimizer(model, cfg)
+    scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, make_schedule(cfg))
+    grouped = model_cfg.expert_backend == "grouped"
+
+    output.mkdir(parents=True, exist_ok=False)  # append-only: never reuse a directory
+    manifest = {
+        "action": ACTION,
+        "binding": binding,
+        "config": cfg,
+        "smoke": smoke,
+        "authorization": {k: authorization.get(k) for k in ("approver", "signed_on", "plan_sha256")}
+        if authorization
+        else None,
+        "torch": str(torch.__version__),
+        "cuda": str(torch.version.cuda),
+        "parameters": n_params,
+        "isolation": {
+            "train_documents": len(train_docs),
+            "validation_documents": len(val_docs),
+            "test_split_read": False,
+        },
+        "unique_supervised_positions_per_epoch": unique_per_epoch,
+        "evaluation_set": eval_set.summary(),
+    }
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=1, allow_nan=False) + "\n")
+
+    def log(row):
+        with (output / "metrics.jsonl").open("a") as f:
+            f.write(json.dumps(row, allow_nan=False) + "\n")
+
+    stopper = Stopper(cfg["patience"], cfg["min_delta_bpb"], cfg["diverge_margin_bpb"])
+    evals: dict[int, dict] = {}
+
+    def evaluate(step: int) -> str | None:
+        res = evaluate_f3(model, eval_set, cfg["batch_size"])
+        evals[step] = {k: res[k] for k in ("ce", "bits_per_byte", "by_domain", "router_load")}
+        path = output / f"step-{step:06d}.pt"
+        torch.save({"step": step, "architecture": model_cfg.architecture_dict(), "model": model.state_dict()}, path)
+        log({"step": step, "evaluation": evals[step], "checkpoint": path.name})
+        return stopper.update(step, res["bits_per_byte"])
+
+    started = time.monotonic()
+    step = supervised = epoch = 0
+    stop = evaluate(0)
+    train_seconds, losses = 0.0, []
+    while stop is None:
+        if epoch >= cfg["max_epochs"]:
+            stop = "epoch_limit"
+            break
+        packed = list(pack(train_docs, tok, seq, cfg["data_seed"], epoch))
+        for offset in range(0, len(packed), cfg["batch_size"]):
+            if step >= cfg["max_steps"]:
+                stop = "step_limit"
+                break
+            batch = packed[offset : offset + cfg["batch_size"]]
+            n = sum(p.supervised_tokens for p in batch)
+            wall = time.monotonic() - started
+            if supervised + n > cfg["max_supervised_tokens"]:
+                stop = "token_limit"
+                break
+            if wall >= cfg["max_seconds"] or wall * cfg["hourly_rate_usd"] / 3600 >= cfg["max_cost_usd"]:
+                stop = "time_or_estimated_cost_limit"
+                break
+            if n == 0:
+                continue
+            t0 = time.monotonic()
+            ids, valid, reset = tensors(batch, device)
+            optimizer.zero_grad(set_to_none=True)
+            activity = model.expert_activity() if grouped else None
+            logits, _, balance, load = model(ids, valid=valid, reset=reset)
+            total, ce = foundation_loss(logits, balance, ids, valid, reset, cfg["balance_coef"], impl="ignore_index")
+            total.backward()
+            if grouped:
+                model.release_unrouted_expert_grads(activity.add(load))
+            grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip_norm"]))
+            optimizer.step()
+            scheduler.step()
+            loss = float(ce)
+            train_seconds += time.monotonic() - t0
+            step += 1
+            supervised += n
+            losses.append(loss)
+            if not math.isfinite(loss) or not math.isfinite(grad_norm):
+                stop = "nonfinite_loss"
+                break
+            log({"step": step, "ce": loss, "grad_norm": grad_norm, "lr": scheduler.get_last_lr()[0], "epoch": epoch,
+                 "supervised_tokens": supervised, "tokens_per_second": n / max(time.monotonic() - t0, 1e-9)})  # fmt: skip
+            if step % cfg["eval_every"] == 0:
+                stop = evaluate(step)
+                if stop:
+                    break
+        else:
+            epoch += 1
+            continue
+        break
+    if step not in evals and stop not in ("nonfinite_loss",):
+        evaluate(step)  # final point (its stop signal is irrelevant: we already stopped)
+    wall = time.monotonic() - started
+
+    torch.save({"action": ACTION, "binding": binding, "training": checkpoint_state(model, optimizer, step),
+                "scheduler": scheduler.state_dict(), "epoch": epoch, "supervised": supervised}, output / "checkpoint.pt")  # fmt: skip
+    integrity = {p.name: {"sha256": file_sha256(p), "bytes": p.stat().st_size} for p in sorted(output.glob("*.pt"))}
+    (output / "integrity.json").write_text(json.dumps({"files": integrity, "binding": binding}, indent=1) + "\n")
+    best = min(evals, key=lambda s: evals[s]["bits_per_byte"])
+    summary = {
+        "name": cfg["name"],
+        "parameters": n_params,
+        "stop": stop,
+        "steps": step,
+        "epochs_completed": epoch,
+        "supervised_tokens": supervised,
+        "passes_over_train": supervised / max(unique_per_epoch, 1),
+        "best_step": best,
+        "best_validation_bits_per_byte": evals[best]["bits_per_byte"],
+        "best_checkpoint": f"step-{best:06d}.pt",
+        "best_checkpoint_sha256": integrity[f"step-{best:06d}.pt"]["sha256"],
+        "final_train_ce_last50_mean": sum(losses[-50:]) / max(len(losses[-50:]), 1),
+        "evaluations": {str(k): v["bits_per_byte"] for k, v in sorted(evals.items())},
+        "train_seconds": train_seconds,
+        "wall_seconds": wall,
+        "train_tokens_per_second": supervised / max(train_seconds, 1e-9),
+        "estimated_usd_at_config_rate": wall * cfg["hourly_rate_usd"] / 3600,
+    }
+    (output / "summary.json").write_text(json.dumps(summary, indent=1, allow_nan=False) + "\n")
+    (output / "status.json").write_text(
+        json.dumps({"ok": stop not in ("nonfinite_loss", "nonfinite_validation"), "stop": stop}) + "\n"
+    )
+    return summary

@@ -1,0 +1,61 @@
+{
+ "action": "first-intelligence-campaign",
+ "approver": "",
+ "configs": {
+  "F1-d256-s20261219": "c960e99e6b131bff0dda6881026bc1e283564d7202167e1c8f8d90234d4734b6",
+  "F1-d256-s20261220": "0bc326b18e362eef2bf2ae53cf65d284a6d174b24edfa32143de0c003fee594b",
+  "F1-d256-s20261221": "6dc63f7152e15e6ecb6775a7ab6743b80753723f54fdf840e4a7cd7b1a817112",
+  "F1-d256-s20261222": "22c063d3944a89b0f9b15cabfdf9c0f735dc5bb9f49d063ee069fd4f1ebba300",
+  "W-d384-s20261219": "6e2398c872a6cc330056bfca505380069536b89718098d66922d75b9cff44091",
+  "W-d384-s20261220": "4efc698b253e8350a7144630fdb06c4e4aaaf833c2b0eba03594239e9c623d06",
+  "W-d384-s20261221": "ee67ea1ad953315c64c564e2f1ffe97a9e4f031c9254bc38ae30dd7a871ff65c",
+  "W-d384-s20261222": "29c8294e4c825735cae0c7088cb6f96867d38d58f6810f17d72a290664c60060",
+  "W-d512-s20261219": "795b724e564af702fa3de61b4329154eac026b2fc313a06a65faac11ed37d2a2",
+  "W-d512-s20261220": "50ed45996d21ce01f642e963e3d49a06d7040f4c67e997f77da9077304446c54",
+  "W-d512-s20261221": "1a776450c00a46a922b59fc62023350e1219fdb3e03b59ca142275e220f47149",
+  "W-d512-s20261222": "97684a5ea1b2a322d0ac317939c4cf87bf2b7605cae17baf887364dfdc3c9a17"
+ },
+ "execution_sources": {
+  "infra/modal/fi.py": "13c63256c8ac79ab3313be5d3c7ebd04e66c392773ce505bd27b97cd8e4a696f",
+  "infra/modal/fi_plan.py": "5d1822383a5c4a89bb90b40a0e0f0f72b42b0a5a2c7ebc3a8167155f9314d1f9",
+  "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
+  "src/rina/architecture/dispatch.py": "87f94f53573160f5fdfbf6f655d7262497b74eb8c969967e1b351e13633548bd",
+  "src/rina/architecture/foundation.py": "2003b9164740d1f1fecd990b09e31c1a3d4013fbb772b2114878674d3e27c2a6",
+  "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",
+  "src/rina/data/learning/fast.py": "97f2c06e2adaa862c2832c73f76e13503fb7c00a1ca1565eba854f5b44fd7a27",
+  "src/rina/data/learning/packing.py": "0e697118f5bbc329484a0620bb344c92d85b5dc66a688be1503b475e25740c9f",
+  "src/rina/data/learning/tokenizer.py": "db901001996b9b9d72123525eb567a1fca8c010c422b54788545b14639c2ac14",
+  "src/rina/training/engine.py": "9fdac983ee713a1fe6833b00fd9af078c2e4f67a2567429d8fe5d7e669839ff1",
+  "src/rina/training/f3a.py": "860388af500a114ad615a6013373059a3461420a21173e95aae0454ae480f405",
+  "src/rina/training/fi.py": "c250550f3970ce64d08f6a033fd73d5e968907a1cbf2050d01aff24e33ada8cf",
+  "src/rina/training/rs01.py": "e438cb90a21d383b31a77339e8cd9caa5e178b65267c8f1e25b31fb830223bdd",
+  "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c"
+ },
+ "implies": "phase L (4 arms) and, only if choose_main() returns a width, phase M (3 seeds of that width); nothing else; publication of the checkpoints is a separate CPU job",
+ "owner": "Fernando Albornoz",
+ "plans": {
+  "ladder/F1-d256": "2e2aa9aec0cd4347f7e17b5fc4fc5930506b66a600db29dc4187bf0ce84151d4",
+  "ladder/W-d384": "9fd6a94ba939b8a4e05bbc98ea9616d3bcb8fd0ef838566416ba470821330c6f",
+  "ladder/W-d512": "253467bfa24b0f7c3fa9fc67e7e70b4a4c0c95ee1041930a73a17c4311929643",
+  "main/F1-d256/20261220": "399a40b10922db2315929d69ac4fddef4a5bf5cf863d474827f193833a4fd42d",
+  "main/F1-d256/20261221": "4e21a526f0ae7d413284db47c970fc53b161523a5b0941f32ce1fafcee3b7da1",
+  "main/F1-d256/20261222": "336e9fba1f08108e51e806fe59fa849eb3cb6d8b51267d3390e351dd620f7e32",
+  "main/W-d384/20261220": "16ad4a099bc1ca082319d76e9d23bd150166176776cf311b40d56bbfb89a263f",
+  "main/W-d384/20261221": "7e9bd0433fa9669e44b1c021de9ebe55febbe4cbcef590750dbae7ed90687ebb",
+  "main/W-d384/20261222": "6142da2b052204355833c10eb3b2dacdb6def1654ad709a0f42032f1adc6bbbe",
+  "main/W-d512/20261220": "d4ae0f74dbf303a043917a1e17a051cd26e0eaf18a1b436ec618426aea922f2b",
+  "main/W-d512/20261221": "4ff8fca9f7f88e49b9c6d44b4155373335d1326f228b1d9274cecb613bd4b448",
+  "main/W-d512/20261222": "bd6aa251b4095c76335641bfbbb70ee057562bb37cd7c05d7b8de7fb41cff9f9"
+ },
+ "region": [
+  "us"
+ ],
+ "selection_rule_sha256": "f74596c242fe7c00cff3340736741e2459fe9a116fbb7848d49e17676f4c5e66",
+ "signed_on": "",
+ "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+ "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+ "spend_limit_usd": "12.00",
+ "tag": "fi-20261205",
+ "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
+ "worst_case_campaign_usd": 11.4771
+}

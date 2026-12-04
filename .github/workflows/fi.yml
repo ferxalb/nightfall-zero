@@ -1,0 +1,72 @@
+name: first-intelligence
+# First Intelligence campaign (research/first-intelligence/CAMPAIGN.md). Runs ONLY when research/first-intelligence/LAUNCH changes.
+# LAUNCH names ONE owner-signed copy of research/first-intelligence/authorization.draft.json: {"campaign": "<path>"}.
+# Preflight verifies it locally (no Modal call) for every arm; then phase L (4 arms) and phase M (3 seeds of the width chosen by
+# fi_plan.choose_main, or nothing). Evidence JSON (no checkpoints, no corpus text) is committed back.
+on:
+  push:
+    branches: ["main", "claude/rina-genesis-functional-hnxhud"]
+    paths: ["research/first-intelligence/LAUNCH"]
+permissions:
+  contents: write
+concurrency:
+  group: first-intelligence
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  PYTHONPATH: src:.
+  EV: research/first-intelligence/results/ci-${{ github.run_id }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Environment
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then echo "Modal token secrets missing"; exit 1; fi
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer --extra scale
+          mkdir -p "$EV"
+      - name: Preflight (no Modal call)
+        run: |
+          uv run --frozen python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from infra.modal import fi_plan
+          L = json.loads(Path("research/first-intelligence/LAUNCH").read_text())
+          for key in fi_plan.PLANS:
+              a = fi_plan.require_approval(L["campaign"], key)
+          Path(os.environ["EV"], "preflight.json").write_text(json.dumps({"launch": L, "tag": a["tag"], "budget": fi_plan.budget_report()}, indent=1))
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"AUTH={L['campaign']}\nTAG={a['tag']}\n")
+          print("PREFLIGHT OK", a["tag"])
+          PY
+      - name: Phase L — width ladder (4 x A100-80GB, sequential)
+        run: uv run --frozen python -m modal run -m infra.modal.fi --authorization "$AUTH" --phase ladder 2>&1 | tee "$EV/phase-l.log"
+      - name: Phase M — chosen width x 3 seeds (or stop)
+        run: uv run --frozen python -m modal run -m infra.modal.fi --authorization "$AUTH" --phase main 2>&1 | tee "$EV/phase-m.log"
+      - name: Fetch JSON evidence (no checkpoints)
+        if: always()
+        run: |
+          for d in ladder/F1-d256 ladder/W-d384 ladder/W-d512 ladder/W-d768 $(uv run --frozen python -m modal volume ls nz-fi "$TAG/main" 2>/dev/null | awk '{print $1}' | sed 's#^.*/main/#main/#'); do
+            for f in summary.json manifest.json integrity.json status.json metrics.jsonl; do
+              mkdir -p "$EV/$d"; uv run --frozen python -m modal volume get nz-fi "$TAG/$d/$f" "$EV/$d/$f" >/dev/null 2>&1 || true
+            done
+          done
+          { uv run --frozen python -m modal billing report --for today --json || true; } > "$EV/billing-today.json" 2>&1
+      - name: Preserve evidence (no checkpoints, no corpus text)
+        if: always()
+        run: |
+          git config user.name "fi-ci"; git config user.email "fi-ci@users.noreply.github.com"
+          find "$EV" -name '*.pt' -delete
+          git add "$EV"
+          git commit -m "test(fi): First Intelligence evidence from CI run ${{ github.run_id }} (outcome: ${{ job.status }})" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

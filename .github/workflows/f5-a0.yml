@@ -6,7 +6,7 @@ name: f5-a0
 # plan digest, source-tree binding, and worst case <= the signed A0 limit.
 on:
   push:
-    branches: ["claude/quirky-brown-b3lrqk"]
+    branches: ["main", "claude/rina-genesis-functional-hnxhud", "claude/quirky-brown-b3lrqk"]
     paths: ["research/f5/LAUNCH-A0"]
 permissions:
   contents: write
