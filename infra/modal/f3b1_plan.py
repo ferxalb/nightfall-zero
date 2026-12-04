@@ -29,7 +29,11 @@ ACTION_TRAIN = "f3b1-continuation"
 LIMIT_PREFLIGHT_USD = Decimal("0.50")
 LIMIT_TRAIN_USD = Decimal("10.00")  # proposal; the owner may sign a lower or higher limit, the binding is exact
 SEEDS = (20261210, 20261211, 20261212)
-ARM_NAMES = ("c-mix", "c-old", "f-short", "f-spread", "f-restart")
+ARM_NAMES = ("c-mix", "c-old", "f-short", "f-spread", "f-restart")  # all five stay implemented and designed
+ACTIVE_ARMS = (
+    "c-mix",
+    "c-old",
+)  # amendment 1 (research/f3b1/amendment-1.md): only these run; f-short/f-spread/f-restart are deferred
 F3A_CHECKPOINT_ROOT = "rina-f3a-20261210"
 OUTPUT_ROOT_PREFIX = "rina-f3b1"  # + "-<tag>" chosen at authorization; always a NEW path (append-only)
 EVAL_VOLUME = "nz-f3b1"  # new volume: all F3-B1 outputs; F3-A volumes are mounted read-only
@@ -49,8 +53,8 @@ _TRAIN = dict(
 )  # fmt: skip
 TRAIN_SEED = {
     seed: JobPlan(
-        name=f"f3b1-gpu-train-five-arms-seed-{seed}", est_duration_s=1600, timeout_s=2500,
-        termination="region us (broad, 1.15x); per-arm engine guards (wall and USD); no arm starts unless its estimated time fits before the internal deadline 2200 s; provider timeout 2500 s; one A100-80GB; no retries; network blocked; F3-A checkpoints/snapshots/tokenizer read-only",
+        name=f"f3b1-gpu-train-two-arms-seed-{seed}", est_duration_s=900, timeout_s=1500,
+        termination="region us (broad, 1.15x); per-arm engine guards (wall and USD); no arm starts unless its estimated time fits before the internal deadline 1300 s; provider timeout 1500 s; one A100-80GB; no retries; network blocked; F3-A checkpoints/snapshots/tokenizer read-only",
         **_TRAIN,
     )
     for seed in SEEDS

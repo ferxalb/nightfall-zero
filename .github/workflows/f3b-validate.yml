@@ -3,7 +3,7 @@ name: f3b-validate
 # tensors), imports of the Modal modules, the evaluation plan (USD 1.00 bound) and that the unsigned authorization draft is current.
 on:
   push:
-    branches: ["claude/bold-gauss-eu26wq"]
+    branches: ["claude/happy-tesla-fpbmik"]
     paths:
       - ".github/workflows/f3b-validate.yml"
       - "infra/modal/f3eval*.py"

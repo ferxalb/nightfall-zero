@@ -27,6 +27,7 @@ from infra.modal.f3a_plan import REGION
 from infra.modal.f3b1_plan import (
     ACTION_PREFLIGHT,
     ACTION_TRAIN,
+    ACTIVE_ARMS,
     APP_NAME,
     EVAL_VOLUME,
     F3A_CHECKPOINT_ROOT,
@@ -49,7 +50,7 @@ TOKENIZER_NAME = "tokenizer-bpe8192-f3"
 CONFIG_ROOT = "configs/f3b1"
 RESULT_DIR = "research/f3b1/results"
 ARM_ORDER = ("c-mix", "c-old", "f-short", "f-spread", "f-restart")
-JOB_DEADLINE_S = 2200.0  # internal; provider timeout 2500 s
+JOB_DEADLINE_S = 1300.0  # internal; provider timeout 1500 s (two arms)
 SAMPLING_DEADLINE_S = 1800.0
 STARTUP_RESERVE_S = 60.0
 ARM_SECONDS_PER_UPDATE = 0.25  # conservative vs the measured 0.139-0.189 s per update (F3-A), used only to decide whether another arm may start
@@ -286,7 +287,7 @@ def _train_job(approval: dict, seed: int) -> str:
     auth_path.write_text(json.dumps(approval, sort_keys=True), encoding="utf-8")
     protected_before = _sha(ckpt)
     result: dict = {**host, "seed": seed, "f3a_checkpoint_sha256_before": protected_before, "arms": {}}
-    for arm in ARM_ORDER:
+    for arm in (a for a in ARM_ORDER if a in ACTIVE_ARMS):  # amendment 1: deferred arms are never run
         name = f"f3b1-{arm}-s{seed}"
         cfg_path = Path("/repo") / CONFIG_ROOT / approval["tag"] / f"{name}.json"
         cfg = json.loads(cfg_path.read_text(encoding="utf-8"))

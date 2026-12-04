@@ -4,7 +4,7 @@ name: f3b1-validate
 # unsigned authorization drafts are current.
 on:
   push:
-    branches: ["claude/awesome-turing-mqlxi7"]
+    branches: ["claude/happy-tesla-fpbmik"]
     paths:
       - ".github/workflows/f3b1-validate.yml"
       - "infra/modal/f3b1*.py"

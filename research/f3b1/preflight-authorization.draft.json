@@ -7,10 +7,10 @@
   },
   "execution_sources": {
     "infra/modal/f3a_plan.py": "ad84db31e42ad48a6bf136f204e82042370720d3ae10ca294eedd3a4815bc5ec",
-    "infra/modal/f3b1.py": "f3e8eb993eae661a434b5670def92f9bda04e6cc39cc738f42a1363f76e0ee82",
-    "infra/modal/f3b1_plan.py": "cbbff45b3d5fd11e743a506468b024ca5e41e315b6cf1d3f0cf6dac6874de4af",
+    "infra/modal/f3b1.py": "44ad2b8bfbbe0f1a58c0f6a060c80ba0e87992d5a2261f1fdc730733f27a62f3",
+    "infra/modal/f3b1_plan.py": "2133cde73eb1688551f9fbd8f4914b729820de8b80e2b64e7f06c7b12a831957",
     "infra/modal/plan.py": "15f6cc8022472f3296ae338874baac97e526fe46b53e2ec18292078a043e3d0d",
-    "research/f3b1/protocol.md": "25fb5c8cc18d8cfbe5ed066b091e0142cfe33d399e210c5c7ce2dd7cf17ffad5",
+    "research/f3b1/protocol.md": "d7226235871a45e8011e2d4ff757fe26e0a5e05b9fbdf0124688fab0247968d6",
     "src/rina/architecture/__init__.py": "190223428d7b88aed99906967c21fbe928d986287819bdeb99b06f1187001e9d",
     "src/rina/architecture/cell.py": "c8b3f0370bc253c6ff5935bbb7ffdcda4015a6dd0948882d7cbba133ab0e9e92",
     "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
