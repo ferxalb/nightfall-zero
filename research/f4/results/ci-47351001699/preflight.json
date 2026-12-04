@@ -1,0 +1,41 @@
+{
+ "source_tree_sha256": "891c25aa26d0378ad6bc97e7493319d4e6738b37ac113712f2b31f87c77dbf7f",
+ "launch": {
+  "attempt": "2 (run 47350604502 stopped at launcher billing query, nothing launched)",
+  "cpu_suite": "research/f4/authorization-cpu-suite-891c25aa26d0.json",
+  "f4_02": "research/f4/authorization-f4-02-891c25aa26d0.json",
+  "growth_gate": "research/f4/authorization-gpu-growth-integrity-891c25aa26d0.json",
+  "publish": "research/f4/authorization-f4-01-publish.json"
+ },
+ "f4_02_budget": {
+  "jobs": {
+   "20261210": {
+    "expected_usd": 0.5958,
+    "worst_case_usd": 1.1415,
+    "est_duration_s": 600,
+    "timeout_s": 1200,
+    "plan_sha256": "c86fd6fff9f1b02d3861730e46bddf6f3b748c5816fd8fb2f451a85b099fc37a"
+   },
+   "20261211": {
+    "expected_usd": 0.5958,
+    "worst_case_usd": 1.1415,
+    "est_duration_s": 600,
+    "timeout_s": 1200,
+    "plan_sha256": "9f265e695bdaeaf1814143a29dc9d4b653492de3ebfbd6de07feb71af3872fd3"
+   },
+   "20261212": {
+    "expected_usd": 0.5958,
+    "worst_case_usd": 1.1415,
+    "est_duration_s": 600,
+    "timeout_s": 1200,
+    "plan_sha256": "64caea4928ca6977a3b8f47a39b3fe44aeb0b776073768daa9fb4537eb8b2885"
+   }
+  },
+  "expected_total_usd": 1.7873,
+  "worst_case_total_usd": 3.4246,
+  "limit_usd": "3.50",
+  "cumulative_limit_usd": "7.00",
+  "prior_spend_basis_usd": "2.30",
+  "basis": "A100-80GB 0.000747 USD/s x 1.15 region multiplier, CPU/memory per infra/modal/plan.py; worst case = every timeout hit; durations are ESTIMATES (nothing of F4-02 has run)"
+ }
+}
