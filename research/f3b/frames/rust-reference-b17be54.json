@@ -1,0 +1,473 @@
+{
+ "repo": "rust-lang/reference",
+ "commit": "b17be545ef74614a408b1fe3ebc6aa8fa4c1e9bf",
+ "commit_date": "2022-11-28T18:22:19-08:00",
+ "tree_sha1": "987f9dda5b9d6b0d33dad02a6d980d59a68de832",
+ "derivation": "git ls-tree -r <commit>; include '^src/.*\\\\.md$'; exclude '^src/SUMMARY\\\\.md$'",
+ "license_files": [
+  {
+   "path": "LICENSE-MIT",
+   "blob_sha1": "25597d5838fa4cd7ff5c3c2bb1d1b4c3731eda7f",
+   "sha256": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720",
+   "bytes": 1071
+  },
+  {
+   "path": "LICENSE-APACHE",
+   "blob_sha1": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+   "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+   "bytes": 10847
+  }
+ ],
+ "copyright_notice": "Copyright (c) 2010 The Rust Project Developers",
+ "note": "Dual MIT OR Apache-2.0 at the recipient's option; MIT elected, both texts retained. The repository has no COPYRIGHT file at this commit.",
+ "files": [
+  {
+   "path": "src/abi.md",
+   "blob_sha1": "374dd6d45acba3e5289f5ed092bb299c2cf54340"
+  },
+  {
+   "path": "src/appendices.md",
+   "blob_sha1": "28acb81ce3e1e88ece60343d34f339156a97fa7a"
+  },
+  {
+   "path": "src/attributes.md",
+   "blob_sha1": "5d619c990b1b3a76ed3c56df5691a2a82971bda7"
+  },
+  {
+   "path": "src/attributes/codegen.md",
+   "blob_sha1": "69ad341d1b4c29b38da8a6235e8335bbb2ad4ee9"
+  },
+  {
+   "path": "src/attributes/derive.md",
+   "blob_sha1": "bb5631f7a63388057d56a73fa8f5900cc77e981f"
+  },
+  {
+   "path": "src/attributes/diagnostics.md",
+   "blob_sha1": "45f9cc440c28786b187a7a22a9195b07973da70d"
+  },
+  {
+   "path": "src/attributes/limits.md",
+   "blob_sha1": "65cb55b43a82ee9a380d0e5d3414472bed718040"
+  },
+  {
+   "path": "src/attributes/testing.md",
+   "blob_sha1": "2c3b29286eb428ff280fa86aadb9e96a87faa729"
+  },
+  {
+   "path": "src/attributes/type_system.md",
+   "blob_sha1": "71b0243a67928b4e9cf0fbac8ea7e3a8c9fa914d"
+  },
+  {
+   "path": "src/behavior-considered-undefined.md",
+   "blob_sha1": "f8bffd13ef3d2ebf81d6dadd1ba0f540e33683ce"
+  },
+  {
+   "path": "src/behavior-not-considered-unsafe.md",
+   "blob_sha1": "4128d7f23bf4e6d26e3829cebc4c1ea02f13f9b3"
+  },
+  {
+   "path": "src/comments.md",
+   "blob_sha1": "ad29c58e596f948e7bfce75be78a1d9b73f8e59d"
+  },
+  {
+   "path": "src/conditional-compilation.md",
+   "blob_sha1": "97840e4f66916c8676e711c739632f64c11c83c0"
+  },
+  {
+   "path": "src/const_eval.md",
+   "blob_sha1": "c0560376c708e6640dddc41ca761d34810387653"
+  },
+  {
+   "path": "src/crates-and-source-files.md",
+   "blob_sha1": "8d54c3f6b8c26a3b4da10af0c400c7b0c7ba2eed"
+  },
+  {
+   "path": "src/destructors.md",
+   "blob_sha1": "242d9b2dbf817807c1beb918084c5d9ca9280655"
+  },
+  {
+   "path": "src/dynamically-sized-types.md",
+   "blob_sha1": "cab1ec510e688f368fea0121b495994f00f63c9f"
+  },
+  {
+   "path": "src/expressions.md",
+   "blob_sha1": "b2411cd8e67b7996d7d60a71a0cf2378146a4442"
+  },
+  {
+   "path": "src/expressions/array-expr.md",
+   "blob_sha1": "fd7e2d37885babd8f56383294fc58385686c2b3e"
+  },
+  {
+   "path": "src/expressions/await-expr.md",
+   "blob_sha1": "feea1a36861acc715ac964fd747d4f028cab8e8c"
+  },
+  {
+   "path": "src/expressions/block-expr.md",
+   "blob_sha1": "bd9c0a623e00c4d76149036a41726b0473061574"
+  },
+  {
+   "path": "src/expressions/call-expr.md",
+   "blob_sha1": "577f3f432991e3fc9a27b136a3b180818cbbfb6d"
+  },
+  {
+   "path": "src/expressions/closure-expr.md",
+   "blob_sha1": "103f74795777f07acec4be0fa1cab2e0033511bd"
+  },
+  {
+   "path": "src/expressions/field-expr.md",
+   "blob_sha1": "93777b3a7b62187bada4eecf36545bc0cff353e2"
+  },
+  {
+   "path": "src/expressions/grouped-expr.md",
+   "blob_sha1": "1ae2209c5d675636e489d37d14f4474b22a9a6f4"
+  },
+  {
+   "path": "src/expressions/if-expr.md",
+   "blob_sha1": "591437fc98fcf6f575c5780a045f169cbf50247e"
+  },
+  {
+   "path": "src/expressions/literal-expr.md",
+   "blob_sha1": "e5bc2dff404da7db219dec4db0dc2df6ad30be4c"
+  },
+  {
+   "path": "src/expressions/loop-expr.md",
+   "blob_sha1": "204207ee0df12ed10afabea10070b7912007adf8"
+  },
+  {
+   "path": "src/expressions/match-expr.md",
+   "blob_sha1": "edbc636582257b868abca392c7a47ab6700ec913"
+  },
+  {
+   "path": "src/expressions/method-call-expr.md",
+   "blob_sha1": "8a2f68cc3bec0f8d3da4e9f0fd67b6883e65ce1d"
+  },
+  {
+   "path": "src/expressions/operator-expr.md",
+   "blob_sha1": "d8658d647f5224518eb5bb2b7ab41351560aa0db"
+  },
+  {
+   "path": "src/expressions/path-expr.md",
+   "blob_sha1": "0909c5ddb731c90c7c9e86a3078a1e5a8997b6bc"
+  },
+  {
+   "path": "src/expressions/range-expr.md",
+   "blob_sha1": "37409a4cf49ece2cee8c79d70ac48607c1bb465b"
+  },
+  {
+   "path": "src/expressions/return-expr.md",
+   "blob_sha1": "b1b3787d8c174c0ef40a78a4b71598ca10201e7b"
+  },
+  {
+   "path": "src/expressions/struct-expr.md",
+   "blob_sha1": "8caeff200a4b466ac59cd451dde18feee40e563c"
+  },
+  {
+   "path": "src/expressions/tuple-expr.md",
+   "blob_sha1": "a6ac1c96286c1428389c7e6488d9880140c41d36"
+  },
+  {
+   "path": "src/expressions/underscore-expr.md",
+   "blob_sha1": "069f227e923fa44a9b0cfc2de3089a0fec2f0162"
+  },
+  {
+   "path": "src/glossary.md",
+   "blob_sha1": "b5074767c1e0aff02b80a860590f73cb8d83f101"
+  },
+  {
+   "path": "src/identifiers.md",
+   "blob_sha1": "c760f6826c696941b5e94498e078d3e1d475924f"
+  },
+  {
+   "path": "src/influences.md",
+   "blob_sha1": "3aa812abe8e4dcc3062469ca249f2eb6d3c83116"
+  },
+  {
+   "path": "src/inline-assembly.md",
+   "blob_sha1": "996b157dac4a3204ddcf8af10d4a24d6e6f3b5a2"
+  },
+  {
+   "path": "src/input-format.md",
+   "blob_sha1": "678902c9346ca9143a67a63188a9d06d354f1d49"
+  },
+  {
+   "path": "src/interior-mutability.md",
+   "blob_sha1": "914600776f27f0c77cca7849655f4dc468db5da5"
+  },
+  {
+   "path": "src/introduction.md",
+   "blob_sha1": "9038efd8d57e4931d2b5a797e6e6dc36d04c6ffd"
+  },
+  {
+   "path": "src/items.md",
+   "blob_sha1": "addbe0efd223de4185d4fa2560ce39645a6f2349"
+  },
+  {
+   "path": "src/items/associated-items.md",
+   "blob_sha1": "2401127b50ffe3f24d0a39896524e8d989a8283c"
+  },
+  {
+   "path": "src/items/constant-items.md",
+   "blob_sha1": "bf315932f7b8634a83234d66f034fc1d9df71d6f"
+  },
+  {
+   "path": "src/items/enumerations.md",
+   "blob_sha1": "28d3ba8730002d00780ccd401a881028be2b6ab4"
+  },
+  {
+   "path": "src/items/extern-crates.md",
+   "blob_sha1": "f4dc735b09dfd34e9d1aaf4348167647e68f8824"
+  },
+  {
+   "path": "src/items/external-blocks.md",
+   "blob_sha1": "d8953696885aab0a5576ee662a63d4e904157727"
+  },
+  {
+   "path": "src/items/functions.md",
+   "blob_sha1": "5b4ac7af6a3834ddf8851c22cba4a7bd71b844af"
+  },
+  {
+   "path": "src/items/generics.md",
+   "blob_sha1": "5b717072622d13f197b826e372b2cd19250ca133"
+  },
+  {
+   "path": "src/items/implementations.md",
+   "blob_sha1": "ee651cee54a3a5780647109cf8da03fc6b672648"
+  },
+  {
+   "path": "src/items/modules.md",
+   "blob_sha1": "2a0ad55c5859e35f18f1c474ee96bcc07247c202"
+  },
+  {
+   "path": "src/items/static-items.md",
+   "blob_sha1": "e543b4fa63cab17b988a382a288e37990eabf65d"
+  },
+  {
+   "path": "src/items/structs.md",
+   "blob_sha1": "9523e7bfb9d91631bd974d9211d415a7a866d72a"
+  },
+  {
+   "path": "src/items/traits.md",
+   "blob_sha1": "3c5d31d5cb20e821be50d259141ccdd6a231bf6f"
+  },
+  {
+   "path": "src/items/type-aliases.md",
+   "blob_sha1": "d2e14b90336ddd763f144e417d1029433a96afa6"
+  },
+  {
+   "path": "src/items/unions.md",
+   "blob_sha1": "325b22717b7dadc084d1e70f74eccd5e1b4dcb5e"
+  },
+  {
+   "path": "src/items/use-declarations.md",
+   "blob_sha1": "e2e20277678fbef4996263dc9fe04f983c6cdb40"
+  },
+  {
+   "path": "src/keywords.md",
+   "blob_sha1": "67f1089d8cd85b7248a7dc27a62b011f61139d37"
+  },
+  {
+   "path": "src/lexical-structure.md",
+   "blob_sha1": "5e1388e0d5a2bc153ef206cf0edbbeb0431cc7d7"
+  },
+  {
+   "path": "src/lifetime-elision.md",
+   "blob_sha1": "e8a20e2e824c51952e6b824a142a705f965340e9"
+  },
+  {
+   "path": "src/linkage.md",
+   "blob_sha1": "b1520051179c3a86b7f230949eb3a39af619d596"
+  },
+  {
+   "path": "src/macro-ambiguity.md",
+   "blob_sha1": "01ae288a33cd34e24fc763f56b1f2bf9cdc0b12f"
+  },
+  {
+   "path": "src/macros-by-example.md",
+   "blob_sha1": "cd9dc340290f3377c5dd8b9d27a064f566759293"
+  },
+  {
+   "path": "src/macros.md",
+   "blob_sha1": "719b9afbcd90b01650a2700b063cd2cb164ef2c8"
+  },
+  {
+   "path": "src/memory-allocation-and-lifetime.md",
+   "blob_sha1": "7a5bfc12cb7b8c8684b8fec89857621899897043"
+  },
+  {
+   "path": "src/memory-model.md",
+   "blob_sha1": "404240db82ca6c602426fbad01addb79f9e490d6"
+  },
+  {
+   "path": "src/names.md",
+   "blob_sha1": "fd8f50cd0207050c3d051eee1cfcc688592d319d"
+  },
+  {
+   "path": "src/names/name-resolution.md",
+   "blob_sha1": "0f70697a6210511edba3f4429fc33a8c45f58b08"
+  },
+  {
+   "path": "src/names/namespaces.md",
+   "blob_sha1": "14811697cc1df94bee3084b75d67b7071a514297"
+  },
+  {
+   "path": "src/names/preludes.md",
+   "blob_sha1": "00a112948be27f2ac7d36954e0babc5feadb69e1"
+  },
+  {
+   "path": "src/names/scopes.md",
+   "blob_sha1": "288781bd3155d68a09a239372f10f1d0a2287a3b"
+  },
+  {
+   "path": "src/notation.md",
+   "blob_sha1": "cb3d8f60680cf65e153b61775e1c0ce8800aa360"
+  },
+  {
+   "path": "src/paths.md",
+   "blob_sha1": "cb6b24aa0799c1395c699724ad58f2dd012c0f61"
+  },
+  {
+   "path": "src/patterns.md",
+   "blob_sha1": "14bbac155ac10f192d6c3699a96c8a34e186c18d"
+  },
+  {
+   "path": "src/procedural-macros.md",
+   "blob_sha1": "31f029a633ba86841c69d412e278d741ec07c63d"
+  },
+  {
+   "path": "src/runtime.md",
+   "blob_sha1": "a281d50fbc95178b8ef8a19eabd4ca81d2611910"
+  },
+  {
+   "path": "src/special-types-and-traits.md",
+   "blob_sha1": "ca53b3c9a16959186327c760b7debb8d7c370718"
+  },
+  {
+   "path": "src/statements-and-expressions.md",
+   "blob_sha1": "fede41196449c64d94637d6b6596df28e4df5264"
+  },
+  {
+   "path": "src/statements.md",
+   "blob_sha1": "c2ae585a0143f871c7a681c9804a4569b60f6d49"
+  },
+  {
+   "path": "src/subtyping.md",
+   "blob_sha1": "b31e25d8afc759d0543d8b4cad02a29c8c3036a9"
+  },
+  {
+   "path": "src/tokens.md",
+   "blob_sha1": "0067b647d93a7d57b109b9dddff3760b5fe95176"
+  },
+  {
+   "path": "src/trait-bounds.md",
+   "blob_sha1": "c8dab3f1c5afff0732ba6ace83c68caf79cdd66d"
+  },
+  {
+   "path": "src/type-coercions.md",
+   "blob_sha1": "45d81d386004d77000b480594ebe1f9a92b14a9e"
+  },
+  {
+   "path": "src/type-layout.md",
+   "blob_sha1": "80a36abb8eb37d9c4ee726b88eaf94e7fad242d2"
+  },
+  {
+   "path": "src/type-system.md",
+   "blob_sha1": "bed7f128e570493bc6dd5cefa9a6a75a5bdfa23a"
+  },
+  {
+   "path": "src/types.md",
+   "blob_sha1": "aed10fd0fdabae70d9ee678a6b5ddb47f625ed5f"
+  },
+  {
+   "path": "src/types/array.md",
+   "blob_sha1": "88ea8634cec1d6349787de798458106689119db1"
+  },
+  {
+   "path": "src/types/boolean.md",
+   "blob_sha1": "d8984025f3f96e5a6d1feaf5831751d7c6277905"
+  },
+  {
+   "path": "src/types/closure.md",
+   "blob_sha1": "eecdb038f1ee278ed34cad4d2b6022cddf2bd4dc"
+  },
+  {
+   "path": "src/types/enum.md",
+   "blob_sha1": "8f81fb1a5c4f86ee97e9c95cd2a2691d059ab601"
+  },
+  {
+   "path": "src/types/function-item.md",
+   "blob_sha1": "c8088e48c21a94772f09923d43a77a77e08d00d1"
+  },
+  {
+   "path": "src/types/function-pointer.md",
+   "blob_sha1": "82103beaa51000af5397cedb742e97638300ecd3"
+  },
+  {
+   "path": "src/types/impl-trait.md",
+   "blob_sha1": "413f999f8582943e7627b62e839a74025ffc7e69"
+  },
+  {
+   "path": "src/types/inferred.md",
+   "blob_sha1": "c33ebd91c15f8192360c151be80983e22f80e41e"
+  },
+  {
+   "path": "src/types/never.md",
+   "blob_sha1": "e3267427241218cea629696ff0055f3228583f2a"
+  },
+  {
+   "path": "src/types/numeric.md",
+   "blob_sha1": "8ab53a792b5cd594e767589771339ce0b601dbaa"
+  },
+  {
+   "path": "src/types/parameters.md",
+   "blob_sha1": "7b9e7e64eb40e810bb2feaa4b06af529f44cfd9c"
+  },
+  {
+   "path": "src/types/pointer.md",
+   "blob_sha1": "4a74370a582dd31bdfa09bda29907574128e8985"
+  },
+  {
+   "path": "src/types/slice.md",
+   "blob_sha1": "6ba5e7d21128e1f1c697bf1a5953f743394f7d2a"
+  },
+  {
+   "path": "src/types/struct.md",
+   "blob_sha1": "1f20dbb3c6bb5bb43d21c2b31b3b1a31fd638257"
+  },
+  {
+   "path": "src/types/textual.md",
+   "blob_sha1": "7f3899d704e5ba2274da9e8a088c02db3567909b"
+  },
+  {
+   "path": "src/types/trait-object.md",
+   "blob_sha1": "3526b7add78e27e41b8907a39a6427f54a240130"
+  },
+  {
+   "path": "src/types/tuple.md",
+   "blob_sha1": "df21e1cdf4de0ffadf066f797d328c0640eedf52"
+  },
+  {
+   "path": "src/types/union.md",
+   "blob_sha1": "326e720c63a724fdd994036723af61f922df976d"
+  },
+  {
+   "path": "src/unsafe-keyword.md",
+   "blob_sha1": "5fa5deea6b08e4bf8bdf30f038fdc27996adeaef"
+  },
+  {
+   "path": "src/unsafety.md",
+   "blob_sha1": "915fa5b0339f027a748e854bae57270c0de07f16"
+  },
+  {
+   "path": "src/variables.md",
+   "blob_sha1": "5e5ec1bc1d90c791a17c1b30646ef18cda9302ac"
+  },
+  {
+   "path": "src/visibility-and-privacy.md",
+   "blob_sha1": "df9f05ad8ecf4bf664a6ef4900d554696cf99c2e"
+  },
+  {
+   "path": "src/whitespace.md",
+   "blob_sha1": "a93bdcbdb9489760e54b300cd328a1a3c40fde7f"
+  }
+ ]
+}

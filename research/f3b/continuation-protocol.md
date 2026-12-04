@@ -1,5 +1,8 @@
 # F3-B1 continued pretraining — pre-registered protocol (DRAFT, UNSIGNED, NOT AUTHORIZED, nothing launched)
 
+> **SUPERSEDED 2026-12-05 by `research/f3b1/protocol.md`** (corrected update-count rule, exposure-matched arms, disjointness proof). Kept unchanged below as history; do not sign this version.
+
+
 Status of 2026-12-03. Scope: language-model quality of the **unchanged** Genesis architecture. Preserved and not reopened: F3-A L0/L1 pass 3/3, L2 bigram supported, L2 trigram not supported, ESA-100 historical criteria failed in all seeds, greedy generation degenerate (repetition: mean distinct-bigram fraction 0.27–0.30, token agreement with the validation continuation 1.2–2.6 %), memory and plastic-residual interventions successful (`research/f3b/eval-results/paired-report.json`, commit 82d9967).
 
 Fixed (no change allowed in this experiment): architecture and config of F1 variant E (5,575,944 parameters), router (no intervention), expert count, plastic rank, BPE-8192 tokenizer (SHA-256 `29302e67…`, token identities), FP32/TF32 off, B64 × T512, chunk 64, AdamW betas (0.9, 0.95), eps 1e-8, weight decay 0.1, clip 1.0, balance coefficient 0.01, router lr = global lr. No OPT-06, no RS02, no new dependency, no synthetic text, no Hugging Face checkpoint backup (owner decision), no automatic merge.

@@ -35,6 +35,13 @@ from rina.data.provenance.schema import (
     SyntheticStatus,
 )
 
+#: Internal rights identifier (not an SPDX id): the pinned PEP's own Copyright section dedicates it to the public domain and does not name CC0.
+PEP_PD_DEDICATION = "NZ-PEP-PUBLIC-DOMAIN-DEDICATION"
+#: Licenses whose terms require the copyright notice and license text to travel with the work: a record must carry both as evidence.
+NOTICE_REQUIRED = frozenset({"MIT", "BSD-2-Clause", "BSD-3-Clause", "Apache-2.0", "PostgreSQL"})
+LICENSE_TEXT_PREFIX = "license_text_sha256:"
+COPYRIGHT_NOTICE_PREFIX = "copyright_notice:"
+
 #: License identifiers the owner approved for implementation (ADR-0007 owner decisions, 2026-12-03). A rule may only narrow this.
 #: CC BY / CC0 (verified per article), PSF-2.0 and 0BSD (documentation/code), plus the two internal rights-status ids.
 SUPPORTED_LICENSES = frozenset(
@@ -46,6 +53,13 @@ SUPPORTED_LICENSES = frozenset(
         "CC0-1.0",
         "PSF-2.0",
         "0BSD",
+        # F3-B1 owner authorization (2026-12-04): implementation and candidate registration only, not admission.
+        "MIT",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "Apache-2.0",
+        "PostgreSQL",
+        PEP_PD_DEDICATION,  # explicit "placed in the public domain" statement of a pinned PEP; NEVER CC0 unless the PEP itself says CC0
         "US-GOV-17-USC-105",
         "US-PD-pre-1931-publication",  # US term only; non-US status is NOT established (ADR-0007)
     }
@@ -211,6 +225,17 @@ def apply_hetero_rule(
             why = "license_not_allowed_by_rule"
         elif r.author.strip().lower() in PLACEHOLDERS:
             why = "missing_author"
+        elif r.license_id in NOTICE_REQUIRED and not (
+            any(
+                e.startswith(LICENSE_TEXT_PREFIX) and SHA256_RE.match(e[len(LICENSE_TEXT_PREFIX) :])
+                for e in r.rights_evidence
+            )
+            and any(
+                e.startswith(COPYRIGHT_NOTICE_PREFIX) and e[len(COPYRIGHT_NOTICE_PREFIX) :].strip()
+                for e in r.rights_evidence
+            )
+        ):
+            why = "license_text_or_copyright_notice_missing"
         elif not any(
             e.startswith(ATTRIBUTION_PREFIX) and e[len(ATTRIBUTION_PREFIX) :].strip() for e in r.rights_evidence
         ):

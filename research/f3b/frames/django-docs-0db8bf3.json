@@ -1,0 +1,1097 @@
+{
+ "repo": "django/django",
+ "commit": "0db8bf3d60f7a027391ce89555bdb4a95ad0a227",
+ "commit_date": "2022-11-29T13:08:05+01:00",
+ "tree_sha1": "5432b4786346b66e199d60e3541108220cb2c15a",
+ "derivation": "git ls-tree -r <commit>; include '^docs/.*\\\\.txt$'; exclude '^docs/(releases|_ext|man)/'",
+ "license_files": [
+  {
+   "path": "LICENSE",
+   "blob_sha1": "5f4f225dd282aa7e4361ec3c2750bbbaaed8ab1f",
+   "sha256": "b846415d1b514e9c1dff14a22deb906d794bc546ca6129f950a18cd091e2a669",
+   "bytes": 1552
+  },
+  {
+   "path": "LICENSE.python",
+   "blob_sha1": "a25ce5cf7b97b76a64a64e4af0ca43cb7f061aff",
+   "sha256": "a52c5f21a1158b1ebedbcb928aeb189884e77e3c5e388c38d660d593e71fef1f",
+   "bytes": 14383
+  }
+ ],
+ "copyright_notice": "Copyright (c) Django Software Foundation and individual contributors.",
+ "note": "LICENSE is BSD-3-Clause. LICENSE.python carries Python standard-library notices for code included in Django, kept as evidence; release notes (docs/releases) are excluded from the frame.",
+ "files": [
+  {
+   "path": "docs/_theme/djangodocs/static/fontawesome/LICENSE.txt",
+   "blob_sha1": "28c1c4bc730d7a0f9aabfcf2529555ca7ca8b83d"
+  },
+  {
+   "path": "docs/contents.txt",
+   "blob_sha1": "137b3089218c27a6dec3b252c85e2f304a20dda2"
+  },
+  {
+   "path": "docs/faq/admin.txt",
+   "blob_sha1": "7c6f7a12c7e0fd1a447a5f3248a7198f2efd538c"
+  },
+  {
+   "path": "docs/faq/contributing.txt",
+   "blob_sha1": "a65066307fc93f346da6a5faded699114ce83ca4"
+  },
+  {
+   "path": "docs/faq/general.txt",
+   "blob_sha1": "1be9dc0cf4c5e4c8b3e669ead7b03243ed989e6c"
+  },
+  {
+   "path": "docs/faq/help.txt",
+   "blob_sha1": "9972e9a0ca5c52130d38403819ef8a72bc6ac1a6"
+  },
+  {
+   "path": "docs/faq/index.txt",
+   "blob_sha1": "d7ef5f69aeb8f5b2b8dc75567c997efaef747f91"
+  },
+  {
+   "path": "docs/faq/install.txt",
+   "blob_sha1": "a0731fc7173652f746182c8fd1c3f9361e029a49"
+  },
+  {
+   "path": "docs/faq/models.txt",
+   "blob_sha1": "42c9604d5305d5cd6ef210d3eddcb041645459a4"
+  },
+  {
+   "path": "docs/faq/troubleshooting.txt",
+   "blob_sha1": "ce468a56a6201002b7a0caf8eb19e74315758246"
+  },
+  {
+   "path": "docs/faq/usage.txt",
+   "blob_sha1": "c75a296a1e3ba4c366a2478704dbd1d3e4ffb7de"
+  },
+  {
+   "path": "docs/glossary.txt",
+   "blob_sha1": "f24a33e81d55f1d8e3f165421d6b7705360ff333"
+  },
+  {
+   "path": "docs/howto/auth-remote-user.txt",
+   "blob_sha1": "20bd84d055cd4a684f44a75a0ae525ed71f6bb09"
+  },
+  {
+   "path": "docs/howto/csrf.txt",
+   "blob_sha1": "2e3441dfc31c6593604507ac13aeeebabe7ce341"
+  },
+  {
+   "path": "docs/howto/custom-file-storage.txt",
+   "blob_sha1": "9974c30452bcc2cc8bbd159ca0d5d0120eb420aa"
+  },
+  {
+   "path": "docs/howto/custom-lookups.txt",
+   "blob_sha1": "2a7ae4a5e567eb35ead6c9658404168f4a59d0b7"
+  },
+  {
+   "path": "docs/howto/custom-management-commands.txt",
+   "blob_sha1": "e797c15cbbb46f6ec9ae302da3d209e9458e7bee"
+  },
+  {
+   "path": "docs/howto/custom-model-fields.txt",
+   "blob_sha1": "fed4b57c32aa2d8f26a73515608f6169f69fb2cb"
+  },
+  {
+   "path": "docs/howto/custom-template-backend.txt",
+   "blob_sha1": "e74524b83036b2322d36dc447a5f43d65e038909"
+  },
+  {
+   "path": "docs/howto/custom-template-tags.txt",
+   "blob_sha1": "50c79cc0e9474e8d182757c6a1d8c6a259a93937"
+  },
+  {
+   "path": "docs/howto/deployment/asgi/daphne.txt",
+   "blob_sha1": "94d1ac897b449f8774fc76d823fb93a6e9ed0b26"
+  },
+  {
+   "path": "docs/howto/deployment/asgi/hypercorn.txt",
+   "blob_sha1": "28b5d06b6e7a2cbe360be7f0d56db87dbefa0cc3"
+  },
+  {
+   "path": "docs/howto/deployment/asgi/index.txt",
+   "blob_sha1": "1bd04b1fdf4af20ccfb0b192b849d0d3f8633d28"
+  },
+  {
+   "path": "docs/howto/deployment/asgi/uvicorn.txt",
+   "blob_sha1": "bcee952ea1f735a37993fbeaab34e731ad05584f"
+  },
+  {
+   "path": "docs/howto/deployment/checklist.txt",
+   "blob_sha1": "53584c89ad7d61a1a152b9f721e2db9c4c2c23cb"
+  },
+  {
+   "path": "docs/howto/deployment/index.txt",
+   "blob_sha1": "e2fadba5b907e36a55844edbf78fe35913e3848f"
+  },
+  {
+   "path": "docs/howto/deployment/wsgi/apache-auth.txt",
+   "blob_sha1": "2225b8591aca940c71f7b812c0f8b48f615f30af"
+  },
+  {
+   "path": "docs/howto/deployment/wsgi/gunicorn.txt",
+   "blob_sha1": "609112048855d4dc9a9e9cab8222fd6522133dcf"
+  },
+  {
+   "path": "docs/howto/deployment/wsgi/index.txt",
+   "blob_sha1": "fae2d69980f20f0a213eea5796b40720c9b54bcc"
+  },
+  {
+   "path": "docs/howto/deployment/wsgi/modwsgi.txt",
+   "blob_sha1": "c2a2d3d1bd1171423f5e0349f3027b4de2c28121"
+  },
+  {
+   "path": "docs/howto/deployment/wsgi/uwsgi.txt",
+   "blob_sha1": "f441d73f04e6cde43ed9f35822d34e465ff8edc5"
+  },
+  {
+   "path": "docs/howto/error-reporting.txt",
+   "blob_sha1": "b808a0a981f333818ed16524c521a3bdf9acb99e"
+  },
+  {
+   "path": "docs/howto/index.txt",
+   "blob_sha1": "05a0203132a167bfdc7b609ed15580f624e3493f"
+  },
+  {
+   "path": "docs/howto/initial-data.txt",
+   "blob_sha1": "af2852cc7b86ffe44fa07ccff67b99c784d0e2c8"
+  },
+  {
+   "path": "docs/howto/legacy-databases.txt",
+   "blob_sha1": "052bb9d369551c5c01ad07b27d1e63dc0f6bd849"
+  },
+  {
+   "path": "docs/howto/logging.txt",
+   "blob_sha1": "f2bd0b84854037f29057bbd984ffff47a074753a"
+  },
+  {
+   "path": "docs/howto/outputting-csv.txt",
+   "blob_sha1": "6966466921d31703692390a13fbd6691f918cef6"
+  },
+  {
+   "path": "docs/howto/outputting-pdf.txt",
+   "blob_sha1": "79bebf1f6df103e6458626c0f650b5daa8392d1d"
+  },
+  {
+   "path": "docs/howto/overriding-templates.txt",
+   "blob_sha1": "80a18f3bac0358d6e9284794bfb77cb0177be8f2"
+  },
+  {
+   "path": "docs/howto/static-files/deployment.txt",
+   "blob_sha1": "bd35d130259fe23b71cf62ac85392fa5b723fb20"
+  },
+  {
+   "path": "docs/howto/static-files/index.txt",
+   "blob_sha1": "20d21eb07cba5ccfa4de129d68d8745bb6efb5d6"
+  },
+  {
+   "path": "docs/howto/upgrade-version.txt",
+   "blob_sha1": "02e0cbf9a0b433dd4a8180f86d098f67716f181d"
+  },
+  {
+   "path": "docs/howto/windows.txt",
+   "blob_sha1": "5bd5b3594ada1894d487b3e89ddca4905d8c3505"
+  },
+  {
+   "path": "docs/howto/writing-migrations.txt",
+   "blob_sha1": "24c47058e3a4721db692c977e6b84457b439114b"
+  },
+  {
+   "path": "docs/index.txt",
+   "blob_sha1": "bbf237bb5983241ce6b4b462bfff8f3e38430e4c"
+  },
+  {
+   "path": "docs/internals/contributing/bugs-and-features.txt",
+   "blob_sha1": "fdbc78c523a0a85dcaee141643f278b87b1fb13a"
+  },
+  {
+   "path": "docs/internals/contributing/committing-code.txt",
+   "blob_sha1": "aab5cf300cdf7f261c7b2c1c85ba5fff48049aae"
+  },
+  {
+   "path": "docs/internals/contributing/index.txt",
+   "blob_sha1": "9d72f4a705bec3ecd6773eda10df739436d15ec1"
+  },
+  {
+   "path": "docs/internals/contributing/localizing.txt",
+   "blob_sha1": "9647671b5c792b35cefa9f62775dcbb1e18d3d28"
+  },
+  {
+   "path": "docs/internals/contributing/new-contributors.txt",
+   "blob_sha1": "8e81031b32479f3fc946dad564c8facd804d728c"
+  },
+  {
+   "path": "docs/internals/contributing/triaging-tickets.txt",
+   "blob_sha1": "ce60b8ac4e3c632fdd1df414c2e6f9034dcf9101"
+  },
+  {
+   "path": "docs/internals/contributing/writing-code/coding-style.txt",
+   "blob_sha1": "76198b6860a8d79046e5bf7178347ceadf2c838d"
+  },
+  {
+   "path": "docs/internals/contributing/writing-code/index.txt",
+   "blob_sha1": "9402c26808f11d714d01e38c9d6a5be03f07d8c3"
+  },
+  {
+   "path": "docs/internals/contributing/writing-code/javascript.txt",
+   "blob_sha1": "657cc66ded35a9b2a7bc3c017f77af7f458340b1"
+  },
+  {
+   "path": "docs/internals/contributing/writing-code/submitting-patches.txt",
+   "blob_sha1": "4f7811ccfa5bf0dff985f526553d8ed83fa4ec51"
+  },
+  {
+   "path": "docs/internals/contributing/writing-code/unit-tests.txt",
+   "blob_sha1": "939abb56319cd3db9899728108820c4c56f1cfd6"
+  },
+  {
+   "path": "docs/internals/contributing/writing-code/working-with-git.txt",
+   "blob_sha1": "e1e9d2fa7c9fa544d718dcdfcbc5133192d5473b"
+  },
+  {
+   "path": "docs/internals/contributing/writing-documentation.txt",
+   "blob_sha1": "43267317967c1cf6b94849e28e850b0283cab361"
+  },
+  {
+   "path": "docs/internals/deprecation.txt",
+   "blob_sha1": "abd5a363bc4004437a2770a8aee58aa8bb19d92f"
+  },
+  {
+   "path": "docs/internals/git.txt",
+   "blob_sha1": "7329fe0bbcbc325df370b2b5965801979677e956"
+  },
+  {
+   "path": "docs/internals/howto-release-django.txt",
+   "blob_sha1": "45994af4207f3774c766fac04a709cb672a4a3f1"
+  },
+  {
+   "path": "docs/internals/index.txt",
+   "blob_sha1": "b76696abb59ec63d71df9eeccf312034d4a4409d"
+  },
+  {
+   "path": "docs/internals/mailing-lists.txt",
+   "blob_sha1": "d21f9906db414135f08d744415c4f95d5f5602f8"
+  },
+  {
+   "path": "docs/internals/organization.txt",
+   "blob_sha1": "ad6f2b7368ba63ed7dc475ef8576c80ad0a3915e"
+  },
+  {
+   "path": "docs/internals/release-process.txt",
+   "blob_sha1": "a845faf3307051f9e96c0323f88032fd86fe9367"
+  },
+  {
+   "path": "docs/internals/security.txt",
+   "blob_sha1": "e394a9a11a8ecc4a05cdb95ad238f307b8d7bdf8"
+  },
+  {
+   "path": "docs/intro/contributing.txt",
+   "blob_sha1": "0953ff7182b4d752cdb6cbbf0e5b6ee1f73dd460"
+  },
+  {
+   "path": "docs/intro/index.txt",
+   "blob_sha1": "29462c6f9b3fa736291a7be554efa28e8c558ff9"
+  },
+  {
+   "path": "docs/intro/install.txt",
+   "blob_sha1": "6f67f6c728ce4ed9ec2a9dacc5126d5931b51597"
+  },
+  {
+   "path": "docs/intro/overview.txt",
+   "blob_sha1": "81612ca6b096461b7782636ffa8e281ac66d9c50"
+  },
+  {
+   "path": "docs/intro/reusable-apps.txt",
+   "blob_sha1": "f0fa4b1306480718c6938ab474abafd056486406"
+  },
+  {
+   "path": "docs/intro/tutorial01.txt",
+   "blob_sha1": "a308339fa9cc8d5694e43b3c06898905322d9291"
+  },
+  {
+   "path": "docs/intro/tutorial02.txt",
+   "blob_sha1": "b37d0c036bc3f42a558c7fc863cf64edf428d4e3"
+  },
+  {
+   "path": "docs/intro/tutorial03.txt",
+   "blob_sha1": "b9c9d2b54eb94607872425182ccbb3bcebd50889"
+  },
+  {
+   "path": "docs/intro/tutorial04.txt",
+   "blob_sha1": "5deb80047d14db1e77e2a5da8ee7b9080a5053c1"
+  },
+  {
+   "path": "docs/intro/tutorial05.txt",
+   "blob_sha1": "4431af71ad3d9ac01c17f761e92a85a1614b4087"
+  },
+  {
+   "path": "docs/intro/tutorial06.txt",
+   "blob_sha1": "312b585f29659e97b0c62bee1579af41161fdeef"
+  },
+  {
+   "path": "docs/intro/tutorial07.txt",
+   "blob_sha1": "9e4279e89f5381faea6dc6cabb2702b1d7cdb124"
+  },
+  {
+   "path": "docs/intro/whatsnext.txt",
+   "blob_sha1": "ca55b12d7a0d57d400675b22b2fd16ab0205b323"
+  },
+  {
+   "path": "docs/misc/api-stability.txt",
+   "blob_sha1": "d59e557cc13d96dfd768ba8152cc5a1c9cc473f5"
+  },
+  {
+   "path": "docs/misc/design-philosophies.txt",
+   "blob_sha1": "207685d5569b0710aa43e4a1be8f07be3de1539f"
+  },
+  {
+   "path": "docs/misc/distributions.txt",
+   "blob_sha1": "f3aec15da8f10d3212ac98ec2a04f6e9276b1724"
+  },
+  {
+   "path": "docs/misc/index.txt",
+   "blob_sha1": "6232a26e3765a251b37890d50b55b17d3b629af6"
+  },
+  {
+   "path": "docs/ref/applications.txt",
+   "blob_sha1": "af387ac8849bb010eae1b38ef8e002562c0286d4"
+  },
+  {
+   "path": "docs/ref/checks.txt",
+   "blob_sha1": "f85c90059d70c6c781fe280627ed267674e98069"
+  },
+  {
+   "path": "docs/ref/class-based-views/base.txt",
+   "blob_sha1": "f60950d1fab897b30dadd726521924b48991296a"
+  },
+  {
+   "path": "docs/ref/class-based-views/flattened-index.txt",
+   "blob_sha1": "92020eb3841213f17535efec8b62f084c2e2d2a6"
+  },
+  {
+   "path": "docs/ref/class-based-views/generic-date-based.txt",
+   "blob_sha1": "59d41ae3d2fcdbc6966d60b8fe66cb9742cc280d"
+  },
+  {
+   "path": "docs/ref/class-based-views/generic-display.txt",
+   "blob_sha1": "625a43fa0c8ecb8cb3009e5ac05db7d5bc8198ea"
+  },
+  {
+   "path": "docs/ref/class-based-views/generic-editing.txt",
+   "blob_sha1": "84a8a4dda0591baa7c245c233d1ea1e296396231"
+  },
+  {
+   "path": "docs/ref/class-based-views/index.txt",
+   "blob_sha1": "5187000385128682dc7aa33e5c48bd316b4f2ec5"
+  },
+  {
+   "path": "docs/ref/class-based-views/mixins-date-based.txt",
+   "blob_sha1": "6a441140ce0e20dff187a3c605aa0f0eb6cea10d"
+  },
+  {
+   "path": "docs/ref/class-based-views/mixins-editing.txt",
+   "blob_sha1": "aebbae04ae07a3cc309105bb18dfbb5a8629beef"
+  },
+  {
+   "path": "docs/ref/class-based-views/mixins-multiple-object.txt",
+   "blob_sha1": "52d5d976db66dbb7c1858664acbbdbf82391e545"
+  },
+  {
+   "path": "docs/ref/class-based-views/mixins-simple.txt",
+   "blob_sha1": "7a9542447bf419fd495470f79f5989ae44b0c2ba"
+  },
+  {
+   "path": "docs/ref/class-based-views/mixins-single-object.txt",
+   "blob_sha1": "1378e10823df03fb9bbe0271820cca30a874ccc3"
+  },
+  {
+   "path": "docs/ref/class-based-views/mixins.txt",
+   "blob_sha1": "661454f74d4d7dc9805b57e1392c5e5354e8ee11"
+  },
+  {
+   "path": "docs/ref/clickjacking.txt",
+   "blob_sha1": "a50e5ab11fa82139ad2e2706ee9dbfcd9a44b6ac"
+  },
+  {
+   "path": "docs/ref/contrib/admin/actions.txt",
+   "blob_sha1": "56e8d7feae4f2a7e4628170b67122d8a16549887"
+  },
+  {
+   "path": "docs/ref/contrib/admin/admindocs.txt",
+   "blob_sha1": "5a95e101ed6c073e6b7b7251a96a8f0a24968839"
+  },
+  {
+   "path": "docs/ref/contrib/admin/filters.txt",
+   "blob_sha1": "a3d7bfc9cd9bc3609b774847694245abb5f656d2"
+  },
+  {
+   "path": "docs/ref/contrib/admin/index.txt",
+   "blob_sha1": "1c539f971cbda3860a95a29b7d6335d1a1d41481"
+  },
+  {
+   "path": "docs/ref/contrib/admin/javascript.txt",
+   "blob_sha1": "ce48d5ac5397ecd44f29bdf76df639bff4cfd138"
+  },
+  {
+   "path": "docs/ref/contrib/auth.txt",
+   "blob_sha1": "abcf3905c99fcdc86b97b59badcfd6f48d689f37"
+  },
+  {
+   "path": "docs/ref/contrib/contenttypes.txt",
+   "blob_sha1": "d115d434ac36da821372c8a67eec5e1b0bc27867"
+  },
+  {
+   "path": "docs/ref/contrib/flatpages.txt",
+   "blob_sha1": "edaf7382ba57ebf7f7222adfbb78cbb956ab3ef0"
+  },
+  {
+   "path": "docs/ref/contrib/gis/admin.txt",
+   "blob_sha1": "8446291ae06b65f37aa4f831f0f5370490c52fc2"
+  },
+  {
+   "path": "docs/ref/contrib/gis/commands.txt",
+   "blob_sha1": "eeb6ca0513fc1ec8b7d8e7d5047e7f5833939692"
+  },
+  {
+   "path": "docs/ref/contrib/gis/db-api.txt",
+   "blob_sha1": "bc216c7cafcdd4552a7dac8c570fe8284e94ad13"
+  },
+  {
+   "path": "docs/ref/contrib/gis/deployment.txt",
+   "blob_sha1": "3c8b415a0ffb01ef78fbe10bb0015111d45891f3"
+  },
+  {
+   "path": "docs/ref/contrib/gis/feeds.txt",
+   "blob_sha1": "644391f9c693f8de9d12b6ef44b405294b0795e4"
+  },
+  {
+   "path": "docs/ref/contrib/gis/forms-api.txt",
+   "blob_sha1": "0d7651f20e790c967e6145a0c8ec248bdf7a8c83"
+  },
+  {
+   "path": "docs/ref/contrib/gis/functions.txt",
+   "blob_sha1": "00c48e665e8f827817bee472dd909c7e73815153"
+  },
+  {
+   "path": "docs/ref/contrib/gis/gdal.txt",
+   "blob_sha1": "75915e675182355b9af05325ffc886bef68d781c"
+  },
+  {
+   "path": "docs/ref/contrib/gis/geoip2.txt",
+   "blob_sha1": "c106acdf0fead8de9799ee93ba3769cef407c0be"
+  },
+  {
+   "path": "docs/ref/contrib/gis/geoquerysets.txt",
+   "blob_sha1": "760d508b1721a89d3bb4b42ddd05f12d040654e6"
+  },
+  {
+   "path": "docs/ref/contrib/gis/geos.txt",
+   "blob_sha1": "8f32883cc184769fe99d5550b3938a29d4db578e"
+  },
+  {
+   "path": "docs/ref/contrib/gis/index.txt",
+   "blob_sha1": "cee2f93679dce39fddf3f698a6695a338f0455d1"
+  },
+  {
+   "path": "docs/ref/contrib/gis/install/geolibs.txt",
+   "blob_sha1": "c7a8922b4986c1d927aeddecc25216964a974075"
+  },
+  {
+   "path": "docs/ref/contrib/gis/install/index.txt",
+   "blob_sha1": "629a070bb879082d12e55719b3608c94c6f8eb9e"
+  },
+  {
+   "path": "docs/ref/contrib/gis/install/postgis.txt",
+   "blob_sha1": "436e0979d281ee42523767bbb8e755cf37d935f4"
+  },
+  {
+   "path": "docs/ref/contrib/gis/install/spatialite.txt",
+   "blob_sha1": "3d9493352c10705239457e35fda466a1d85b80ec"
+  },
+  {
+   "path": "docs/ref/contrib/gis/layermapping.txt",
+   "blob_sha1": "cbce2aff59bd799c3dd9d362ede438bf3f1390d1"
+  },
+  {
+   "path": "docs/ref/contrib/gis/measure.txt",
+   "blob_sha1": "f7b13c1b81ac7cb119a303092dda0a4868540374"
+  },
+  {
+   "path": "docs/ref/contrib/gis/model-api.txt",
+   "blob_sha1": "cd531ce7853fdd79033be39784b12d8c78b18831"
+  },
+  {
+   "path": "docs/ref/contrib/gis/ogrinspect.txt",
+   "blob_sha1": "93077f7a7097c2af888f50ab7ade6036207cb243"
+  },
+  {
+   "path": "docs/ref/contrib/gis/serializers.txt",
+   "blob_sha1": "17886412a77ee99315a1d2a5d334352e39e460dd"
+  },
+  {
+   "path": "docs/ref/contrib/gis/sitemaps.txt",
+   "blob_sha1": "c81760a2afe60b9562e411f9f3effa3d28b22a5b"
+  },
+  {
+   "path": "docs/ref/contrib/gis/testing.txt",
+   "blob_sha1": "d77971bb5abf97a711bc00f2706ce9296ef79837"
+  },
+  {
+   "path": "docs/ref/contrib/gis/tutorial.txt",
+   "blob_sha1": "2a4e082869e322aa3916e8f3ecd234fdef03ba48"
+  },
+  {
+   "path": "docs/ref/contrib/gis/utils.txt",
+   "blob_sha1": "614308d41fc6987a434ef72d08d64163337a9d1a"
+  },
+  {
+   "path": "docs/ref/contrib/humanize.txt",
+   "blob_sha1": "7c1af53ed354927278971b04ecd9a643afd1e61b"
+  },
+  {
+   "path": "docs/ref/contrib/index.txt",
+   "blob_sha1": "a7944e0299ad60b891ad224ae12add61cbd71135"
+  },
+  {
+   "path": "docs/ref/contrib/messages.txt",
+   "blob_sha1": "6c96c383a2a23265093e3d277f0e0f4d697b742e"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/aggregates.txt",
+   "blob_sha1": "285e86f5d5d7599fefced89b31efe6dfd52d4eaa"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/constraints.txt",
+   "blob_sha1": "b8a744f2b4d7580a03dfa8ef1230f248d82627f7"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/expressions.txt",
+   "blob_sha1": "05d5096feed212d7e9f3eb919d03dcdfdb06302f"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/fields.txt",
+   "blob_sha1": "31ef0d3982c4c0a681612414cd59808ab2464861"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/forms.txt",
+   "blob_sha1": "e5d597655f7f624f7e2b21f32662b3a4c05d8da4"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/functions.txt",
+   "blob_sha1": "447af266a293148c22f18d5f2262dd0c779f52d0"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/index.txt",
+   "blob_sha1": "7627043037c7cceb5e7c0b3065b7e36867ba455f"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/indexes.txt",
+   "blob_sha1": "4eb38e71d5f9dd6612327016f2147d255c5e0089"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/lookups.txt",
+   "blob_sha1": "3070227530ba9e5887d337c821a37c8303f03884"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/operations.txt",
+   "blob_sha1": "d5b8a9e0d69eae124db7adeef2b4ac10d3f24e55"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/search.txt",
+   "blob_sha1": "dd78154b1ecd39485467b3e9d3d4980aaad72b29"
+  },
+  {
+   "path": "docs/ref/contrib/postgres/validators.txt",
+   "blob_sha1": "5e12b969fe8b208a7654ecb58f6fbb34ded5abc4"
+  },
+  {
+   "path": "docs/ref/contrib/redirects.txt",
+   "blob_sha1": "45b7fe1a0e809850d8068fe6e5c6bf68657917ed"
+  },
+  {
+   "path": "docs/ref/contrib/sitemaps.txt",
+   "blob_sha1": "d3225405a38d985f6fc760f5ad45d5604131eb47"
+  },
+  {
+   "path": "docs/ref/contrib/sites.txt",
+   "blob_sha1": "ea9e2119641ea63b9ccfd6fa47e4adb786d9f369"
+  },
+  {
+   "path": "docs/ref/contrib/staticfiles.txt",
+   "blob_sha1": "152838736c38f4f520da393ba65317c7aeca3176"
+  },
+  {
+   "path": "docs/ref/contrib/syndication.txt",
+   "blob_sha1": "429565a23cc49671b337dd145e868fe3e146dce1"
+  },
+  {
+   "path": "docs/ref/csrf.txt",
+   "blob_sha1": "7a4fa2cfb483b5128b126502185bf8745af040e8"
+  },
+  {
+   "path": "docs/ref/databases.txt",
+   "blob_sha1": "19d1acc7760277718679a3fde213abd630b05089"
+  },
+  {
+   "path": "docs/ref/django-admin.txt",
+   "blob_sha1": "5e52fc282e61c07eb4990461a77916b0b496d74c"
+  },
+  {
+   "path": "docs/ref/exceptions.txt",
+   "blob_sha1": "b588d0ee8178a36abe8e8c185e9200263b8373d7"
+  },
+  {
+   "path": "docs/ref/files/file.txt",
+   "blob_sha1": "63f5a9337ac6d7bf8667011612fa400d6d29d52c"
+  },
+  {
+   "path": "docs/ref/files/index.txt",
+   "blob_sha1": "150559c3eb6a1dcd64aee4b3009e39e3cf2abf3f"
+  },
+  {
+   "path": "docs/ref/files/storage.txt",
+   "blob_sha1": "c09a46fa64936f035ff38d654bf2ba2b61136dda"
+  },
+  {
+   "path": "docs/ref/files/uploads.txt",
+   "blob_sha1": "39456c16f0c5692bf6f82456996c8490d59a2254"
+  },
+  {
+   "path": "docs/ref/forms/api.txt",
+   "blob_sha1": "0d526d26aa4a833129133027cb8b57a55a912d01"
+  },
+  {
+   "path": "docs/ref/forms/fields.txt",
+   "blob_sha1": "3b59dd3b07054f010b3b227741b8e0d585aa5940"
+  },
+  {
+   "path": "docs/ref/forms/formsets.txt",
+   "blob_sha1": "5010d32681328775854b4922b7d40425be7b35da"
+  },
+  {
+   "path": "docs/ref/forms/index.txt",
+   "blob_sha1": "241f9799542cc297d238247aa826407adb71aaee"
+  },
+  {
+   "path": "docs/ref/forms/models.txt",
+   "blob_sha1": "b1cc131d79d6e0d007d4d25244e2bcdf1965536b"
+  },
+  {
+   "path": "docs/ref/forms/renderers.txt",
+   "blob_sha1": "56ed0f6898867c978850e22cfb6b24f79c4f7b2d"
+  },
+  {
+   "path": "docs/ref/forms/validation.txt",
+   "blob_sha1": "c3fa968bdb5462a79306a85b24b929ff071c5cf5"
+  },
+  {
+   "path": "docs/ref/forms/widgets.txt",
+   "blob_sha1": "40c030669cbe65370c58b63ae36b88a4623926ab"
+  },
+  {
+   "path": "docs/ref/index.txt",
+   "blob_sha1": "8fc99ada81ba64216f0208b17ce4a7df33c0af6b"
+  },
+  {
+   "path": "docs/ref/logging.txt",
+   "blob_sha1": "edd9f21ecbacdcf836b5e1b31ff0671e5f8057b8"
+  },
+  {
+   "path": "docs/ref/middleware.txt",
+   "blob_sha1": "4ac8fbb90b7658f406e47f9b95000ee224747aa7"
+  },
+  {
+   "path": "docs/ref/migration-operations.txt",
+   "blob_sha1": "a223ff6a2308ed185d52cf97c6ac327b9fc475b7"
+  },
+  {
+   "path": "docs/ref/models/class.txt",
+   "blob_sha1": "81414973a939bdb901ed289c96f7d92b865af5da"
+  },
+  {
+   "path": "docs/ref/models/conditional-expressions.txt",
+   "blob_sha1": "a58a938e09b1af4fbb407bd472ab2cc2b2f06219"
+  },
+  {
+   "path": "docs/ref/models/constraints.txt",
+   "blob_sha1": "c8a3eac013f5d2682441dec97ef0dc3ca7b42192"
+  },
+  {
+   "path": "docs/ref/models/database-functions.txt",
+   "blob_sha1": "71c98fd73e5b041f0476802207e37aa905e0b4d0"
+  },
+  {
+   "path": "docs/ref/models/expressions.txt",
+   "blob_sha1": "e1edad2e4ddc33c9a951e449234d2b3559f36593"
+  },
+  {
+   "path": "docs/ref/models/fields.txt",
+   "blob_sha1": "0afddc14a8bbb5335ffe6073ff9da69688bd7c0a"
+  },
+  {
+   "path": "docs/ref/models/index.txt",
+   "blob_sha1": "e48e1385781a14a86d9d74031b772cb204961434"
+  },
+  {
+   "path": "docs/ref/models/indexes.txt",
+   "blob_sha1": "c6633d69985e1d2ed75bfb52e1376410f3bfd3e5"
+  },
+  {
+   "path": "docs/ref/models/instances.txt",
+   "blob_sha1": "b0f867d9026427054c78e098ce700b2db3d16519"
+  },
+  {
+   "path": "docs/ref/models/lookups.txt",
+   "blob_sha1": "d71424c9061ae886d414563041054a8242d5c980"
+  },
+  {
+   "path": "docs/ref/models/meta.txt",
+   "blob_sha1": "251705d84e3cf8d8b282c8f013e2eb07491ef0ee"
+  },
+  {
+   "path": "docs/ref/models/options.txt",
+   "blob_sha1": "a1629168af189158dc5bc5832b3812b5c68df22c"
+  },
+  {
+   "path": "docs/ref/models/querysets.txt",
+   "blob_sha1": "671acd302663a331f4e0929ab12a79219562b1fa"
+  },
+  {
+   "path": "docs/ref/models/relations.txt",
+   "blob_sha1": "1b1aad7425c131bd409954f5e24e8c4fe8be6bf6"
+  },
+  {
+   "path": "docs/ref/paginator.txt",
+   "blob_sha1": "670c06e6a819c6d4124b193363ada38516c36f84"
+  },
+  {
+   "path": "docs/ref/request-response.txt",
+   "blob_sha1": "34a31c4936289f5eb6a6aee3062d0763776be536"
+  },
+  {
+   "path": "docs/ref/schema-editor.txt",
+   "blob_sha1": "99d93f5ab4b0e13970d84753084c6707d9f9409c"
+  },
+  {
+   "path": "docs/ref/settings.txt",
+   "blob_sha1": "b1a8e2444d29929b94f157a3e9a0bf567491270a"
+  },
+  {
+   "path": "docs/ref/signals.txt",
+   "blob_sha1": "1d21e2debe349b5b84add0d53c7817112166fb16"
+  },
+  {
+   "path": "docs/ref/template-response.txt",
+   "blob_sha1": "abbc12742b514b6eec3561db390b8ec581622255"
+  },
+  {
+   "path": "docs/ref/templates/api.txt",
+   "blob_sha1": "2e0adb0046ffa5743c91b84ac94a39a0916726a2"
+  },
+  {
+   "path": "docs/ref/templates/builtins.txt",
+   "blob_sha1": "13a8694ad61cea9827343283703c02f954a00e6d"
+  },
+  {
+   "path": "docs/ref/templates/index.txt",
+   "blob_sha1": "f96a375dfd4217b9cd61ffb8e76a8f3e94953d3f"
+  },
+  {
+   "path": "docs/ref/templates/language.txt",
+   "blob_sha1": "5a4cce379be9221c6df0a51b0148e3c2aec34be1"
+  },
+  {
+   "path": "docs/ref/unicode.txt",
+   "blob_sha1": "87e8b7d0b7a8f6cce5ccad721cc3710d016a7de9"
+  },
+  {
+   "path": "docs/ref/urlresolvers.txt",
+   "blob_sha1": "2bde4d73eaf7816369f65012b860c65cd3014e56"
+  },
+  {
+   "path": "docs/ref/urls.txt",
+   "blob_sha1": "35b0e441a17f19602b9afb95a429f90513eebbf2"
+  },
+  {
+   "path": "docs/ref/utils.txt",
+   "blob_sha1": "1c9141a986ccf4df7376e2e2d682fb2adf621dc7"
+  },
+  {
+   "path": "docs/ref/validators.txt",
+   "blob_sha1": "2a7b85e61429d4d46ef9983772f7034f8ae33021"
+  },
+  {
+   "path": "docs/ref/views.txt",
+   "blob_sha1": "250ab47932b305fe442f985d12194768379225f1"
+  },
+  {
+   "path": "docs/requirements.txt",
+   "blob_sha1": "344d3bcc8cf5a2a7ff7604e89a14c4a3c888fc45"
+  },
+  {
+   "path": "docs/topics/async.txt",
+   "blob_sha1": "0570d59db23235fe5aaa5c0ce9025597ff4b93ba"
+  },
+  {
+   "path": "docs/topics/auth/customizing.txt",
+   "blob_sha1": "9c0a256d25c3d7deb324f6cc44405a85f7624d70"
+  },
+  {
+   "path": "docs/topics/auth/default.txt",
+   "blob_sha1": "549430aaadb4d431461e1e8872e559c6586069d9"
+  },
+  {
+   "path": "docs/topics/auth/index.txt",
+   "blob_sha1": "10815945b1dd37a2545c84b353fc73b872d59839"
+  },
+  {
+   "path": "docs/topics/auth/passwords.txt",
+   "blob_sha1": "57053c1a2a74e9cbbac2f3679f18c61f97caa397"
+  },
+  {
+   "path": "docs/topics/cache.txt",
+   "blob_sha1": "6db9950c041ac33b29b054bd8a4e9875fdba353a"
+  },
+  {
+   "path": "docs/topics/checks.txt",
+   "blob_sha1": "95864662853584cc731ccd326f304cd616daaf7f"
+  },
+  {
+   "path": "docs/topics/class-based-views/generic-display.txt",
+   "blob_sha1": "cc8d9e21b0b571b6408972ed671917200c4fb7db"
+  },
+  {
+   "path": "docs/topics/class-based-views/generic-editing.txt",
+   "blob_sha1": "b40d30689894463bcd9949ba76bfae7ced63bbbb"
+  },
+  {
+   "path": "docs/topics/class-based-views/index.txt",
+   "blob_sha1": "1a6368cc082c17762ccd307c287450f2f175cd0d"
+  },
+  {
+   "path": "docs/topics/class-based-views/intro.txt",
+   "blob_sha1": "6b31180cf9f4f239a746f59c424660ab0115b46d"
+  },
+  {
+   "path": "docs/topics/class-based-views/mixins.txt",
+   "blob_sha1": "4d622211d62b7c45c24735a2d0aded4698cfacb6"
+  },
+  {
+   "path": "docs/topics/conditional-view-processing.txt",
+   "blob_sha1": "ddf8170c77cf1f17bb4f9778806cdbcd1f6baee4"
+  },
+  {
+   "path": "docs/topics/db/aggregation.txt",
+   "blob_sha1": "d871c548e2274689da9842ee59b4a1ee28a07a20"
+  },
+  {
+   "path": "docs/topics/db/examples/index.txt",
+   "blob_sha1": "321e539e4a371293ebf0509440fff65b10efa4c7"
+  },
+  {
+   "path": "docs/topics/db/examples/many_to_many.txt",
+   "blob_sha1": "f53f3c131a55206778cdc8e6a92c4830d0280c1b"
+  },
+  {
+   "path": "docs/topics/db/examples/many_to_one.txt",
+   "blob_sha1": "20e489397ce7046b77ce930f7e35f4df2215bbfc"
+  },
+  {
+   "path": "docs/topics/db/examples/one_to_one.txt",
+   "blob_sha1": "a1a238d0f2dbe4f4722adb8cd3795146d1615fdb"
+  },
+  {
+   "path": "docs/topics/db/fixtures.txt",
+   "blob_sha1": "b1425adc13c71613140fa37695a3e889510ba2a0"
+  },
+  {
+   "path": "docs/topics/db/index.txt",
+   "blob_sha1": "67a71fd820a9935df578078fd1e306e1328b553c"
+  },
+  {
+   "path": "docs/topics/db/instrumentation.txt",
+   "blob_sha1": "933c67a96d81cef8c1907122c95e5cef2f932e42"
+  },
+  {
+   "path": "docs/topics/db/managers.txt",
+   "blob_sha1": "0a94ce7f523b1d774761036f773a9171ae96f0c0"
+  },
+  {
+   "path": "docs/topics/db/models.txt",
+   "blob_sha1": "2f8a5551ff126d42459e1a41b4c7d76506cb0070"
+  },
+  {
+   "path": "docs/topics/db/multi-db.txt",
+   "blob_sha1": "6a5314603c6d3c126ceec5a3f682561f08bf8041"
+  },
+  {
+   "path": "docs/topics/db/optimization.txt",
+   "blob_sha1": "ca04c8fd5541a03d158daf581b10b1dbae2d8573"
+  },
+  {
+   "path": "docs/topics/db/queries.txt",
+   "blob_sha1": "5114efb57d9cc343b0c48d17608cce9eec838562"
+  },
+  {
+   "path": "docs/topics/db/search.txt",
+   "blob_sha1": "1c4ccca81ed01b4a12cbedc5f6de2de65f864677"
+  },
+  {
+   "path": "docs/topics/db/sql.txt",
+   "blob_sha1": "93f772477401d67c00d068ecbc3a7d909303f7d8"
+  },
+  {
+   "path": "docs/topics/db/tablespaces.txt",
+   "blob_sha1": "3c167b2acb69c376f105ffcb7f13e71cfec94ab6"
+  },
+  {
+   "path": "docs/topics/db/transactions.txt",
+   "blob_sha1": "d0b67b86f4bc91bca901a912aa3ca8872659ce94"
+  },
+  {
+   "path": "docs/topics/email.txt",
+   "blob_sha1": "2005bbd19b6e7ce96fa04992dec3fb5118984e1b"
+  },
+  {
+   "path": "docs/topics/external-packages.txt",
+   "blob_sha1": "ffc5552aecc47c94f5340a4e3812bd558ef8559f"
+  },
+  {
+   "path": "docs/topics/files.txt",
+   "blob_sha1": "6f7f9c21e2e3f101967172d9f03b713de4b92867"
+  },
+  {
+   "path": "docs/topics/forms/formsets.txt",
+   "blob_sha1": "1624c380a1d425ad09b0ee9118dd1ca0667a097e"
+  },
+  {
+   "path": "docs/topics/forms/index.txt",
+   "blob_sha1": "464c6b86cb614e1d68605110be7d9f27447802cb"
+  },
+  {
+   "path": "docs/topics/forms/media.txt",
+   "blob_sha1": "801d233244f94f28b8c6af9d2f9abf3b9a446f2c"
+  },
+  {
+   "path": "docs/topics/forms/modelforms.txt",
+   "blob_sha1": "349162abd122918a61c9ad26c197f0214959d537"
+  },
+  {
+   "path": "docs/topics/http/decorators.txt",
+   "blob_sha1": "5165765eead63766f80075d880378c8e42b2ba47"
+  },
+  {
+   "path": "docs/topics/http/file-uploads.txt",
+   "blob_sha1": "94b74321fad4d795fabb87926fa2bced180f72ec"
+  },
+  {
+   "path": "docs/topics/http/generic-views.txt",
+   "blob_sha1": "afdd014411b9caf3885ba149ac6e093b14ec5df0"
+  },
+  {
+   "path": "docs/topics/http/index.txt",
+   "blob_sha1": "a606f01b73ddb21fab5079c770e706f09ee8b256"
+  },
+  {
+   "path": "docs/topics/http/middleware.txt",
+   "blob_sha1": "29f379889f560ed4a372241f4bb00f128c1cdb20"
+  },
+  {
+   "path": "docs/topics/http/sessions.txt",
+   "blob_sha1": "1c1ad0c34be56326a950ba349dd1323ac23d4c13"
+  },
+  {
+   "path": "docs/topics/http/shortcuts.txt",
+   "blob_sha1": "b5f8fd761770975b8767f7ce06720e8a62e64e96"
+  },
+  {
+   "path": "docs/topics/http/urls.txt",
+   "blob_sha1": "823567f5f4bccf3b4002b6b0e6925a936316c726"
+  },
+  {
+   "path": "docs/topics/http/views.txt",
+   "blob_sha1": "c1b6e93f340cef41595b6019d6d58159953212ca"
+  },
+  {
+   "path": "docs/topics/i18n/formatting.txt",
+   "blob_sha1": "b83c31e936a9731f2d1e74cb91e9d8c603ea6aee"
+  },
+  {
+   "path": "docs/topics/i18n/index.txt",
+   "blob_sha1": "77086c7f0f4d5fdd6de8d49f59422bc7d8a11300"
+  },
+  {
+   "path": "docs/topics/i18n/timezones.txt",
+   "blob_sha1": "bfc1b77a3fdb3a7213770ec65fa4fdad57adf39e"
+  },
+  {
+   "path": "docs/topics/i18n/translation.txt",
+   "blob_sha1": "2d7542681d3ce96b34967cf99971ffd29822c8b6"
+  },
+  {
+   "path": "docs/topics/index.txt",
+   "blob_sha1": "ffb9fa9d9273c0e1b67e8e3fdd9768f8db6b2ca0"
+  },
+  {
+   "path": "docs/topics/install.txt",
+   "blob_sha1": "1590da89062cdc8ea3786d09f8ce68850d93c85d"
+  },
+  {
+   "path": "docs/topics/logging.txt",
+   "blob_sha1": "959677fa561b1172827d2c2f5c4979b721ca4435"
+  },
+  {
+   "path": "docs/topics/migrations.txt",
+   "blob_sha1": "be3216c21f7b0731b296220a66484469dbd6dd7d"
+  },
+  {
+   "path": "docs/topics/pagination.txt",
+   "blob_sha1": "c91b1e8ba72b5f32bdf6a91467825d96c0caf5b1"
+  },
+  {
+   "path": "docs/topics/performance.txt",
+   "blob_sha1": "04554226c0951736b8d46f1eacbaa7de39ffe838"
+  },
+  {
+   "path": "docs/topics/security.txt",
+   "blob_sha1": "f8f1df8a111bfadb6d23a60a7a6b8ffa9dc8161f"
+  },
+  {
+   "path": "docs/topics/serialization.txt",
+   "blob_sha1": "b81a552ff94a068d4e5569f4a4be961bf4385e63"
+  },
+  {
+   "path": "docs/topics/settings.txt",
+   "blob_sha1": "5b8265660cb2ed565926805d24815d3155a10e47"
+  },
+  {
+   "path": "docs/topics/signals.txt",
+   "blob_sha1": "657c89a37c9a27a3a6ffcccd9ceaa4aad53d71a2"
+  },
+  {
+   "path": "docs/topics/signing.txt",
+   "blob_sha1": "9ae5ca33515fd9e7a3d2d194dd2e48d74f677f00"
+  },
+  {
+   "path": "docs/topics/templates.txt",
+   "blob_sha1": "59658c66e91ce22e0151083a5e7b2b1b4111fa95"
+  },
+  {
+   "path": "docs/topics/testing/advanced.txt",
+   "blob_sha1": "3b5b2344811f2de36e0b22d5f3622e9049897eb9"
+  },
+  {
+   "path": "docs/topics/testing/index.txt",
+   "blob_sha1": "1192b8264e04e5c100e7c071c37ede2bc9fbbae8"
+  },
+  {
+   "path": "docs/topics/testing/overview.txt",
+   "blob_sha1": "750ecb5dc2de68c5fbb5e45266c2daafe200db6c"
+  },
+  {
+   "path": "docs/topics/testing/tools.txt",
+   "blob_sha1": "ff34e81b8f7d0ea36e120b917514b90eae92668e"
+  }
+ ]
+}

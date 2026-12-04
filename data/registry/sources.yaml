@@ -130,3 +130,91 @@ sources:
     min_interval_seconds: 1.0
     registered_by: ferxalbs (owner) by F3-B directive 2026-12-03; LICENSE read by Claude Code on the owner's behalf
     registered_on: "2026-12-03"
+
+  # ---- F3-B1 programming-documentation sources (registered 2026-12-04 under the F3-B1 license authorization; ACQUISITION into quarantine only,
+  #      no corpus admission; not acquired by the F3-B1 agent: acquisition is coordinated with the Corpus Intelligence agent) ----
+  - source_id: rust-book-72b2348
+    description: >-
+      Rust Programming Language book (rust-lang/book, src/*.md) pinned to commit 72b2348d78082d6a09a666a64578655efbdc17c3 (2022-11-19, tree b22c8955ce8213b1e6241a9a070e9554b95aa92d). Frame = committed git ls-tree listing
+      (research/f3b/frames/rust-book-72b2348.json, 103 files); each fetched file must match its git blob SHA-1.
+    allowed_hosts: [raw.githubusercontent.com]
+    allowed_content_types: [text/plain]
+    license_hint: >-
+      MIT or Apache-2.0 at the recipient's option (COPYRIGHT file); MIT elected, MIT and Apache texts and the copyright notice are retained per document. License texts are stored content-addressed in research/f3b/license-evidence/texts and bound per document by SHA-256;
+      per-page third-party rights markers quarantine documents for an individual human decision.
+    rights_policy_url: https://github.com/rust-lang/book/blob/72b2348d78082d6a09a666a64578655efbdc17c3/COPYRIGHT
+    robots_reviewed: true  # raw.githubusercontent.com/robots.txt returns 404 (read 2026-12-03); pinned-commit raw file URLs only
+    max_bytes: 4000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by the F3-B1 license-policy authorization 2026-12-04 (MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, PostgreSQL);
+      license files read at the pinned commit by Claude Code on the owner's behalf
+    registered_on: "2026-12-04"
+  - source_id: rust-reference-b17be54
+    description: >-
+      The Rust Reference (rust-lang/reference, src/*.md) pinned to commit b17be545ef74614a408b1fe3ebc6aa8fa4c1e9bf (2022-11-28, tree 987f9dda5b9d6b0d33dad02a6d980d59a68de832). Frame = committed git ls-tree listing
+      (research/f3b/frames/rust-reference-b17be54.json, 112 files); each fetched file must match its git blob SHA-1.
+    allowed_hosts: [raw.githubusercontent.com]
+    allowed_content_types: [text/plain]
+    license_hint: >-
+      MIT or Apache-2.0 at the recipient's option; MIT elected, both texts and the notice retained. License texts are stored content-addressed in research/f3b/license-evidence/texts and bound per document by SHA-256;
+      per-page third-party rights markers quarantine documents for an individual human decision.
+    rights_policy_url: https://github.com/rust-lang/reference/blob/b17be545ef74614a408b1fe3ebc6aa8fa4c1e9bf/LICENSE-MIT
+    robots_reviewed: true  # raw.githubusercontent.com/robots.txt returns 404 (read 2026-12-03); pinned-commit raw file URLs only
+    max_bytes: 4000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by the F3-B1 license-policy authorization 2026-12-04 (MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, PostgreSQL);
+      license files read at the pinned commit by Claude Code on the owner's behalf
+    registered_on: "2026-12-04"
+  - source_id: django-docs-0db8bf3
+    description: >-
+      Django documentation (django/django, docs/*.txt, release notes excluded) pinned to commit 0db8bf3d60f7a027391ce89555bdb4a95ad0a227 (2022-11-29, tree 5432b4786346b66e199d60e3541108220cb2c15a). Frame = committed git ls-tree listing
+      (research/f3b/frames/django-docs-0db8bf3.json, 268 files); each fetched file must match its git blob SHA-1.
+    allowed_hosts: [raw.githubusercontent.com]
+    allowed_content_types: [text/plain]
+    license_hint: >-
+      BSD-3-Clause (LICENSE); LICENSE.python (Python standard-library notices for code) retained as evidence. License texts are stored content-addressed in research/f3b/license-evidence/texts and bound per document by SHA-256;
+      per-page third-party rights markers quarantine documents for an individual human decision.
+    rights_policy_url: https://github.com/django/django/blob/0db8bf3d60f7a027391ce89555bdb4a95ad0a227/LICENSE
+    robots_reviewed: true  # raw.githubusercontent.com/robots.txt returns 404 (read 2026-12-03); pinned-commit raw file URLs only
+    max_bytes: 4000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by the F3-B1 license-policy authorization 2026-12-04 (MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, PostgreSQL);
+      license files read at the pinned commit by Claude Code on the owner's behalf
+    registered_on: "2026-12-04"
+  - source_id: numpy-docs-557a752
+    description: >-
+      NumPy documentation (numpy/numpy, doc/source/*.rst, release notes excluded) pinned to commit 557a752db3aa7cd4f34746a53ee011a33b6a86bc (2022-11-29, tree f94d8098ab930c82836d92c2d60e218872fd3c11). Frame = committed git ls-tree listing
+      (research/f3b/frames/numpy-docs-557a752.json, 197 files); each fetched file must match its git blob SHA-1.
+    allowed_hosts: [raw.githubusercontent.com]
+    allowed_content_types: [text/plain]
+    license_hint: >-
+      BSD-3-Clause (LICENSE.txt); LICENSES_bundled.txt (bundled libraries in code paths) retained as evidence. License texts are stored content-addressed in research/f3b/license-evidence/texts and bound per document by SHA-256;
+      per-page third-party rights markers quarantine documents for an individual human decision.
+    rights_policy_url: https://github.com/numpy/numpy/blob/557a752db3aa7cd4f34746a53ee011a33b6a86bc/LICENSE.txt
+    robots_reviewed: true  # raw.githubusercontent.com/robots.txt returns 404 (read 2026-12-03); pinned-commit raw file URLs only
+    max_bytes: 4000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by the F3-B1 license-policy authorization 2026-12-04 (MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, PostgreSQL);
+      license files read at the pinned commit by Claude Code on the owner's behalf
+    registered_on: "2026-12-04"
+  - source_id: postgresql-docs-d74a366
+    description: >-
+      PostgreSQL documentation (postgres/postgres, doc/src/sgml/*.sgml and ref/, release notes excluded) pinned to commit d74a366aa2fa3f11fc4fbd1b2817ac252f6f9ba4 (2022-11-30, tree 41314a5b926ea03899e6e533bb111a132306d992). Frame = committed git ls-tree listing
+      (research/f3b/frames/postgresql-docs-d74a366.json, 380 files); each fetched file must match its git blob SHA-1.
+    allowed_hosts: [raw.githubusercontent.com]
+    allowed_content_types: [text/plain]
+    license_hint: >-
+      PostgreSQL License (COPYRIGHT: PostgreSQL Global Development Group and Regents of the University of California). License texts are stored content-addressed in research/f3b/license-evidence/texts and bound per document by SHA-256;
+      per-page third-party rights markers quarantine documents for an individual human decision.
+    rights_policy_url: https://github.com/postgres/postgres/blob/d74a366aa2fa3f11fc4fbd1b2817ac252f6f9ba4/COPYRIGHT
+    robots_reviewed: true  # raw.githubusercontent.com/robots.txt returns 404 (read 2026-12-03); pinned-commit raw file URLs only
+    max_bytes: 4000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by the F3-B1 license-policy authorization 2026-12-04 (MIT, BSD-2-Clause, BSD-3-Clause, Apache-2.0, PostgreSQL);
+      license files read at the pinned commit by Claude Code on the owner's behalf
+    registered_on: "2026-12-04"

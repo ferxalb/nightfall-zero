@@ -41,36 +41,97 @@ class _Cursor:
         return out
 
 
+def spread_counts(total_new_rows: int, updates: int) -> list[int]:
+    """Bresenham spread of ``total_new_rows`` new-pool rows over ``updates`` updates (each update gets floor or ceil of the mean; sums exactly)."""
+    if total_new_rows < 0 or updates <= 0:
+        raise ValueError("invalid spread")
+    return [(total_new_rows * (t + 1)) // updates - (total_new_rows * t) // updates for t in range(updates)]
+
+
 def plan(
-    n_new: int, n_old: int, updates: int, seed: int, batch: int = 64, new_per_batch: int = 48
+    n_new: int,
+    n_old: int,
+    updates: int,
+    seed: int,
+    batch: int = 64,
+    new_per_batch: int = 48,
+    new_counts: list[int] | None = None,
 ) -> Iterator[tuple[list[int], list[int]]]:
-    """Per update: (indices into the NEW pool, indices into the OLD pool); ``new_per_batch`` + the rest = ``batch`` rows. new_per_batch=0 -> old only."""
-    if not 0 <= new_per_batch <= batch:
-        raise ValueError("new_per_batch must be within the batch")
-    new = _Cursor(n_new, seed, "new") if new_per_batch else None
-    old = _Cursor(n_old, seed, "old") if batch - new_per_batch else None
-    for _ in range(updates):
-        yield (new.take(new_per_batch) if new else [], old.take(batch - new_per_batch) if old else [])
+    """Per update: (indices into the NEW pool, indices into the OLD pool). ``new_counts`` (length ``updates``) gives a per-update number of new rows
+    (the rest of the batch is old); default = constant ``new_per_batch``. new_per_batch=0 and no counts -> old only."""
+    if new_counts is not None and len(new_counts) != updates:
+        raise ValueError("new_counts must have one entry per update")
+    counts = new_counts if new_counts is not None else [new_per_batch] * updates
+    if any(not 0 <= c <= batch for c in counts):
+        raise ValueError("new rows per update must be within the batch")
+    new = _Cursor(n_new, seed, "new") if any(counts) else None
+    old = _Cursor(n_old, seed, "old") if any(c < batch for c in counts) else None
+    for c in counts:
+        yield (new.take(c) if new else [], old.take(batch - c) if old else [])
 
 
-def plan_sha256(n_new: int, n_old: int, updates: int, seed: int, batch: int = 64, new_per_batch: int = 48) -> str:
+def plan_sha256(
+    n_new: int,
+    n_old: int,
+    updates: int,
+    seed: int,
+    batch: int = 64,
+    new_per_batch: int = 48,
+    new_counts: list[int] | None = None,
+) -> str:
     h = hashlib.sha256()
-    for a, b in plan(n_new, n_old, updates, seed, batch, new_per_batch):
+    for a, b in plan(n_new, n_old, updates, seed, batch, new_per_batch, new_counts):
         h.update(json.dumps([a, b]).encode())
     return h.hexdigest()
 
 
-def updates_for_new_passes(
-    unique_new_positions: int,
-    new_per_batch: int,
-    positions_per_row: int,
-    max_new_passes: float,
+class ProtocolNotApplicable(ValueError):
+    """The registered exposure bound cannot be honoured with this corpus size (never silently relaxed)."""
+
+
+def cumulative_exposures(
+    updates_plan, new_supervised: list[int], old_supervised: list[int]
+) -> tuple[list[int], list[int]]:
+    """Cumulative supervised exposure (new pool, old pool) after each update, from the ACTUAL per-row supervised counts."""
+    cn, co, a, b = [], [], 0, 0
+    for new_idx, old_idx in updates_plan:
+        a += sum(new_supervised[i] for i in new_idx)
+        b += sum(old_supervised[i] for i in old_idx)
+        cn.append(a)
+        co.append(b)
+    return cn, co
+
+
+def choose_updates(
+    new_supervised: list[int],
+    old_supervised: list[int],
+    seed: int,
+    max_new_passes: float = 2.0,
     cap: int = 1000,
     floor: int = 500,
+    batch: int = 64,
+    new_per_batch: int = 48,
 ) -> int:
-    """Largest update count that keeps the NEW pool at or below ``max_new_passes`` passes, bounded to [floor, cap] (pre-registered rule)."""
-    per_update = new_per_batch * positions_per_row
-    return max(floor, min(cap, int(max_new_passes * unique_new_positions // per_update)))
+    """Largest ``U <= cap`` whose REALIZED new-pool exposure (actual supervised counts of the drawn rows) is at most ``max_new_passes`` passes
+    over the new pool. No floor override: if even ``floor`` updates would exceed the bound, the experiment is not applicable at this corpus size."""
+    pool = sum(new_supervised)
+    if pool <= 0:
+        raise ProtocolNotApplicable("empty new pool")
+    cn, _ = cumulative_exposures(
+        plan(len(new_supervised), len(old_supervised), cap, seed, batch, new_per_batch), new_supervised, old_supervised
+    )
+    u = sum(1 for x in cn if x <= max_new_passes * pool)
+    if u < floor:
+        raise ProtocolNotApplicable(
+            f"{floor} updates would expose the new pool {cn[floor - 1] / pool:.2f} passes (> {max_new_passes}); admitted new pool of {pool} supervised positions is too small"
+        )
+    return u
+
+
+def match_updates(cumulative: list[int], target: int) -> tuple[int, int]:
+    """Update count whose cumulative exposure is closest to ``target`` (ties -> fewer updates). Returns (updates, exposure)."""
+    best = min(range(len(cumulative)), key=lambda t: (abs(cumulative[t] - target), t))
+    return best + 1, cumulative[best]
 
 
 def account(

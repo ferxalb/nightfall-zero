@@ -18,3 +18,6 @@ Every output (prompts, token ids, text, metrics, hashes) is saved, never filtere
 
 ## Cost and authorization
 Inference only, 60 samples × 2 runs × 128 tokens = 15,360 decode steps per checkpoint at batch 1; no estimate is registered until measured (the greedy study's decode stage was a small part of the 480 s planned job). A cost cap and plan digest are produced when the owner asks for the GPU session; it adds no new credential, dependency or infrastructure beyond one extra stage of the existing evaluation job.
+
+## Integration into the next GPU session (2026-12-05)
+Implemented as the `sampling` job of `infra/modal/f3b1.py` (plan `f3b1_plan.SAMPLING`, authorization action `f3b1-continuation`, same bounded A100-80GB session family as the continuation training): the registered configuration above is run on the three F3-A checkpoints **and** on the three C-mix continuation checkpoints, with the greedy study re-run on each, a blinded rating sheet (`rating-sheet.json`) and a separate key (`rating-key.json`) on the private volume `nz-f3b1`. Cost: estimated USD 1.24 / maximum USD 2.06 for that job (the duration, 1,200 s, is an estimate; no measurement exists).

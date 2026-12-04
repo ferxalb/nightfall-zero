@@ -48,6 +48,36 @@ SOURCES = {
 }
 
 
+# F3-B1 programming-documentation sources (pinned commits). Drafts only: a human fills the signature fields after review.
+from rina.data.provenance.hetero_rule import NOTICE_REQUIRED, PEP_PD_DEDICATION  # noqa: E402
+from rina.data.scale.pyrepos import DEVGUIDE_ID, PEPS_ID, SPECS  # noqa: E402
+
+for _sid, _spec in SPECS.items():
+    _common = ["git_blob_sha1:", "pre_genai_basis:"]
+    if _sid == PEPS_ID:
+        SOURCES[_sid] = {
+            "family": "Python PEPs at the pinned python/peps commit; license decided per document from its own Copyright section (CC0-1.0 only if it names CC0)",
+            "allowed": ["CC0-1.0", PEP_PD_DEDICATION],
+            "domain": "programming",
+            "required": ["copyright_section:", "copyright_section_sha256:", *_common],
+        }
+    elif _sid == DEVGUIDE_ID:
+        SOURCES[_sid] = {
+            "family": "Python Developer's Guide at the pinned python/devguide commit, CC0 1.0 Universal (LICENSE)",
+            "allowed": ["CC0-1.0"],
+            "domain": "programming",
+            "required": [*_common],
+        }
+    else:
+        assert _spec.license_id in NOTICE_REQUIRED  # noqa: S101 - import-time table consistency check
+        SOURCES[_sid] = {
+            "family": f"{_spec.repo} documentation at pinned commit {_spec.commit}, {_spec.license_id}; license text and copyright notice retained per document",
+            "allowed": [_spec.license_id],
+            "domain": "programming",
+            "required": ["license_file:", "license_text_sha256:", "copyright_notice:", *_common],
+        }
+
+
 def load_records(ev: Path) -> tuple[list[DocumentRecord], dict[str, dict]]:
     """Schema-v2 pending/quarantined records plus candidate-stage extras (rejection reasons, quality flags)."""
     recs = [

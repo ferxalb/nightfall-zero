@@ -28,7 +28,9 @@ def cmd_acquire(a: argparse.Namespace) -> int:
     work = WORK / sid
     store = RawStore(work)
     fetcher = CachedFetcher(store, source)
-    cands = CandidateLog(work / "candidates.jsonl")
+    cands = CandidateLog(
+        work / a.log_name
+    )  # a new log name = a new versioned, append-only candidate log (older logs are never rewritten)
     extracted = work / "extracted"
     if (
         a.skip_known
@@ -57,7 +59,14 @@ def cmd_acquire(a: argparse.Namespace) -> int:
         stats = gov.run(fetcher, cands, extracted, total=a.total)
     stats["network_requests_this_run"] = fetcher.network_requests
     stats["store_problems"] = store.verify()
-    (work / f"run-{a.source}.json").write_text(json.dumps(stats, indent=1, sort_keys=True))
+    (
+        work
+        / (
+            f"run-{a.source}.json"
+            if a.log_name == "candidates.jsonl"
+            else f"run-{a.source}-{Path(a.log_name).stem}.json"
+        )
+    ).write_text(json.dumps(stats, indent=1, sort_keys=True))
     log(f"done {sid}: {stats}")
     return 0
 
@@ -79,6 +88,11 @@ def main() -> int:
     q.add_argument("--works", type=int, default=24)
     q.add_argument("--inspect-max", type=int, default=90)
     q.add_argument("--total", type=int, default=450)
+    q.add_argument(
+        "--log-name",
+        default="candidates.jsonl",
+        help="candidate log file name inside the source directory (new name = new version)",
+    )
     q.add_argument(
         "--skip-known",
         default=None,
