@@ -42,8 +42,8 @@ GENERATIONS_SUMMARY
 | step | state | owner action |
 |---|---|---|
 | campaign (`CAMPAIGN.md`): ladder d256–d768, then 3 seeds of the rule-chosen width | code, configs, plan, workflow, unsigned draft ready; CPU smoke run done | sign `authorization.draft.json`, write `LAUNCH` |
-| A0-deep profiling (`a0/`) | A0_STATUS | sign the A0-deep draft |
-| corpus v2 (`corpus/`) | CORPUS_STATUS | one consolidated approval |
+| A0-deep profiling (`a0/`): kernel breakdown, Tensor Core share, FP32/TF32/selective-BF16 with parity, fused AdamW, chunked CE, torch.compile, GDN/MoE backends, sizes d384–d768 | job, workflow, tests ready; CPU dry run 34/34 arms ok (not A100 evidence); expected USD 0.76, worst case 0.97, within the existing A0 limit of 1.00 | regenerate the draft (`a0/make_draft.py`), sign it, write `a0/LAUNCH`; then re-cost the campaign from the measured tokens/s and set `precision` if parity holds |
+| corpus v2 (`corpus/`) | 2,254 of 2,483 eligible, 229 quarantined (OpenStax 200, ebook editions 29); 0 duplicates against v1; objectives excluded; batch train 8.31M tokens, Genesis Alpha v1+v2 14.97M; predicted snapshot `71a01c6c…` | review the 475 flagged documents, sign once (`fi_corpus_reconcile.py record-approval`), `freeze`, then publish v2. **The HF corpus dataset is currently PUBLIC: make it private first** |
 | F4-02 checkpoint publication | draft re-verified 2026-12-04 (plan, manifest, sources, checkpoints, protected history 5/5); the workflow now also listens on `main` and this branch | sign `research/f4/f4-02-publish-authorization.draft.json`, write `research/f4/LAUNCH-F4-02-PUBLISH` |
 
 F5 (SEI-r32, Monarch, HiRes, block projections) stays parallel research. No new architecture chain starts before the campaign

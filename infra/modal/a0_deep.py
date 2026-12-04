@@ -120,7 +120,15 @@ def _arms() -> tuple[Arm, ...]:
         a.append(Arm(f"F1/fp32/{tb}-C{ch}-{eb}", "backend", exec=ex, parity=True))
     a += [
         Arm("F1/fp32/compile", "compile", optimizer="fused", compile="default", detail=True, parity=True),
-        Arm("F1/bf16/compile", "compile", precision="bf16", optimizer="fused", compile="default", detail=True, parity=True),
+        Arm(
+            "F1/bf16/compile",
+            "compile",
+            precision="bf16",
+            optimizer="fused",
+            compile="default",
+            detail=True,
+            parity=True,
+        ),
         Arm(
             "F1/bf16/compile-max-autotune",
             "compile",
@@ -271,13 +279,29 @@ GEMM_RE = re.compile(r"gemm|cutlass|xmma|cublas|gemv|_mm_|triton_tem|bmm|matmul"
 GEMM_OPS = {"aten::mm", "aten::bmm", "aten::addmm", "aten::baddbmm", "aten::addbmm", "aten::_scaled_mm"}
 TENSOR_CORE_HINTS = ("tensorop", "16816", "1688", "tf32", "bf16", "fp16", "wmma", "hmma", "_mma", "s16816")
 _RULES = (  # (category, substrings of the launching op or any ancestor); first match wins
-    ("softmax_ce_logits", ("cross_entropy", "log_softmax", "nll_loss", "logsumexp", "_LinearCrossEntropy", "LogSoftmax")),
+    (
+        "softmax_ce_logits",
+        ("cross_entropy", "log_softmax", "nll_loss", "logsumexp", "_LinearCrossEntropy", "LogSoftmax"),
+    ),
     ("gated_delta_solve_scan", ("solve_triangular", "triangular_solve", "cumprod", "Cumprod", "SolveTriangular")),
     ("embedding", ("embedding",)),
     (
         "moe_dispatch_gather_scatter",
-        ("index_copy", "index_select", "scatter", "gather", "aten::index", "index_put", "cumsum", "_SelectRows",
-         "IndexCopy", "IndexSelect", "IndexBackward", "Scatter", "Gather"),
+        (
+            "index_copy",
+            "index_select",
+            "scatter",
+            "gather",
+            "aten::index",
+            "index_put",
+            "cumsum",
+            "_SelectRows",
+            "IndexCopy",
+            "IndexSelect",
+            "IndexBackward",
+            "Scatter",
+            "Gather",
+        ),
     ),  # fmt: skip
     ("router_softmax", ("softmax", "Softmax")),
     ("norms", ("rms_norm", "RmsNorm", "norm", "Norm", "normalize")),
@@ -590,7 +614,6 @@ def measure(arm: Arm, device: str, *, batch=BATCH, seq=SEQ, warmup=WARMUP, steps
             wall_ms = (time.perf_counter() - t0) * 1000.0
         row["profile"] = analyze_profile(list(prof.events()), device, cfg.vocab, wall_ms)
     row["eligible"] = eligible(row)
-    del obj, call, opt, params, batches, foundation
     return row
 
 
@@ -680,7 +703,9 @@ def run(device: str = "cuda", arms=None, *, batch=BATCH, seq=SEQ, warmup=WARMUP,
     for arm in selected:
         elapsed = time.monotonic() - start
         if budget - elapsed < RESERVE_S[arm.kind]:
-            skipped.append({"arm": arm.name, "reason": f"{budget - elapsed:.0f} s left < reserve {RESERVE_S[arm.kind]} s"})
+            skipped.append(
+                {"arm": arm.name, "reason": f"{budget - elapsed:.0f} s left < reserve {RESERVE_S[arm.kind]} s"}
+            )
             continue
         cap = min(ARM_CAP_S[arm.kind], deadline - elapsed)
         t0 = time.monotonic()
@@ -715,18 +740,30 @@ def run(device: str = "cuda", arms=None, *, batch=BATCH, seq=SEQ, warmup=WARMUP,
         "schema": SCHEMA,
         "device": device,
         "protocol": {
-            "batch": batch, "seq": seq, "warmup": warmup, "timed_steps": steps, "seed": SEED,
+            "batch": batch,
+            "seq": seq,
+            "warmup": warmup,
+            "timed_steps": steps,
+            "seed": SEED,
             "data": "torch.randint test tensors (infra.modal.checks._fixture: padding + resets); no data",
-            "base_exec": BASE_EXEC, "cfg_overrides": cfg_overrides, "chunk_rows": chunk_rows,
+            "base_exec": BASE_EXEC,
+            "cfg_overrides": cfg_overrides,
+            "chunk_rows": chunk_rows,
             "optimizer": "AdamW lr 1e-3 betas (0.9, 0.95) wd 0.1, clip 1.0 (throwaway)",
             "tokens": "tokens/s counts all B*T positions; supervised_tokens_per_s counts target_mask",
-            "internal_budget_s": budget, "hard_deadline_s": deadline, "per_arm_alarm": alarm_armed,
+            "internal_budget_s": budget,
+            "hard_deadline_s": deadline,
+            "per_arm_alarm": alarm_armed,
             "memory_budget_bytes": MEMORY_BUDGET_BYTES if device == "cuda" else None,
         },  # fmt: skip
         "peaks": {"tflops": A100_PEAK_TFLOPS, "hbm_GBps": A100_80GB_HBM_GBPS, "source": "NVIDIA datasheet [U]"},
         "pricing": {"usd_per_second": rates, "container": a0_deep_plan.TRAIN_CONTAINER, "basis": "plan.py list prices"},
         "thresholds": {"fp32": FP32_THRESHOLDS, "reduced": {k: thresholds[k] for k in PARITY_KEYS}},
-        "environment": {"torch": torch.__version__, "triton": triton_version, "cc": shutil.which("gcc") or shutil.which("cc")},
+        "environment": {
+            "torch": torch.__version__,
+            "triton": triton_version,
+            "cc": shutil.which("gcc") or shutil.which("cc"),
+        },
         "arms": rows,
         "skipped": skipped,
         "summary": summarize(rows),

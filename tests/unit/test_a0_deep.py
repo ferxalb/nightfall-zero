@@ -6,7 +6,6 @@ from decimal import Decimal
 from pathlib import Path
 
 import pytest
-
 from infra.modal import a0_deep_plan
 from infra.modal.jobs import JOBS
 
@@ -61,7 +60,9 @@ def test_classifier_categories_and_tensor_core_heuristic():
     from infra.modal import a0_deep as A
 
     V = 8192
-    assert A.classify("ampere_sgemm_128x64_tn", ["aten::mm", "aten::linear"], [[32768, 256], [256, V]], V) == "gemm_head"
+    assert (
+        A.classify("ampere_sgemm_128x64_tn", ["aten::mm", "aten::linear"], [[32768, 256], [256, V]], V) == "gemm_head"
+    )
     assert A.classify("ampere_sgemm_64x64_nn", ["aten::bmm", "aten::matmul"], [[8, 4, 8, 64, 64]], V) == (
         "gemm_recurrence"
     )
@@ -84,7 +85,10 @@ def test_parity_judgement_and_eligibility_rules():
 
     bf = {k: 1.0 for k in A.PARITY_KEYS}
     m = dict.fromkeys(A.PARITY_KEYS, 0.0)
-    assert A.judge_parity(m, "fp32", bf)["ok"] and A.judge_parity({**m, "grad_rel_l2_global": 2e-3}, "fp32", bf)["ok"] is False
+    assert (
+        A.judge_parity(m, "fp32", bf)["ok"]
+        and A.judge_parity({**m, "grad_rel_l2_global": 2e-3}, "fp32", bf)["ok"] is False
+    )
     assert A.judge_parity({**m, "grad_rel_l2_global": 0.5}, "bf16", bf)["ok"]
     assert A.judge_parity({**m, "route_flip_frac": None}, "fp32", bf)["ok"]  # routes not observable under compile
     base = {"status": "ok", "precision": "fp32", "loss": "ignore_index", "compile": None, "exec": {}, "parity": None}

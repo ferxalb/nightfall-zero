@@ -83,7 +83,9 @@ def require_plan_approval(approval_file: Path, source_tree_sha256: str) -> dict:
     if not str(a.get("signed_on", "")).strip():
         raise PermissionError("authorization is not signed (signed_on empty)")
     if a.get("source_tree_sha256") != source_tree_sha256:
-        raise PermissionError(f"source tree {source_tree_sha256} differs from the approved {a.get('source_tree_sha256')}")
+        raise PermissionError(
+            f"source tree {source_tree_sha256} differs from the approved {a.get('source_tree_sha256')}"
+        )
     if Decimal(str(a.get("a0_limit_usd"))) != A0_LIMIT_USD:
         raise PermissionError("authorization limit differs from the registered A0 limit USD 1.00")
     if Decimal(str(round(PLAN.worst_case_usd(), 4))) > A0_LIMIT_USD:
