@@ -58,7 +58,8 @@ def test_branching_preserves_function_recursively_and_leaves_router_alone(backen
             assert float((h1c.logits_of(m, b) - r).abs().max()) < 1e-5
     assert m.cfg.experts == 6 and m.branch_depth == 3
     assert torch.equal(m.router.weight[:3], router_before)  # router rows untouched
-    _, _, _, load = m(*batch(0))
+    ids, valid, reset = batch(0)
+    _, _, _, load = m(ids, valid=valid, reset=reset)
     assert float(load.sum(-1).min()) == pytest.approx(1.0, abs=1e-5)  # every token still computed by exactly one expert
     assert float(load[:, 3:].sum()) > 0  # the branches receive traffic
 
@@ -69,7 +70,8 @@ def test_branch_share_and_validation_errors():
     idx = h1c.route_indices(m, z, rl)
     parent = int(torch.bincount(idx).argmax())
     child = branch_expert(m, parent, z[idx == parent], 0.5)
-    new_idx = h1c.route_indices(m, z, rl)
+    z2, rl2 = __import__("rina.training.h1b", fromlist=["x"]).routing_stats(m, [batch(i) for i in range(4)])
+    new_idx = h1c.route_indices(m, z2, rl2)
     reach = int((idx == parent).sum())
     assert abs(int((new_idx == child).sum()) - round(0.5 * reach)) <= 1
     with pytest.raises(ValueError):

@@ -31,8 +31,12 @@ jobs:
           uv run --frozen ruff check $F
           uv run --frozen ruff format --check $F
           uv run --frozen python -c "import infra.modal.h1c_plan as p, json; print(json.dumps(p.budget_report(), indent=1))"
-      - name: Branching, H1/H1b, growth tests, then the full unit suite
-        run: |
-          set -e
-          uv run --frozen pytest -q tests/unit/test_branch.py tests/unit/test_h1.py tests/unit/test_h1b.py tests/unit/test_growth.py
-          uv run --frozen pytest -q
+      - name: Existing growth and H1 tests alone
+        if: always()
+        run: uv run --frozen pytest -q tests/unit/test_growth.py tests/unit/test_h1.py
+      - name: Branching tests alone
+        if: always()
+        run: uv run --frozen pytest -q tests/unit/test_branch.py
+      - name: Full unit suite
+        if: always()
+        run: uv run --frozen pytest -q
