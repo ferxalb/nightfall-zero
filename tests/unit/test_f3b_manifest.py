@@ -44,3 +44,47 @@ def test_f3b_evidence_dir_never_reuses_or_enters_the_pinned_f3a_evidence(tmp_pat
         mod.output_dir("v1", tmp_path)
     with pytest.raises(ValueError):
         mod.output_dir("../x", tmp_path)
+
+
+def _words(tag, n=400):
+    return " ".join(f"{tag}{i % 97}x{i}" for i in range(n))  # test-only strings, never a corpus
+
+
+def test_fixed_reference_excludes_duplicates_leaks_and_heldout_families(tmp_path):
+    import hashlib
+
+    mod = load("f3b_process")
+    base_val, base_tr = _words("val"), _words("trn")
+    hist = [
+        {
+            "document_id": "h:val",
+            "split": "validation",
+            "family_id": "fam-val",
+            "text": base_val,
+            "extracted_sha256": "a",
+        },
+        {"document_id": "h:trn", "split": "train", "family_id": "fam-trn", "text": base_tr, "extracted_sha256": "b"},
+    ]
+    new = {
+        "dup": base_val,  # exact duplicate of a historical validation document
+        "leak": base_val[: len(base_val) // 2]
+        + " "
+        + _words("zzz", 200),  # new train sharing specific 13-grams with historical validation
+        "fam": _words("fam"),  # clean text but linked to a historical held-out family
+        "ok": _words("fresh"),
+    }
+    rows = []
+    for k, t in new.items():
+        rows.append(
+            {
+                "source_id": "n", "unit_id": k, "stage": "acquired", "review_eligible": True, "provisional_split": "train",
+                "text_sha256": hashlib.sha256(t.encode()).hexdigest(), "rejection_reasons": [],
+                "family_key": "fam-val" if k == "fam" else f"n:{k}", "family_id": f"n:{k}",
+            }
+        )  # fmt: skip
+    texts = {f"n:{k}": t for k, t in new.items()}
+    st = mod.apply_fixed_reference(rows, texts, hist, tmp_path)
+    ok = {c["unit_id"]: c["review_eligible"] for c in rows}
+    assert ok == {"dup": False, "leak": False, "fam": False, "ok": True}
+    assert st["new_eligible_after"] == 1 and st["historical_splits"] == {"validation": 1, "train": 1}
+    assert not (tmp_path / "ref-leak.sqlite").exists()

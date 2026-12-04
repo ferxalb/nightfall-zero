@@ -1,0 +1,56 @@
+name: h1
+# Paid Modal execution of H1 (3 seeds sequentially, no retries). Runs ONLY when research/h1/LAUNCH changes on this branch; LAUNCH = {"authorization": "research/h1/authorization.json"}.
+# The signed bindings are checked with no GPU first. No Hugging Face upload; checkpoints are only read.
+on:
+  push:
+    branches: ["claude/happy-tesla-fpbmik"]
+    paths: ["research/h1/LAUNCH"]
+permissions:
+  contents: write
+concurrency:
+  group: h1
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then echo "Modal token secrets missing"; exit 1; fi
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer
+      - name: Preflight (no GPU) and duplicate-app check
+        run: |
+          AUTH=$(python -c "import json;print(json.load(open('research/h1/LAUNCH'))['authorization'])")
+          echo "AUTH=$AUTH" >> "$GITHUB_ENV"
+          uv run --frozen python -c "
+          from pathlib import Path
+          from infra.modal import h1_plan as p
+          [p.require_approval('$AUTH', s, Path('.')) for s in p.SEEDS]; print('PREFLIGHT OK', p.budget_report()['worst_case_total_usd'])"
+          uv run --frozen python -m modal app list --json > modal-apps.json
+          python -c "import json;a=[x for x in json.load(open('modal-apps.json')) if 'nightfall-zero-h1' in json.dumps(x) and 'stopped' not in json.dumps(x).lower()];assert not a, a"
+      - name: Launch the three seeds once each (no retries; new volume path; the F3-A checkpoints are read-only)
+        continue-on-error: true
+        run: |
+          mkdir -p research/h1/results
+          for S in 20261210 20261211 20261212; do
+            uv run --frozen python -m modal run infra/modal/h1.py --authorization "$AUTH" --seed $S 2>&1 | tee "research/h1/results/seed-$S.log" || true
+          done
+      - name: Billing view
+        if: always()
+        run: |
+          { uv run --frozen python -m modal app list --json || true; uv run --frozen python -m modal billing report --for today --json || true; } 2>&1 | tee research/h1/results/billing.log
+      - name: Preserve evidence (metrics only)
+        if: always()
+        run: |
+          git config user.name "h1-ci"; git config user.email "h1-ci@users.noreply.github.com"
+          git add research/h1/results
+          git commit -m "test(h1): H1 evidence from CI (tests: see workflow log)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

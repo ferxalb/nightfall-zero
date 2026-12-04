@@ -1,3 +1,5 @@
+> **Amendment 1 (`amendment-1.md`) reduces the initial run to C-mix and C-old (3 seeds) + sampling diagnostics; §8 figures below are the superseded five-arm estimate.**
+
 # F3-B1 continued pretraining — corrected protocol (DRAFT, UNSIGNED, NOT AUTHORIZED, nothing launched)
 
 Supersedes `research/f3b/continuation-protocol.md` (kept unchanged as history). Status 2026-12-05. Scope: language-model quality of the **unchanged** Genesis architecture. Preserved and not reopened: F3-A results and the capability evaluation of commit 82d9967 (degenerate greedy generation, failed historical ESA-100, successful memory/plastic-residual interventions).

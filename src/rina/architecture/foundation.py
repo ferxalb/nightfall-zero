@@ -147,6 +147,9 @@ class Foundation(nn.Module):
         self.loop_norm = nn.RMSNorm(cfg.width)
         self.depth = nn.Parameter(torch.zeros(cfg.loops, cfg.width))
         self.final_norm = nn.RMSNorm(cfg.width)
+        self.router_offset = (
+            None  # [E] additive router logit offset set by growth (-inf = inactive expert); None = unchanged behaviour
+        )
         self._init_canonical()
 
     def _init_canonical(self):
@@ -208,7 +211,8 @@ class Foundation(nn.Module):
                 h = h + memory
                 new_states.append(ns)
             z = self.loop_norm(h + self.depth[r]).reshape(-1, cfg.width)
-            p = fp32_apply(self.router, z).softmax(-1)
+            rl = fp32_apply(self.router, z)
+            p = (rl if self.router_offset is None else rl + self.router_offset).softmax(-1)
             weight, index = p.max(-1)
             if grouped:
                 update = grouped_expert_update(
@@ -233,7 +237,8 @@ class Foundation(nn.Module):
                 onehot = F.one_hot(index, cfg.experts).float() * flat_valid[:, None]
             load = onehot.sum(0) / n_valid
             mean_p = (p * flat_valid[:, None]).sum(0) / n_valid
-            balances.append(cfg.experts * (load * mean_p).sum())
+            n_active = cfg.experts if self.router_offset is None else int(torch.isfinite(self.router_offset).sum())
+            balances.append(n_active * (load * mean_p).sum())
             loads.append(load.detach())
             h = h + update.reshape_as(h) / cfg.loops
         logits = F.linear(self.final_norm(h), self.embedding.weight)

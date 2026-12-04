@@ -4,7 +4,7 @@ name: f3b1
 # The GPU stages sit behind a no-GPU preflight that checks digests, limits and bindings. No Hugging Face upload, no checkpoint leaves Modal.
 on:
   push:
-    branches: ["claude/awesome-turing-mqlxi7"]
+    branches: ["claude/happy-tesla-fpbmik"]
     paths: ["research/f3b1/LAUNCH"]
 permissions:
   contents: write

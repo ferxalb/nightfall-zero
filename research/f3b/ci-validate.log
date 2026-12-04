@@ -5,10 +5,14 @@ yaml ok .github/workflows/f2-dynamics.yml
 yaml ok .github/workflows/f2-rs01-validate.yml
 yaml ok .github/workflows/f2-rs01.yml
 yaml ok .github/workflows/f3-validate.yml
+yaml ok .github/workflows/f3a-publish.yml
 yaml ok .github/workflows/f3a-stage.yml
 yaml ok .github/workflows/f3a-validate.yml
 yaml ok .github/workflows/f3a.yml
 yaml ok .github/workflows/f3b-validate.yml
+yaml ok .github/workflows/f3b1-validate.yml
+yaml ok .github/workflows/f3b1.yml
+yaml ok .github/workflows/f3eval.yml
 == ruff
 All checks passed!
 18 files already formatted
@@ -21,41 +25,41 @@ import ok infra.modal.f3eval_plan
 import ok infra.modal.f3eval
 == evaluation budget
 {
- "spend_limit_usd": "1.00",
- "expected_total_usd": 0.455,
- "worst_case_total_usd": 0.8497,
+ "spend_limit_usd": "1.50",
+ "expected_total_usd": 0.6575,
+ "worst_case_total_usd": 1.0522,
  "by_job": {
   "hf_save": {
-   "expected_usd": 0.0084,
-   "worst_case_usd": 0.021,
+   "expected_usd": 0.0284,
+   "worst_case_usd": 0.041,
    "est_duration_s": 240,
    "timeout_s": 600
   },
   "eval": {
-   "expected_usd": 0.4366,
-   "worst_case_usd": 0.8186,
+   "expected_usd": 0.6091,
+   "worst_case_usd": 0.9911,
    "est_duration_s": 480,
    "timeout_s": 900
   }
  },
- "storage_reserve_usd": 0.01,
+ "storage_reserve_usd": 0.02,
  "region_multiplier": 1.15,
  "pricing": "A100-80GB 0.000747 USD/s, CPU 0.0000131 USD/core/s, memory 0.00000222 USD/GiB/s (infra/modal/plan.py, modal.com/pricing read 2026-12-02/03)",
- "headroom_usd_at_worst_case": 0.1503
+ "headroom_usd_at_worst_case": 0.4478
 }
 == unit tests (CPU, test-only tensors; full suite)
 ........................................................................ [  8%]
 ........................................................................ [ 17%]
-........................................................................ [ 26%]
-........................................................................ [ 35%]
-........................................................................ [ 44%]
-........................................................................ [ 53%]
-........................................................................ [ 62%]
-........................................................................ [ 71%]
-........................................................................ [ 80%]
-........................................................................ [ 89%]
-........................................................................ [ 98%]
-..............                                                           [100%]
+........................................................................ [ 25%]
+........................................................................ [ 34%]
+........................................................................ [ 43%]
+........................................................................ [ 51%]
+........................................................................ [ 60%]
+........................................................................ [ 69%]
+........................................................................ [ 77%]
+........................................................................ [ 86%]
+........................................................................ [ 95%]
+.........................................                                [100%]
 =============================== warnings summary ===============================
 tests/unit/test_f2_learning.py::test_pinned_sentencepiece_runtime_and_training_split_only
   <frozen importlib._bootstrap>:241: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
@@ -73,7 +77,7 @@ tests/unit/test_rs01.py::test_router_group_has_half_peak_lr_and_the_same_schedul
     sch.step()
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-806 passed, 4 warnings in 61.80s (0:01:01)
+833 passed, 4 warnings in 35.03s
 sys:1: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
 == authorization draft (unsigned) is current
-eval-authorization draft is current; unsigned: True
+draft is stale (differs in ['execution_sources']); regenerate with this script
