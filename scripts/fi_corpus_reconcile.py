@@ -907,16 +907,91 @@ def decision_problems(log: bytes) -> list[str]:
     return out
 
 
+def deferrable(p: Paths) -> dict[str, set[str]]:
+    """Per source: quality-flagged documents that are NOT in the source's review sample. Deferring them (they stay candidates,
+    outside v2) does not weaken the sample gate, which needs a decision for every SAMPLE document."""
+    inv = _inventory(p)
+    out: dict[str, set[str]] = {}
+    for rule_path in sorted((p.out / "admission").glob("*.rule.UNSIGNED.json")):
+        rule = json.loads(rule_path.read_text())
+        sample = set(rule["sample_document_ids"])
+        out[rule["source_id"]] = {
+            d for d, j in inv.items()
+            if j["status"] == "eligible" and j["record"]["source_id"] == rule["source_id"] and j["extras"]["quality_flags"] and d not in sample
+        }  # fmt: skip
+    return out
+
+
+def review_plan(p: Paths) -> dict:
+    """What each source needs before it can be admitted on its own: sample documents to review, deferrable flagged documents."""
+    draft = json.loads((p.out / "consolidated-approval.UNSIGNED.json").read_text())
+    defer = deferrable(p)
+    rows: dict[str, Counter] = {}
+    for a in draft["documents"]:
+        c = rows.setdefault(a["source_id"], Counter())
+        c["documents"] += 1
+        c[f"split_{a['split']}"] += 1
+        deferred = a["document_id"] in defer.get(a["source_id"], set())
+        c["deferrable_flagged"] += deferred
+        c["to_review"] += a["must_decide_individually"] and not deferred
+        c["admitted_after_review"] += not deferred
+    return {sid: dict(c) for sid, c in sorted(rows.items())}
+
+
+def tranche_tokens(p: Paths, sources: Iterable[str], defer_flagged: bool = True) -> dict:
+    """Train/validation/test tokens (frozen v1 tokenizer, curated text) of the eligible documents of ``sources`` that an
+    approval with these options would admit (deferred flagged documents excluded)."""
+    inv = _inventory(p)
+    wanted = set(sources)
+    deferred = set().union(*deferrable(p).values()) if defer_flagged else set()
+    ids = {
+        d
+        for d, j in inv.items()
+        if j["status"] == "eligible" and j["record"]["source_id"] in wanted and d not in deferred
+    }
+    texts = {d: t for d, t in _texts(p, inv).items() if d in ids}
+    counts = count_tokens(
+        {d: _curated(t, {"source_id": inv[d]["record"]["source_id"]}) for d, t in texts.items()}, p.tokenizer
+    )
+    out: dict = {"documents": len(ids), "by_split": Counter(), "train_by_domain": Counter()}
+    for d, n in counts.items():
+        rec = inv[d]["record"]
+        out["by_split"][rec["split"]] += n
+        if rec["split"] == "train":
+            out["train_by_domain"][rec["domain"]] += n
+    return {k: dict(v) if isinstance(v, Counter) else v for k, v in out.items()}
+
+
 def record_approval(
-    p: Paths, *, signer: str, statement: str, basis: str, checklist: bool, rejects: Mapping[str, str]
+    p: Paths,
+    *,
+    signer: str,
+    statement: str,
+    basis: str,
+    checklist: bool,
+    rejects: Mapping[str, str],
+    sources: set[str] | None = None,
+    defer_flagged: bool = False,
 ) -> dict:
-    """OWNER ONLY: write decisions, signed rules and the signed consolidated approval from the owner's own words."""
+    """OWNER ONLY: write decisions, signed rules and the signed consolidated approval from the owner's own words.
+
+    ``sources``: approve only these sources now (each source is admitted by its own signed rule; the others stay pending and
+    can be approved later in a NEW batch). ``defer_flagged``: leave every deferrable flagged document (``deferrable``) out of
+    this approval; they stay candidates. Documents of a selected source in its review sample must all be decided."""
     if not all(_filled(x) for x in (signer, statement, basis)):
         raise SystemExit("signer, statement and basis must be the owner's own non-placeholder words")
     draft = json.loads((p.out / "consolidated-approval.UNSIGNED.json").read_text())
     if digest_of(draft["documents"]) != draft["documents_sha256"]:
         raise SystemExit("the approval draft changed after reconcile; re-run reconcile")
-    listed = {a["document_id"]: a for a in draft["documents"]}
+    known = {a["source_id"] for a in draft["documents"]}
+    if sources is not None and (not sources or sources - known):
+        raise SystemExit(f"unknown or empty --sources: {sorted((sources or set()) - known)}")
+    deferred = set().union(*deferrable(p).values()) if defer_flagged else set()
+    listed = {
+        a["document_id"]: a
+        for a in draft["documents"]
+        if (sources is None or a["source_id"] in sources) and a["document_id"] not in deferred
+    }
     unknown = sorted(set(rejects) - set(listed))
     if unknown:
         raise SystemExit(f"rejections for documents not in the draft: {unknown[:5]}")
@@ -939,6 +1014,7 @@ def record_approval(
         probs = decision_problems(log)
         if probs:
             raise SystemExit("decisions not recordable:\n  " + "\n  ".join(probs))
+        log_path.parent.mkdir(parents=True, exist_ok=True)
         log_path.write_bytes(log)
         rule_draft = json.loads((p.out / "admission" / f"{sid}.rule.UNSIGNED.json").read_text())
         rule_draft |= {
@@ -953,13 +1029,18 @@ def record_approval(
         )
         shutil.copy(p.out / "admission" / f"{sid}.evidence-manifest.jsonl", signed_dir)
         rules[sid] = sha256_hex((signed_dir / f"{sid}.rule.json").read_bytes())
-    approved = [a for a in draft["documents"] if a["document_id"] not in rejects]
+    approved = [a for a in listed.values() if a["document_id"] not in rejects]
     signed = {**draft, "status": "SIGNED", "draft_documents_sha256": draft["documents_sha256"], "documents": approved,
               "documents_sha256": digest_of(approved), "document_count": len(approved), "rejected": dict(sorted(rejects.items())),
               "signed_rules_sha256": rules, "statement": statement, "not_synthetic_basis": basis, "signer": signer,
-              "signed_on": now, "checklist_attested": checklist}  # fmt: skip
+              "signed_on": now, "checklist_attested": checklist, "sources": sorted({a["source_id"] for a in approved}),
+              "deferred": sorted(d for d in deferred if draft_ids_source(draft, d) in {a["source_id"] for a in listed.values()})}  # fmt: skip
     (p.out / "consolidated-approval.json").write_text(json.dumps(signed, indent=1, sort_keys=True) + "\n")
     return {"approved": len(approved), "rejected": len(rejects), "rules": rules}
+
+
+def draft_ids_source(draft: dict, document_id: str) -> str | None:
+    return next((a["source_id"] for a in draft["documents"] if a["document_id"] == document_id), None)
 
 
 def _texts(p: Paths, inv: Mapping[str, dict]) -> dict[str, str]:
@@ -1005,7 +1086,8 @@ def freeze(p: Paths, *, dry_run: bool) -> dict:
         if sha256_hex(rp.read_bytes()) != ap["signed_rules_sha256"].get(rule.source_id):
             raise SystemExit(f"{rp.name} differs from the rule the approval signed")
         gate = sample_gate(list(rule.sample_document_ids), parse_decisions(log))
-        mine = [r for r in recs.values() if r.source_id == rule.source_id]
+        deferred = set(ap.get("deferred", []))  # stay candidates; never admitted by this freeze
+        mine = [r for r in recs.values() if r.source_id == rule.source_id and r.document_id not in deferred]
         ok, ex = apply_hetero_rule(rule, mine, extras, {r.document_id: texts[r.document_id] for r in mine}, log, (rp.parent / f"{rule.source_id}.evidence-manifest.jsonl").read_bytes())  # fmt: skip
         approved += ok
         excluded[rule.source_id] = {"excluded": ex, "gate": gate}
@@ -1042,6 +1124,9 @@ def main() -> int:
         "--checklist-attested", action="store_true", help="only if every must-decide document's checklist was done"
     )
     o.add_argument("--reject", action="append", default=[], metavar="DOC_ID=[class] reason")
+    o.add_argument("--sources", help="comma-separated source ids to approve now (default: all)")
+    o.add_argument("--defer-flagged", action="store_true", help="leave quality-flagged non-sample documents for later")
+    sub.add_parser("review-plan")
     f = sub.add_parser("freeze")
     f.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
@@ -1057,7 +1142,10 @@ def main() -> int:
         }
     elif a.cmd == "record-approval":
         rejects = dict(x.split("=", 1) for x in a.reject)
-        out = record_approval(p, signer=a.signer, statement=a.statement, basis=a.not_synthetic_basis, checklist=a.checklist_attested, rejects=rejects)  # fmt: skip
+        srcs = set(a.sources.split(",")) if a.sources else None
+        out = record_approval(p, signer=a.signer, statement=a.statement, basis=a.not_synthetic_basis, checklist=a.checklist_attested, rejects=rejects, sources=srcs, defer_flagged=a.defer_flagged)  # fmt: skip
+    elif a.cmd == "review-plan":
+        out = review_plan(p)
     else:
         out = freeze(p, dry_run=a.dry_run)
     print(json.dumps(out, indent=1, sort_keys=True))

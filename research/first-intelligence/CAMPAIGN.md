@@ -33,7 +33,9 @@ measures it first (phase L) instead of assuming it.
 | F1-d256 | 256 / 4 / 512 | 5.58M | 21.4M | 2.59 | 0.63 |
 | W-d384 | 384 / 6 / 768 | 10.9M | 38.0M | 4.61 | 0.86 |
 | W-d512 | 512 / 8 / 1024 | 18.0M | 58.5M | 7.10 | 1.15 |
-| W-d768 | 768 / 12 / 1536 | 37.2M | 111.5M | 13.51 | 1.89 |
+| ~~W-d768~~ (removed) | 768 / 12 / 1536 | 37.2M | 111.5M | 13.51 | — |
+
+W-d768 was removed: with at most 15M unique approved tokens (v1 + v2) it would see under 0.5 unique tokens per parameter (`DECISION.md` §4).
 
 \* ASSUMPTION: larger widths reach the same achieved FLOP/s as F1 FP32 (7.1 TFLOP/s, 36% of the 19.5 TFLOP/s FP32 non-tensor peak).
 Wider GEMMs normally do better, so this is conservative. The A0-deep job (`a0/`) measures the real values. The expected cost
@@ -41,8 +43,8 @@ assumes the full 16 passes with no early stop.
 
 ## Design
 
-**Phase L (ladder).** Four arms, one seed (20261219), on the bound frozen snapshot. Each arm runs up to 16 passes of its train
-split (3,271 updates of 64×512 on v1), with peak lr 1e-3 / 8e-4 / 6e-4 / 4e-4 (smaller for wider models, an ASSUMPTION; F1's
+**Phase L (ladder).** Three arms, one seed (20261219), on the bound frozen snapshot. Each arm runs up to 16 passes of its train
+split (3,271 updates of 64×512 on v1), with peak lr 1e-3 / 8e-4 / 6e-4 (smaller for wider models, an ASSUMPTION; F1's
 1e-3 is the validated value), warmup 2%, and cosine to 0.1. Validation runs every 100 updates; a weights checkpoint is kept at
 every evaluation (append-only).
 
@@ -63,8 +65,9 @@ checkpoints, each with its whole curve.
 - provider timeout (`max_seconds` + 600 s);
 - no retries.
 
-**Campaign cost.** The expected ladder cost is USD 4.52. The worst case, with every timeout hit and the most expensive main row,
-is USD 18.03 (`budget.json`). The proposed limit of USD 18.50 is bound exactly by the draft.
+**Campaign cost.** The expected ladder cost is USD 2.63. The worst case, with every timeout hit and the most expensive main row,
+is USD 11.48 (`budget.json`). The proposed limit of USD 12.00 (previously 18.50 with d768) is bound exactly by the draft.
+Re-cost from the A0-deep measurements before signing (`DECISION.md`).
 
 **Data.** Training reads only `fast.verified_rows`, which runs `load_snapshot` and checks the content address and provenance.
 The draft binds v1 (`1c148df3…`), because v1 is the only frozen snapshot today. Once v2 is frozen and staged to the `nz-snapshots`

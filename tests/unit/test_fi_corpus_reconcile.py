@@ -146,3 +146,57 @@ def test_pinned_blob_must_match_committed_frame(tmp_path):
     assert fr.pinned_blob_problem(c, tmp_path) is None
     assert fr.pinned_blob_problem(c | {"rights_evidence": ["git_blob_sha1:zz"]}, tmp_path)
     assert fr.pinned_blob_problem(c | {"unit_id": "other.md"}, tmp_path)
+
+
+def _staged(tmp_path):
+    """Two sources: src (sample a,b; c flagged outside the sample; d plain), s2 (sample e)."""
+    p = fr.Paths(work=tmp_path / "w", snapshots=tmp_path / "s", out=tmp_path / "o")
+    (p.out / "admission").mkdir(parents=True)
+    flags = {"src--c": ["short"]}
+    docs = {"src--a": "src", "src--b": "src", "src--c": "src", "src--d": "src", "s2--e": "s2"}
+    inv = [
+        {"document_id": d, "status": "eligible", "record": {"source_id": s}, "extras": {"quality_flags": flags.get(d, []), "rejection_reasons": []}}
+        for d, s in docs.items()
+    ]  # fmt: skip
+    (p.out / "inventory.jsonl").write_text("\n".join(json.dumps(x) for x in inv) + "\n")
+    for sid, sample in (("src", ["src--a", "src--b"]), ("s2", ["s2--e"])):
+        rule = {
+            "rule_id": f"fi-v2-{sid}", "source_id": sid, "family": "f", "frame_sha256": [H], "seed": 1, "extraction_version": "x/1",
+            "sample_document_ids": sample, "decision_log_sha256": "PENDING_OWNER", "evidence_manifest_sha256": H,
+            "allowed_license_ids": ["CC0-1.0"], "domain": "programming", "language": "en", "min_sample": 1,
+            "not_synthetic_basis": "PENDING_OWNER", "signer": "PENDING_OWNER", "signed_on": "PENDING_OWNER",
+        }  # fmt: skip
+        (p.out / "admission" / f"{sid}.rule.UNSIGNED.json").write_text(json.dumps(rule))
+        (p.out / "admission" / f"{sid}.evidence-manifest.jsonl").write_text("{}\n")
+    must = {"src--a", "src--b", "src--c", "s2--e"}
+    documents = [
+        {"document_id": d, "source_id": s, "split": "train", "must_decide_individually": d in must}
+        for d, s in docs.items()
+    ]
+    draft = {"documents": documents, "documents_sha256": fr.digest_of(documents)}
+    (p.out / "consolidated-approval.UNSIGNED.json").write_text(json.dumps(draft))
+    return p
+
+
+def test_flagged_outside_sample_deferrable_and_review_plan(tmp_path):
+    p = _staged(tmp_path)
+    assert fr.deferrable(p) == {"src": {"src--c"}, "s2": set()}
+    plan = fr.review_plan(p)
+    assert plan["src"]["to_review"] == 2 and plan["src"]["deferrable_flagged"] == 1
+    assert plan["src"]["admitted_after_review"] == 3 and plan["s2"]["to_review"] == 1
+
+
+def test_partial_approval_by_source_with_deferral(tmp_path):
+    p = _staged(tmp_path)
+    with pytest.raises(SystemExit, match="unknown"):
+        fr.record_approval(p, signer="Owner Name", statement="I approve.", basis="human-authored docs", checklist=False, rejects={}, sources={"nope"})  # fmt: skip
+    out = fr.record_approval(
+        p, signer="Owner Name", statement="I approve.", basis="human-authored docs", checklist=False, rejects={},
+        sources={"src"}, defer_flagged=True,
+    )  # fmt: skip
+    signed = json.loads((p.out / "consolidated-approval.json").read_text())
+    assert out["approved"] == 3 and signed["sources"] == ["src"] and signed["deferred"] == ["src--c"]
+    assert {d["document_id"] for d in signed["documents"]} == {"src--a", "src--b", "src--d"}
+    log = (p.out / "review" / "src" / "decisions.jsonl").read_text().splitlines()
+    assert sorted(json.loads(x)["document_id"] for x in log) == ["src--a", "src--b"]  # every sample doc decided
+    assert not (p.out / "review" / "s2" / "decisions.jsonl").exists()  # the other source stays pending

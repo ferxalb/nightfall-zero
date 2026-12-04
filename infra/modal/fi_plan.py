@@ -47,13 +47,13 @@ WIDTHS = {  # name: (width, heads, hidden, peak lr, train FLOP/token from campai
     "F1-d256": (256, 4, 512, 1.0e-3, 21_381_216),
     "W-d384": (384, 6, 768, 8.0e-4, 37_988_496),
     "W-d512": (512, 8, 1024, 6.0e-4, 58_540_224),
-    "W-d768": (768, 12, 1536, 4.0e-4, 111_477_024),
+    # W-d768 (37.2M params, 111.5M FLOP/token) is NOT in the ladder: with <= 15M unique train tokens it would see < 0.5 unique
+    # tokens per parameter, far past the data-constrained optimum (research/first-intelligence/DECISION.md section 4).
 }
 MAX_STEPS = math.ceil(MAX_EPOCHS * UNIQUE_TRAIN_TOKENS / (64 * 509))  # >= MAX_EPOCHS passes even with packing slack
 EVAL_EVERY = 100  # ~half an epoch of v1
-LIMIT_USD = Decimal(
-    "18.50"
-)  # PROPOSAL (covers the worst case 18.03) for the whole campaign (both phases); the owner may change it only by editing this file
+# PROPOSAL: covers the worst case 11.48 (ladder F1/d384/d512 + 3 main seeds); the owner may change it only by editing this file
+LIMIT_USD = Decimal("12.00")
 
 
 def config(name: str, seed: int) -> dict:

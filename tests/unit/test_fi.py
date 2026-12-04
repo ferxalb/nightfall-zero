@@ -71,9 +71,9 @@ def test_choose_main_rule():
     names = list(fi_plan.WIDTHS)
     no_gain = dict.fromkeys(names, best - spread / 2)
     assert fi_plan.choose_main(no_gain) is None
-    scores = dict(zip(names, (1.80, 1.75, 1.74, 1.73), strict=True))
+    scores = dict(zip(names, (1.80, 1.75, 1.74), strict=True))
     assert fi_plan.choose_main(scores) == "W-d384"  # smallest within the spread of the lowest
-    assert fi_plan.choose_main({**scores, "W-d768": math.nan}) is None
+    assert fi_plan.choose_main({**scores, "W-d512": math.nan}) is None
     assert fi_plan.choose_main({"F1-d256": 1.0}) is None
 
 

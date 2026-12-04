@@ -1,7 +1,7 @@
 {
  "basis": "A100-80GB list price x 1.15 region multiplier; durations ESTIMATED from measured F1 FP32 throughput scaled by FLOP/token; worst case = every timeout hit",
- "expected_ladder_usd": 4.5218,
- "limit_usd": "18.50",
+ "expected_ladder_usd": 2.6341,
+ "limit_usd": "12.00",
  "plans": {
   "ladder/F1-d256": {
    "expected_usd": 0.6275,
@@ -20,12 +20,6 @@
    "plan_sha256": "253467bfa24b0f7c3fa9fc67e7e70b4a4c0c95ee1041930a73a17c4311929643",
    "timeout_s": 2220,
    "worst_case_usd": 2.1147
-  },
-  "ladder/W-d768": {
-   "expected_usd": 1.8877,
-   "plan_sha256": "09e525044720a21ca656973a02ecb57cdd447cb6e59f039878c1a6160cb5e9c4",
-   "timeout_s": 3414,
-   "worst_case_usd": 3.2251
   },
   "main/F1-d256/20261220": {
    "expected_usd": 0.6275,
@@ -80,24 +74,6 @@
    "plan_sha256": "bd6aa251b4095c76335641bfbbb70ee057562bb37cd7c05d7b8de7fb41cff9f9",
    "timeout_s": 2220,
    "worst_case_usd": 2.1147
-  },
-  "main/W-d768/20261220": {
-   "expected_usd": 1.8877,
-   "plan_sha256": "2b56dc7316588cbb41e896b42bc5b99d15bdaa1c5489d56695c173c52d82e285",
-   "timeout_s": 3414,
-   "worst_case_usd": 3.2251
-  },
-  "main/W-d768/20261221": {
-   "expected_usd": 1.8877,
-   "plan_sha256": "deef634153a5fb5a24f40ce1b39aedde6de8eb233d9a3e8fcb80117da9c59607",
-   "timeout_s": 3414,
-   "worst_case_usd": 3.2251
-  },
-  "main/W-d768/20261222": {
-   "expected_usd": 1.8877,
-   "plan_sha256": "080eb2ca21f05e80e42b07ba23214a51674dc6a82ae2269a5b366344c3cf5ad5",
-   "timeout_s": 3414,
-   "worst_case_usd": 3.2251
   }
  },
  "selection_rule": {
@@ -107,5 +83,5 @@
   "metric": "best validation bits/byte of each ladder arm (summary.json best_validation_bits_per_byte)",
   "rule": "smallest width whose best bpb is within F3A_SEED_SPREAD_BPB of the lowest ladder bpb"
  },
- "worst_case_campaign_usd": 18.0336
+ "worst_case_campaign_usd": 11.4771
 }

@@ -5,7 +5,7 @@ Prompts: (a) 3 VALIDATION documents per domain, first 32 tokens, chosen by the f
 (b) a fixed list of hand-written open prompts (evaluation inputs only, never written to a corpus path).
 Decoding: greedy, and nucleus sampling (T 0.8, top-p 0.95) with seeds 1..3; each run is repeated once to prove determinism.
 
-    python scripts/rina_demo.py --out research/first-intelligence/generations.json
+    python scripts/rina_demo.py --out data/f3/first-intelligence/generations.json   # gitignored: holds corpus text
 """
 
 from __future__ import annotations
@@ -55,7 +55,7 @@ def run_one(rina: Rina, prompt_ids: list[int] | None, prompt: str, cfg: Generati
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default="research/first-intelligence/generations.json")
+    ap.add_argument("--out", default="data/f3/first-intelligence/generations.json")
     args = ap.parse_args()
     sel = json.loads(Path("research/first-intelligence/selection.json").read_text())
     f3a = min((c for c in sel["candidates"] if c["family"] == "f3a"), key=lambda c: c["validation"]["bits_per_byte"])
