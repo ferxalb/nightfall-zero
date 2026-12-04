@@ -1,0 +1,111 @@
+{
+ "basis": "A100-80GB list price x 1.15 region multiplier; durations ESTIMATED from measured F1 FP32 throughput scaled by FLOP/token; worst case = every timeout hit",
+ "expected_ladder_usd": 4.5218,
+ "limit_usd": "18.50",
+ "plans": {
+  "ladder/F1-d256": {
+   "expected_usd": 0.6275,
+   "plan_sha256": "2e2aa9aec0cd4347f7e17b5fc4fc5930506b66a600db29dc4187bf0ce84151d4",
+   "timeout_s": 1382,
+   "worst_case_usd": 1.3353
+  },
+  "ladder/W-d384": {
+   "expected_usd": 0.8591,
+   "plan_sha256": "9fd6a94ba939b8a4e05bbc98ea9616d3bcb8fd0ef838566416ba470821330c6f",
+   "timeout_s": 1756,
+   "worst_case_usd": 1.6831
+  },
+  "ladder/W-d512": {
+   "expected_usd": 1.1474,
+   "plan_sha256": "253467bfa24b0f7c3fa9fc67e7e70b4a4c0c95ee1041930a73a17c4311929643",
+   "timeout_s": 2220,
+   "worst_case_usd": 2.1147
+  },
+  "ladder/W-d768": {
+   "expected_usd": 1.8877,
+   "plan_sha256": "09e525044720a21ca656973a02ecb57cdd447cb6e59f039878c1a6160cb5e9c4",
+   "timeout_s": 3414,
+   "worst_case_usd": 3.2251
+  },
+  "main/F1-d256/20261220": {
+   "expected_usd": 0.6275,
+   "plan_sha256": "399a40b10922db2315929d69ac4fddef4a5bf5cf863d474827f193833a4fd42d",
+   "timeout_s": 1382,
+   "worst_case_usd": 1.3353
+  },
+  "main/F1-d256/20261221": {
+   "expected_usd": 0.6275,
+   "plan_sha256": "4e21a526f0ae7d413284db47c970fc53b161523a5b0941f32ce1fafcee3b7da1",
+   "timeout_s": 1382,
+   "worst_case_usd": 1.3353
+  },
+  "main/F1-d256/20261222": {
+   "expected_usd": 0.6275,
+   "plan_sha256": "336e9fba1f08108e51e806fe59fa849eb3cb6d8b51267d3390e351dd620f7e32",
+   "timeout_s": 1382,
+   "worst_case_usd": 1.3353
+  },
+  "main/W-d384/20261220": {
+   "expected_usd": 0.8591,
+   "plan_sha256": "16ad4a099bc1ca082319d76e9d23bd150166176776cf311b40d56bbfb89a263f",
+   "timeout_s": 1756,
+   "worst_case_usd": 1.6831
+  },
+  "main/W-d384/20261221": {
+   "expected_usd": 0.8591,
+   "plan_sha256": "7e9bd0433fa9669e44b1c021de9ebe55febbe4cbcef590750dbae7ed90687ebb",
+   "timeout_s": 1756,
+   "worst_case_usd": 1.6831
+  },
+  "main/W-d384/20261222": {
+   "expected_usd": 0.8591,
+   "plan_sha256": "6142da2b052204355833c10eb3b2dacdb6def1654ad709a0f42032f1adc6bbbe",
+   "timeout_s": 1756,
+   "worst_case_usd": 1.6831
+  },
+  "main/W-d512/20261220": {
+   "expected_usd": 1.1474,
+   "plan_sha256": "d4ae0f74dbf303a043917a1e17a051cd26e0eaf18a1b436ec618426aea922f2b",
+   "timeout_s": 2220,
+   "worst_case_usd": 2.1147
+  },
+  "main/W-d512/20261221": {
+   "expected_usd": 1.1474,
+   "plan_sha256": "4ff8fca9f7f88e49b9c6d44b4155373335d1326f228b1d9274cecb613bd4b448",
+   "timeout_s": 2220,
+   "worst_case_usd": 2.1147
+  },
+  "main/W-d512/20261222": {
+   "expected_usd": 1.1474,
+   "plan_sha256": "bd6aa251b4095c76335641bfbbb70ee057562bb37cd7c05d7b8de7fb41cff9f9",
+   "timeout_s": 2220,
+   "worst_case_usd": 2.1147
+  },
+  "main/W-d768/20261220": {
+   "expected_usd": 1.8877,
+   "plan_sha256": "2b56dc7316588cbb41e896b42bc5b99d15bdaa1c5489d56695c173c52d82e285",
+   "timeout_s": 3414,
+   "worst_case_usd": 3.2251
+  },
+  "main/W-d768/20261221": {
+   "expected_usd": 1.8877,
+   "plan_sha256": "deef634153a5fb5a24f40ce1b39aedde6de8eb233d9a3e8fcb80117da9c59607",
+   "timeout_s": 3414,
+   "worst_case_usd": 3.2251
+  },
+  "main/W-d768/20261222": {
+   "expected_usd": 1.8877,
+   "plan_sha256": "080eb2ca21f05e80e42b07ba23214a51674dc6a82ae2269a5b366344c3cf5ad5",
+   "timeout_s": 3414,
+   "worst_case_usd": 3.2251
+  }
+ },
+ "selection_rule": {
+  "best_existing_bpb": 1.886211395052245,
+  "f3a_seed_spread_bpb": 0.021550518562905685,
+  "go_condition": "the lowest ladder bpb is below BEST_EXISTING_BPB - F3A_SEED_SPREAD_BPB; otherwise phase M does not run (stop: no capability gain)",
+  "metric": "best validation bits/byte of each ladder arm (summary.json best_validation_bits_per_byte)",
+  "rule": "smallest width whose best bpb is within F3A_SEED_SPREAD_BPB of the lowest ladder bpb"
+ },
+ "worst_case_campaign_usd": 18.0336
+}
