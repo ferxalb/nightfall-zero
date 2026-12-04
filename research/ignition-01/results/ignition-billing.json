@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-NB1DA0CjYOaDmWDe4AwFJm",
+  "rows": [
+    {
+      "object_id": "ap-NB1DA0CjYOaDmWDe4AwFJm",
+      "description": "nightfall-zero-ignition-01",
+      "environment": "main",
+      "interval_start": "2026-12-04T00:00:00",
+      "cost": "0.48753653"
+    }
+  ]
+}
