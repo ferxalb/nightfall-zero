@@ -1,0 +1,10 @@
+{
+ "job": "gpu_a0_deep",
+ "plan_sha256": "df30a275c84b57bf4c143102e8c2032595fe1e899325d86c68ba418671fa69c3",
+ "source_tree_sha256": "fa31b137996b0f7da4c4b082d44c6236f67d9238186b313f7cd6255559c38792",
+ "ok": false,
+ "exception": "FunctionTimeoutError",
+ "detail": {
+  "error": "Task's current input in-01M919JCT0D8J36P2MW8DH0BMA:1796413666112-0 hit its timeout of 840s"
+ }
+}
