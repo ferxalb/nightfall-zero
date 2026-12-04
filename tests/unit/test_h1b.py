@@ -87,8 +87,16 @@ def test_plan_bounds_and_committed_authorization():
     assert Decimal(str(rep["worst_case_total_usd"])) <= p.LIMIT_USD
     auth = ROOT / "research/h1b/authorization.json"
     if auth.exists():
-        for s in p.SEEDS:
-            p.require_approval(auth, s, ROOT)
+        # H1b already ran. H1c (recursive branching) then changed foundation.py and growth.py on purpose, so the signed digests of exactly those two
+        # files no longer match; every other bound source must still be byte-identical to what H1b ran with, and the approval must be refused.
+        signed = json.loads(auth.read_text())["execution_sources"]
+        now = p.execution_sources(ROOT)
+        assert {k for k in signed if signed[k] != now[k]} <= {
+            "src/rina/architecture/foundation.py",
+            "src/rina/architecture/growth.py",
+        }
+        with pytest.raises(PermissionError):
+            p.require_approval(auth, p.SEEDS[0], ROOT)
         bad = json.loads(auth.read_text())
         bad["spend_limit_usd"] = "3.00"
         tmp = ROOT / "research/h1b/.bad.json"
