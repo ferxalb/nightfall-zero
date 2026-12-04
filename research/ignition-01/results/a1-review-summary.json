@@ -1,0 +1,22 @@
+{
+  "status": "UNSIGNED",
+  "proposed_sources": [
+    "cpython-docs-v3-10-0",
+    "django-docs-0db8bf3",
+    "pmc-oa-cloud",
+    "python-devguide-7dcba58",
+    "rust-reference-b17be54",
+    "standard-ebooks-github"
+  ],
+  "proposed_documents": 375,
+  "proposed_documents_by_split": {
+    "validation": 24,
+    "train": 332,
+    "test": 19
+  },
+  "deferred_documents": 16,
+  "required_individual_reviews": 176,
+  "technical_review_sha256": "8f7b8c843d373e6d113c6609f7979a539e40546222f24959b92e6bd07c7f06f7",
+  "proposed_documents_sha256": "58dc9224d63d3233901e72dca1bd0366ff4df1d853a46f8679df01fee612f3b5",
+  "predicted_snapshot_id": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121"
+}

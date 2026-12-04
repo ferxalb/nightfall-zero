@@ -36,6 +36,8 @@ The optimizer loop averaged 340,092 supervised targets/s. The trainer averaged 2
 
 The selected checkpoint is `nz-fi/ignition-01-20261204/step-001632.pt` with SHA-256 `b7acae501ffd0ed863487ee1ca38ee9bbe148252c2a3201ec6f7e13f2efeab99`. The volume also holds full training state and the earlier evaluation checkpoints. Its private generation archives are `diagnostics-before.private.json` and `diagnostics-after.private.json` under the same prefix. The app link requires the project's Modal workspace access. [Modal execution and private artifacts](https://modal.com/apps/enosislabsoff/main/ap-NB1DA0CjYOaDmWDe4AwFJm)
 
+Use this checkpoint as the starting model in the next session. The private Hugging Face revision is `8062760eac1e2afb99fe66bc3dec7bd64a480053`. The repository contains `checkpoint.pt` and its matching `manifest.json` under `ignition-01-20261204/`. The upload verified the checkpoint SHA-256 against Hugging Face LFS and checked the repository visibility. [Private Hugging Face checkpoint](https://huggingface.co/ferxalb/nightfall-zero-checkpoints/tree/8062760eac1e2afb99fe66bc3dec7bd64a480053/ignition-01-20261204)
+
 The interactive REPL accepts the selected checkpoint and F4-02 parent as separate SHA-256-verified inputs. The `/compare` command runs a prompt against both checkpoints under identical decoding settings. Save the matching `manifest.json` beside each checkpoint and use the frozen `tokenizer-bpe8192-f3` directory. The explicit baseline overrides the historical F4-01 default. [Inference code](https://github.com/ferxalb/nightfall-zero/blob/ignition-01/src/rina/inference/cli.py)
 
 ## Next scale

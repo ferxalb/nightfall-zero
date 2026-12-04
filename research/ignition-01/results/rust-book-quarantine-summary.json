@@ -1,0 +1,24 @@
+{
+  "approved_documents": 0,
+  "canonical_duplicate_and_final_evaluation_contamination": "pending privileged private inputs",
+  "chapters": 103,
+  "chapters_with_directives": 66,
+  "commit": "72b2348d78082d6a09a666a64578655efbdc17c3",
+  "distinct_include_dependencies": 639,
+  "extraction_version": "mdbook-0.4.21-markdown-visible/1",
+  "legacy_chars": 987413,
+  "no_initial_automated_problem": 98,
+  "provisional_split_documents": {
+    "test": 7,
+    "train": 84,
+    "validation": 7
+  },
+  "provisional_train_characters": 964875,
+  "quality_flagged": 14,
+  "resolved_include_directives": 676,
+  "status": "quarantine",
+  "tree_sha1": "b22c8955ce8213b1e6241a9a070e9554b95aa92d",
+  "unique_supervised_tokens": null,
+  "visible_chars": 1189693,
+  "within_batch_provisionally_review_eligible": 98
+}
