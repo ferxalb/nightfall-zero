@@ -24,6 +24,16 @@ Never edit a frozen snapshot or its shards in place. Each growth step is a **new
 4. Keep splits stable: documents already in validation/test never move to train; new families are assigned by the same source- and family-aware rule against the full set. A tokenizer refit changes token identities, so it starts a new training lineage (never mix checkpoints across tokenizers).
 5. Scale considerations: ~~the 5,000-document reference loader and its quadratic audit~~ (**done 2026-12-03**: `rina.data.scale.audit` / `rina.data.learning.scalable.verified_rows_scalable`, validated against the exact reference in `research/f3b/audit-validation.json`; PMC continuation must start at `--first-window 170`, F3-A used windows 0..169), pure-Python MinHash (≈ 10⁸ words), `GramStore`/leakage sqlite size, shard count (HF commit API via base64 is fine to ~100 MB per commit; use several commits or `huggingface_hub` + Xet beyond that, which needs a dependency decision), and the 40 % per-source/domain cap (narrative is 40.5 % of train tokens at v1; add scientific and legal sources first).
 
+## Expansion priorities for the next release
+
+The current frozen release has 1,162 admitted documents. Its train split contains approximately 6.66 million BPE tokens: 40.5% narrative, 26.8% natural sciences, 20.4% programming and 12.3% legal. The current release manifest lists 1,498 candidates pending technical admission. Reconcile that inventory with the acquisition workspace before collecting more material.
+
+1. **Programming.** Process the existing Python PEP and Developer's Guide candidates first. Add pinned Rust Book and Rust Reference chapters, then NumPy and PostgreSQL documentation. These sources are already registered and cover language semantics, numerical computing, SQL and transactions. Use their registered adapters and measure how much unique training material each contributes after review.
+2. **Legal and natural sciences.** Process the 794 GovInfo and 558 PMC candidates already in the review inventory. Use a small batch of registered GovInfo HTML to compare Firecrawl with the existing adapter on text fidelity, section boundaries, and boilerplate. Keep the structured PMC acquisition path and check reuse terms at article level.
+3. **Narrative.** Pause bulk acquisition while narrative accounts for roughly 40% of train tokens. Reassess against the next frozen release before expanding it.
+
+Sources: [canonical release manifest](https://huggingface.co/datasets/ferxalb/nightfall-zero-corpus/blob/7422bfa80e31010daca29c901007f47abcf8232d/release-manifest.json), [tokenizer measurement](https://huggingface.co/datasets/ferxalb/nightfall-zero-corpus/blob/7422bfa80e31010daca29c901007f47abcf8232d/tokenizer-measure.json), [registered programming sources](../f3b/integration.md).
+
 ## Maintenance
 
 * **Rights:** every record carries its license and attribution; CC BY reuse requires showing them. If a rightsholder objects or a document is found to be non-compliant: reject it in a new decision, release a new version without it, delete it from HF history if needed, and log it in `corpus-<date>/`. US-only scope must stay on the dataset card; widening it needs a rights review per source.

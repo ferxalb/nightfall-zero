@@ -61,6 +61,8 @@ Canonical architecture: `research/architecture.md` (wins over older specs). `res
 
 The Hugging Face dataset `ferxalb/nightfall-zero-corpus` is the permanent home of the Nightfall Zero corpus (US rights scope only). Publish every approved expansion there as a versioned release. Use release versions and snapshot IDs for current work. F3-A and F3-B are historical labels. Keep immutable snapshots and their provenance, and keep candidates awaiting technical admission outside training splits. Restore the corpus with `python scripts/f3_hf.py pull`. See `research/data-policy.md` and `research/f3/DATASET-HF.md`. Never commit corpus text.
 
+For every Genesis variant, publish incremental releases only in the canonical dataset above. Use Firecrawl intake for registered HTML with independently archived original bytes and human extraction evidence. Use the existing source adapters for pinned files and structured formats. Start each update with the latest verified corpus release and follow the admission, freeze and publication checklist in `research/data-policy.md`. Each run records the Hub commit, snapshot ID and tokenizer hash.
+
 ## Read Code and Context
 
 Never use memorys only read the scential never read others files, be precise in all.
