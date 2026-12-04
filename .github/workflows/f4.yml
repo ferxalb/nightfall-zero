@@ -114,6 +114,8 @@ jobs:
         if: always()
         run: |
           git config user.name "f4-ci"; git config user.email "f4-ci@users.noreply.github.com"
-          git add "$EV" research/f4/results/cpu_test_suite-*.json research/f4/results/gpu_growth_integrity-*.json || true
+          for f in "$EV" research/f4/results/cpu_test_suite-*.json research/f4/results/gpu_growth_integrity-*.json; do
+            if [ -e "$f" ]; then git add "$f"; fi  # an unmatched glob must not drop the rest of the evidence
+          done
           git commit -m "test(f4): F4-00-R canonical validation / F4-02 evidence from CI run ${{ github.run_id }} (outcome: ${{ job.status }}; tests: see evidence)" || exit 0
           for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

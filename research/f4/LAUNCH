@@ -1,4 +1,5 @@
 {
+ "attempt": "2 (run 47350604502 stopped at launcher billing query, nothing launched)",
  "cpu_suite": "research/f4/authorization-cpu-suite-891c25aa26d0.json",
  "f4_02": "research/f4/authorization-f4-02-891c25aa26d0.json",
  "growth_gate": "research/f4/authorization-gpu-growth-integrity-891c25aa26d0.json",

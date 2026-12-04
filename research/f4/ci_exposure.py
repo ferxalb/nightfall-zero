@@ -31,9 +31,22 @@ def _report(*args: str) -> list[dict]:
         [sys.executable, "-m", "modal", "billing", "report", "--json", *args],
         capture_output=True,
         text=True,
-        check=True,
+        check=False,
     )
+    if out.returncode != 0:
+        raise RuntimeError(f"modal billing report {' '.join(args)}: exit {out.returncode}: {out.stderr.strip()[-800:]}")
     return json.loads(out.stdout)
+
+
+def _live() -> tuple[list[dict], list[str]]:
+    """This month's rows (all earlier spend of this line is in billing.json); falls back to today, the form H1 CI used."""
+    errors = []
+    for args in (("--for", "this month"), ("--for", "today")):
+        try:
+            return _report(*args), errors + [f"used {' '.join(args)}"]
+        except (RuntimeError, json.JSONDecodeError) as exc:
+            errors.append(str(exc))
+    raise RuntimeError(" | ".join(errors))
 
 
 def main() -> int:
@@ -44,9 +57,10 @@ def main() -> int:
     a = ap.parse_args()
     rows = json.loads((ROOT / "research/f4/results/billing.json").read_text())
     try:
-        live = _report("--start", "2026-11-01") + _report("--for", "today")
-    except (subprocess.CalledProcessError, json.JSONDecodeError) as exc:
+        live, billing_notes = _live()
+    except RuntimeError as exc:
         print(f"billing unreadable, refusing to launch: {exc}", file=sys.stderr)
+        Path(a.out).write_text(json.dumps({"ok": False, "billing_error": str(exc)}, indent=1) + "\n")
         return 1
     best: dict[tuple, Decimal] = {}
     for r in [*rows, *live]:
@@ -86,6 +100,7 @@ def main() -> int:
         "projected_cumulative_usd": str(projected),
         "cumulative_limit_usd": str(plan.CUMULATIVE_LIMIT_USD),
         "f4_02_limit_usd": str(plan.LIMIT_USD),
+        "billing_query": billing_notes,
         "live_rows": live,
     }
     ok = projected <= plan.CUMULATIVE_LIMIT_USD and f4w <= plan.LIMIT_USD
