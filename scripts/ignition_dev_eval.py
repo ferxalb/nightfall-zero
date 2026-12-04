@@ -10,8 +10,8 @@ from rina.inference import capability
 from rina.inference.runtime import Rina
 
 
-def main(workdir: Path, output: Path) -> None:
-    lock = json.loads(Path("research/ignition-01/EVAL").read_text())
+def main(workdir: Path, output: Path, lock_path: Path) -> None:
+    lock = json.loads(lock_path.read_text())
     items, tasks, hashes = capability.load_items()
     result = {"suite": "public-development", **hashes, "checkpoints": {}}
     for role, digest in (("before", PARENT_SHA), ("after", lock["sha256"])):
@@ -34,4 +34,4 @@ def main(workdir: Path, output: Path) -> None:
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))

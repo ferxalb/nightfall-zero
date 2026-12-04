@@ -4,7 +4,8 @@ on:
     branches: [ignition-01]
     paths: [research/ignition-01/EVAL]
 permissions:
-  contents: read
+  contents: write
+  actions: read
 concurrency:
   group: ignition-01-development-evaluation
   cancel-in-progress: false
@@ -18,6 +19,35 @@ jobs:
       MKL_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@v4
+      - name: Recover and archive training aggregates
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(jq -er '.training_run_id | numbers' research/ignition-01/EVAL)
+          dest=research/ignition-01/results
+          gh run download "$run" --name ignition-01-aggregate --dir "$RUNNER_TEMP/training-aggregate"
+          mkdir -p "$dest"
+          for f in summary.json metrics.jsonl integrity.json status.json billing.json diagnostics-before.json diagnostics-after.json; do
+            if [[ -f "$RUNNER_TEMP/training-aggregate/$f" ]]; then
+              cp "$RUNNER_TEMP/training-aggregate/$f" "$dest/$f"
+            fi
+          done
+          git config user.name "ignition-ci"
+          git config user.email "ignition-ci@users.noreply.github.com"
+          git add "$dest"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive measured IGNITION-01 training aggregates"
+            git push origin HEAD:ignition-01
+          fi
+          test -f "$dest/summary.json"
+          file=$(jq -er '.best_checkpoint | select(test("^step-[0-9]{6}\\.pt$"))' "$dest/summary.json")
+          if [[ "$file" == step-000000.pt ]]; then
+            file=$(jq -er '[.files | keys[] | select(test("^step-0*[1-9][0-9]*\\.pt$"))] | last' "$dest/integrity.json")
+          fi
+          sha=$(jq -er --arg file "$file" '.files[$file].sha256' "$dest/integrity.json")
+          app=""
+          if [[ -f "$dest/billing.json" ]]; then app=$(jq -r '.app_id // empty' "$dest/billing.json"); fi
+          jq -n --arg file "$file" --arg sha "$sha" --arg app "$app"             '{file: $file, sha256: $sha, app_id: $app}' > "$RUNNER_TEMP/ignition-eval-lock.json"
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -37,20 +67,34 @@ jobs:
           cd "$RUNNER_TEMP/ignition"
           modal="$GITHUB_WORKSPACE/.venv/bin/modal"
           parent=rina-f4-02-20261204/s20261212/g4_global_no_growth_matched_lr1e-4
-          candidate=$(jq -er '.file | select(test("^step-[0-9]{6}\\.pt$"))' "$GITHUB_WORKSPACE/research/ignition-01/EVAL")
+          candidate=$(jq -er '.file | select(test("^step-[0-9]{6}\\.pt$"))' "$RUNNER_TEMP/ignition-eval-lock.json")
           "$modal" volume get nz-h1 "$parent/checkpoint.pt" before/checkpoint.pt
           "$modal" volume get nz-h1 "$parent/manifest.json" before/manifest.json
           "$modal" volume get nz-fi "ignition-01-20261204/$candidate" after/checkpoint.pt
           "$modal" volume get nz-fi ignition-01-20261204/manifest.json after/manifest.json
           "$modal" volume get nz-tokenizers tokenizer-bpe8192-f3/tokenizer.model tokenizer/tokenizer.model
           "$modal" volume get nz-tokenizers tokenizer-bpe8192-f3/manifest.json tokenizer/manifest.json
-          app=$(jq -r '.app_id // empty' "$GITHUB_WORKSPACE/research/ignition-01/EVAL")
+          app=$(jq -r '.app_id // empty' "$RUNNER_TEMP/ignition-eval-lock.json")
           if [[ "$app" =~ ^ap-[A-Za-z0-9]+$ ]] && "$modal" billing report --for today --json > "$RUNNER_TEMP/modal-report.json"; then
             jq --arg app "$app" '{app_id: $app, rows: [.[] | select(.object_id == $app)]}' "$RUNNER_TEMP/modal-report.json" > "$RUNNER_TEMP/ignition-billing.json"
           fi
       - name: Evaluate fixed public development probes
         run: |
-          .venv/bin/python scripts/ignition_dev_eval.py "$RUNNER_TEMP/ignition" "$RUNNER_TEMP/ignition-development.json"
+          .venv/bin/python scripts/ignition_dev_eval.py "$RUNNER_TEMP/ignition" "$RUNNER_TEMP/ignition-development.json" "$RUNNER_TEMP/ignition-eval-lock.json"
+      - name: Archive aggregate development scores
+        if: always()
+        run: |
+          dest=research/ignition-01/results
+          mkdir -p "$dest"
+          for f in ignition-development.json ignition-billing.json ignition-eval-lock.json; do
+            if [[ -f "$RUNNER_TEMP/$f" ]]; then cp "$RUNNER_TEMP/$f" "$dest/$f"; fi
+          done
+          git add "$dest"
+          if ! git diff --cached --quiet; then
+            git commit -m "Archive IGNITION-01 development scores and scoped billing"
+            git pull --rebase origin ignition-01
+            git push origin HEAD:ignition-01
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
