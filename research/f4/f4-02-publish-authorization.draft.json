@@ -1,0 +1,92 @@
+{
+ "action": "f4-02-publish-checkpoints-hf",
+ "approver": "",
+ "checkpoints": {
+  "s20261210/g1_replay_full_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "6e0cad4db09c6dfe7df65e9d0c72eff0fddf88bec5126e8f9fa6f23cb3ad5e32"
+  },
+  "s20261210/g2_replay_quarter_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "1213a9c6a2f83237bfdc85f9e0e5cbe88c5c69cfbda9a4ef4d0b386510c2b9f3"
+  },
+  "s20261210/g3_grow_then_global_replay_lr1e-4": {
+   "bytes": 76644935,
+   "sha256": "f61a25b68083538d40e5d9f364410cc3bf2a5323969fc6939f2af886230285d5"
+  },
+  "s20261210/g4_global_no_growth_matched_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "a9e89461c5ffc8120ddf13725a482ef9edea0fccf6ed0897cdc77c466536c15a"
+  },
+  "s20261211/g1_replay_full_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "e4e1ce31d1a19ad0d2c7cde6525434d546dd9bc1d27100412c66acf3320ff68f"
+  },
+  "s20261211/g2_replay_quarter_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "6e5b6ce46c38e2a7ce8090edb1bf977e52cea19e57b455a803ecc8b9eaf14ca6"
+  },
+  "s20261211/g3_grow_then_global_replay_lr1e-4": {
+   "bytes": 76644935,
+   "sha256": "a5f748cde09ce7fabce1599a3fb92a252252adda4d6985266c172d2797b7a638"
+  },
+  "s20261211/g4_global_no_growth_matched_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "cf38bfa7e1ec39dce04d3cf653e00180d43f6b1b1486794c0b0986adb664251d"
+  },
+  "s20261212/g1_replay_full_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "c839636f0a215fb534cee805c5f1cebc2a783173c12fbe5003bf83cf16b3ac50"
+  },
+  "s20261212/g2_replay_quarter_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "5f2b4d94cd95635921c3d047978218590308c8fef46866db6d014a7c1b7166bb"
+  },
+  "s20261212/g3_grow_then_global_replay_lr1e-4": {
+   "bytes": 76644935,
+   "sha256": "b751bed03326c77cc5d19a57b2eb8558f699358ce2e57d6d7aabae0133cfc775"
+  },
+  "s20261212/g4_global_no_growth_matched_lr1e-4": {
+   "bytes": 66981083,
+   "sha256": "0881c9b65b7ffe7e8a647e8c1ef70846e3313c9c3b2f407a209671156329fd05"
+  }
+ },
+ "execution_sources": {
+  "infra/modal/f4_02_publish.py": "3abd8a82abc6f0f63382dec4f043247ec7b3936e3c5ed4ade225578348445198",
+  "infra/modal/f4_02_publish_plan.py": "5e4d802e794c9b9af3fae8c80f67453207a93d81bd7c29420e0e409f896503dc"
+ },
+ "expected_usd": 0.021,
+ "manifest_sha256": "20444fcb3db8aac1852b21baa93237299df180a10e4ba8fbcbdd31e03f9abb38",
+ "owner": "Fernando Albornoz",
+ "plan_sha256": "0523e1b4a60068fa132a3ee8409986425efda4450a6204397ab7cd5d49c2ed12",
+ "protected_historical": {
+  "f3a-20261210/f1-s20261210/checkpoint.pt": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+  "f3a-20261210/f1-s20261211/checkpoint.pt": "a36bdd03d34ecdda854626366725b9450b5c3cb1f07f00ea500d85a1eca40216",
+  "f3a-20261210/f1-s20261212/checkpoint.pt": "caabb869febe176cf0455609769dea8a2d92c89c253ca4079ff02927755ad79f",
+  "f4-01-20261204/s20261210/a1_h1c_child_lr3e-4/checkpoint.pt": "b18d089d2c589aaaa1098fbf78ef7ffffdc562baa96b1448eb4fc1cd30be6797",
+  "f4-01-20261204/s20261210/a1b_h1c_child_lr1e-3/checkpoint.pt": "36d95563e8dacedb6ddc297c32d84ba09677dc66c146f0450fe2c5aa7dba2620",
+  "f4-01-20261204/s20261210/a2_subrouter_lr3e-4/checkpoint.pt": "26cf4c378ff2154cdd9a20eb75d29d8a9107148215656e6ac3afb9a48a3634a6",
+  "f4-01-20261204/s20261210/a2b_subrouter_lr1e-3/checkpoint.pt": "16e6b24a40bcad16ce228eafdb8d3cc43af2076734a3f2c671d2197e173a4257",
+  "f4-01-20261204/s20261210/a3_subrouter_explore_lr3e-4/checkpoint.pt": "36ce0c1ea6d72812678a4e9f422c5dcbdf45bc052a8e74fde077d1b3f829a5ce",
+  "f4-01-20261204/s20261210/a3b_subrouter_explore_lr1e-3/checkpoint.pt": "bfd9356ea3869b337a0c00e4050471a7ff8052450f5e640f1fbc2576c71e15ba",
+  "f4-01-20261204/s20261210/a4_global_replay_lr1e-4/checkpoint.pt": "6e0cad4db09c6dfe7df65e9d0c72eff0fddf88bec5126e8f9fa6f23cb3ad5e32",
+  "f4-01-20261204/s20261211/a1_h1c_child_lr3e-4/checkpoint.pt": "a0d633147e1c7461ac7afa5ebe04984377287b37555d33d05b8a8e7270db336d",
+  "f4-01-20261204/s20261211/a1b_h1c_child_lr1e-3/checkpoint.pt": "811f45d362a7217bf1598844d75ae1db16939fcfb9049d7d4eb9936daa14f8a1",
+  "f4-01-20261204/s20261211/a2_subrouter_lr3e-4/checkpoint.pt": "2018ce127d3657af92c5f76df8ed93c23537cbbd5c01c0cd98243ee0fca89fb5",
+  "f4-01-20261204/s20261211/a2b_subrouter_lr1e-3/checkpoint.pt": "f36225a67986f6178e1db8db684527c7e893f8a726f604b63c76ac081b3f3515",
+  "f4-01-20261204/s20261211/a3_subrouter_explore_lr3e-4/checkpoint.pt": "bf56affb8a72d5e5017e227189d0e619396aa12c78da08b0fb1bb5f3f9a7d0d7",
+  "f4-01-20261204/s20261211/a3b_subrouter_explore_lr1e-3/checkpoint.pt": "c5875146b66c8781b04b005dc6f2d8c6a5cd7da94a02b9376e07cb21c05104fd",
+  "f4-01-20261204/s20261211/a4_global_replay_lr1e-4/checkpoint.pt": "e4e1ce31d1a19ad0d2c7cde6525434d546dd9bc1d27100412c66acf3320ff68f",
+  "f4-01-20261204/s20261212/a1_h1c_child_lr3e-4/checkpoint.pt": "3aefab50d6c20ca5baafd1048265f495cc664de11b532c43d5d763dc37004660",
+  "f4-01-20261204/s20261212/a1b_h1c_child_lr1e-3/checkpoint.pt": "4bb7a84555d537095af757193f806d894690d1a35adb8b8220af7c81eef98683",
+  "f4-01-20261204/s20261212/a2_subrouter_lr3e-4/checkpoint.pt": "41f1161be140c89ac735561c29c8a5d1aca1191f7f7cadb4d08bd92d59eda8d5",
+  "f4-01-20261204/s20261212/a2b_subrouter_lr1e-3/checkpoint.pt": "df4b21538f597e0b611db34d8a1885ab5ec718790f1c6447d591d85ca2080f5d",
+  "f4-01-20261204/s20261212/a3_subrouter_explore_lr3e-4/checkpoint.pt": "e163ea3924271098539128ed23aff7e35019d2be05085d78002c13e04109537c",
+  "f4-01-20261204/s20261212/a3b_subrouter_explore_lr1e-3/checkpoint.pt": "71661cbf4747265da42a4c2fbc98f5c40775bdf9ecb89eb23228b560b1f8f1e4",
+  "f4-01-20261204/s20261212/a4_global_replay_lr1e-4/checkpoint.pt": "c839636f0a215fb534cee805c5f1cebc2a783173c12fbe5003bf83cf16b3ac50"
+ },
+ "repo": "ferxalb/nightfall-zero-checkpoints",
+ "signed_on": "",
+ "tag": "f4-02-20261204",
+ "worst_case_usd": 0.0631
+}

@@ -1,0 +1,48 @@
+{
+ "assumptions": {
+  "tokens_per_arm": 10000000,
+  "seeds": 3,
+  "f1_seconds_per_10M_tokens": 70.0,
+  "overhead_per_job_s": 250.0,
+  "flop_ratio_floor": 0.6,
+  "rate": "A100-80GB 0.000747 USD/s x 1.15 region multiplier + CPU/memory, infra/modal/plan.py"
+ },
+ "phases": {
+  "A0 profile (throughput, memory, 50 steps per arm, all 11 arms, 1 seed)": {
+   "jobs": 1,
+   "est_s_per_job": 300,
+   "timeout_s": 900,
+   "expected_usd": 0.329,
+   "worst_case_usd": 0.887
+  },
+  "A primary: 6 arms x 3 seeds, 10M tokens per arm": {
+   "jobs": 3,
+   "est_s_per_job": 601,
+   "timeout_s": 1202,
+   "expected_usd": 1.827,
+   "worst_case_usd": 3.504
+  },
+  "B controls (only if A is judged): 5 arms x 3 seeds": {
+   "jobs": 3,
+   "est_s_per_job": 610,
+   "timeout_s": 1220,
+   "expected_usd": 1.852,
+   "worst_case_usd": 3.554
+  },
+  "A sensitivity: 20M tokens per arm (if v2 is larger)": {
+   "jobs": 3,
+   "est_s_per_job": 952,
+   "timeout_s": 1904,
+   "expected_usd": 2.806,
+   "worst_case_usd": 5.462
+  },
+  "checkpoint publication (CPU)": {
+   "expected_usd": 0.021,
+   "worst_case_usd": 0.063
+  }
+ },
+ "total_A0_A_B_publish": {
+  "expected_usd": 4.03,
+  "worst_case_usd": 8.01
+ }
+}
