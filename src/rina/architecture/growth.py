@@ -4,6 +4,8 @@
 * ``grow_rank``: function-preserving rank growth of every expert's plastic path, ``A' = [A; A_new]``, ``B' = [B, 0]``. The logits of the grown model
   equal those of the original bit-for-bit; ``Parameter`` objects keep their identity and optimizer moments are kept (zero for the new rows), so
   training continues without a restart.
+* ``branch_expert``: recursive branching. A trainable clone (child) of an expert takes a fixed share of the parent's traffic through a hard gate; the router
+  (probabilities, rows, offsets) is untouched, so the function is preserved. ``set_child_only`` trains only the given children.
 * ``set_plastic_only``: the plasticity schedule. Only the plastic paths train; the stable weights, router, memory and embeddings are frozen.
 """
 
@@ -93,3 +95,49 @@ def grow_experts(model, n_new: int, optimizer=None, seed: int = 0) -> list[int]:
 def set_expert_offset(model, index: int, offset: float) -> None:
     """Router logit offset of one expert: -inf inactive; a finite negative value is a probation level (bounded deviation, rises on a schedule); 0 = normal."""
     model.router_offset[index] = offset
+
+
+@torch.no_grad()
+def branch_expert(model, parent: int, z_reach: torch.Tensor, share: float = 0.5, seed: int = 0) -> int:
+    """Branch ``parent``: append a clone (the child) that takes ``share`` of the tokens that currently reach ``parent``. ``z_reach`` [n, d] are the router
+    inputs of those tokens (TRAIN tokens), used only to set the gate bias so the child gets ``share`` of them. The gate is a fixed random hyperplane (no
+    learning). The router is not changed; the child has router offset -inf (never chosen by the router), the output weight stays the router probability.
+    The child may itself be branched later (recursion). Returns the child index."""
+    old = model.cfg.experts
+    if not 0.0 < share < 1.0:
+        raise ValueError("share must be in (0, 1)")
+    if model.branch_child is not None and int(model.branch_child[parent]) >= 0:
+        raise ValueError(f"expert {parent} is already branched; branch its child instead")
+    n = z_reach.shape[0]
+    k = n - round(share * n)  # the top round(share*n) projections go to the child
+    if not 0 < k < n:
+        raise ValueError("too few tokens reach the parent to realise the share")
+    (child,) = grow_experts(model, 1)
+    model.experts[child].load_state_dict(model.experts[parent].state_dict())
+    dev, width = model.router.weight.device, model.cfg.width
+    if model.branch_child is None:
+        model.branch_child = torch.full((old,), -1, dtype=torch.long, device=dev)
+        model.branch_dir = torch.zeros(old, width, device=dev)
+        model.branch_bias = torch.zeros(old, device=dev)
+    model.branch_child = torch.cat([model.branch_child, torch.full((1,), -1, dtype=torch.long, device=dev)])
+    model.branch_dir = torch.cat([model.branch_dir, torch.zeros(1, width, device=dev)])
+    model.branch_bias = torch.cat([model.branch_bias, torch.zeros(1, device=dev)])
+    u = torch.randn(width, generator=torch.Generator().manual_seed(seed))
+    u = (u / u.norm()).to(dev)
+    s = (z_reach.float().to(dev) @ u).sort().values
+    model.branch_dir[parent] = u
+    model.branch_bias[parent] = -(s[k - 1] + s[k]) / 2
+    model.branch_child[parent] = child
+    model.branch_depth = int((model.branch_child >= 0).sum())
+    return child
+
+
+def set_child_only(model, children, plastic_only: bool = False) -> list[torch.nn.Parameter]:
+    """Train only ``children`` (all their weights, or only their plastic paths); everything else, router included, is frozen. Returns the trainable parameters."""
+    keep: set[int] = set()
+    for c in children:
+        e = model.experts[c]
+        keep |= {id(p) for p in ((e.plastic_a.weight, e.plastic_b.weight) if plastic_only else e.parameters())}
+    for p in model.parameters():
+        p.requires_grad_(id(p) in keep)
+    return [p for p in model.parameters() if p.requires_grad]

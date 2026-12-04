@@ -150,6 +150,12 @@ class Foundation(nn.Module):
         self.router_offset = (
             None  # [E] additive router logit offset set by growth (-inf = inactive expert); None = unchanged behaviour
         )
+        # Recursive expert branching (growth.branch_expert): child index per expert (-1 = none), hard-gate hyperplane and bias per branching
+        # expert. None = unchanged behaviour. Plain attributes (not buffers): a checkpoint's state_dict is unaffected.
+        self.branch_child = None
+        self.branch_dir = None
+        self.branch_bias = None
+        self.branch_depth = 0
         self._init_canonical()
 
     def _init_canonical(self):
@@ -163,6 +169,20 @@ class Foundation(nn.Module):
                 retention = torch.tensor([2.0 ** (-1.0 / h) for h in multiscale_half_lives(cfg.heads)])
                 g.bias[: cfg.heads] = torch.log(retention / (1 - retention))  # alpha = 2^(-1/half_life)
                 g.bias[cfg.heads :] = 0.0  # beta = 0.5
+
+    @torch.no_grad()
+    def branch_route(self, z, index):
+        """Subdivide each branched expert's traffic between itself (parent) and its child by a fixed hard gate ``z . dir + bias > 0``, repeated down the
+        chain. The router probability (the output weight) is NOT touched, so a child that is a clone of its parent leaves the function unchanged."""
+        if self.branch_child is None:
+            return index
+        with torch.autocast(device_type=z.device.type, enabled=False):
+            s = z.float() @ self.branch_dir.T + self.branch_bias
+        for _ in range(self.branch_depth):
+            child = self.branch_child[index]
+            go = (child >= 0) & (s.gather(1, index[:, None])[:, 0] > 0)
+            index = torch.where(go, child, index)
+        return index
 
     def release_unrouted_expert_grads(self, activity):
         """Restore the loop oracle's ``grad=None`` for experts that received no valid token in the WHOLE effective
@@ -214,6 +234,9 @@ class Foundation(nn.Module):
             rl = fp32_apply(self.router, z)
             p = (rl if self.router_offset is None else rl + self.router_offset).softmax(-1)
             weight, index = p.max(-1)
+            route_index = index  # what the router chose; branching only changes which clone computes it
+            if self.branch_child is not None:
+                index = self.branch_route(z, index)
             if grouped:
                 update = grouped_expert_update(
                     z,
@@ -236,9 +259,14 @@ class Foundation(nn.Module):
                     update = loop_expert_update(z, index, weight, flat_valid, self.experts)
                 onehot = F.one_hot(index, cfg.experts).float() * flat_valid[:, None]
             load = onehot.sum(0) / n_valid
+            route_load = (
+                load
+                if self.branch_child is None
+                else (F.one_hot(route_index, cfg.experts).float() * flat_valid[:, None]).sum(0) / n_valid
+            )  # balance statistic stays on the router's own choice
             mean_p = (p * flat_valid[:, None]).sum(0) / n_valid
             n_active = cfg.experts if self.router_offset is None else int(torch.isfinite(self.router_offset).sum())
-            balances.append(n_active * (load * mean_p).sum())
+            balances.append(n_active * (route_load * mean_p).sum())
             loads.append(load.detach())
             h = h + update.reshape_as(h) / cfg.loops
         logits = F.linear(self.final_norm(h), self.embedding.weight)
