@@ -1,0 +1,162 @@
+[
+  {
+    "object_id": "ap-1VqVMsaP79h6Bydrbn0MLs",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00386809"
+  },
+  {
+    "object_id": "ap-1VqVMsaP79h6Bydrbn0MLs",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "A100-80GB",
+    "cost": "0.10222218"
+  },
+  {
+    "object_id": "ap-1VqVMsaP79h6Bydrbn0MLs",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00261689"
+  },
+  {
+    "object_id": "ap-2nT2WGgqY4hsJjO3ZwmQUM",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "CPU",
+    "cost": "0E-8"
+  },
+  {
+    "object_id": "ap-2nT2WGgqY4hsJjO3ZwmQUM",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "Memory",
+    "cost": "0E-8"
+  },
+  {
+    "object_id": "ap-SS4bpTp7hThFETPny6F8Ua",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00809880"
+  },
+  {
+    "object_id": "ap-SS4bpTp7hThFETPny6F8Ua",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "A100-80GB",
+    "cost": "0.21402752"
+  },
+  {
+    "object_id": "ap-SS4bpTp7hThFETPny6F8Ua",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00547910"
+  },
+  {
+    "object_id": "ap-XTVN1082lF3MjUyP4pyniU",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00471422"
+  },
+  {
+    "object_id": "ap-XTVN1082lF3MjUyP4pyniU",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "A100-80GB",
+    "cost": "0.12458307"
+  },
+  {
+    "object_id": "ap-XTVN1082lF3MjUyP4pyniU",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00318933"
+  },
+  {
+    "object_id": "ap-Y707Cxg9d7bF3jTJlK7bSb",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00700215"
+  },
+  {
+    "object_id": "ap-Y707Cxg9d7bF3jTJlK7bSb",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "A100-80GB",
+    "cost": "0.18504635"
+  },
+  {
+    "object_id": "ap-Y707Cxg9d7bF3jTJlK7bSb",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00473719"
+  },
+  {
+    "object_id": "ap-ZuNvovEw9UetbMW2QkqUXR",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00308238"
+  },
+  {
+    "object_id": "ap-ZuNvovEw9UetbMW2QkqUXR",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "A100-80GB",
+    "cost": "0.08145828"
+  },
+  {
+    "object_id": "ap-ZuNvovEw9UetbMW2QkqUXR",
+    "description": "nightfall-zero-h1b",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00208533"
+  },
+  {
+    "object_id": "ap-xCHFJFhkU7TnT3XrqZukuY",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "CPU",
+    "cost": "0.00709944"
+  },
+  {
+    "object_id": "ap-xCHFJFhkU7TnT3XrqZukuY",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "A100-80GB",
+    "cost": "0.18761731"
+  },
+  {
+    "object_id": "ap-xCHFJFhkU7TnT3XrqZukuY",
+    "description": "nightfall-zero-h1",
+    "environment": "main",
+    "interval_start": "2026-12-04T00:00:00",
+    "resource": "Memory",
+    "cost": "0.00480300"
+  }
+]
