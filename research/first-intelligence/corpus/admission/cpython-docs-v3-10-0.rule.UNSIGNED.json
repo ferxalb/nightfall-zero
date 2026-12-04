@@ -1,0 +1,38 @@
+{
+ "allowed_license_ids": [
+  "PSF-2.0"
+ ],
+ "decision_log_sha256": "PENDING_OWNER",
+ "domain": "programming",
+ "evidence_manifest_sha256": "3ef6d72f7c6d5125bdf06a7145477c726cf8d928a9f7f198219dc229a1c9f887",
+ "extraction_version": "rina-f3-extract/0.1.0:rst",
+ "family": "CPython Doc/*.rst at commit b494f5935c92951e75597bfe1c8b1f3112fec270 (tag v3.10.0), PSF License per Doc/license.rst",
+ "forbidden_evidence_markers": [],
+ "frame_sha256": [
+  "4957706753cb566ce8daf2e50b1fb6d463067a09960501b3d4afa2ca94211a06"
+ ],
+ "language": "en",
+ "min_sample": 50,
+ "not_synthetic_basis": "PENDING_OWNER",
+ "required_rights_markers": [
+  "Doc/license.rst",
+  "pre_genai_basis:"
+ ],
+ "rule_id": "fi-v2-cpython-docs-v3-10-0",
+ "sample_document_ids": [
+  "cpython-docs-v3-10-0--Doc/library/tokenize.rst",
+  "cpython-docs-v3-10-0--Doc/library/selectors.rst",
+  "cpython-docs-v3-10-0--Doc/library/getpass.rst",
+  "cpython-docs-v3-10-0--Doc/library/select.rst",
+  "cpython-docs-v3-10-0--Doc/library/code.rst",
+  "cpython-docs-v3-10-0--Doc/library/collections.abc.rst",
+  "cpython-docs-v3-10-0--Doc/library/stat.rst",
+  "cpython-docs-v3-10-0--Doc/library/warnings.rst",
+  "cpython-docs-v3-10-0--Doc/library/configparser.rst",
+  "cpython-docs-v3-10-0--Doc/library/pyclbr.rst"
+ ],
+ "seed": 20261203,
+ "signed_on": "PENDING_OWNER",
+ "signer": "PENDING_OWNER",
+ "source_id": "cpython-docs-v3-10-0"
+}

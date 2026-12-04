@@ -1,0 +1,47 @@
+{
+ "allowed_license_ids": [
+  "US-PD-pre-1931-publication"
+ ],
+ "decision_log_sha256": "PENDING_OWNER",
+ "domain": "narrative_essays",
+ "evidence_manifest_sha256": "fec8ee298a57aa850a86438e7aeb9a285ee0e82ffd19826d433439f4c62e293f",
+ "extraction_version": "rina-f3-extract/0.1.0:xhtml",
+ "family": "Standard Ebooks editions, first publication <= 1930 (US public domain by term only), not translations, edition modified <= 2022-11-30",
+ "forbidden_evidence_markers": [],
+ "frame_sha256": [
+  "4957706753cb566ce8daf2e50b1fb6d463067a09960501b3d4afa2ca94211a06"
+ ],
+ "language": "en",
+ "min_sample": 50,
+ "not_synthetic_basis": "PENDING_OWNER",
+ "required_rights_markers": [
+  "US term basis: first publication",
+  "colophon_original_publication_year:",
+  "pre_genai_basis:"
+ ],
+ "rule_id": "fi-v2-standard-ebooks-github",
+ "sample_document_ids": [
+  "standard-ebooks-github--mark-twain_the-prince-and-the-pauper",
+  "standard-ebooks-github--arnold-bennett_the-old-wives-tale",
+  "standard-ebooks-github--e-nesbit_the-phoenix-and-the-carpet",
+  "standard-ebooks-github--hugh-walpole_the-secret-city",
+  "standard-ebooks-github--william-shakespeare_richard-ii",
+  "standard-ebooks-github--john-locke_some-thoughts-concerning-education",
+  "standard-ebooks-github--william-makepeace-thackeray_vanity-fair",
+  "standard-ebooks-github--r-h-tawney_the-acquisitive-society",
+  "standard-ebooks-github--oscar-wilde_lady-windermeres-fan",
+  "standard-ebooks-github--percy-marks_the-plastic-age",
+  "standard-ebooks-github--lew-wallace_ben-hur",
+  "standard-ebooks-github--voltairine-de-cleyre_poetry",
+  "standard-ebooks-github--p-g-wodehouse_psmith-journalist",
+  "standard-ebooks-github--william-faulkner_soldiers-pay",
+  "standard-ebooks-github--elizabeth-barrett-browning_sonnets-from-the-portuguese",
+  "standard-ebooks-github--joseph-conrad_the-secret-agent",
+  "standard-ebooks-github--thomas-hardy_the-mayor-of-casterbridge",
+  "standard-ebooks-github--jack-london_the-call-of-the-wild"
+ ],
+ "seed": 20261203,
+ "signed_on": "PENDING_OWNER",
+ "signer": "PENDING_OWNER",
+ "source_id": "standard-ebooks-github"
+}

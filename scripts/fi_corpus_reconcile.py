@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """First-intelligence corpus reconciliation: the promoted HF release (2,483 documents) against frozen v1, canonical pipeline only.
 
 Subcommands
@@ -158,7 +159,9 @@ def fetch(p: Paths, plan_rows: Iterable[dict] | None = None) -> dict:
             tf.extractall(p.work / "qx", filter="data")  # noqa: S202 - 'data' filter rejects absolute/parent paths and links
     originals = 0
     rows = plan_rows if plan_rows is not None else curriculum_rows(p)
-    for d in rows:  # the 21 curriculum source files, original bytes at the pinned commit (proves the text is the source file)
+    for d in (
+        rows
+    ):  # the 21 curriculum source files, original bytes at the pinned commit (proves the text is the source file)
         dest = p.work / "originals" / f"{d['raw_sha256']}.bin"
         if not dest.exists():
             data = _get(d["raw_url"])
@@ -205,7 +208,9 @@ def raw_digest(c: Mapping) -> str | None:
 def curriculum_rows(p: Paths) -> list[dict]:
     plan = load_plan(p.release / "candidate-plan.tsv")
     out = []
-    for row in pq.read_table(p.release / "documents.parquet", columns=["source_id", "source_provenance_json"]).to_pylist():
+    for row in pq.read_table(
+        p.release / "documents.parquet", columns=["source_id", "source_provenance_json"]
+    ).to_pylist():
         c = json.loads(row["source_provenance_json"])
         if (row["source_id"], c["unit_id"]) in plan:
             url, sha = next(iter(c["raw"].items()))
@@ -222,8 +227,14 @@ def rule_precheck(rec: DocumentRecord, spec: Mapping, extraction_version: str) -
     if rec.author.strip().lower() in PLACEHOLDERS:
         return "missing_author"
     if rec.license_id in NOTICE_REQUIRED and not (
-        any(e.startswith(LICENSE_TEXT_PREFIX) and SHA256_RE.match(e[len(LICENSE_TEXT_PREFIX) :]) for e in rec.rights_evidence)
-        and any(e.startswith(COPYRIGHT_NOTICE_PREFIX) and e[len(COPYRIGHT_NOTICE_PREFIX) :].strip() for e in rec.rights_evidence)
+        any(
+            e.startswith(LICENSE_TEXT_PREFIX) and SHA256_RE.match(e[len(LICENSE_TEXT_PREFIX) :])
+            for e in rec.rights_evidence
+        )
+        and any(
+            e.startswith(COPYRIGHT_NOTICE_PREFIX) and e[len(COPYRIGHT_NOTICE_PREFIX) :].strip()
+            for e in rec.rights_evidence
+        )
     ):
         return "license_text_or_copyright_notice_missing"
     if not any(e.startswith(ATTRIBUTION_PREFIX) and e[len(ATTRIBUTION_PREFIX) :].strip() for e in rec.rights_evidence):
@@ -382,7 +393,11 @@ def minhash_pairs(texts: Mapping[str, str]) -> tuple[set, set, dict]:
 # ------------------------------------------------------------------------------------------------------------- reconcile
 def predicted_snapshot_id(rows: Iterable[tuple[str, str, str, str]], cfg: SnapshotConfig) -> str:
     """``freeze_snapshot``'s content address for (document_id, curated_sha256, split, family_id) rows; no files are written."""
-    return _sha(_canon({"schema_version": SCHEMA_VERSION, "config": cfg.to_json(), "documents": [list(r) for r in sorted(rows)]}))
+    return _sha(
+        _canon(
+            {"schema_version": SCHEMA_VERSION, "config": cfg.to_json(), "documents": [list(r) for r in sorted(rows)]}
+        )
+    )
 
 
 def count_tokens(texts: Mapping[str, str], tokenizer: Path) -> dict[str, int]:
@@ -516,7 +531,9 @@ def reconcile(p: Paths, *, measure_tokens: bool = True, log=print) -> dict:
         if c["language_tag"] != c["language"]:
             extras[d]["language_tag"] = c["language_tag"]
         if d in alive:
-            viol = [v for v in admission_violations(rec, allowed_licenses=SUPPORTED_LICENSES) if v not in SIGNATURE_STAGE]
+            viol = [
+                v for v in admission_violations(rec, allowed_licenses=SUPPORTED_LICENSES) if v not in SIGNATURE_STAGE
+            ]
             pre = rule_precheck(rec, SOURCES[c["source_id"]], ext_versions[c["source_id"]])
             technical[d] = viol + ([f"rule:{pre}"] if pre else [])
             if technical[d]:
@@ -530,7 +547,9 @@ def reconcile(p: Paths, *, measure_tokens: bool = True, log=print) -> dict:
     from rina.data.scale.audit import audit_rows
 
     v2_rows = [{"document_id": d, "split": r["split"], "text": r["text"]} for d, r in v1.items()]
-    v2_rows += [{"document_id": d, "split": records[d].split.value, "text": _curated(texts[d], cands[d])} for d in sorted(alive)]
+    v2_rows += [
+        {"document_id": d, "split": records[d].split.value, "text": _curated(texts[d], cands[d])} for d in sorted(alive)
+    ]
     audit = audit_rows(sorted(v2_rows, key=lambda r: r["document_id"]))
     fam_map = {d: v1[d]["family_id"] for d in v1} | {d: records[d].family_id for d in alive}
     split_map = {d: v1[d]["split"] for d in v1} | {d: records[d].split.value for d in alive}
@@ -578,7 +597,24 @@ def _rule_extraction_versions(cands: Mapping[str, dict], alive: set[str]) -> dic
 
 
 # ------------------------------------------------------------------------------------------------------------- report
-def build_report(p, rows, v1, cands, records, reasons, alive, dup_of, audit, leaks, rounds, lsh_stats, tokens, pred_rows, cfg, v1_unchanged):
+def build_report(
+    p,
+    rows,
+    v1,
+    cands,
+    records,
+    reasons,
+    alive,
+    dup_of,
+    audit,
+    leaks,
+    rounds,
+    lsh_stats,
+    tokens,
+    pred_rows,
+    cfg,
+    v1_unchanged,
+):
     root = json.loads((p.work / "promoted" / "release-manifest.json").read_text())
     audit_json = json.loads((p.release / "audit.json").read_text())
     pending = _pending_ids(p)
@@ -586,7 +622,13 @@ def build_report(p, rows, v1, cands, records, reasons, alive, dup_of, audit, lea
     pool = {}
     for d, c in cands.items():
         in_exp = d in expansion and expansion[d] == c["text_sha256"]
-        pool[d] = "expansion_owner_statement_2026-12-04" if in_exp else "legacy_pending_review" if d in pending else "unattributed"
+        pool[d] = (
+            "expansion_owner_statement_2026-12-04"
+            if in_exp
+            else "legacy_pending_review"
+            if d in pending
+            else "unattributed"
+        )
     q = Counter()
     for d in cands:
         if d not in alive:
@@ -597,7 +639,9 @@ def build_report(p, rows, v1, cands, records, reasons, alive, dup_of, audit, lea
         return dict(sorted(Counter(key(d) for d in ids).items()))
 
     eligible_split = {d: records[d].split.value for d in alive}
-    tok_new = {s: sum(tokens.get(d, 0) for d in alive if eligible_split[d] == s) for s in ("train", "validation", "test")}
+    tok_new = {
+        s: sum(tokens.get(d, 0) for d in alive if eligible_split[d] == s) for s in ("train", "validation", "test")
+    }
     tok_dom = defaultdict(lambda: defaultdict(int))
     for d in alive:
         tok_dom[cands[d]["domain"]][eligible_split[d]] += tokens.get(d, 0)
@@ -612,21 +656,35 @@ def build_report(p, rows, v1, cands, records, reasons, alive, dup_of, audit, lea
     return {
         "generated_by": "scripts/fi_corpus_reconcile.py reconcile (deterministic; metadata only, no corpus text)",
         "inputs": {
-            "hf_dataset": REPO, "hf_commit": COMMIT, "release": RELEASE, "documents_parquet_sha256": PARQUET_SHA,
+            "hf_dataset": REPO,
+            "hf_commit": COMMIT,
+            "release": RELEASE,
+            "documents_parquet_sha256": PARQUET_SHA,
             "root_release_manifest_sha256": sha256_hex((p.work / "promoted" / "release-manifest.json").read_bytes()),
-            "quarantine_dataset": f"{QREPO}@{QCOMMIT}", "expansion_parquet_sha256": EXPANSION_SHA, "govinfo_archive_sha256": GOV_ARCHIVE_SHA,
-            "v1_snapshot": V1, "tokenizer_model_sha256": TOKENIZER_SHA,
+            "quarantine_dataset": f"{QREPO}@{QCOMMIT}",
+            "expansion_parquet_sha256": EXPANSION_SHA,
+            "govinfo_archive_sha256": GOV_ARCHIVE_SHA,
+            "v1_snapshot": V1,
+            "tokenizer_model_sha256": TOKENIZER_SHA,
         },
         "manifest_reconciliation": {
-            "root_manifest": {"admitted": root["admitted"], "pending_review": root["pending_review"], "pending_by_source": root["pending_review_by_source"]},
+            "root_manifest": {
+                "admitted": root["admitted"],
+                "pending_review": root["pending_review"],
+                "pending_by_source": root["pending_review_by_source"],
+            },
             "root_admitted_equals_v1_snapshot": root["admitted"] == len(v1),
             "pending_review_files": "candidates/review-000..005.jsonl (1,498 rows, all split=unassigned)",
             "pending_review_rows": len(pending),
-            "promoted": len(cands), "promoted_audit_json": audit_json["promoted"],
+            "promoted": len(cands),
+            "promoted_audit_json": audit_json["promoted"],
             "promoted_by_pool": by(lambda d: pool[d], cands),
             "promoted_by_pool_and_source": by(lambda d: f"{pool[d]}|{cands[d]['source_id']}", cands),
-            "pending_ids_also_in_expansion_promoted_from_expansion": sum(1 for d in cands if d in pending and pool[d].startswith("expansion")),
-            "pending_not_promoted": len(pend_not_promoted), "pending_not_promoted_by_source": dict(sorted(Counter(pend_not_promoted.values()).items())),
+            "pending_ids_also_in_expansion_promoted_from_expansion": sum(
+                1 for d in cands if d in pending and pool[d].startswith("expansion")
+            ),
+            "pending_not_promoted": len(pend_not_promoted),
+            "pending_not_promoted_by_source": dict(sorted(Counter(pend_not_promoted.values()).items())),
             "promoted_in_v1": sum(1 for d in cands if d in v1),
             "explanation": (
                 "1,162 = the v1 frozen snapshot (unchanged). 1,498 = candidates/review-*.jsonl awaiting technical admission. "
@@ -636,7 +694,9 @@ def build_report(p, rows, v1, cands, records, reasons, alive, dup_of, audit, lea
             ),
         },  # fmt: skip
         "counts": {
-            "promoted": len(cands), "eligible": len(alive), "quarantined": len(cands) - len(alive),
+            "promoted": len(cands),
+            "eligible": len(alive),
+            "quarantined": len(cands) - len(alive),
             "quarantined_by_reason_any": dict(sorted(q.items())),
             "quarantined_by_first_reason": dict(sorted(first_reason.items())),
             "eligible_by_domain": by(lambda d: cands[d]["domain"], alive),
@@ -649,29 +709,59 @@ def build_report(p, rows, v1, cands, records, reasons, alive, dup_of, audit, lea
             "eligible_with_normalized_language_tag": sum(1 for d in alive if cands[d]["language_tag"] != "en"),
         },  # fmt: skip
         "duplicates": {
-            "of_v1": {k: sum(1 for d in cands if k in reasons[d]) for k in ("exact_duplicate_of_v1", "normalized_duplicate_of_v1", "near_duplicate_of_v1")},
-            "within_batch": {k: sum(1 for d in cands if k in reasons[d]) for k in ("exact_duplicate_within_batch", "normalized_duplicate_within_batch", "near_duplicate_within_batch")},
-            "near_threshold": NEAR_DUP_THRESHOLD, "family_jaccard": FAMILY_JACCARD, "lsh": lsh_stats,
+            "of_v1": {
+                k: sum(1 for d in cands if k in reasons[d])
+                for k in ("exact_duplicate_of_v1", "normalized_duplicate_of_v1", "near_duplicate_of_v1")
+            },
+            "within_batch": {
+                k: sum(1 for d in cands if k in reasons[d])
+                for k in (
+                    "exact_duplicate_within_batch",
+                    "normalized_duplicate_within_batch",
+                    "near_duplicate_within_batch",
+                )
+            },
+            "near_threshold": NEAR_DUP_THRESHOLD,
+            "family_jaccard": FAMILY_JACCARD,
+            "lsh": lsh_stats,
             "pairs": sorted([d, dup_of[d]] for d in dup_of),
         },  # fmt: skip
         "splits_and_leakage": {
             "v1_assignments_unchanged": v1_unchanged,
-            "batch_documents_joined_v1_families": sum(1 for d in alive if records[d].family_id in {r["family_id"] for r in v1.values()}),
+            "batch_documents_joined_v1_families": sum(
+                1 for d in alive if records[d].family_id in {r["family_id"] for r in v1.values()}
+            ),
             "family_split_leaks_v2": len(leaks),
             "leakage_rounds": rounds,
-            "scalable_audit_v2": {k: audit[k] for k in ("documents", "documents_by_split", "near_pairs_total", "candidates_verified", "oversize_buckets", "ok", "sha256")}
-            | {"exact_cross_split_pairs": len(audit["exact_cross_split_pairs"]), "near_pairs_cross_split": len(audit["near_pairs_cross_split"])},
+            "scalable_audit_v2": {
+                k: audit[k]
+                for k in (
+                    "documents",
+                    "documents_by_split",
+                    "near_pairs_total",
+                    "candidates_verified",
+                    "oversize_buckets",
+                    "ok",
+                    "sha256",
+                )
+            }
+            | {
+                "exact_cross_split_pairs": len(audit["exact_cross_split_pairs"]),
+                "near_pairs_cross_split": len(audit["near_pairs_cross_split"]),
+            },
         },  # fmt: skip
         "tokens_frozen_v1_tokenizer": {
             "unit": "SentencePiece pieces per curated document (tokenizer-bpe8192, no BOS/EOS), summed",
             "batch_eligible_by_split": tok_new,
             "batch_eligible_by_domain_split": {k: dict(v) for k, v in sorted(tok_dom.items())},
-            "v1_by_split": dict(v1_tok), "v1_train_by_domain": dict(sorted(v1_dom.items())),
+            "v1_by_split": dict(v1_tok),
+            "v1_train_by_domain": dict(sorted(v1_dom.items())),
             "f5_train_tokens_non_v1": tok_new["train"],
             "genesis_train_tokens_v1_plus_v2": v1_tok["train"] + tok_new["train"],
         },  # fmt: skip
         "predicted_snapshot": {
-            "snapshot_id": predicted_snapshot_id(pred_rows, cfg), "documents": len(pred_rows),
+            "snapshot_id": predicted_snapshot_id(pred_rows, cfg),
+            "documents": len(pred_rows),
             "config_allowed_licenses": sorted(cfg.allowed_licenses),
             "assumes": "every eligible document is approved by the signed rules exactly as listed, govinfo curated by curate_records",
         },  # fmt: skip
@@ -692,7 +782,9 @@ def _expansion_hashes(p: Paths) -> dict[str, str]:
     f = p.work / "quarantine-repo" / EXPANSION
     if not f.exists():
         return {}
-    return {r["document_id"]: r["text_sha256"] for r in pq.read_table(f, columns=["document_id", "text_sha256"]).to_pylist()}
+    return {
+        r["document_id"]: r["text_sha256"] for r in pq.read_table(f, columns=["document_id", "text_sha256"]).to_pylist()
+    }
 
 
 def write_outputs(p, cands, records, extras, alive, report, objectives, plan) -> None:
@@ -815,7 +907,9 @@ def decision_problems(log: bytes) -> list[str]:
     return out
 
 
-def record_approval(p: Paths, *, signer: str, statement: str, basis: str, checklist: bool, rejects: Mapping[str, str]) -> dict:
+def record_approval(
+    p: Paths, *, signer: str, statement: str, basis: str, checklist: bool, rejects: Mapping[str, str]
+) -> dict:
     """OWNER ONLY: write decisions, signed rules and the signed consolidated approval from the owner's own words."""
     if not all(_filled(x) for x in (signer, statement, basis)):
         raise SystemExit("signer, statement and basis must be the owner's own non-placeholder words")
@@ -847,9 +941,16 @@ def record_approval(p: Paths, *, signer: str, statement: str, basis: str, checkl
             raise SystemExit("decisions not recordable:\n  " + "\n  ".join(probs))
         log_path.write_bytes(log)
         rule_draft = json.loads((p.out / "admission" / f"{sid}.rule.UNSIGNED.json").read_text())
-        rule_draft |= {"decision_log_sha256": sha256_hex(log), "not_synthetic_basis": basis, "signer": signer, "signed_on": now[:10]}
+        rule_draft |= {
+            "decision_log_sha256": sha256_hex(log),
+            "not_synthetic_basis": basis,
+            "signer": signer,
+            "signed_on": now[:10],
+        }
         rule = HeteroFamilyRule.model_validate(rule_draft)
-        (signed_dir / f"{sid}.rule.json").write_text(json.dumps(json.loads(rule.model_dump_json()), indent=1, sort_keys=True) + "\n")
+        (signed_dir / f"{sid}.rule.json").write_text(
+            json.dumps(json.loads(rule.model_dump_json()), indent=1, sort_keys=True) + "\n"
+        )
         shutil.copy(p.out / "admission" / f"{sid}.evidence-manifest.jsonl", signed_dir)
         rules[sid] = sha256_hex((signed_dir / f"{sid}.rule.json").read_bytes())
     approved = [a for a in draft["documents"] if a["document_id"] not in rejects]
@@ -864,10 +965,14 @@ def record_approval(p: Paths, *, signer: str, statement: str, basis: str, checkl
 def _texts(p: Paths, inv: Mapping[str, dict]) -> dict[str, str]:
     """Extracted text per batch document (the text ``apply_hetero_rule`` hashes against ``extracted_sha256``)."""
     out = {}
-    for row in pq.read_table(p.release / "documents.parquet", columns=["document_id", "source_id", "extracted_sha256", "text"]).to_pylist():
+    for row in pq.read_table(
+        p.release / "documents.parquet", columns=["document_id", "source_id", "extracted_sha256", "text"]
+    ).to_pylist():
         d = row["document_id"]
         if d in inv and inv[d]["status"] == "eligible":
-            out[d] = row["text"] if row["source_id"] != GOV else _read(p.gov_extracted / f"{row['extracted_sha256']}.txt")
+            out[d] = (
+                row["text"] if row["source_id"] != GOV else _read(p.gov_extracted / f"{row['extracted_sha256']}.txt")
+            )
     return out
 
 
@@ -880,7 +985,9 @@ def freeze(p: Paths, *, dry_run: bool) -> dict:
     if not ap_path.exists():
         raise SystemExit("no signed consolidated approval: nothing is frozen (approved batch size 0)")
     ap = json.loads(ap_path.read_text())
-    if ap.get("status") != "SIGNED" or not all(_filled(ap.get(k)) for k in ("signer", "signed_on", "statement", "not_synthetic_basis")):
+    if ap.get("status") != "SIGNED" or not all(
+        _filled(ap.get(k)) for k in ("signer", "signed_on", "statement", "not_synthetic_basis")
+    ):
         raise SystemExit("consolidated approval is not signed")
     if digest_of(ap["documents"]) != ap["documents_sha256"]:
         raise SystemExit("consolidated approval document list does not match its digest")
@@ -905,7 +1012,9 @@ def freeze(p: Paths, *, dry_run: bool) -> dict:
     want = {a["document_id"] for a in ap["documents"]}
     got = {r.document_id for r in approved}
     if got != want:
-        raise SystemExit(f"signed rules approve {len(got)} documents, the signed approval lists {len(want)}; nothing frozen")
+        raise SystemExit(
+            f"signed rules approve {len(got)} documents, the signed approval lists {len(want)}; nothing frozen"
+        )
     cur, ctexts, trace = curate_records(approved, texts)
     v1_tab = load_snapshot(p.snapshots / V1).to_pylist()
     v1_recs = [DocumentRecord.model_validate({k: v for k, v in r.items() if k != "text"}) for r in v1_tab]
@@ -929,7 +1038,9 @@ def main() -> int:
     o.add_argument("--signer", required=True)
     o.add_argument("--statement", required=True, help="the owner's verbatim approval statement")
     o.add_argument("--not-synthetic-basis", required=True)
-    o.add_argument("--checklist-attested", action="store_true", help="only if every must-decide document's checklist was done")
+    o.add_argument(
+        "--checklist-attested", action="store_true", help="only if every must-decide document's checklist was done"
+    )
     o.add_argument("--reject", action="append", default=[], metavar="DOC_ID=[class] reason")
     f = sub.add_parser("freeze")
     f.add_argument("--dry-run", action="store_true")
@@ -939,7 +1050,11 @@ def main() -> int:
         out = fetch(p)
     elif a.cmd == "reconcile":
         rep = reconcile(p, measure_tokens=not a.no_tokens)
-        out = {"counts": rep["counts"], "predicted_snapshot": rep["predicted_snapshot"], "tokens": rep["tokens_frozen_v1_tokenizer"]}
+        out = {
+            "counts": rep["counts"],
+            "predicted_snapshot": rep["predicted_snapshot"],
+            "tokens": rep["tokens_frozen_v1_tokenizer"],
+        }
     elif a.cmd == "record-approval":
         rejects = dict(x.split("=", 1) for x in a.reject)
         out = record_approval(p, signer=a.signer, statement=a.statement, basis=a.not_synthetic_basis, checklist=a.checklist_attested, rejects=rejects)  # fmt: skip
