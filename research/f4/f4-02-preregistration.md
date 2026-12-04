@@ -40,3 +40,5 @@ Caveats fixed in advance: 3 seeds, one adaptation domain, one checkpoint family,
 
 ## Cost (proposal; `infra/modal/f4_02_plan.py::budget_report`, ESTIMATES, nothing of F4-02 has run)
 3 jobs, A100-80GB, region us, no retries, 600 s estimate, 1200 s timeout: expected USD 1.79, worst case 3.42 <= proposed limit USD 3.50. Cumulative proposal USD 6.00 over prior spend USD 2.30 billed (2.50 with margin). Outputs go to a NEW path of volume `nz-h1` (`rina-f4-02-<tag>/s<seed>/<arm>/`); publication to the checkpoint repo (new tag `f4-02-<tag>`) is a separate CPU job needing its own authorization.
+
+Budget amendment (2026-12-04, owner proposal; budget only, no protocol change): cumulative limit USD 7.00 (was 6.00), F4-02 limit unchanged at USD 3.50; prior spend with margin restated as USD 3.10 to include the worst case of the CPU suite, F4-01 publication and A100 growth gate that must run first (`research/f4/growth-integrity/evidence/budget-preflight.json`).

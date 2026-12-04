@@ -21,8 +21,8 @@ LIMIT_USD = Decimal(
     "3.50"
 )  # PROPOSAL for F4-02 alone (worst case 3 x USD 1.13 = 3.39); the owner may sign a different limit only by changing this file (the binding is exact)
 CUMULATIVE_LIMIT_USD = Decimal(
-    "6.00"
-)  # proposal: prior spend of this line of work + F4-02 worst case + the F4-01 CPU publication
+    "7.00"
+)  # owner proposal 2026-12-04 (raised from 6.00; F4-02 individual limit unchanged at 3.50): prior spend of this line of work + pending CPU suite, F4-01 publication and A100 growth gate + F4-02 worst case
 PRIOR_SPEND_BASIS_USD = Decimal(
     "2.30"
 )  # Modal billing report (research/f4/results/billing.json): H1 0.624 + H1b 0.353 + H1c 0.375 + F4-01 0.938 + CPU validation 0.009 = 2.299

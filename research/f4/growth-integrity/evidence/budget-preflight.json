@@ -15,12 +15,12 @@
  "f4_02_worst_case_usd": "3.4246",
  "f4_02_registered": {
   "limit_usd": "3.50",
-  "cumulative_limit_usd": "6.00",
+  "cumulative_limit_usd": "7.00",
   "prior_spend_basis_usd": "2.30"
  },
  "projected_cumulative_worst_usd": "6.51170086",
  "projected_cumulative_if_pending_cost_expected_usd": "6.14950086",
- "fits_cumulative_limit_worst": false,
- "fits_cumulative_limit_if_pending_cost_expected": false,
+ "fits_cumulative_limit_worst": true,
+ "fits_cumulative_limit_if_pending_cost_expected": true,
  "note": "Projection only. Recompute from the real Modal billing after the publication; F4-02 limits are owner-registered and NOT changed here."
 }

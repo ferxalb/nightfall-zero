@@ -261,6 +261,11 @@ Even at the expected cost of the pending jobs, the projection is 6.15. **After t
 fits the owner-registered cumulative limit.** This is a decision for the owner: raise the limit or reduce F4-02. It is not changed here.
 Recompute from real billing after the publication, as instructed.
 
+**Owner decision (2026-12-04, turn after c91d131):** cumulative limit proposed at USD 7.00, F4-02 individual limit kept at
+USD 3.50. Applied to `infra/modal/f4_02_plan.py::CUMULATIVE_LIMIT_USD` (the binding is exact, so the F4-02 draft was regenerated);
+the draft's `prior_spend_usd_with_margin` is now 3.10 (billed 2.2992 + pending worst 0.588 + margin 0.20, rounded up).
+Projected cumulative worst 6.51 <= 7.00. No scientific criterion, arm, seed or threshold changed (thresholds digest unchanged).
+
 ### Order to run (owner)
 
 1. Review and sign `research/f4/cpu-suite-authorization.draft.json`, then run
