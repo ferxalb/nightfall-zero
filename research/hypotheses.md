@@ -1,6 +1,7 @@
 # Hypotheses (all untested; defined on the canonical Foundation, `research/architecture.md`)
 
 H1: localized plasticity reduces forgetting at matched compute — mechanism now exists (2026-12-04, `rina.architecture.growth`: `set_plastic_only` schedule + function-preserving `grow_rank`; CPU-tested for exactness only). **Untested as a hypothesis**: the comparison (plastic-only vs full-update continuation, forgetting on F3-A validation, matched compute, ≥3 seeds) has not been run. F3-A evidence motivating it: memory matters only at short range (reset costs 0.78 nats at distance 1–8, 0.003 beyond 128) and shuffling experts costs ~0.004 nats, i.e. experts barely specialise.
+H1 status (2026-12-04, series closed): the comparison was run (H1, H1b, H1c; 3 seeds, one domain). Localized plasticity cuts forgetting but learns far less; F/L is not clearly better for plastic-only or rank growth; a full-weight branched child is better than plastic-only at matched learning in two post-hoc comparisons. No threshold was registered, no verdict claimed; see `h1/SERIES-CLOSURE.md`.
 H2: compositional routing improves held-out transfer — **not testable** ("compositional" is undefined for top-1 expert routing; define before use).
 H3: consolidated learning maintains adaptation over repeated phases — **not testable** (no consolidation mechanism).
 

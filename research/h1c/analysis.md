@@ -30,3 +30,6 @@ Whether a larger child share, more branched experts, a learned gate, or a gate a
 - DO NOT adopt: recursive branching beyond depth 1 (measured worse); router-row activation of untrained clones (H1b: every domain worse); rank growth as a stability tool (H1b: more learning, no F/L change; keep only as a plasticity option).
 - Keep full-weight adaptation off for retained domains (H1: F/L 1.3-2.2 with very large absolute forgetting).
 - Open design question for the owner before any new experiment: traffic share and gating, since the child's traffic share bounds its learning.
+
+## Erratum (2026-12-04, found at series closure; original text above is kept)
+Finding 1 says F/L is lower "in every comparison". That holds against the same-lr controls only. At matched learning the plastic-only child (learning 0.0087, forgetting 0.0123, F/L 1.37) is worse than the H1 plastic arm at lr 1e-4 (learning 0.009, forgetting 0.002, F/L 0.26). The full-weight child was better than the plastic arm at matched learning (0.0083 vs 0.024 at ~0.018; 0.027 vs 0.085 at ~0.032-0.037). These matched-learning readings are post-hoc from existing tables. See `research/h1/SERIES-CLOSURE.md`.

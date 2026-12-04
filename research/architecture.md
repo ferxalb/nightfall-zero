@@ -156,3 +156,14 @@ Reading: at this size the 8192-way head, not the experts, dominates compute, so 
 | K9 | CLAUDE.md "verified" commands had drifted: `ruff check .` failed with 244 errors (all in the hash-pinned F1 archive); `pytest --ignore=test_cell.py` failed collection on `test_foundation.py` (torch import) | Fixed this session: archive excluded from ruff (bytes must stay hash-valid); torch tests `importorskip`; re-verified: ruff clean, 165 passed / 2 skipped |
 | K10 | Undefined vocabulary in `roadmap.md`/audit/v0.3: RNC, RCF, ANR, MSM, PC, KCE, IEE appear nowhere as definitions | Retired; not part of F1 (`roadmap.md` Gate C reworded) |
 | K11 | H2 "compositional routing" and H3 "consolidation" reference mechanisms that do not exist | Kept as not-started in `hypotheses.md`; not testable in F1 |
+
+## 10. Adaptation mechanisms (added 2026-12-04, after the H1 series; ADR-0008, `research/h1/SERIES-CLOSURE.md`)
+
+Evidence labels as above; all numbers are **[V]** from the H1/H1b/H1c logs (3 seeds, one domain, F3-A checkpoints). No continual-learning claim is made.
+- **Expert branching** (`growth.branch_expert`): the router (rows, probabilities, offsets) is untouched. A branched expert sends its tokens either to itself (parent) or to a clone (child) by a fixed hard gate `z . dir + bias > 0` (random unit `dir`, bias calibrated on TRAIN tokens for share 0.5). The output weight stays the router probability, so a clone child leaves the function unchanged (measured max |logit delta| 0.0). The balance statistic is computed on the router's own choice; the reported load is the executed load. With no branch the forward is unchanged.
+- **Localized adaptation**: `set_child_only` (full-weight child preferred) and `set_plastic_only`. Retention-safe, low learning (0.009-0.032 vs 0.31-0.53 for full-weight training).
+- **Rank growth** (`growth.grow_rank`): optional; more plastic learning, F/L not improved.
+- **Recursion** (depth > 1): experimental, opt-in (`allow_recursion=True`); depth 3 measured worse than depth 1.
+- **Not in Genesis**: router-row activation of untrained clones; unconstrained full-weight adaptation on retained domains.
+- Limitation to carry: the branch tables (`branch_child`, `branch_dir`, `branch_bias`, `branch_depth`) are not part of `state_dict`, so a branched model must be rebuilt by re-running the branching or the tables must be saved explicitly before any checkpoint of a branched model is stored.
+
