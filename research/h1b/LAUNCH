@@ -1,0 +1,1 @@
+{"authorization": "research/h1b/authorization.json", "launch": "local Mac only: modal run -m infra.modal.h1b --authorization research/h1b/authorization.json --seed <S>; no GitHub Actions workflow exists for H1b"}
