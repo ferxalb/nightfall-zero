@@ -25,8 +25,15 @@ EXPECTED_MODEL_SHA256 = (
     "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9"  # bound by research/f3a/authorization.json
 )
 HF_DATA = Path("data/f3/hf/data")
-SOURCES = ("pmc-oa-cloud", "govinfo-bills-118-scale", "cpython-docs-v3-10-0", "standard-ebooks-github")
-OUT = Path("research/f3b/tokenizer-eval.json")
+SOURCES = (
+    "pmc-oa-cloud",
+    "govinfo-bills-118-scale",
+    "cpython-docs-v3-10-0",
+    "standard-ebooks-github",
+    "python-peps-02d07ca",
+    "python-devguide-7dcba58",
+)
+OUT = Path("research/f3b/tokenizer-eval-v2.json")  # tokenizer-eval.json (first F3-B session) is preserved unchanged
 BYTE_PIECE = re.compile(r"^<0x[0-9A-F]{2}>$")
 TARGET_POSITIONS = 40_000_000
 

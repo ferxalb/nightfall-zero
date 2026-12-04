@@ -1,0 +1,443 @@
+{
+ "repo": "rust-lang/book",
+ "commit": "72b2348d78082d6a09a666a64578655efbdc17c3",
+ "commit_date": "2022-11-19T20:10:06+03:00",
+ "tree_sha1": "b22c8955ce8213b1e6241a9a070e9554b95aa92d",
+ "derivation": "git ls-tree -r <commit>; include '^src/.*\\\\.md$'; exclude '^src/(SUMMARY|title-page)\\\\.md$'",
+ "license_files": [
+  {
+   "path": "LICENSE-MIT",
+   "blob_sha1": "25597d5838fa4cd7ff5c3c2bb1d1b4c3731eda7f",
+   "sha256": "0621878e61f0d0fda054bcbe02df75192c28bde1ecc8289cbd86aeba2dd72720",
+   "bytes": 1071
+  },
+  {
+   "path": "LICENSE-APACHE",
+   "blob_sha1": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+   "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+   "bytes": 10847
+  },
+  {
+   "path": "COPYRIGHT",
+   "blob_sha1": "dfe614df93ff8a96839c22d88ab82e0e7f75f071",
+   "sha256": "a84b611a508be3cd06ee112dd93ea6612831572ab2c093ccc198928f0f3a8e6b",
+   "bytes": 11865
+  }
+ ],
+ "copyright_notice": "Copyright (c) 2010 The Rust Project Developers",
+ "note": "Dual MIT OR Apache-2.0 at the recipient's option (COPYRIGHT); MIT elected, both texts retained. COPYRIGHT lists third-party packages (miniz, LLVM, ...) that are code paths outside src/*.md.",
+ "files": [
+  {
+   "path": "src/appendix-00.md",
+   "blob_sha1": "83a7e913292baba90488caf02ac501e0d677bc3a"
+  },
+  {
+   "path": "src/appendix-01-keywords.md",
+   "blob_sha1": "b84894591599ddd88e571688d8e8f47753db54cd"
+  },
+  {
+   "path": "src/appendix-02-operators.md",
+   "blob_sha1": "bc770c703e0605f7de699d5ceaec566b7018f448"
+  },
+  {
+   "path": "src/appendix-03-derivable-traits.md",
+   "blob_sha1": "299796dbf7420096e2a3bca3f99c3d0205eaf7b1"
+  },
+  {
+   "path": "src/appendix-04-useful-development-tools.md",
+   "blob_sha1": "40b076153d857be78a2e964e9d779daadbb4f233"
+  },
+  {
+   "path": "src/appendix-05-editions.md",
+   "blob_sha1": "90828ebbafd449962541ed2e95b92b0042348a20"
+  },
+  {
+   "path": "src/appendix-06-translation.md",
+   "blob_sha1": "2c5734354068e5fa412919bb1890228b280d0d3c"
+  },
+  {
+   "path": "src/appendix-07-nightly-rust.md",
+   "blob_sha1": "46e619c8156554dbbd3dc941110de1cfcc28a87d"
+  },
+  {
+   "path": "src/ch00-00-introduction.md",
+   "blob_sha1": "9df8e6c88222a5a5deb77fee1a63342003da3847"
+  },
+  {
+   "path": "src/ch01-00-getting-started.md",
+   "blob_sha1": "ff5e324f7a18235262070e64679f9dd6578083e7"
+  },
+  {
+   "path": "src/ch01-01-installation.md",
+   "blob_sha1": "fa9617ad9e2d5adc577fd9aec35ff1af750bbde8"
+  },
+  {
+   "path": "src/ch01-02-hello-world.md",
+   "blob_sha1": "8d8d754d7b5ee0a564ed2e427e72ac9305387635"
+  },
+  {
+   "path": "src/ch01-03-hello-cargo.md",
+   "blob_sha1": "42cd0889c8a0e1bc2e8dbeb150a0fef61c7704de"
+  },
+  {
+   "path": "src/ch02-00-guessing-game-tutorial.md",
+   "blob_sha1": "4dac237642723e671f70ebe297a6adec19b4a47c"
+  },
+  {
+   "path": "src/ch03-00-common-programming-concepts.md",
+   "blob_sha1": "2e37fad02cbe252e04e03a3b1183d8487f5212e6"
+  },
+  {
+   "path": "src/ch03-01-variables-and-mutability.md",
+   "blob_sha1": "883a5305001de944655074c483bba089f9f692ff"
+  },
+  {
+   "path": "src/ch03-02-data-types.md",
+   "blob_sha1": "bedf1450cca1271c56e75d758bd83f7b7f899b6a"
+  },
+  {
+   "path": "src/ch03-03-how-functions-work.md",
+   "blob_sha1": "2b59f0cd4506d7cc4d6fd061165d9ec3ce56ecc4"
+  },
+  {
+   "path": "src/ch03-04-comments.md",
+   "blob_sha1": "bfb0cfe177e7e0304483fa49a31b10e17d298e76"
+  },
+  {
+   "path": "src/ch03-05-control-flow.md",
+   "blob_sha1": "60d6b95a962c9dd5a718d6b398a7364b4c64b177"
+  },
+  {
+   "path": "src/ch04-00-understanding-ownership.md",
+   "blob_sha1": "52eda6a12f0a69dbbead2ac2b38818c401e25f88"
+  },
+  {
+   "path": "src/ch04-01-what-is-ownership.md",
+   "blob_sha1": "5249c2dd77f41236fecc06ee62ddef4a9b08eb0f"
+  },
+  {
+   "path": "src/ch04-02-references-and-borrowing.md",
+   "blob_sha1": "ea2d8d2029c404f6dbf94ca31885cc5b33bbfad5"
+  },
+  {
+   "path": "src/ch04-03-slices.md",
+   "blob_sha1": "6ffb1dc114471a3e9a406ee28a82652be8a703fe"
+  },
+  {
+   "path": "src/ch05-00-structs.md",
+   "blob_sha1": "d41482579ab8f211218e0e743096d99baf87bed9"
+  },
+  {
+   "path": "src/ch05-01-defining-structs.md",
+   "blob_sha1": "d258d89cc5980b9eae95532ace7546a337ba40c9"
+  },
+  {
+   "path": "src/ch05-02-example-structs.md",
+   "blob_sha1": "b2416b743bd08bfa81de8bb15bd473db304a531b"
+  },
+  {
+   "path": "src/ch05-03-method-syntax.md",
+   "blob_sha1": "d25e55b18ceea900fabdef72b78ab39362cfb678"
+  },
+  {
+   "path": "src/ch06-00-enums.md",
+   "blob_sha1": "8a7faa9f30cec14467f783a4b98be17bb8a57260"
+  },
+  {
+   "path": "src/ch06-01-defining-an-enum.md",
+   "blob_sha1": "eacd091bd4838acb33115b86af3288dd960b7858"
+  },
+  {
+   "path": "src/ch06-02-match.md",
+   "blob_sha1": "6a510df402fee0cdf07a62c078bfaaa5dc6d58fd"
+  },
+  {
+   "path": "src/ch06-03-if-let.md",
+   "blob_sha1": "c9bfbf3c7fbc8e4f863134acf21e9d2bfdf5a97c"
+  },
+  {
+   "path": "src/ch07-00-managing-growing-projects-with-packages-crates-and-modules.md",
+   "blob_sha1": "0f7abf51e37e947ef8057624a19d86763f9e049e"
+  },
+  {
+   "path": "src/ch07-01-packages-and-crates.md",
+   "blob_sha1": "d9a70f773bf71e9297c282642ee572c5b1805e14"
+  },
+  {
+   "path": "src/ch07-02-defining-modules-to-control-scope-and-privacy.md",
+   "blob_sha1": "90776dbfeabf154cf30042f6083cf20acf230b82"
+  },
+  {
+   "path": "src/ch07-03-paths-for-referring-to-an-item-in-the-module-tree.md",
+   "blob_sha1": "c8fb3247ff14588d664649b98344aea18cb99155"
+  },
+  {
+   "path": "src/ch07-04-bringing-paths-into-scope-with-the-use-keyword.md",
+   "blob_sha1": "921e5cecca4e72307f38c744b8c4d2dc20ea3736"
+  },
+  {
+   "path": "src/ch07-05-separating-modules-into-different-files.md",
+   "blob_sha1": "17e8d74526289bdb79ea5c04f276902ca0806a90"
+  },
+  {
+   "path": "src/ch08-00-common-collections.md",
+   "blob_sha1": "cf66e18854c8916093a58f525303020179840966"
+  },
+  {
+   "path": "src/ch08-01-vectors.md",
+   "blob_sha1": "85d3bcfe414a74fa8c0f835e0c15408b7ed42370"
+  },
+  {
+   "path": "src/ch08-02-strings.md",
+   "blob_sha1": "9663d36ab18ca3d8037b10efc13d52d5c0ceb56a"
+  },
+  {
+   "path": "src/ch08-03-hash-maps.md",
+   "blob_sha1": "6322f1324dd3719bc15765739caf8fd7544da7a6"
+  },
+  {
+   "path": "src/ch09-00-error-handling.md",
+   "blob_sha1": "790955c59196bf8560060dcd3376bda42c87f0b6"
+  },
+  {
+   "path": "src/ch09-01-unrecoverable-errors-with-panic.md",
+   "blob_sha1": "5675fe3e767b219e0ed1777bed9f02959a2b2fd0"
+  },
+  {
+   "path": "src/ch09-02-recoverable-errors-with-result.md",
+   "blob_sha1": "2ee006f09d09275244ffb9f877787b91070cad2b"
+  },
+  {
+   "path": "src/ch09-03-to-panic-or-not-to-panic.md",
+   "blob_sha1": "7c77cf9331f6551cbf3c9695d30fca3e93c63e61"
+  },
+  {
+   "path": "src/ch10-00-generics.md",
+   "blob_sha1": "bfe7ad3eeceeba78669d2f15c8de0bcef712be6f"
+  },
+  {
+   "path": "src/ch10-01-syntax.md",
+   "blob_sha1": "c22aef7c3631e3cdecd595a50c45ccaed181d766"
+  },
+  {
+   "path": "src/ch10-02-traits.md",
+   "blob_sha1": "3c4fb8cad1b4c434ce6f6153621b12a0e4e4035a"
+  },
+  {
+   "path": "src/ch10-03-lifetime-syntax.md",
+   "blob_sha1": "5229ab74b30197735416c0132da55f27d2e2f437"
+  },
+  {
+   "path": "src/ch11-00-testing.md",
+   "blob_sha1": "7f11ec1494fe9fc5d6a4b14422059657fe041efa"
+  },
+  {
+   "path": "src/ch11-01-writing-tests.md",
+   "blob_sha1": "df09aadc84c2ac40a3cca44c864444b18073e041"
+  },
+  {
+   "path": "src/ch11-02-running-tests.md",
+   "blob_sha1": "194718256cfc11607edd117dd392c224c88961f6"
+  },
+  {
+   "path": "src/ch11-03-test-organization.md",
+   "blob_sha1": "9f26546cf4c0d6ccd71fabefaa0646e4e391317f"
+  },
+  {
+   "path": "src/ch12-00-an-io-project.md",
+   "blob_sha1": "bae99c75f74290474e36f94b127ed6ec2d88a23b"
+  },
+  {
+   "path": "src/ch12-01-accepting-command-line-arguments.md",
+   "blob_sha1": "bb69366633f03101111bc38cec4c6a00f4034ae2"
+  },
+  {
+   "path": "src/ch12-02-reading-a-file.md",
+   "blob_sha1": "d8340a2a07990fdb2bacdb6e3c081137bcd8bbb9"
+  },
+  {
+   "path": "src/ch12-03-improving-error-handling-and-modularity.md",
+   "blob_sha1": "87e525d122789c94f1f219a137a089aa5413c820"
+  },
+  {
+   "path": "src/ch12-04-testing-the-librarys-functionality.md",
+   "blob_sha1": "129f835aa15f904bab30a0871d1e0251dad43ffb"
+  },
+  {
+   "path": "src/ch12-05-working-with-environment-variables.md",
+   "blob_sha1": "4e6b40fb3b3e5fc4dca6a24edad96ae43af29eb1"
+  },
+  {
+   "path": "src/ch12-06-writing-to-stderr-instead-of-stdout.md",
+   "blob_sha1": "d017fa3245432c1b4a49d1b6451d017f5002363b"
+  },
+  {
+   "path": "src/ch13-00-functional-features.md",
+   "blob_sha1": "7011cb9f4a594e7e81cce06a2c4548a927a621d4"
+  },
+  {
+   "path": "src/ch13-01-closures.md",
+   "blob_sha1": "f1ae324354af540801db5576efe8aab396b17d4f"
+  },
+  {
+   "path": "src/ch13-02-iterators.md",
+   "blob_sha1": "030ebf48ebb67b45deb299592fdc16052f208fd9"
+  },
+  {
+   "path": "src/ch13-03-improving-our-io-project.md",
+   "blob_sha1": "f93c5f695734fa60ace1b9d0ec04819293b26a5c"
+  },
+  {
+   "path": "src/ch13-04-performance.md",
+   "blob_sha1": "5d09bf2940f937d6d5bcfa9953f7103fa797f3fd"
+  },
+  {
+   "path": "src/ch14-00-more-about-cargo.md",
+   "blob_sha1": "8f8b8e51c7f25b01368ed8024363bca6324c19b8"
+  },
+  {
+   "path": "src/ch14-01-release-profiles.md",
+   "blob_sha1": "44391ae611f6822b7208e31c3529702e4d7b71ce"
+  },
+  {
+   "path": "src/ch14-02-publishing-to-crates-io.md",
+   "blob_sha1": "c5b1ac7fc331d0e4b2f3a4bdb2ba2e061ad5d73a"
+  },
+  {
+   "path": "src/ch14-03-cargo-workspaces.md",
+   "blob_sha1": "7c67331b7f98815011730b43b29c39ac92b20ffa"
+  },
+  {
+   "path": "src/ch14-04-installing-binaries.md",
+   "blob_sha1": "fd821f3a0e706fe3607e737638b8b09cfcd7c9c3"
+  },
+  {
+   "path": "src/ch14-05-extending-cargo.md",
+   "blob_sha1": "bd228714aee6ecb492a5333e73d5ee299f46ff15"
+  },
+  {
+   "path": "src/ch15-00-smart-pointers.md",
+   "blob_sha1": "9ecdcc83502e3de8c4d06e83a074e0ee4a003b0a"
+  },
+  {
+   "path": "src/ch15-01-box.md",
+   "blob_sha1": "838062552799499b9063a988141aa210c080e6da"
+  },
+  {
+   "path": "src/ch15-02-deref.md",
+   "blob_sha1": "23c9fe8bfc909942406f5f8156d57432bdcd4ea1"
+  },
+  {
+   "path": "src/ch15-03-drop.md",
+   "blob_sha1": "05ab86873bbdba7cc6651a910fb4737c6b1952f1"
+  },
+  {
+   "path": "src/ch15-04-rc.md",
+   "blob_sha1": "87a42eb1a564bcb9d9fcf4ec48e50a1c56f3b252"
+  },
+  {
+   "path": "src/ch15-05-interior-mutability.md",
+   "blob_sha1": "7b5e825d7ed1f8fd2399a4d79080687e7830a5c5"
+  },
+  {
+   "path": "src/ch15-06-reference-cycles.md",
+   "blob_sha1": "bef289202caccce89528b2822aa7184da7db6af0"
+  },
+  {
+   "path": "src/ch16-00-concurrency.md",
+   "blob_sha1": "410f3e40da50c4bc7d84d11ae5319e176bc88358"
+  },
+  {
+   "path": "src/ch16-01-threads.md",
+   "blob_sha1": "cfdd0c70660d30d85774fe5cfc5e931ab7f91322"
+  },
+  {
+   "path": "src/ch16-02-message-passing.md",
+   "blob_sha1": "e2f0b63c143ea0eaddb1bc1932ec5aab86c74bb7"
+  },
+  {
+   "path": "src/ch16-03-shared-state.md",
+   "blob_sha1": "918d162cf51e1d4b130b38718a19471cfbf2f831"
+  },
+  {
+   "path": "src/ch16-04-extensible-concurrency-sync-and-send.md",
+   "blob_sha1": "4586b8d2c4fba4417a10e34ea3036258f149d6c1"
+  },
+  {
+   "path": "src/ch17-00-oop.md",
+   "blob_sha1": "e20f6583f3e6e04b0f5185c75f09b57e5b586a94"
+  },
+  {
+   "path": "src/ch17-01-what-is-oo.md",
+   "blob_sha1": "a47afebd93852514f56e5b6b4128a5d1c4d989c4"
+  },
+  {
+   "path": "src/ch17-02-trait-objects.md",
+   "blob_sha1": "2d3fea24a18f9cae61ca67ccf80e1bb52d57d11e"
+  },
+  {
+   "path": "src/ch17-03-oo-design-patterns.md",
+   "blob_sha1": "13503ef02b1603ed85fdde1968c7b336f0432949"
+  },
+  {
+   "path": "src/ch18-00-patterns.md",
+   "blob_sha1": "dc9290e331b6c57749dfb6505c8be8828d302cdc"
+  },
+  {
+   "path": "src/ch18-01-all-the-places-for-patterns.md",
+   "blob_sha1": "58f5af573bc505d6aef3e35af31543124aa1f8f1"
+  },
+  {
+   "path": "src/ch18-02-refutability.md",
+   "blob_sha1": "be3c31765c6594ea6e71c1270e796b99169f3b01"
+  },
+  {
+   "path": "src/ch18-03-pattern-syntax.md",
+   "blob_sha1": "aeaa766ff3da28893450ada54eec28321286f70b"
+  },
+  {
+   "path": "src/ch19-00-advanced-features.md",
+   "blob_sha1": "a0db41fde46ac42796ed9a29a8fc365fecf1dffa"
+  },
+  {
+   "path": "src/ch19-01-unsafe-rust.md",
+   "blob_sha1": "6ff229dd37897a028de850db94fa9aa2f65730f4"
+  },
+  {
+   "path": "src/ch19-03-advanced-traits.md",
+   "blob_sha1": "6fd3e09f4917927b86399b3c6167f39e2afd9856"
+  },
+  {
+   "path": "src/ch19-04-advanced-types.md",
+   "blob_sha1": "2dfed23cca59b88dcb756afaf55a8ba0ec800146"
+  },
+  {
+   "path": "src/ch19-05-advanced-functions-and-closures.md",
+   "blob_sha1": "69624f056e6b5d6a28e381b7e1f5c304084bc618"
+  },
+  {
+   "path": "src/ch19-06-macros.md",
+   "blob_sha1": "7731869eae9242fa2dd753ed89fd725a9c831a0b"
+  },
+  {
+   "path": "src/ch20-00-final-project-a-web-server.md",
+   "blob_sha1": "1004eaf3f10f4ca3c15f141708289544c988f8c2"
+  },
+  {
+   "path": "src/ch20-01-single-threaded.md",
+   "blob_sha1": "993239a9810b1a5e1a8c9badf2c47c39989e2702"
+  },
+  {
+   "path": "src/ch20-02-multithreaded.md",
+   "blob_sha1": "5a4a50ac010cdd4d574a4666abf61ae7c87b1caf"
+  },
+  {
+   "path": "src/ch20-03-graceful-shutdown-and-cleanup.md",
+   "blob_sha1": "a28c79e5ad77300123394a072c087034568e31f9"
+  },
+  {
+   "path": "src/foreword.md",
+   "blob_sha1": "2265e271421dc74621b91716c1f8fe756103208e"
+  }
+ ]
+}

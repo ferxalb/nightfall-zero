@@ -246,6 +246,8 @@ def test_repo_registry_is_exactly_the_reviewed_set():
     reg = SourceRegistry.load(Path("data/registry/sources.yaml"))
     reviewed = {  # F3 (ADR-0007) added four registrations on 2026-12-03; each permits acquisition into quarantine only
         "govinfo-bills", "govinfo-bills-118-scale", "pmc-oa-cloud", "cpython-docs-v3-10-0", "standard-ebooks-github",
+        "python-peps-02d07ca", "python-devguide-7dcba58",  # F3-B directive 2026-12-03, pinned commits, acquisition into quarantine only
+        "rust-book-72b2348", "rust-reference-b17be54", "django-docs-0db8bf3", "numpy-docs-557a752", "postgresql-docs-d74a366",  # F3-B1 2026-12-04
     }  # fmt: skip
     assert len(reg) == len(reviewed)
     assert {reg.get(s).source_id for s in reviewed} == reviewed

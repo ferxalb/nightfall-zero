@@ -1,0 +1,2405 @@
+{
+ "repo": "python/peps",
+ "commit": "02d07ca846c48e8fe87ac640a2795410ec672d9e",
+ "commit_date": "2022-11-29T09:29:27-05:00",
+ "tree_sha1": "752abbbc08175a5d7d658074212670a56b78af4a",
+ "derivation": "git ls-tree -r <commit> filtered by pattern ^pep-\\d{4}\\.(rst|txt)$",
+ "files": [
+  {
+   "path": "pep-0001.txt",
+   "blob_sha1": "421aefb194dd261dbd9ded12bb702c4db54eef8a"
+  },
+  {
+   "path": "pep-0002.txt",
+   "blob_sha1": "0cfbfe179ce8b47aa713ced6a95088c21ca2098a"
+  },
+  {
+   "path": "pep-0003.txt",
+   "blob_sha1": "185f1adfa7a302daa2ac6d43934843a9bc51122f"
+  },
+  {
+   "path": "pep-0004.txt",
+   "blob_sha1": "68b980031bc6615f8486865e7cf7f437fcb567e1"
+  },
+  {
+   "path": "pep-0005.txt",
+   "blob_sha1": "d829e9373fc62623f2fdb569b4c703966ade25e6"
+  },
+  {
+   "path": "pep-0006.txt",
+   "blob_sha1": "ca6a6e74c66b850e92661710ae8e926195795605"
+  },
+  {
+   "path": "pep-0007.txt",
+   "blob_sha1": "d88373f29b3f1974bc4f81a1c091b94ac791fba5"
+  },
+  {
+   "path": "pep-0008.txt",
+   "blob_sha1": "cf126b4a4b46d929a4fee7520b0b8638a43dec02"
+  },
+  {
+   "path": "pep-0009.txt",
+   "blob_sha1": "107ed077d007336d85537746282d7f37974fa86d"
+  },
+  {
+   "path": "pep-0010.txt",
+   "blob_sha1": "f27b94cd2bc5ffb49ab48199cf191e73d844884b"
+  },
+  {
+   "path": "pep-0011.txt",
+   "blob_sha1": "2ba4151bbe5b8524b0a5e0876d6e34d21f73551a"
+  },
+  {
+   "path": "pep-0012.rst",
+   "blob_sha1": "3c488e10c8e825bfb8c246cdeb54bcfbef9d049b"
+  },
+  {
+   "path": "pep-0013.rst",
+   "blob_sha1": "67b65a78c6444f11e68472c3721c7037dd633933"
+  },
+  {
+   "path": "pep-0020.txt",
+   "blob_sha1": "f81a44f109306fff48324827b5df6a91ed0a9903"
+  },
+  {
+   "path": "pep-0042.txt",
+   "blob_sha1": "23beb2b9337ff6bfd6a739ad1a9da06068717a4c"
+  },
+  {
+   "path": "pep-0100.txt",
+   "blob_sha1": "77b74e8e35c4f01936ca9abdda34d4334a069508"
+  },
+  {
+   "path": "pep-0101.txt",
+   "blob_sha1": "3b6a18ac57078fc479e4c3273324fe934754b9a4"
+  },
+  {
+   "path": "pep-0102.txt",
+   "blob_sha1": "458e162745614b9f6a39c82cb62278fec970c6cc"
+  },
+  {
+   "path": "pep-0103.txt",
+   "blob_sha1": "c92469adc7b2f57bedb3f77a70799bb7856c3e64"
+  },
+  {
+   "path": "pep-0160.txt",
+   "blob_sha1": "7e88df993974092ced2ab7004a10f7d1dccf198e"
+  },
+  {
+   "path": "pep-0200.txt",
+   "blob_sha1": "e1b156a64d51de2ea3728b3d21b86f1ecaa01919"
+  },
+  {
+   "path": "pep-0201.txt",
+   "blob_sha1": "71454d9ae381e4650c3f9851789ad5a185b17984"
+  },
+  {
+   "path": "pep-0202.txt",
+   "blob_sha1": "25c5bc12eb65c5823eba08f8bcc5fce96d5d38e0"
+  },
+  {
+   "path": "pep-0203.txt",
+   "blob_sha1": "c110ca2e0c7fbf8f94985e847ed6d11696f9fb1b"
+  },
+  {
+   "path": "pep-0204.txt",
+   "blob_sha1": "cd7a7efcf0a1a065d67f53e0ad41023d3e4656f6"
+  },
+  {
+   "path": "pep-0205.txt",
+   "blob_sha1": "d746d7b024435e08177026aad6dccfec8ff95130"
+  },
+  {
+   "path": "pep-0206.txt",
+   "blob_sha1": "cfd19ba75715e0c21fcf80df4b89daf33c596e5b"
+  },
+  {
+   "path": "pep-0207.txt",
+   "blob_sha1": "39a49ae6a24b32c4990a2badcd871e1f6a9969b6"
+  },
+  {
+   "path": "pep-0208.txt",
+   "blob_sha1": "a70b3c935c0300be4dffd4e1332de351dde2f8c3"
+  },
+  {
+   "path": "pep-0209.txt",
+   "blob_sha1": "f3ffd2f9396e1f1ae0034a8a214baaa42b233e77"
+  },
+  {
+   "path": "pep-0210.txt",
+   "blob_sha1": "68d1b49a9beb43374c0f2af55efb294cee529866"
+  },
+  {
+   "path": "pep-0211.txt",
+   "blob_sha1": "da2358ba2078e6d41f695e3be0489251c0e008cb"
+  },
+  {
+   "path": "pep-0212.txt",
+   "blob_sha1": "dcaedeec0a024b3d238928bb163f87ee5e5c6b64"
+  },
+  {
+   "path": "pep-0213.txt",
+   "blob_sha1": "8ab4f0bac9cc00fbccbb235c3ae260ced7609000"
+  },
+  {
+   "path": "pep-0214.txt",
+   "blob_sha1": "6c6e7530fdfafd3efa9664857b59a10a0d58dd00"
+  },
+  {
+   "path": "pep-0215.txt",
+   "blob_sha1": "bdcdcf11f513c49a9eec6961e37ae5062ef55e7f"
+  },
+  {
+   "path": "pep-0216.txt",
+   "blob_sha1": "497fc135c40ef8cf766e44234522928749452e30"
+  },
+  {
+   "path": "pep-0217.txt",
+   "blob_sha1": "f1a564148b50b0aab73a27f24e9d80a61b667b91"
+  },
+  {
+   "path": "pep-0218.txt",
+   "blob_sha1": "9e8f61a2471581e9f873743cf91d39b1db58a845"
+  },
+  {
+   "path": "pep-0219.txt",
+   "blob_sha1": "c13f27c4af0276fcea2f07f7e40a1d0ba21719e5"
+  },
+  {
+   "path": "pep-0220.txt",
+   "blob_sha1": "9d9a476091f1290a7422a92f306a035a0235b91c"
+  },
+  {
+   "path": "pep-0221.txt",
+   "blob_sha1": "0b92c64c0294f08f85238be04abd937bbd91f69e"
+  },
+  {
+   "path": "pep-0222.txt",
+   "blob_sha1": "ef0fd31ba8c281ecc9181e27f2016ae669728183"
+  },
+  {
+   "path": "pep-0223.txt",
+   "blob_sha1": "e7238cf0a88ebbd67569deae4b4162db6e973fdc"
+  },
+  {
+   "path": "pep-0224.txt",
+   "blob_sha1": "2c7cd0a1f6cab531352401237d621b0cd0c593cb"
+  },
+  {
+   "path": "pep-0225.txt",
+   "blob_sha1": "b66aadee81f0392772284af1cc65c0f096084ac8"
+  },
+  {
+   "path": "pep-0226.txt",
+   "blob_sha1": "67ebac99013a94ead3714548ef6b1bce91213f5f"
+  },
+  {
+   "path": "pep-0227.txt",
+   "blob_sha1": "330d93104c469ea25b6053bfeb6f415e3720bb75"
+  },
+  {
+   "path": "pep-0228.txt",
+   "blob_sha1": "4b708fc1e9195823458a348ee158b73885003eef"
+  },
+  {
+   "path": "pep-0229.txt",
+   "blob_sha1": "f538d1677ae2337734b283a9b89072be35e60fa7"
+  },
+  {
+   "path": "pep-0230.txt",
+   "blob_sha1": "d521a6938000e52370d8a18e6599944c696d100a"
+  },
+  {
+   "path": "pep-0231.txt",
+   "blob_sha1": "3ff93081ce434251fc9ff17d25499b600c6ee024"
+  },
+  {
+   "path": "pep-0232.txt",
+   "blob_sha1": "c146391ed9c55a688a7ec4159b515a51f96bebe8"
+  },
+  {
+   "path": "pep-0233.txt",
+   "blob_sha1": "313e199bdf7578d439d45d1bf3f25add2cf63a04"
+  },
+  {
+   "path": "pep-0234.txt",
+   "blob_sha1": "74640a9eac1d81195856de07a31fdb3be6506e47"
+  },
+  {
+   "path": "pep-0235.txt",
+   "blob_sha1": "f152caa9cf3221d27dfc3ec9a55ea93f588c1d7b"
+  },
+  {
+   "path": "pep-0236.txt",
+   "blob_sha1": "f1043a3c0f0bdf427c584236b14b96382b76747a"
+  },
+  {
+   "path": "pep-0237.txt",
+   "blob_sha1": "4ecc1bd83f12bb6e5e43a5e24c43cb5f33674429"
+  },
+  {
+   "path": "pep-0238.txt",
+   "blob_sha1": "a78256f3ff0cec576d2df621bf1e9199438b2c98"
+  },
+  {
+   "path": "pep-0239.txt",
+   "blob_sha1": "b56f4d89beeaa5718043926f67a64d428b7ce2fa"
+  },
+  {
+   "path": "pep-0240.txt",
+   "blob_sha1": "6ee7e0345162a503953e23c1dcde3e3cfeec2691"
+  },
+  {
+   "path": "pep-0241.txt",
+   "blob_sha1": "e82b2267bac60abff2d3903e55c130c964ef090c"
+  },
+  {
+   "path": "pep-0242.txt",
+   "blob_sha1": "92f3834702492bef25243b87b9437b1244f4091e"
+  },
+  {
+   "path": "pep-0243.txt",
+   "blob_sha1": "8d38d8b701177d8a84ef5111817c44b42df3d66d"
+  },
+  {
+   "path": "pep-0244.txt",
+   "blob_sha1": "59b0759fe37c20cfb08e52b1b3d5ef2e5fd5c903"
+  },
+  {
+   "path": "pep-0245.txt",
+   "blob_sha1": "ae79afb96d2f759a6ff70cb7738c7f25431bb94b"
+  },
+  {
+   "path": "pep-0246.txt",
+   "blob_sha1": "8a10d3ba3f8999c061022b7fc84480277f1e498b"
+  },
+  {
+   "path": "pep-0247.txt",
+   "blob_sha1": "97b4c4f2ad1631d315730ccccd4f9fa7f93718da"
+  },
+  {
+   "path": "pep-0248.txt",
+   "blob_sha1": "88797038806f60b6f750ccaad0245b85cffc2c9e"
+  },
+  {
+   "path": "pep-0249.txt",
+   "blob_sha1": "629a8ba89e119372554895a82017a62483473d75"
+  },
+  {
+   "path": "pep-0250.txt",
+   "blob_sha1": "d6fdc1d56d004c3c3a7e94b7d005915f702db40f"
+  },
+  {
+   "path": "pep-0251.txt",
+   "blob_sha1": "89302cc1d6261bba147618038c475fb0c96301aa"
+  },
+  {
+   "path": "pep-0252.txt",
+   "blob_sha1": "671d3736e9f5ec7be95fe4803037fb4b303a6ab2"
+  },
+  {
+   "path": "pep-0253.txt",
+   "blob_sha1": "cf165a5438823325e521f07374228e9602c751f5"
+  },
+  {
+   "path": "pep-0254.txt",
+   "blob_sha1": "0d1f640816de5ae97fd7d7b414846554bc748dbb"
+  },
+  {
+   "path": "pep-0255.txt",
+   "blob_sha1": "104935fcd290af7a7d4a4041f0f5e5ffb5ec9219"
+  },
+  {
+   "path": "pep-0256.txt",
+   "blob_sha1": "9e9a66e279b5cf08e97ddeafd2043b7d5bf57ca8"
+  },
+  {
+   "path": "pep-0257.txt",
+   "blob_sha1": "0074cd05b0b131e2940005dfb6f715a90896ff7a"
+  },
+  {
+   "path": "pep-0258.txt",
+   "blob_sha1": "4f793a0160c5db7fea55477fd2ddaea589d3f363"
+  },
+  {
+   "path": "pep-0259.txt",
+   "blob_sha1": "1041acd9c4b7df1a264d508e42c94ee2c852267c"
+  },
+  {
+   "path": "pep-0260.txt",
+   "blob_sha1": "06b018b7964421c05699bc13fe440325ec8f8a01"
+  },
+  {
+   "path": "pep-0261.txt",
+   "blob_sha1": "14ef780d46b3c47403f791c948d8e7fee042f30e"
+  },
+  {
+   "path": "pep-0262.txt",
+   "blob_sha1": "d8baaf0e892e74b45abb468aa19f61ddeeab52ba"
+  },
+  {
+   "path": "pep-0263.txt",
+   "blob_sha1": "f5523067675248bc15b44687fb00d3729c5d0669"
+  },
+  {
+   "path": "pep-0264.txt",
+   "blob_sha1": "bb53e97a5a11b8717d1541ca7eab1c6ddf167d20"
+  },
+  {
+   "path": "pep-0265.txt",
+   "blob_sha1": "af4a55841b5e45f91dec57bd68576e5ceb9dae70"
+  },
+  {
+   "path": "pep-0266.txt",
+   "blob_sha1": "a57911f4b413c919190cbc3911a9835f58bc0e5c"
+  },
+  {
+   "path": "pep-0267.txt",
+   "blob_sha1": "32bdb3a32e33703a3a46f6cd202e3124341cbd26"
+  },
+  {
+   "path": "pep-0268.txt",
+   "blob_sha1": "5d1b9eceef4007a022ba725b1027730bc6b2b90f"
+  },
+  {
+   "path": "pep-0269.txt",
+   "blob_sha1": "cd2f42e28fe45c98e0fec57b2624a433aa0845d2"
+  },
+  {
+   "path": "pep-0270.txt",
+   "blob_sha1": "2d1ec09ff0f092fcc4cf89500e9e1e10eb07465f"
+  },
+  {
+   "path": "pep-0271.txt",
+   "blob_sha1": "c6dcf8f8c05a1b2f997de96195fc67b6cc239498"
+  },
+  {
+   "path": "pep-0272.txt",
+   "blob_sha1": "b7e2df854b0f9a2d7c7fe9af025164c204d7aa87"
+  },
+  {
+   "path": "pep-0273.txt",
+   "blob_sha1": "be1a66eb6701aff5b1ea7aa8459785d5c2ed5a9e"
+  },
+  {
+   "path": "pep-0274.txt",
+   "blob_sha1": "b5deb76012ec106c3c458ce4bf6deb6761c6c88f"
+  },
+  {
+   "path": "pep-0275.txt",
+   "blob_sha1": "a64e3e18bf0a60711751dc7ff6ee83297f8ce23e"
+  },
+  {
+   "path": "pep-0276.txt",
+   "blob_sha1": "835351f30a21300a44c2a23b7355ce1a1ddccbef"
+  },
+  {
+   "path": "pep-0277.txt",
+   "blob_sha1": "9ca4087708772735e35284490797000537f1ed4e"
+  },
+  {
+   "path": "pep-0278.txt",
+   "blob_sha1": "a2ac613562b8fd415d55c879138017408532409a"
+  },
+  {
+   "path": "pep-0279.txt",
+   "blob_sha1": "2f3eeecb8d2040bc9916b8d20dc91f8d603a434a"
+  },
+  {
+   "path": "pep-0280.txt",
+   "blob_sha1": "9a28db3f174e7d89cd388e85cd97f4adc1336b47"
+  },
+  {
+   "path": "pep-0281.txt",
+   "blob_sha1": "9bf788134b7d06a53a561686008a85c756b03faa"
+  },
+  {
+   "path": "pep-0282.txt",
+   "blob_sha1": "a328a01b3ef17f7d34d8f0344694886f64f0edef"
+  },
+  {
+   "path": "pep-0283.txt",
+   "blob_sha1": "42910b64f7fca9c050194ea216ff8ff02cca3bd1"
+  },
+  {
+   "path": "pep-0284.txt",
+   "blob_sha1": "48c476f23935581b49335528398b1e9f72e9fa37"
+  },
+  {
+   "path": "pep-0285.txt",
+   "blob_sha1": "8de75912d0182c85a62baa8ec742d4d6d9d727de"
+  },
+  {
+   "path": "pep-0286.txt",
+   "blob_sha1": "e6d56af8c85336361694dcfcf6ab1c06d2377b03"
+  },
+  {
+   "path": "pep-0287.txt",
+   "blob_sha1": "3d6ddfd36b3c52800c01e4777615901bd8bf2479"
+  },
+  {
+   "path": "pep-0288.txt",
+   "blob_sha1": "0b8a35dffa5c16a091a69b4acb8b4aa8b71d336b"
+  },
+  {
+   "path": "pep-0289.txt",
+   "blob_sha1": "dcb5059405862b574f35e2c626bf95c9c0b3dff0"
+  },
+  {
+   "path": "pep-0290.txt",
+   "blob_sha1": "425d2b8c7904eef10326899627bdb7417aa5bcd0"
+  },
+  {
+   "path": "pep-0291.txt",
+   "blob_sha1": "a535f13f686c1683dd5a6cd5628dd3333eb4416a"
+  },
+  {
+   "path": "pep-0292.txt",
+   "blob_sha1": "e469936a39f88b5d372924f4d5147a1ba985edf8"
+  },
+  {
+   "path": "pep-0293.txt",
+   "blob_sha1": "d6a04deaa066390d35fea74bff074bd25f27a514"
+  },
+  {
+   "path": "pep-0294.txt",
+   "blob_sha1": "782fce9a64cdeb93a197987a29b932cb53e73236"
+  },
+  {
+   "path": "pep-0295.txt",
+   "blob_sha1": "335fb559b76f980d9584fc8c6dca5fc63eb7d17a"
+  },
+  {
+   "path": "pep-0296.txt",
+   "blob_sha1": "9a769a050ebf5ae20f5baec0ec7fa7a3af0c5ece"
+  },
+  {
+   "path": "pep-0297.txt",
+   "blob_sha1": "96d61a514a5482a563ce202acf13f82d1cd0ffe9"
+  },
+  {
+   "path": "pep-0298.txt",
+   "blob_sha1": "0414fcb1426f5aa0b40eaea852d4722520b40f66"
+  },
+  {
+   "path": "pep-0299.txt",
+   "blob_sha1": "fb767450e78326e9c4e69611fc2f2577008cb94b"
+  },
+  {
+   "path": "pep-0301.txt",
+   "blob_sha1": "b748e843e3d53474317b7667a91460e463ca8f82"
+  },
+  {
+   "path": "pep-0302.txt",
+   "blob_sha1": "bdea0a363ecd1b95ead1cd1da5dc7622448b9ff9"
+  },
+  {
+   "path": "pep-0303.txt",
+   "blob_sha1": "65e94052661c95bf53658a0170e531e8f4380b0d"
+  },
+  {
+   "path": "pep-0304.txt",
+   "blob_sha1": "e21ba57039104bd4c2e58045846adba13e08affc"
+  },
+  {
+   "path": "pep-0305.txt",
+   "blob_sha1": "939a74ba92ec60be8fd04bee0a63b38f404cea04"
+  },
+  {
+   "path": "pep-0306.txt",
+   "blob_sha1": "f066e44ff42c1c4e5b2291826e1a5b86de803fbb"
+  },
+  {
+   "path": "pep-0307.txt",
+   "blob_sha1": "875a6c317cbfe8cdd0235fc62a619ccb05bf8cb2"
+  },
+  {
+   "path": "pep-0308.txt",
+   "blob_sha1": "6252e6970caed3cbbb113e5783280462a646f87e"
+  },
+  {
+   "path": "pep-0309.txt",
+   "blob_sha1": "89a70bece95190c2fdf9e4e051fc29456c401b82"
+  },
+  {
+   "path": "pep-0310.txt",
+   "blob_sha1": "09a38971156702fc05479949f63d75877f70b0fa"
+  },
+  {
+   "path": "pep-0311.txt",
+   "blob_sha1": "7ba46cb6986bba18828fe46396e50032a2ebe367"
+  },
+  {
+   "path": "pep-0312.txt",
+   "blob_sha1": "53761680f705fbba095c769f96734a8f577f7f0d"
+  },
+  {
+   "path": "pep-0313.txt",
+   "blob_sha1": "c516c6141342d47ca181b61c0946bf4ac2e60bfd"
+  },
+  {
+   "path": "pep-0314.txt",
+   "blob_sha1": "6817cff3e10550d398a9d4906738587dca86d99b"
+  },
+  {
+   "path": "pep-0315.txt",
+   "blob_sha1": "072c785b8d900965e39e9b92fdf8109571f6a547"
+  },
+  {
+   "path": "pep-0316.txt",
+   "blob_sha1": "0c63f661e90730541cdfd5eb276a9ce4484cfea6"
+  },
+  {
+   "path": "pep-0317.txt",
+   "blob_sha1": "c2fcd32f26b68b86523334e245c48a8e9af552b1"
+  },
+  {
+   "path": "pep-0318.txt",
+   "blob_sha1": "276a9c37aa4d7a9f8df0d7e84c5b3ee33680d07d"
+  },
+  {
+   "path": "pep-0319.txt",
+   "blob_sha1": "1c257cabe4b12c11bfb71d8c00d0b7f1b612c072"
+  },
+  {
+   "path": "pep-0320.txt",
+   "blob_sha1": "d225ca92d1277465eb824511f872f16d6c5f72f6"
+  },
+  {
+   "path": "pep-0321.txt",
+   "blob_sha1": "28199dde5392ceda7e49f075f1167cfa479b92d4"
+  },
+  {
+   "path": "pep-0322.txt",
+   "blob_sha1": "aa11da2af11219117c37ac562e3648f776ae88ae"
+  },
+  {
+   "path": "pep-0323.txt",
+   "blob_sha1": "41c8d0c1f5845bc28fddde247c97a6dd1ee09bd0"
+  },
+  {
+   "path": "pep-0324.txt",
+   "blob_sha1": "4a89aaec1798c64c78cc4b6cd6d864f623b10ef1"
+  },
+  {
+   "path": "pep-0325.txt",
+   "blob_sha1": "5bdf8cc78e60e73548813b37b874d1b39739002c"
+  },
+  {
+   "path": "pep-0326.txt",
+   "blob_sha1": "0549eae73b1e399bb6853c0257ce5f02a1bd92b2"
+  },
+  {
+   "path": "pep-0327.txt",
+   "blob_sha1": "17c63de1b2541c6e982bb5a80a161db80d99a4fa"
+  },
+  {
+   "path": "pep-0328.txt",
+   "blob_sha1": "c2d4d28ab0726135a1bcc33e00d63fdd599cdaf4"
+  },
+  {
+   "path": "pep-0329.txt",
+   "blob_sha1": "8c5e7e1b98799076b5892eecf88ec9e0322a6cec"
+  },
+  {
+   "path": "pep-0330.txt",
+   "blob_sha1": "dc5c116daf2e709eaedfd32b2c0ae24f3bfb9989"
+  },
+  {
+   "path": "pep-0331.txt",
+   "blob_sha1": "4b1ffc990c6afbda2c47050ad812923887d5093f"
+  },
+  {
+   "path": "pep-0332.txt",
+   "blob_sha1": "814de2a43d5feffe04985b6c594cc47cc9540dc0"
+  },
+  {
+   "path": "pep-0333.txt",
+   "blob_sha1": "d0c6e837791a3c834662d525881d201da86a0bae"
+  },
+  {
+   "path": "pep-0334.txt",
+   "blob_sha1": "519924a6c9baec0bbe4826005f6a0895803620fa"
+  },
+  {
+   "path": "pep-0335.txt",
+   "blob_sha1": "8d134bf5e4ac4408b37c47ba7ce7fbf399c2ca11"
+  },
+  {
+   "path": "pep-0336.txt",
+   "blob_sha1": "e7953211dc7190fc57c32b67270f847c62503be3"
+  },
+  {
+   "path": "pep-0337.txt",
+   "blob_sha1": "8c431d6aafd0ae0bd6898a1b6fbf1335c416e029"
+  },
+  {
+   "path": "pep-0338.txt",
+   "blob_sha1": "81a665541de4ce31abaf654767731b62aa49ca6a"
+  },
+  {
+   "path": "pep-0339.txt",
+   "blob_sha1": "18e97d023d7da02b8c6a4f2eddcc7e2ec2019576"
+  },
+  {
+   "path": "pep-0340.txt",
+   "blob_sha1": "770def06cdbcb12b10030646832af784e7947fe3"
+  },
+  {
+   "path": "pep-0341.txt",
+   "blob_sha1": "f2e09dcaa18b51c1c518c549e8a71594ee269c57"
+  },
+  {
+   "path": "pep-0342.txt",
+   "blob_sha1": "4570a1bd1af05a8cc1d05392b46dcd282aaf1c00"
+  },
+  {
+   "path": "pep-0343.txt",
+   "blob_sha1": "a4047285af1efe87f8de321558da96d1c1e1a392"
+  },
+  {
+   "path": "pep-0344.txt",
+   "blob_sha1": "c2c4f0efb0245301e66fda60a7066aa4be5f21c1"
+  },
+  {
+   "path": "pep-0345.txt",
+   "blob_sha1": "876f5c0f2f2233be4b76167f10c0abc3ceaa9cdf"
+  },
+  {
+   "path": "pep-0346.txt",
+   "blob_sha1": "4666ff6c91ce4cf5e5a7f2db6ee218b072be18ae"
+  },
+  {
+   "path": "pep-0347.txt",
+   "blob_sha1": "8445bd2c5479fa32944142ffb6395764388607c4"
+  },
+  {
+   "path": "pep-0348.txt",
+   "blob_sha1": "d722290471b358495fd0f506ee04aae541883c62"
+  },
+  {
+   "path": "pep-0349.txt",
+   "blob_sha1": "8b422e13cf73038352c48551bb25d32e8d794bba"
+  },
+  {
+   "path": "pep-0350.txt",
+   "blob_sha1": "a3cd94770690f16a4738dac3bf2f49df0edbcdf5"
+  },
+  {
+   "path": "pep-0351.txt",
+   "blob_sha1": "5923d1b0522150f9ce1e43c1522f43ec20dd04f4"
+  },
+  {
+   "path": "pep-0352.txt",
+   "blob_sha1": "3c0db918e64b7446e509ee7ab0eaa01826d09bbc"
+  },
+  {
+   "path": "pep-0353.txt",
+   "blob_sha1": "16e178b16db52f3549a36ced960e4b0de8d30447"
+  },
+  {
+   "path": "pep-0354.txt",
+   "blob_sha1": "360aabdad67b25d6efec80212ba92129a9ac3e6f"
+  },
+  {
+   "path": "pep-0355.txt",
+   "blob_sha1": "6d1a7c5bcd2abd669349cf4d8ffbbe9839659e1a"
+  },
+  {
+   "path": "pep-0356.txt",
+   "blob_sha1": "472222fc132fb163c2044129b30a3f5ead1dc5f2"
+  },
+  {
+   "path": "pep-0357.txt",
+   "blob_sha1": "c7467115f59907a29b5fc6247cbfd01f3ddaa819"
+  },
+  {
+   "path": "pep-0358.txt",
+   "blob_sha1": "feffd98155b6cd02ffe574781577855f9c784019"
+  },
+  {
+   "path": "pep-0359.txt",
+   "blob_sha1": "a2aa6d4105f6d96c32a94711281f5d55b53c4272"
+  },
+  {
+   "path": "pep-0360.txt",
+   "blob_sha1": "d5d68d1e50653e3d22d92bbf48d02d0522e97e5c"
+  },
+  {
+   "path": "pep-0361.txt",
+   "blob_sha1": "93738d3fcd3273f0f4de95d9c53060977d32fd7d"
+  },
+  {
+   "path": "pep-0362.txt",
+   "blob_sha1": "0d001365dfc0075a2b6d3e82a019ee430aadb2fb"
+  },
+  {
+   "path": "pep-0363.txt",
+   "blob_sha1": "477e1b0eac51155fec2cf4299dc9df69b1284274"
+  },
+  {
+   "path": "pep-0364.txt",
+   "blob_sha1": "0210ad5caec291abf1f94a5185fe338d86f932bb"
+  },
+  {
+   "path": "pep-0365.txt",
+   "blob_sha1": "5fa99916718463c933917c06d38789bfb6fc9090"
+  },
+  {
+   "path": "pep-0366.txt",
+   "blob_sha1": "73eeb61f48205a9cb865d5f87f0df9c31f04154a"
+  },
+  {
+   "path": "pep-0367.txt",
+   "blob_sha1": "89ca5877837efe210668b43b89ddf9418ada6226"
+  },
+  {
+   "path": "pep-0368.txt",
+   "blob_sha1": "319e7bf6ad2a7d6f8366e3f1182ba5fc614b2735"
+  },
+  {
+   "path": "pep-0369.txt",
+   "blob_sha1": "40caa8c663cc354d52637b8f4329b22d44a6cc8a"
+  },
+  {
+   "path": "pep-0370.txt",
+   "blob_sha1": "84b42259704cf353d501565c1bd8e34cf17c1881"
+  },
+  {
+   "path": "pep-0371.txt",
+   "blob_sha1": "0b2a32df2ece9c2610e8e6a0ca12b560f27d4967"
+  },
+  {
+   "path": "pep-0372.txt",
+   "blob_sha1": "84d0443307b807c50b6ba15b1950ae2bbe3a5cc8"
+  },
+  {
+   "path": "pep-0373.txt",
+   "blob_sha1": "3a2188b492911a0a330788d1a5ab1b74dd697fbb"
+  },
+  {
+   "path": "pep-0374.txt",
+   "blob_sha1": "f6228d8572b96b830e8300e780bdc0d205721091"
+  },
+  {
+   "path": "pep-0375.txt",
+   "blob_sha1": "c3929cb90659283d60c4fc02dcc04b494c0c331a"
+  },
+  {
+   "path": "pep-0376.txt",
+   "blob_sha1": "5cc2bfc8f3cab480ffa330ebe05297b655b4ca9b"
+  },
+  {
+   "path": "pep-0377.txt",
+   "blob_sha1": "ef3184bc399977a30043ae2190d5ce20e8892bb8"
+  },
+  {
+   "path": "pep-0378.txt",
+   "blob_sha1": "da22939155c0164c030083ab5d437057fb91b561"
+  },
+  {
+   "path": "pep-0379.txt",
+   "blob_sha1": "b2147c7b5fbb2f15cf50c8d76573a7a46b9449fc"
+  },
+  {
+   "path": "pep-0380.txt",
+   "blob_sha1": "8b965789ca7fe58fc233b882e7116bb7d3b6e0a1"
+  },
+  {
+   "path": "pep-0381.txt",
+   "blob_sha1": "2bfad7c1e31faf2c029022169ddcfe40df285d80"
+  },
+  {
+   "path": "pep-0382.txt",
+   "blob_sha1": "520c33c0135a99268a2b9a58914ef6d3e812a3d4"
+  },
+  {
+   "path": "pep-0383.txt",
+   "blob_sha1": "f5a2075b5643302f067c4ecc7c57dc2850c73471"
+  },
+  {
+   "path": "pep-0384.txt",
+   "blob_sha1": "95d6c879d69233ff21c167925f9a105187e87d14"
+  },
+  {
+   "path": "pep-0385.txt",
+   "blob_sha1": "6a4d20e7ab26b9452c709fb221cb41ca094b5156"
+  },
+  {
+   "path": "pep-0386.txt",
+   "blob_sha1": "aa7f964cb045c75a66fc73a331f07fdeb3ff9605"
+  },
+  {
+   "path": "pep-0387.txt",
+   "blob_sha1": "8454c960cdedef92c11f2bb7fce69e5bf8283158"
+  },
+  {
+   "path": "pep-0389.txt",
+   "blob_sha1": "19f5d7d206bbeb441addf693758b5d1712cb9b96"
+  },
+  {
+   "path": "pep-0390.txt",
+   "blob_sha1": "f10d4fd5386a527ef55d51ae34c0ceaab167dc64"
+  },
+  {
+   "path": "pep-0391.txt",
+   "blob_sha1": "d6050e30f27f2e3b4c625aa774d56e6974f62a5a"
+  },
+  {
+   "path": "pep-0392.txt",
+   "blob_sha1": "6878dcba2ee9beea836a30a65d268e27658f16f5"
+  },
+  {
+   "path": "pep-0393.txt",
+   "blob_sha1": "75c0aacabcc90c3a5b8310a52b4df17678ca1556"
+  },
+  {
+   "path": "pep-0394.txt",
+   "blob_sha1": "10ad8a911bab3ccb379933f310575a04c462fdf7"
+  },
+  {
+   "path": "pep-0395.txt",
+   "blob_sha1": "04e848206a9c45f47e0e9a329872ad70a9fe861b"
+  },
+  {
+   "path": "pep-0396.txt",
+   "blob_sha1": "bc022971f2bbc1ac0f93fbbb2fbc17ae54dece57"
+  },
+  {
+   "path": "pep-0397.txt",
+   "blob_sha1": "b0b170a5693cce21f88d1ffee24888710cc28e5c"
+  },
+  {
+   "path": "pep-0398.txt",
+   "blob_sha1": "6cf800b67791f7564325defaa553516ad8506836"
+  },
+  {
+   "path": "pep-0399.txt",
+   "blob_sha1": "3fe730c984f0572f3b21468e6988c4dd5223015f"
+  },
+  {
+   "path": "pep-0400.txt",
+   "blob_sha1": "acb35694c970a78c74bb83174fd8ad0ee5358ba0"
+  },
+  {
+   "path": "pep-0401.txt",
+   "blob_sha1": "dae6700067fee988673474c44d8e5e2aa0e5eb60"
+  },
+  {
+   "path": "pep-0402.txt",
+   "blob_sha1": "0d8a95440406c6436193ae6ef39254d9703707bd"
+  },
+  {
+   "path": "pep-0403.txt",
+   "blob_sha1": "e91f00bb00c917e180f9bba6855ea3d7590d2e66"
+  },
+  {
+   "path": "pep-0404.txt",
+   "blob_sha1": "8e5d1ade80991a10e0362a860af65edda08fda9a"
+  },
+  {
+   "path": "pep-0405.txt",
+   "blob_sha1": "22e0a262433ba4a940d803bbebf4eeb1083545f0"
+  },
+  {
+   "path": "pep-0406.txt",
+   "blob_sha1": "c290980b3e3ae4247626141e79ff647f01e6bee2"
+  },
+  {
+   "path": "pep-0407.txt",
+   "blob_sha1": "c313a2cb28120746c94cbef4140d2a9e13ae7e5f"
+  },
+  {
+   "path": "pep-0408.txt",
+   "blob_sha1": "bc34c01390a704db7c82a7d364d27e23b3f1738f"
+  },
+  {
+   "path": "pep-0409.txt",
+   "blob_sha1": "d8c055467007c934ca6b65ed6b2ec923cd374b32"
+  },
+  {
+   "path": "pep-0410.txt",
+   "blob_sha1": "715573e3bc9dd13ca1d89f0cae4ad1e7dafcd784"
+  },
+  {
+   "path": "pep-0411.txt",
+   "blob_sha1": "8bee39e6bd7a72a2033bee63fac2a97bfacd90bb"
+  },
+  {
+   "path": "pep-0412.txt",
+   "blob_sha1": "2e4f07afeebd9fc1fba1202a8e61b2507960337b"
+  },
+  {
+   "path": "pep-0413.txt",
+   "blob_sha1": "933972b21c8fff011263f77ec90b77fbb8d72e7f"
+  },
+  {
+   "path": "pep-0414.txt",
+   "blob_sha1": "d8ef45f618516ba6cb40f0325f4f52f9cea4355a"
+  },
+  {
+   "path": "pep-0415.txt",
+   "blob_sha1": "48715a21f4347646b0501d8136b9082971285a7e"
+  },
+  {
+   "path": "pep-0416.txt",
+   "blob_sha1": "59e2e4d08b814b1770a46d98b01c77aeeb92d815"
+  },
+  {
+   "path": "pep-0417.txt",
+   "blob_sha1": "77dccc2ac176cccdc2a3c24aed5943369a19530f"
+  },
+  {
+   "path": "pep-0418.txt",
+   "blob_sha1": "bcf698ec8724738a22b36554938d5fcb716f400c"
+  },
+  {
+   "path": "pep-0419.txt",
+   "blob_sha1": "1387d8d063050b9997efc7a870ef9d5f3a41043b"
+  },
+  {
+   "path": "pep-0420.txt",
+   "blob_sha1": "0f0baa73319e694d728fa7c12870f737e4ea03b8"
+  },
+  {
+   "path": "pep-0421.txt",
+   "blob_sha1": "4a6b3648e02911be17b76cae6a55668ac337a6c6"
+  },
+  {
+   "path": "pep-0422.txt",
+   "blob_sha1": "655dc78e88887a3c4818e7726371db21b40110c0"
+  },
+  {
+   "path": "pep-0423.txt",
+   "blob_sha1": "094fef505b09ffc5aee14c5fbf99079f084b35a5"
+  },
+  {
+   "path": "pep-0424.txt",
+   "blob_sha1": "d814323c21cedd98aec36f5892720dedaa7eac86"
+  },
+  {
+   "path": "pep-0425.txt",
+   "blob_sha1": "46c0287f9eb8e3ff173127a67a08244f441bb8da"
+  },
+  {
+   "path": "pep-0426.txt",
+   "blob_sha1": "91f47d8f5275917969d319ba89771984ac8623b6"
+  },
+  {
+   "path": "pep-0427.txt",
+   "blob_sha1": "d75ac752a69760155f04b1f1ebf1268413637ebe"
+  },
+  {
+   "path": "pep-0428.txt",
+   "blob_sha1": "2bfcc5db3361d0e38dea9589e538942ff5eb149e"
+  },
+  {
+   "path": "pep-0429.txt",
+   "blob_sha1": "71fb51c9f5283a91ffbeca005cac9c90c20caf51"
+  },
+  {
+   "path": "pep-0430.txt",
+   "blob_sha1": "d00e498c22091a1081d19cb092a50153ade08307"
+  },
+  {
+   "path": "pep-0431.txt",
+   "blob_sha1": "070e41eda0d6191e10bc7361d35d8a95d5e310e5"
+  },
+  {
+   "path": "pep-0432.txt",
+   "blob_sha1": "6feef5977fd7161cb097d16c7232f74e58bcdfcc"
+  },
+  {
+   "path": "pep-0433.txt",
+   "blob_sha1": "73751efcadae941c5065ee3bbbd66e599240e2ec"
+  },
+  {
+   "path": "pep-0434.txt",
+   "blob_sha1": "b754d2a48492d544a753602434e9f16a5228cf92"
+  },
+  {
+   "path": "pep-0435.txt",
+   "blob_sha1": "df1d2a299ec45a341cfda4b7b8d50e1686f6eeb5"
+  },
+  {
+   "path": "pep-0436.txt",
+   "blob_sha1": "c1a7f277eb85cb6e813838fe0a18512cd79a057e"
+  },
+  {
+   "path": "pep-0437.txt",
+   "blob_sha1": "92f0d729a5eb42e218ed8b00e2c1e5a1f834a5fc"
+  },
+  {
+   "path": "pep-0438.txt",
+   "blob_sha1": "30ee2d530f01150f4a53386c20210dd429197869"
+  },
+  {
+   "path": "pep-0439.txt",
+   "blob_sha1": "d354c3da42794788edc37b9853262e05692e7590"
+  },
+  {
+   "path": "pep-0440.txt",
+   "blob_sha1": "05ef4df200640fc687ec7b91ca634d7cb9fae866"
+  },
+  {
+   "path": "pep-0441.txt",
+   "blob_sha1": "a7e6c249ff029706a0ee006423087e730538704b"
+  },
+  {
+   "path": "pep-0442.txt",
+   "blob_sha1": "3b1e2aa2834e84181aa15e3e9060675d3ced51cb"
+  },
+  {
+   "path": "pep-0443.txt",
+   "blob_sha1": "fa800e69229c2d60361fd1d0d332acc20d4e6a2c"
+  },
+  {
+   "path": "pep-0444.txt",
+   "blob_sha1": "e06bc8971096f57b45c991d5cf639211d7d2c6cf"
+  },
+  {
+   "path": "pep-0445.txt",
+   "blob_sha1": "996a54cdc7db682b8bb0ac51a545b79ad2bcd7f8"
+  },
+  {
+   "path": "pep-0446.txt",
+   "blob_sha1": "9fd2b05fba9aad08da16b9d7f27b7d45b34807ab"
+  },
+  {
+   "path": "pep-0447.txt",
+   "blob_sha1": "ba04ecb31ddccde13411e04d7238cfa6b85a655a"
+  },
+  {
+   "path": "pep-0448.txt",
+   "blob_sha1": "28a354ea50f177f2bac3cb14120ca7b2acf9660e"
+  },
+  {
+   "path": "pep-0449.txt",
+   "blob_sha1": "bad7446c4d03d16c2c73bc018f26d1db948d1306"
+  },
+  {
+   "path": "pep-0450.txt",
+   "blob_sha1": "e46f72f29cadc2a91c26e2352ca9876c44c01a23"
+  },
+  {
+   "path": "pep-0451.txt",
+   "blob_sha1": "f4373b3e77f1fd358078ecbac7a55d055a599153"
+  },
+  {
+   "path": "pep-0452.txt",
+   "blob_sha1": "cdddd5ce5f2ffa9d92747493da9abe0edb2a97b2"
+  },
+  {
+   "path": "pep-0453.txt",
+   "blob_sha1": "cbb4ac80dfdaeebd82845027a4fe2111c0800016"
+  },
+  {
+   "path": "pep-0454.txt",
+   "blob_sha1": "7575386af0911a81f5a77f22d2667498a484ab9e"
+  },
+  {
+   "path": "pep-0455.txt",
+   "blob_sha1": "9bb6d94d9a40a8db4be561ea0dd11f47b3e3e0e2"
+  },
+  {
+   "path": "pep-0456.txt",
+   "blob_sha1": "240ada264375a7405fff97a55da5d18cb840762d"
+  },
+  {
+   "path": "pep-0457.txt",
+   "blob_sha1": "7ce06c7828a5fd77c89ee52e63ccd967eac2352f"
+  },
+  {
+   "path": "pep-0458.txt",
+   "blob_sha1": "b15d6a5aaeb6b746552de6fedbd4a2ca20e952c1"
+  },
+  {
+   "path": "pep-0459.txt",
+   "blob_sha1": "98399fa9da2b1436c58e9afdca71ac8df91f522a"
+  },
+  {
+   "path": "pep-0460.txt",
+   "blob_sha1": "438f6378daa9614a7377ef1551db25dcd030f3c7"
+  },
+  {
+   "path": "pep-0461.txt",
+   "blob_sha1": "5f4f4a1c928cb2b26bf2341a68f39cccd03c312c"
+  },
+  {
+   "path": "pep-0462.txt",
+   "blob_sha1": "0c2c7d778692dd8f70bc5616a0d268553c538e3c"
+  },
+  {
+   "path": "pep-0463.txt",
+   "blob_sha1": "68f1e1f299cad6c1ab44658b0dd957d9210d9fb3"
+  },
+  {
+   "path": "pep-0464.txt",
+   "blob_sha1": "cbc696a716e7e07d2864922c46c1b3a6d461173a"
+  },
+  {
+   "path": "pep-0465.txt",
+   "blob_sha1": "5b38dd3c36683461528cf716cbf4642b9e753975"
+  },
+  {
+   "path": "pep-0466.txt",
+   "blob_sha1": "943186590b05ab54f188e5bdfb9ec0daacf8ec1e"
+  },
+  {
+   "path": "pep-0467.txt",
+   "blob_sha1": "413eba6ce960a941ddca8c6f6426d0f76dc396d6"
+  },
+  {
+   "path": "pep-0468.txt",
+   "blob_sha1": "ea74c98d62265325a7eb088eb7f1fa02da195628"
+  },
+  {
+   "path": "pep-0469.txt",
+   "blob_sha1": "1307bfc08d7a3b128f54f5760571092d1539de4c"
+  },
+  {
+   "path": "pep-0470.txt",
+   "blob_sha1": "9ad243a22efe7032092dc3b5389f65c0cdc689f5"
+  },
+  {
+   "path": "pep-0471.txt",
+   "blob_sha1": "e48961f49fca00267f2ca79a43f06a8568919767"
+  },
+  {
+   "path": "pep-0472.txt",
+   "blob_sha1": "900e511643c9de1c78dc7f379a1c236fad754131"
+  },
+  {
+   "path": "pep-0473.txt",
+   "blob_sha1": "d3829d5c9523cd297a0a0a49a0f23e75bb3e33a8"
+  },
+  {
+   "path": "pep-0474.txt",
+   "blob_sha1": "4e3490e872295609961f6575a6be178be436a2db"
+  },
+  {
+   "path": "pep-0475.txt",
+   "blob_sha1": "3f812b90ba948f9e7feee69733da724dde5d6e99"
+  },
+  {
+   "path": "pep-0476.txt",
+   "blob_sha1": "37fab9f8de69a89ecb450c36ecc262ab23eb24b8"
+  },
+  {
+   "path": "pep-0477.txt",
+   "blob_sha1": "4e8d8174762313e90de47552db1f08811ad9ad66"
+  },
+  {
+   "path": "pep-0478.txt",
+   "blob_sha1": "901c8c16ce17f1049d8cedaf245a1c8bedca942d"
+  },
+  {
+   "path": "pep-0479.txt",
+   "blob_sha1": "44f4d75ae5f1f54e3e2141aaef82b0f6cc41dd63"
+  },
+  {
+   "path": "pep-0480.txt",
+   "blob_sha1": "669644fda6b576d84c1332975b773409b334f072"
+  },
+  {
+   "path": "pep-0481.txt",
+   "blob_sha1": "ff80b03794f1b17a5ae60efcac7854e588143b49"
+  },
+  {
+   "path": "pep-0482.txt",
+   "blob_sha1": "f30511e8baa996ddba47177606b87c4ced3d1bec"
+  },
+  {
+   "path": "pep-0483.txt",
+   "blob_sha1": "0ae2749fe54a8d0668e47744ea1b7f8532fe7343"
+  },
+  {
+   "path": "pep-0484.txt",
+   "blob_sha1": "b3c24d5abbf63055f1ad742884e01fcfceeec21d"
+  },
+  {
+   "path": "pep-0485.txt",
+   "blob_sha1": "906a1eb9b624b8a43a95c82304ae67f354734f3e"
+  },
+  {
+   "path": "pep-0486.txt",
+   "blob_sha1": "a785a8f2a6bd811d95ba49a8cb17d7bea3f6045b"
+  },
+  {
+   "path": "pep-0487.txt",
+   "blob_sha1": "4b63ad369d59c7eca5563c8bb4646b7cfc0f74d0"
+  },
+  {
+   "path": "pep-0488.txt",
+   "blob_sha1": "22b48f4fd2c0b40d7b058df78c3d370aa0ebdb70"
+  },
+  {
+   "path": "pep-0489.txt",
+   "blob_sha1": "4b08d104eacc1ed383956041a39a1c80736b0ab6"
+  },
+  {
+   "path": "pep-0490.txt",
+   "blob_sha1": "3514860d37226cf3037176bd6bc25e67a2a9e31f"
+  },
+  {
+   "path": "pep-0491.txt",
+   "blob_sha1": "8062a6befb0197df8271f070e8c14e0800f6d4b5"
+  },
+  {
+   "path": "pep-0492.txt",
+   "blob_sha1": "4a1da0c5f2aa8dad4380f9bc51a0dc71bebc0dfe"
+  },
+  {
+   "path": "pep-0493.txt",
+   "blob_sha1": "a286091faf2685b7e9ea9a860448b81c3b443ccd"
+  },
+  {
+   "path": "pep-0494.txt",
+   "blob_sha1": "e358410a135b94f77c0260a959dca3934292a062"
+  },
+  {
+   "path": "pep-0495.txt",
+   "blob_sha1": "d096cee35c2fab7c714a94968944e1393783d590"
+  },
+  {
+   "path": "pep-0496.txt",
+   "blob_sha1": "53068cfc2b393c1926b2b3e1da0331a1874a60c7"
+  },
+  {
+   "path": "pep-0497.txt",
+   "blob_sha1": "cfb857d417e81bee4556ee771f88ca2374bb0859"
+  },
+  {
+   "path": "pep-0498.txt",
+   "blob_sha1": "22fc26892738ec8372ecbd2b76c65a1e2f6f61d2"
+  },
+  {
+   "path": "pep-0499.txt",
+   "blob_sha1": "9cbf6f8c3f06cb086bc5683fb39f0ab79d130a9f"
+  },
+  {
+   "path": "pep-0500.txt",
+   "blob_sha1": "b96f48a4272d0fb6e7b39f7905e25ba07a3952c0"
+  },
+  {
+   "path": "pep-0501.txt",
+   "blob_sha1": "f368a54bd7daa6d524ca33296d2ec65977dfd4ce"
+  },
+  {
+   "path": "pep-0502.txt",
+   "blob_sha1": "cc73fdaafa87c992a9749c46800a81c043f8ce41"
+  },
+  {
+   "path": "pep-0503.txt",
+   "blob_sha1": "922afe70c554d13cd71b885a6c44a37ab92db642"
+  },
+  {
+   "path": "pep-0504.txt",
+   "blob_sha1": "d893596b64f6cbdddfb3a644f5892e3568fb4ed2"
+  },
+  {
+   "path": "pep-0505.rst",
+   "blob_sha1": "9c2272772a146d0edc9ad29fb42169678aef9bab"
+  },
+  {
+   "path": "pep-0506.txt",
+   "blob_sha1": "bd170f4ae9cab88195acf59b43982d9da2ff7066"
+  },
+  {
+   "path": "pep-0507.txt",
+   "blob_sha1": "e4ace277d8d6630aad70697f6ca70cb0e2a02780"
+  },
+  {
+   "path": "pep-0508.txt",
+   "blob_sha1": "71f4648194e4ce502be57b4e7e618f1a86f514aa"
+  },
+  {
+   "path": "pep-0509.txt",
+   "blob_sha1": "2f672d3e5bfb43e389f8f11b5c66144fe7d1944b"
+  },
+  {
+   "path": "pep-0510.txt",
+   "blob_sha1": "70746c9ef7fe2e3c0c272fa5bfa99ec7c3aea2ea"
+  },
+  {
+   "path": "pep-0511.txt",
+   "blob_sha1": "2236807167380658c83e9f2eca8376b45bd74a18"
+  },
+  {
+   "path": "pep-0512.txt",
+   "blob_sha1": "e5c5917f27e9477a7b2c88897d952e2b3b31f2e8"
+  },
+  {
+   "path": "pep-0513.txt",
+   "blob_sha1": "bae964a836e95eba7ad7a2499345e0e4d1b91886"
+  },
+  {
+   "path": "pep-0514.txt",
+   "blob_sha1": "dd1b63a0a0f1c1eaa03a111b8b422b743b5f94b6"
+  },
+  {
+   "path": "pep-0515.txt",
+   "blob_sha1": "6cb1864f3051818e7658a10d3e6e9b40f8bb6453"
+  },
+  {
+   "path": "pep-0516.txt",
+   "blob_sha1": "de209ada097f698a5e4cffb27f934f85ed6d2ead"
+  },
+  {
+   "path": "pep-0517.txt",
+   "blob_sha1": "295c55c0f50ba6f438ed4bc7139ef39f24446a36"
+  },
+  {
+   "path": "pep-0518.txt",
+   "blob_sha1": "744a5665765d9378fde7da611334d8d9040db49e"
+  },
+  {
+   "path": "pep-0519.txt",
+   "blob_sha1": "576c19e506e6b55e9a3bddb76c41e25a7b4fd5d5"
+  },
+  {
+   "path": "pep-0520.txt",
+   "blob_sha1": "d3090f0ef6fa501553afdce90e2d2a4df7617a22"
+  },
+  {
+   "path": "pep-0521.txt",
+   "blob_sha1": "e31cf36cd6e1fd6a380f357e41c58219972bd5f3"
+  },
+  {
+   "path": "pep-0522.txt",
+   "blob_sha1": "be3690e7532328069df0d955618b670fdfea2aa4"
+  },
+  {
+   "path": "pep-0523.txt",
+   "blob_sha1": "2afecd3f0ed1abc3d7f3b1bca43d2b5d9d6ae96b"
+  },
+  {
+   "path": "pep-0524.txt",
+   "blob_sha1": "03ff8d89c4066837cc849eacf2de1c1a273c51a0"
+  },
+  {
+   "path": "pep-0525.txt",
+   "blob_sha1": "dc7613b394ccfa9092e44b8570d5a40e153899c6"
+  },
+  {
+   "path": "pep-0526.txt",
+   "blob_sha1": "d13f4f8c4876d8f9c57150f723b4d95075231866"
+  },
+  {
+   "path": "pep-0527.txt",
+   "blob_sha1": "bd0eb66cae0f2faf1f9479931cc7db2da64b9db1"
+  },
+  {
+   "path": "pep-0528.txt",
+   "blob_sha1": "ad26401ef455d8f42106ec3a918c228a238709bb"
+  },
+  {
+   "path": "pep-0529.txt",
+   "blob_sha1": "2e7264c1e00c415c10ab9551ebb3404db5f503a6"
+  },
+  {
+   "path": "pep-0530.txt",
+   "blob_sha1": "a646f9f4cf05329aaca2bcd4586da05f5a6355ae"
+  },
+  {
+   "path": "pep-0531.txt",
+   "blob_sha1": "0f8c76cd69f959d3c17723a4293d690533d07e62"
+  },
+  {
+   "path": "pep-0532.txt",
+   "blob_sha1": "9b974a8d097fcb8b0784537b6bf79770ca22c606"
+  },
+  {
+   "path": "pep-0533.txt",
+   "blob_sha1": "1299a03d185d8bb4a06fd426be0f55de85e5d6ee"
+  },
+  {
+   "path": "pep-0534.txt",
+   "blob_sha1": "4959943d5d5659a2acdbeff6536d5227d515cfad"
+  },
+  {
+   "path": "pep-0535.txt",
+   "blob_sha1": "420cfac6990ccc0b925042081b4d805abd5d0001"
+  },
+  {
+   "path": "pep-0536.txt",
+   "blob_sha1": "f4a6ba3c6906bec351dfa8dc8c8dc96b2af6297b"
+  },
+  {
+   "path": "pep-0537.txt",
+   "blob_sha1": "e9d38b824b65e9d03f006880b634913910194ee3"
+  },
+  {
+   "path": "pep-0538.txt",
+   "blob_sha1": "cf3df04b2ea1fb13308163f9435d2fe3eb935c18"
+  },
+  {
+   "path": "pep-0539.txt",
+   "blob_sha1": "2aa74fc8a967cdc16092e3fc5aae34bbb21796ac"
+  },
+  {
+   "path": "pep-0540.txt",
+   "blob_sha1": "fd6f492048e0b5404d351db77c6e1cbd323ba3d1"
+  },
+  {
+   "path": "pep-0541.txt",
+   "blob_sha1": "ea741ee74985c9d6ef43cec6d1d0859fffccd009"
+  },
+  {
+   "path": "pep-0542.txt",
+   "blob_sha1": "b7a7216a3310ff311e0a750d7f722f3fd72f72d1"
+  },
+  {
+   "path": "pep-0543.rst",
+   "blob_sha1": "a605edca0c61610b37610253795a73bdaa937c22"
+  },
+  {
+   "path": "pep-0544.txt",
+   "blob_sha1": "d8c86ce8dc188eb17c32f30be0df9d11dff7e047"
+  },
+  {
+   "path": "pep-0545.txt",
+   "blob_sha1": "b4c7c971f17001f69dcc1063f00a580253fb60d1"
+  },
+  {
+   "path": "pep-0546.txt",
+   "blob_sha1": "867d4f175da2c5915345fcf9633c385630c38d9e"
+  },
+  {
+   "path": "pep-0547.rst",
+   "blob_sha1": "51d524a1f3624f0a469b0d0668ac175c2e5e82ba"
+  },
+  {
+   "path": "pep-0548.rst",
+   "blob_sha1": "7db7131ec4f8f49a0ca36ff1f86e7c306d430734"
+  },
+  {
+   "path": "pep-0549.rst",
+   "blob_sha1": "69040a9aa3bd56c450a93402c11e3210cbd84608"
+  },
+  {
+   "path": "pep-0550.rst",
+   "blob_sha1": "32d0e1496f0f881ab798c7a970bf393de7092d42"
+  },
+  {
+   "path": "pep-0551.rst",
+   "blob_sha1": "1f800beb679e4ded3332689d981fc910e396cb76"
+  },
+  {
+   "path": "pep-0552.rst",
+   "blob_sha1": "3a1a8a532bb2e5e4cd126763fb3e2be7134e307d"
+  },
+  {
+   "path": "pep-0553.rst",
+   "blob_sha1": "dea7150922e0c239643afdf2d710ecf1b4c152ad"
+  },
+  {
+   "path": "pep-0554.rst",
+   "blob_sha1": "6ba0952ed6cb2cc3fc95fb7333b8dec6d445fea6"
+  },
+  {
+   "path": "pep-0555.rst",
+   "blob_sha1": "23e7b78934a12528661551767b636c44c3366bfe"
+  },
+  {
+   "path": "pep-0556.rst",
+   "blob_sha1": "2f70120fb177701e997d6f9d39ed1eb1c10299e4"
+  },
+  {
+   "path": "pep-0557.rst",
+   "blob_sha1": "d30d302efd1dbc900df2fb7105b09394e6e479d9"
+  },
+  {
+   "path": "pep-0558.rst",
+   "blob_sha1": "c9b22d02c20e8b777fac03569be180a6c1b0fb71"
+  },
+  {
+   "path": "pep-0559.rst",
+   "blob_sha1": "63574e256ce083bba4647a8e35eabe67c9ee830c"
+  },
+  {
+   "path": "pep-0560.rst",
+   "blob_sha1": "f94589463f0395468e2ee668528bd7283c87e9b6"
+  },
+  {
+   "path": "pep-0561.rst",
+   "blob_sha1": "eda523017a9f8666ec11e57427d653834be6fae3"
+  },
+  {
+   "path": "pep-0562.rst",
+   "blob_sha1": "d353e97cb382b6cc7df664cbacfdaaad03aebf36"
+  },
+  {
+   "path": "pep-0563.rst",
+   "blob_sha1": "585734c1ea3bb0f1db39a303eeb1663a1a94b4d0"
+  },
+  {
+   "path": "pep-0564.rst",
+   "blob_sha1": "447bd4e63b711ee4dccae8af956bace7f3db1090"
+  },
+  {
+   "path": "pep-0565.rst",
+   "blob_sha1": "9082e2d3d79277efd2be4e801d5590a8dd636a5c"
+  },
+  {
+   "path": "pep-0566.rst",
+   "blob_sha1": "5b81c63c7f06216da47adb607f9f63dc595bd7fe"
+  },
+  {
+   "path": "pep-0567.rst",
+   "blob_sha1": "4c65142933e7f8bd75caac701b7a0fbaf5c738ee"
+  },
+  {
+   "path": "pep-0568.rst",
+   "blob_sha1": "7f288ae7d86abdf94768e66164620e3610f913c4"
+  },
+  {
+   "path": "pep-0569.rst",
+   "blob_sha1": "0d9e6c272eeb9a94e8fa0a207515e83b5d078f1f"
+  },
+  {
+   "path": "pep-0570.rst",
+   "blob_sha1": "f3a437d6bef823036e55f4d197a2108e48b09a21"
+  },
+  {
+   "path": "pep-0571.rst",
+   "blob_sha1": "e112292f1614d4f4ed8a5a26761f8a0566b9f247"
+  },
+  {
+   "path": "pep-0572.rst",
+   "blob_sha1": "3064bc55bf00f5d1ce72514ae81fc4c886483ea6"
+  },
+  {
+   "path": "pep-0573.rst",
+   "blob_sha1": "740965de0a600990404a0224842cd9e68d8ec3c6"
+  },
+  {
+   "path": "pep-0574.rst",
+   "blob_sha1": "891ca3fb32a4b06887fd8f7586f23bb694f2f7bc"
+  },
+  {
+   "path": "pep-0575.rst",
+   "blob_sha1": "35218ea47bf1cc60195a7768bdd9ad2d839ce7f0"
+  },
+  {
+   "path": "pep-0576.rst",
+   "blob_sha1": "6ea831506fce01eb8962aa2f3202286541fd4386"
+  },
+  {
+   "path": "pep-0577.rst",
+   "blob_sha1": "91684a025e483d7400294396596b1e9b4b4147d4"
+  },
+  {
+   "path": "pep-0578.rst",
+   "blob_sha1": "9e5d25ec69b5bba68d8545e933aff47d9db87448"
+  },
+  {
+   "path": "pep-0579.rst",
+   "blob_sha1": "6edaac6e299376547929d88627628168af670b89"
+  },
+  {
+   "path": "pep-0580.rst",
+   "blob_sha1": "d2822a43bdee1a0f3eadd30f29da2dec7bd2ebb6"
+  },
+  {
+   "path": "pep-0581.rst",
+   "blob_sha1": "6ef0843de920f25e1a279f0df96c52733bc7ffd3"
+  },
+  {
+   "path": "pep-0582.rst",
+   "blob_sha1": "8f68fdbf9470598a2c1f6332fed31ccb62fad99c"
+  },
+  {
+   "path": "pep-0583.rst",
+   "blob_sha1": "99dc2b8afba19c66941fffcd6d47d844b2617082"
+  },
+  {
+   "path": "pep-0584.rst",
+   "blob_sha1": "d0a002a7798d2ba40dbf649f239c92734d69eef9"
+  },
+  {
+   "path": "pep-0585.rst",
+   "blob_sha1": "efd78761d76a7b6966df78135aeee415584b62f1"
+  },
+  {
+   "path": "pep-0586.rst",
+   "blob_sha1": "a3f9fba6c76020578e1799d8dce0c77e6e79671e"
+  },
+  {
+   "path": "pep-0587.rst",
+   "blob_sha1": "134d1248dfb1d2958fc249cc476c75d3fae0b1b2"
+  },
+  {
+   "path": "pep-0588.rst",
+   "blob_sha1": "20e93b23ce52104c20fd7356bf585b5ee3325adc"
+  },
+  {
+   "path": "pep-0589.rst",
+   "blob_sha1": "913f9bb497776ebffb1c6dccd77346c03017d2e7"
+  },
+  {
+   "path": "pep-0590.rst",
+   "blob_sha1": "a3fa010fa068197b49e3f541519624ad66cb260d"
+  },
+  {
+   "path": "pep-0591.rst",
+   "blob_sha1": "60ad0207109ba4766423b389057ab6fba7ab5712"
+  },
+  {
+   "path": "pep-0592.rst",
+   "blob_sha1": "298720e6aecdf2798a1bc1601427cf2fee174e72"
+  },
+  {
+   "path": "pep-0593.rst",
+   "blob_sha1": "6522ba2b14ec10adbe6883d0215f1679a303628d"
+  },
+  {
+   "path": "pep-0594.rst",
+   "blob_sha1": "1c3cf367ebb60b29aa7ad448827d645dc9b3cc13"
+  },
+  {
+   "path": "pep-0595.rst",
+   "blob_sha1": "7a06554fde38ad1e4ef18ebab089f3dff6c73ae8"
+  },
+  {
+   "path": "pep-0596.rst",
+   "blob_sha1": "fff90e078d834691042df341250b8ce5ddd86eb9"
+  },
+  {
+   "path": "pep-0597.rst",
+   "blob_sha1": "c94fc149d70c8c888a7c78c6eefea02d7d7d4ab0"
+  },
+  {
+   "path": "pep-0598.rst",
+   "blob_sha1": "0271d56a8e6c10726abbafd07399d5e1b3ec68ed"
+  },
+  {
+   "path": "pep-0599.rst",
+   "blob_sha1": "1c22a643e2eb7bb038261fa1c8500a9e6c7f5347"
+  },
+  {
+   "path": "pep-0600.rst",
+   "blob_sha1": "5fa3996b05a806a6e01e8809dd3ba01c6d426293"
+  },
+  {
+   "path": "pep-0601.txt",
+   "blob_sha1": "046c898b2b89d5abedafd7daa643fe0fc94d2625"
+  },
+  {
+   "path": "pep-0602.rst",
+   "blob_sha1": "8edcd19e8692e278d7daa429a9340ab34b027099"
+  },
+  {
+   "path": "pep-0603.rst",
+   "blob_sha1": "1ca9d1bd087fbb6d27b94f4462ef6369e3344316"
+  },
+  {
+   "path": "pep-0604.rst",
+   "blob_sha1": "b3d773106a3ccfaa131cde42db57494e065aee9c"
+  },
+  {
+   "path": "pep-0605.rst",
+   "blob_sha1": "e76f1a7da9a33560d7084d5d476664d5b8efb0a9"
+  },
+  {
+   "path": "pep-0606.rst",
+   "blob_sha1": "964c8d2dcb91eb1e5e6f60f0e2d939b46a76c9f2"
+  },
+  {
+   "path": "pep-0607.rst",
+   "blob_sha1": "e1019dddeef55abffb5e33cdb8c2ebc9efd5d07b"
+  },
+  {
+   "path": "pep-0608.rst",
+   "blob_sha1": "43f17afcb7ae01b8c2db9edd1bbe51875cbdbd84"
+  },
+  {
+   "path": "pep-0609.rst",
+   "blob_sha1": "bd76102cbf80411bd792589458062ccdb95ecfa1"
+  },
+  {
+   "path": "pep-0610.rst",
+   "blob_sha1": "5e20ea55c692b43b3089285966bb0b90ecb8fb5b"
+  },
+  {
+   "path": "pep-0611.rst",
+   "blob_sha1": "e267f6a6eafdf94c332d0f47fdf617fe0c9cec40"
+  },
+  {
+   "path": "pep-0612.rst",
+   "blob_sha1": "c9e7b5abac545be8dce6ba257198fa0b9d89f57a"
+  },
+  {
+   "path": "pep-0613.rst",
+   "blob_sha1": "3cfdb9f578e38121104b00226c68a7ede92b699a"
+  },
+  {
+   "path": "pep-0614.rst",
+   "blob_sha1": "ad94e9c226e2a9e583629d3912aa3f6eefec8920"
+  },
+  {
+   "path": "pep-0615.rst",
+   "blob_sha1": "f415c4a9a0a96e8ee4bfbdbee5ca80e5954ed06a"
+  },
+  {
+   "path": "pep-0616.rst",
+   "blob_sha1": "73b915100d39dfd431c55ca73731dedfbddf9889"
+  },
+  {
+   "path": "pep-0617.rst",
+   "blob_sha1": "a1a0f77ad36ad84883789e0bc695da31f1d82ea2"
+  },
+  {
+   "path": "pep-0618.rst",
+   "blob_sha1": "5e908f6c9be5d3dfbdd7e409e6cfb7c86bf82f0a"
+  },
+  {
+   "path": "pep-0619.rst",
+   "blob_sha1": "204c559f689e4d9e2444e52b275c68cf82c6542d"
+  },
+  {
+   "path": "pep-0620.rst",
+   "blob_sha1": "0768920536e1ddb631c91db6e4a786243b9b351f"
+  },
+  {
+   "path": "pep-0621.rst",
+   "blob_sha1": "c4c2a23f8fc70dfa16328fb1ea1ed6272c7f92b9"
+  },
+  {
+   "path": "pep-0622.rst",
+   "blob_sha1": "075535d7499e99a4b29b53b3c575d36eed49ebe8"
+  },
+  {
+   "path": "pep-0623.rst",
+   "blob_sha1": "ce0227d55271ae7168d2808983ce4d5a2d2550f7"
+  },
+  {
+   "path": "pep-0624.rst",
+   "blob_sha1": "30b6fb1baf01e464709d5a1eeb5ba4c53f21a239"
+  },
+  {
+   "path": "pep-0625.rst",
+   "blob_sha1": "a49d08488e8908aa45b9a76d538c4cf5c0293d7c"
+  },
+  {
+   "path": "pep-0626.rst",
+   "blob_sha1": "8598d01b61c4fadefd36a9290f86671ebee48b9c"
+  },
+  {
+   "path": "pep-0627.rst",
+   "blob_sha1": "81a13d72df586ad6485fefd6108640f9864c3ab8"
+  },
+  {
+   "path": "pep-0628.txt",
+   "blob_sha1": "43088ac2bceb0e767ac0f85f5c92dce281afa514"
+  },
+  {
+   "path": "pep-0629.rst",
+   "blob_sha1": "2d0f99f5cc0e3088aa4a268fdc55bbb4cc6fe5b4"
+  },
+  {
+   "path": "pep-0630.rst",
+   "blob_sha1": "9dfdef56b60012303733d74848fcd7744d4a8604"
+  },
+  {
+   "path": "pep-0631.rst",
+   "blob_sha1": "0324f7a4460ce120f70905b8610efaf4250b7adb"
+  },
+  {
+   "path": "pep-0632.rst",
+   "blob_sha1": "efd40ec6eedb62f1fe9bbd5d212994787829ff81"
+  },
+  {
+   "path": "pep-0633.rst",
+   "blob_sha1": "8bcbecf7040f040bc883b9fc3d79f495ac91d69f"
+  },
+  {
+   "path": "pep-0634.rst",
+   "blob_sha1": "82b1ebd3ca6c6b09750604ccb1d70cfabaf9adad"
+  },
+  {
+   "path": "pep-0635.rst",
+   "blob_sha1": "9e25e8f20881bda9585948c2478e36e19abe264b"
+  },
+  {
+   "path": "pep-0636.rst",
+   "blob_sha1": "a28f6fdb7406d66c073f3bcaa25242fa8bfd568e"
+  },
+  {
+   "path": "pep-0637.rst",
+   "blob_sha1": "100fe9f78214b0284b396b7c8f290a04c53d3e8d"
+  },
+  {
+   "path": "pep-0638.rst",
+   "blob_sha1": "7498d3200e55410d21b18b57a3f74d3250437a2f"
+  },
+  {
+   "path": "pep-0639.rst",
+   "blob_sha1": "fbbe704900fc83e2dff84455868c1ae7575fc6b9"
+  },
+  {
+   "path": "pep-0640.rst",
+   "blob_sha1": "2461480fcd2ee6b45372e7211c5a04f0c197c989"
+  },
+  {
+   "path": "pep-0641.rst",
+   "blob_sha1": "a6b21e556567ab24cae881bf272d6df6c6160033"
+  },
+  {
+   "path": "pep-0642.rst",
+   "blob_sha1": "8742804dc89258aa6f75fd4a683f1a1eb8749478"
+  },
+  {
+   "path": "pep-0643.rst",
+   "blob_sha1": "08fc1f6755109b0d4e17ea0637ddd8b19911c6a3"
+  },
+  {
+   "path": "pep-0644.rst",
+   "blob_sha1": "7411765eac3b2c11fa87cb36fbea85b84df804aa"
+  },
+  {
+   "path": "pep-0645.rst",
+   "blob_sha1": "6bd0c03256787cf523402b66e69f14d12319ed13"
+  },
+  {
+   "path": "pep-0646.rst",
+   "blob_sha1": "20770d1b65ca24aa5f5515e108eada055fc9fbc5"
+  },
+  {
+   "path": "pep-0647.rst",
+   "blob_sha1": "593372ab354083dc66a7a15fa3ffe1c0f7834d51"
+  },
+  {
+   "path": "pep-0648.rst",
+   "blob_sha1": "05b045aba7e6e1a07fd94c3b9445042248b4092e"
+  },
+  {
+   "path": "pep-0649.rst",
+   "blob_sha1": "95c028347f7ac7f138d88be011d71dd42b018c13"
+  },
+  {
+   "path": "pep-0650.rst",
+   "blob_sha1": "b1cbac068147cf107e7e621a0bd3c7ac5e277a42"
+  },
+  {
+   "path": "pep-0651.rst",
+   "blob_sha1": "a48715cdb70c438049af48d9e9b26aae9916790c"
+  },
+  {
+   "path": "pep-0652.rst",
+   "blob_sha1": "5f509aeaf8c028698eba9a644288b3006db189d0"
+  },
+  {
+   "path": "pep-0653.rst",
+   "blob_sha1": "2c80548ebdffaee2c777df714f01a05134def6c1"
+  },
+  {
+   "path": "pep-0654.rst",
+   "blob_sha1": "da9a868ce37425a453c5b58747404410d6dc442a"
+  },
+  {
+   "path": "pep-0655.rst",
+   "blob_sha1": "f2dfa1059856767430a86cf108f076a2f69730cd"
+  },
+  {
+   "path": "pep-0656.rst",
+   "blob_sha1": "554589af5df8457d74a796168806f43f81407a8b"
+  },
+  {
+   "path": "pep-0657.rst",
+   "blob_sha1": "255911e3af49d43a40306e91aefa47c9317f2545"
+  },
+  {
+   "path": "pep-0658.rst",
+   "blob_sha1": "84b9834a5e6ab33bf23bb6613e24b66fe07ac2f1"
+  },
+  {
+   "path": "pep-0659.rst",
+   "blob_sha1": "5647cbe5e11187200bd4e357dcc866cfbeffcfbc"
+  },
+  {
+   "path": "pep-0660.rst",
+   "blob_sha1": "7547eadeb1ee4fd1183a666ce07715bebd107825"
+  },
+  {
+   "path": "pep-0661.rst",
+   "blob_sha1": "5f428f43cd8100da443353d58b1dc0c522eab6e9"
+  },
+  {
+   "path": "pep-0662.rst",
+   "blob_sha1": "54b83157d4adbbbb701e220a191e02685d3d4b83"
+  },
+  {
+   "path": "pep-0663.txt",
+   "blob_sha1": "dfcc4bc2126e05e7899b6c885b1830d29a828c93"
+  },
+  {
+   "path": "pep-0664.rst",
+   "blob_sha1": "1e22b026af03d510dd2896a26ad253fde38842f7"
+  },
+  {
+   "path": "pep-0665.rst",
+   "blob_sha1": "ac984660b0d3aa4e9d7ab614711d5b510ad335b5"
+  },
+  {
+   "path": "pep-0666.txt",
+   "blob_sha1": "dd3bdce23d69466d3050e6529d16071e6db35607"
+  },
+  {
+   "path": "pep-0667.rst",
+   "blob_sha1": "9aa5aefc7ac5d6b6192453b53ec6d2f5ce2bdbb8"
+  },
+  {
+   "path": "pep-0668.rst",
+   "blob_sha1": "4841e5bb881f7c294cc28417e8095ed677da7d3b"
+  },
+  {
+   "path": "pep-0669.rst",
+   "blob_sha1": "485a5a92466dc3018080bc364786b3b7a6f3c3bd"
+  },
+  {
+   "path": "pep-0670.rst",
+   "blob_sha1": "f5fadb94aacb60933325ac788aa9aa927b581dcb"
+  },
+  {
+   "path": "pep-0671.rst",
+   "blob_sha1": "6febb920f851e34638b927555d577224a8544a20"
+  },
+  {
+   "path": "pep-0672.rst",
+   "blob_sha1": "147a3c5bf166e5fc0346b3ad1b48329978545fa0"
+  },
+  {
+   "path": "pep-0673.rst",
+   "blob_sha1": "6a1546ead958508775b1eab13c3aa139c9531f93"
+  },
+  {
+   "path": "pep-0674.rst",
+   "blob_sha1": "8b7a902ede44ae218830537df0d4305ab7eeccc9"
+  },
+  {
+   "path": "pep-0675.rst",
+   "blob_sha1": "b42808891561caae1e941e6886edb141586cff01"
+  },
+  {
+   "path": "pep-0676.rst",
+   "blob_sha1": "5d532948e5442f76ce4e6d17f80be885a1e16f78"
+  },
+  {
+   "path": "pep-0677.rst",
+   "blob_sha1": "4442840080a763b2bc23ddd11f314f0509382a5d"
+  },
+  {
+   "path": "pep-0678.rst",
+   "blob_sha1": "140cef283ef78d58b63ac6a25de98c5ebd4ad711"
+  },
+  {
+   "path": "pep-0679.rst",
+   "blob_sha1": "ed941b8237a65b251e2a1f4badda6e1f5d0b2e5c"
+  },
+  {
+   "path": "pep-0680.rst",
+   "blob_sha1": "235c94bdb95e8389047a72dc5520c769af99fd82"
+  },
+  {
+   "path": "pep-0681.rst",
+   "blob_sha1": "1f99ce77cd9face869eef5b9558eb8dd3351c121"
+  },
+  {
+   "path": "pep-0682.rst",
+   "blob_sha1": "a6ecf22e119c00ff6a4c302ab954008dd544cbde"
+  },
+  {
+   "path": "pep-0683.rst",
+   "blob_sha1": "01a1461d005cf0366d511ff189476e0efdd10104"
+  },
+  {
+   "path": "pep-0684.rst",
+   "blob_sha1": "5a17eac0ebe941ef80d5107c74aa0b078ea85e40"
+  },
+  {
+   "path": "pep-0685.rst",
+   "blob_sha1": "04d1f910a4690109eb448d564fa1f88c3376cef3"
+  },
+  {
+   "path": "pep-0686.rst",
+   "blob_sha1": "301813c5261d6f45978734c24a1f0b50e43482a0"
+  },
+  {
+   "path": "pep-0687.rst",
+   "blob_sha1": "6af4d25dea7f66ee43b4b99dfef993ddacc0d357"
+  },
+  {
+   "path": "pep-0688.rst",
+   "blob_sha1": "779d33b12a80698783353abf20c36632458e2aeb"
+  },
+  {
+   "path": "pep-0689.rst",
+   "blob_sha1": "963d32aacf3327ab02fe9f406a080503b01dd328"
+  },
+  {
+   "path": "pep-0690.rst",
+   "blob_sha1": "b5ddf0eb00f3f9d0d4471c7fa7d9e3762ac10db9"
+  },
+  {
+   "path": "pep-0691.rst",
+   "blob_sha1": "26dbd080e62d1ab30786fe75b7de61c02c4e6c22"
+  },
+  {
+   "path": "pep-0692.rst",
+   "blob_sha1": "b6967a50796919c928feb07287aec8f9d9774346"
+  },
+  {
+   "path": "pep-0693.rst",
+   "blob_sha1": "17b12d80dc3083c4fbe3c72bff419375cd3397a4"
+  },
+  {
+   "path": "pep-0694.rst",
+   "blob_sha1": "1f54712222f677148a4d9baf31b903fe0aa81cdf"
+  },
+  {
+   "path": "pep-0695.rst",
+   "blob_sha1": "afed30b1db9e628b45f73fab4a9d8a87867af550"
+  },
+  {
+   "path": "pep-0696.rst",
+   "blob_sha1": "938aa06ec19e5a812c1d996e09437518119d824b"
+  },
+  {
+   "path": "pep-0697.rst",
+   "blob_sha1": "3765da8c0fad3867e07b0b46a1db258c73a2615f"
+  },
+  {
+   "path": "pep-0698.rst",
+   "blob_sha1": "4e3c25cb1ea9a9bde88de9dce358697c49c6469a"
+  },
+  {
+   "path": "pep-0699.rst",
+   "blob_sha1": "052dee0174ff24770ac3db3b90408a20e251c846"
+  },
+  {
+   "path": "pep-0700.rst",
+   "blob_sha1": "198ee45e4ade666b8823bc360f6cf8a64641b6b0"
+  },
+  {
+   "path": "pep-0754.txt",
+   "blob_sha1": "d10565fc52df1bc3d8f41edc39dfbbd9e4542d65"
+  },
+  {
+   "path": "pep-0801.rst",
+   "blob_sha1": "243e1c22ab18f23bc6cd455e78588b0addc8a1d5"
+  },
+  {
+   "path": "pep-3000.txt",
+   "blob_sha1": "af3ee070a5ef8395f5b2784006730b13fe490079"
+  },
+  {
+   "path": "pep-3001.txt",
+   "blob_sha1": "d4fb893c55a387a7fec7475cb960c67f6cbe0d96"
+  },
+  {
+   "path": "pep-3002.txt",
+   "blob_sha1": "3e651d4aca83d9c315d26c0bdec7d3d19ddc5f21"
+  },
+  {
+   "path": "pep-3003.txt",
+   "blob_sha1": "d26fcc2fa782a9011fbba1ee3cf45efc92ec67bb"
+  },
+  {
+   "path": "pep-3099.txt",
+   "blob_sha1": "f76d4a24a3f2721f1199a09faf8c177190172e74"
+  },
+  {
+   "path": "pep-3100.txt",
+   "blob_sha1": "feb50a6fc6bf5838ee89093447de76153ad4f082"
+  },
+  {
+   "path": "pep-3101.txt",
+   "blob_sha1": "6b4fcc90ed312dd0597078bed602e7c82a152d2c"
+  },
+  {
+   "path": "pep-3102.txt",
+   "blob_sha1": "85fb8d98d3cf425ffbf2fda4c78434e65a81d801"
+  },
+  {
+   "path": "pep-3103.txt",
+   "blob_sha1": "1f4b9fe44290f0856ee9946fe97ddc1c8128f69e"
+  },
+  {
+   "path": "pep-3104.txt",
+   "blob_sha1": "b88ec8febf57ca590d5010040185335dca48fa99"
+  },
+  {
+   "path": "pep-3105.txt",
+   "blob_sha1": "9cf7742d9517c58126e444a19479e955cfbe9102"
+  },
+  {
+   "path": "pep-3106.txt",
+   "blob_sha1": "2d50df934ed846249dafc8d96eb79ad9920fb849"
+  },
+  {
+   "path": "pep-3107.txt",
+   "blob_sha1": "d29554ab6cfc288e844c400f872df4c21f982e5c"
+  },
+  {
+   "path": "pep-3108.txt",
+   "blob_sha1": "02d913067c188bd1d8a9dfc69d981cb9e305be0b"
+  },
+  {
+   "path": "pep-3109.txt",
+   "blob_sha1": "53fb911c1dc9780503a3006e93845bd8e55097cd"
+  },
+  {
+   "path": "pep-3110.txt",
+   "blob_sha1": "6129e51a682c922c627814c49781eb32036a7cab"
+  },
+  {
+   "path": "pep-3111.txt",
+   "blob_sha1": "947014ee967aacf9e4493aaf854377a3fc1d4db2"
+  },
+  {
+   "path": "pep-3112.txt",
+   "blob_sha1": "584d31a3e1b3a2ad2c723bf4b6824bd76237730f"
+  },
+  {
+   "path": "pep-3113.txt",
+   "blob_sha1": "45a48d70cbbed42c06868126fb07dd9026f8d121"
+  },
+  {
+   "path": "pep-3114.txt",
+   "blob_sha1": "9380784fb5cd551f71ac686a8c37fe9189069f5f"
+  },
+  {
+   "path": "pep-3115.txt",
+   "blob_sha1": "6ba27d6ad95bda4253d886378d69d0b16a928678"
+  },
+  {
+   "path": "pep-3116.txt",
+   "blob_sha1": "1e69c3c582c2e9ee53bea2cdfae6e88432fba3fd"
+  },
+  {
+   "path": "pep-3117.txt",
+   "blob_sha1": "1ce3241c8094e3a2aa828b531d9e2f1510215172"
+  },
+  {
+   "path": "pep-3118.txt",
+   "blob_sha1": "b8d5f7cf749fe5cc1c642057ad1ec3648ec11483"
+  },
+  {
+   "path": "pep-3119.txt",
+   "blob_sha1": "eba69a32bb1f9662548bbcb8cb2ea2612fafa133"
+  },
+  {
+   "path": "pep-3120.txt",
+   "blob_sha1": "1a9762b32da3cf286e899a5277aae52795e114b3"
+  },
+  {
+   "path": "pep-3121.txt",
+   "blob_sha1": "a116e1e22df95afc312db4e6de7b1531d79e3692"
+  },
+  {
+   "path": "pep-3122.txt",
+   "blob_sha1": "5591104bd6b70396dc258db1010e90399414c84e"
+  },
+  {
+   "path": "pep-3123.txt",
+   "blob_sha1": "15a2b08a2ec9fdba087fb48230309ab53af6cc1d"
+  },
+  {
+   "path": "pep-3124.txt",
+   "blob_sha1": "a3500ba5c369266ca01262b8a5dd924ff3158f10"
+  },
+  {
+   "path": "pep-3125.txt",
+   "blob_sha1": "9362bf81eee605c5cf22a0786078f222f6dc5909"
+  },
+  {
+   "path": "pep-3126.txt",
+   "blob_sha1": "bc993ce17f04873d9de4cc23948f93cd1eefe1f5"
+  },
+  {
+   "path": "pep-3127.txt",
+   "blob_sha1": "ef840bea71eabc4ef74ab8582187f0d62eb40245"
+  },
+  {
+   "path": "pep-3128.txt",
+   "blob_sha1": "0721cb1a2724caee79882af350714ac2818b734e"
+  },
+  {
+   "path": "pep-3129.txt",
+   "blob_sha1": "410ec3b9a885d790a095090dbb75fa2e98ae7bdc"
+  },
+  {
+   "path": "pep-3130.txt",
+   "blob_sha1": "f0cf59a71c0971b43ba8ba998bb181d1a72a7e49"
+  },
+  {
+   "path": "pep-3131.txt",
+   "blob_sha1": "0d8ce9a2584c016756d926829bc6fd90a077a5df"
+  },
+  {
+   "path": "pep-3132.txt",
+   "blob_sha1": "44cf829ca80fb34a136953c5815e4d46dfe7e875"
+  },
+  {
+   "path": "pep-3133.txt",
+   "blob_sha1": "45c4151609347f7a3b30085588f07cb9d02b2fd6"
+  },
+  {
+   "path": "pep-3134.txt",
+   "blob_sha1": "97127dfdfe6164f99c2fea44c7843bf165511ef4"
+  },
+  {
+   "path": "pep-3135.txt",
+   "blob_sha1": "e67bd8745898cd0ccc63ee7fb6ccddd266061295"
+  },
+  {
+   "path": "pep-3136.txt",
+   "blob_sha1": "f0976a9e25df2c8ceb9a0613bdaebc8e82f347db"
+  },
+  {
+   "path": "pep-3137.txt",
+   "blob_sha1": "4db260b57653e2447033112bd6eb13b83b16e88b"
+  },
+  {
+   "path": "pep-3138.txt",
+   "blob_sha1": "d66498ddecef24dbeb66bc8b42d4ea2d749df306"
+  },
+  {
+   "path": "pep-3139.txt",
+   "blob_sha1": "d6b79fffff9d6c8aebb5dc92bcce3f88b34ac4b7"
+  },
+  {
+   "path": "pep-3140.txt",
+   "blob_sha1": "65060f490359fb1052c280d682f5ec4c0f2e4a0c"
+  },
+  {
+   "path": "pep-3141.txt",
+   "blob_sha1": "f68516ef488db1123859b6cc1b5faaf29862463e"
+  },
+  {
+   "path": "pep-3142.txt",
+   "blob_sha1": "15abbd841979cf9616f23e95cf276abb28c4c845"
+  },
+  {
+   "path": "pep-3143.txt",
+   "blob_sha1": "fa0858d251fa827e1838ccebf867b00fe2aac50e"
+  },
+  {
+   "path": "pep-3144.txt",
+   "blob_sha1": "aff805637bcc279d99caef758447830403d7f648"
+  },
+  {
+   "path": "pep-3145.txt",
+   "blob_sha1": "e0aa51318e1d331ecedcc11cd385da1ecf6763c5"
+  },
+  {
+   "path": "pep-3146.txt",
+   "blob_sha1": "afa39136af55f7873a78afb0a2e1a222eb6f3c1f"
+  },
+  {
+   "path": "pep-3147.txt",
+   "blob_sha1": "e8c5a303df6977a9dd20892fa44de707b24aeb2c"
+  },
+  {
+   "path": "pep-3148.txt",
+   "blob_sha1": "70c044f12b2868982572dd83df276755b98e3291"
+  },
+  {
+   "path": "pep-3149.txt",
+   "blob_sha1": "a7d64707ce8a8e259fc36242ce1431f4ae11e375"
+  },
+  {
+   "path": "pep-3150.txt",
+   "blob_sha1": "0406c92ed8a794ba32a822f1c51d3de5abf4cb3b"
+  },
+  {
+   "path": "pep-3151.txt",
+   "blob_sha1": "749780bcc9624b2a1375e7d2977676849231d921"
+  },
+  {
+   "path": "pep-3152.txt",
+   "blob_sha1": "46bcab5e362242ef9b13fe7b5149ca5cead3fec0"
+  },
+  {
+   "path": "pep-3153.txt",
+   "blob_sha1": "8256b06643252d4bd6bcc186eadffff9d7c11147"
+  },
+  {
+   "path": "pep-3154.txt",
+   "blob_sha1": "6454c24326e8b565f060260f6ed08eefb8e8723c"
+  },
+  {
+   "path": "pep-3155.txt",
+   "blob_sha1": "0df1ac3178279f8ffacd6b2d60180c595f7d5030"
+  },
+  {
+   "path": "pep-3156.txt",
+   "blob_sha1": "a9343fa3602365843160f8bd51bbace42adcde77"
+  },
+  {
+   "path": "pep-3333.txt",
+   "blob_sha1": "d6d3dfa74d5c8caf81c2e9ff7a159c35f3249a89"
+  },
+  {
+   "path": "pep-8000.rst",
+   "blob_sha1": "a165bbb9e372bf38dbb9bcee0a805e03613b7a93"
+  },
+  {
+   "path": "pep-8001.rst",
+   "blob_sha1": "15e1bba8524628bc0214f26ad3e789763e72787c"
+  },
+  {
+   "path": "pep-8002.rst",
+   "blob_sha1": "db7388b31f86e8fab96ec44e835cf5a4e3991c5e"
+  },
+  {
+   "path": "pep-8010.rst",
+   "blob_sha1": "2983d2e938357c3e716f409b2d5794861a7f0443"
+  },
+  {
+   "path": "pep-8011.rst",
+   "blob_sha1": "b228e86d37663c130fcb094ca50b3df198e89d83"
+  },
+  {
+   "path": "pep-8012.rst",
+   "blob_sha1": "f22ed48f5f0d46ef38ec9da35af5cdac88dec426"
+  },
+  {
+   "path": "pep-8013.rst",
+   "blob_sha1": "ddf9f9ac4a91c2386c11245dbedb33289c30cd98"
+  },
+  {
+   "path": "pep-8014.rst",
+   "blob_sha1": "62b9c9100c025abf09d77244d05730ea72400fab"
+  },
+  {
+   "path": "pep-8015.rst",
+   "blob_sha1": "c61acc95d898490b3de2c247bf9eb8ddfa20c19c"
+  },
+  {
+   "path": "pep-8016.rst",
+   "blob_sha1": "3ddb87bbd6bb626e1bc92d0dba1aa1a796e21e98"
+  },
+  {
+   "path": "pep-8100.rst",
+   "blob_sha1": "9c1b2472f6f77126cd45d2fe36b4d1d1ed6a2f4b"
+  },
+  {
+   "path": "pep-8101.rst",
+   "blob_sha1": "2b137f5452877c5b7578f49e92188a48616384be"
+  },
+  {
+   "path": "pep-8102.rst",
+   "blob_sha1": "cce2f4346f8cabf84a15e6e3c8198b8a411d26d3"
+  },
+  {
+   "path": "pep-8103.rst",
+   "blob_sha1": "ec9ced36b7ad34e649b1dcc4ad6095c6337d70b9"
+  },
+  {
+   "path": "pep-8104.rst",
+   "blob_sha1": "976f094d88964ab8af05f91168c5fff54c0fda5b"
+  }
+ ]
+}

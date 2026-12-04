@@ -1,0 +1,92 @@
+{
+ "admitted_documents_compared": 1162,
+ "audit_seconds": 50.303627834000054,
+ "automatic_block_reasons_among_new": {
+  "govinfo-bills-118-scale:pii_phone": 1,
+  "govinfo-bills-118-scale:possible_private_bill_names_individuals": 4,
+  "govinfo-bills-118-scale:third_party_rights_marker": 4,
+  "pmc-oa-cloud:language_not_english": 2,
+  "pmc-oa-cloud:no_named_authors": 4,
+  "pmc-oa-cloud:pii_email": 3,
+  "pmc-oa-cloud:quality:too_short": 7,
+  "pmc-oa-cloud:third_party_rights_marker": 9,
+  "pmc-oa-cloud:xml_license_disagrees_or_missing": 11,
+  "pmc-oa-cloud:xml_pub_year_after_cutoff_or_missing": 2,
+  "python-devguide-7dcba58:pii_email": 10,
+  "python-devguide-7dcba58:quality:too_short": 8,
+  "python-peps-02d07ca:no_copyright_statement_or_unrecognised": 34,
+  "python-peps-02d07ca:pii_email": 52,
+  "python-peps-02d07ca:quality:replacement_characters": 2,
+  "python-peps-02d07ca:quality:too_short": 3,
+  "python-peps-02d07ca:third_party_rights_marker": 6,
+  "python-peps-02d07ca:unsupported_license:public_domain_dedication_only": 461,
+  "standard-ebooks-github:third_party_rights_marker": 2
+ },
+ "by_source": {
+  "govinfo-bills-118-scale": {
+   "candidates": 995,
+   "chars": 11730714,
+   "flagged_chars": 2012573,
+   "flagged_duplicate": 192
+  },
+  "pmc-oa-cloud": {
+   "candidates": 802,
+   "chars": 21968747,
+   "flagged_chars": 5567971,
+   "flagged_duplicate": 213
+  },
+  "python-devguide-7dcba58": {
+   "candidates": 53,
+   "chars": 449536
+  },
+  "python-peps-02d07ca": {
+   "candidates": 599,
+   "chars": 10137330,
+   "flagged_chars": 92756,
+   "flagged_duplicate": 2
+  },
+  "standard-ebooks-github": {
+   "candidates": 33,
+   "chars": 16177535,
+   "flagged_chars": 3972088,
+   "flagged_duplicate": 10
+  }
+ },
+ "candidates": 2482,
+ "candidates_exact_normalised_duplicates": 412,
+ "candidates_flagged_total": 417,
+ "candidates_near_duplicate_of_admitted": 414,
+ "candidates_near_duplicate_of_another_candidate": 3,
+ "candidates_new_after_dedup": 2065,
+ "near_duplicate_threshold": 0.8,
+ "new_and_no_automatic_problem_by_domain": {
+  "legal": 1680481,
+  "narrative_essays": 3119031,
+  "natural_sciences": 3828656,
+  "programming": 537557
+ },
+ "new_and_no_automatic_problem_by_source": {
+  "govinfo-bills-118-scale": 1680481,
+  "pmc-oa-cloud": 3828656,
+  "python-devguide-7dcba58": 81946,
+  "python-peps-02d07ca": 455611,
+  "standard-ebooks-github": 3119031
+ },
+ "new_and_no_automatic_problem_supervised_positions": 9165725,
+ "new_unique_supervised_positions_after_dedup": 12106990,
+ "new_unique_supervised_positions_by_domain": {
+  "legal": 1972987,
+  "narrative_essays": 3439614,
+  "natural_sciences": 3982634,
+  "programming": 2711755
+ },
+ "new_unique_supervised_positions_by_source": {
+  "govinfo-bills-118-scale": 1972987,
+  "pmc-oa-cloud": 3982634,
+  "python-devguide-7dcba58": 118699,
+  "python-peps-02d07ca": 2593056,
+  "standard-ebooks-github": 3439614
+ },
+ "note": "flagged candidates are NOT deleted or decided here; process/review/admission keep their own gates. Counts are before PII/quality/rights review.",
+ "oversize_lsh_buckets": 0
+}

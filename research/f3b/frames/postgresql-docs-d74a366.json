@@ -1,0 +1,1539 @@
+{
+ "repo": "postgres/postgres",
+ "commit": "d74a366aa2fa3f11fc4fbd1b2817ac252f6f9ba4",
+ "commit_date": "2022-11-30T08:37:59+09:00",
+ "tree_sha1": "41314a5b926ea03899e6e533bb111a132306d992",
+ "derivation": "git ls-tree -r <commit>; include '^doc/src/sgml/(ref/)?[^/]+\\\\.sgml$'; exclude '^doc/src/sgml/(release.*|filelist|postgres|ref/allfiles)\\\\.sgml$'",
+ "license_files": [
+  {
+   "path": "COPYRIGHT",
+   "blob_sha1": "9d65dbea7eff953beb1f48a61ba55b4f6be1d846",
+   "sha256": "f6d6616acdb598742e2a7c64fa0551c1c72c309d279fd2d90370e5fdd41c8945",
+   "bytes": 1192
+  }
+ ],
+ "copyright_notice": "Portions Copyright (c) 1996-2022, PostgreSQL Global Development Group | Portions Copyright (c) 1994, The Regents of the University of California",
+ "note": "COPYRIGHT is the PostgreSQL License (Portions Copyright PostgreSQL Global Development Group and Regents of the University of California); release-note files are excluded from the frame.",
+ "files": [
+  {
+   "path": "doc/src/sgml/acronyms.sgml",
+   "blob_sha1": "2df6559accce57af2304f4a4cbef4b711c390275"
+  },
+  {
+   "path": "doc/src/sgml/adminpack.sgml",
+   "blob_sha1": "184e96d7a0c5e528c558579205aff5e7f6fd3461"
+  },
+  {
+   "path": "doc/src/sgml/advanced.sgml",
+   "blob_sha1": "755c9f148508425cc01155b13db33caac05fea03"
+  },
+  {
+   "path": "doc/src/sgml/amcheck.sgml",
+   "blob_sha1": "5d61a33936f1db6619de0251dc62676e2fa3e527"
+  },
+  {
+   "path": "doc/src/sgml/appendix-obsolete-default-roles.sgml",
+   "blob_sha1": "f5133f95760d310ee1aac8f4e594b396e7913d74"
+  },
+  {
+   "path": "doc/src/sgml/appendix-obsolete-pgreceivexlog.sgml",
+   "blob_sha1": "d84412d0478487b9f56f610599f46c3367f42b22"
+  },
+  {
+   "path": "doc/src/sgml/appendix-obsolete-pgresetxlog.sgml",
+   "blob_sha1": "33008611be5a25bc761c51e77985073af5582b40"
+  },
+  {
+   "path": "doc/src/sgml/appendix-obsolete-pgxlogdump.sgml",
+   "blob_sha1": "76f2a8f15979f927c525923fb26af980ec11ce86"
+  },
+  {
+   "path": "doc/src/sgml/appendix-obsolete-recovery-config.sgml",
+   "blob_sha1": "a57084ad43f476e4522491b88d9cbeb3c8fd15de"
+  },
+  {
+   "path": "doc/src/sgml/appendix-obsolete.sgml",
+   "blob_sha1": "b1a00c8ce67b5515d93d14e6ff82dd842471ead8"
+  },
+  {
+   "path": "doc/src/sgml/arch-dev.sgml",
+   "blob_sha1": "1315ce962df5dff4eb323772d691174d27eeb5c4"
+  },
+  {
+   "path": "doc/src/sgml/archive-modules.sgml",
+   "blob_sha1": "ef02051f7f08f0a34899be360df479a54e72b2a3"
+  },
+  {
+   "path": "doc/src/sgml/array.sgml",
+   "blob_sha1": "56185b9b0387dba4ed615658427c5b957d4a403b"
+  },
+  {
+   "path": "doc/src/sgml/auth-delay.sgml",
+   "blob_sha1": "3bc9cfb207a0cf569962dbbb956754aabd3ad5a7"
+  },
+  {
+   "path": "doc/src/sgml/auto-explain.sgml",
+   "blob_sha1": "394fec94e88efcc70a1090c82d88602fe1b54859"
+  },
+  {
+   "path": "doc/src/sgml/backup-manifest.sgml",
+   "blob_sha1": "771be1310a153c42818cb4cab6aca74a07a7733d"
+  },
+  {
+   "path": "doc/src/sgml/backup.sgml",
+   "blob_sha1": "8bab52171851eae47da8cf38321be61f9069eacb"
+  },
+  {
+   "path": "doc/src/sgml/basebackup-to-shell.sgml",
+   "blob_sha1": "b2ecc373eb7988458f599011b75262a15e55a9dc"
+  },
+  {
+   "path": "doc/src/sgml/basic-archive.sgml",
+   "blob_sha1": "0b650f17a82310c3c3e2538600548a16e34aa029"
+  },
+  {
+   "path": "doc/src/sgml/bgworker.sgml",
+   "blob_sha1": "7ba5da27e50a4c561d4d1d31f87a030af18fbf0b"
+  },
+  {
+   "path": "doc/src/sgml/biblio.sgml",
+   "blob_sha1": "cd8aa3e8aadc8ea22245dab7cabc9d179b64c63a"
+  },
+  {
+   "path": "doc/src/sgml/bki.sgml",
+   "blob_sha1": "f71644e39898286216fec9125313e6b32a7eb5e2"
+  },
+  {
+   "path": "doc/src/sgml/bloom.sgml",
+   "blob_sha1": "a3f51cfdc4ba584c64354df3c54b2f9eab18965c"
+  },
+  {
+   "path": "doc/src/sgml/brin.sgml",
+   "blob_sha1": "71697155d7cf6a05c0e805b19c600e937e2bf5e8"
+  },
+  {
+   "path": "doc/src/sgml/btree-gin.sgml",
+   "blob_sha1": "5bc5a054e8d1dc9fda89840691995d50beb68a3d"
+  },
+  {
+   "path": "doc/src/sgml/btree-gist.sgml",
+   "blob_sha1": "b67f20a00fbc2048d7e056cb07b208fa7e2e8f6b"
+  },
+  {
+   "path": "doc/src/sgml/btree.sgml",
+   "blob_sha1": "6f608a14bf318834080e954a2acb30e9abb6533d"
+  },
+  {
+   "path": "doc/src/sgml/catalogs.sgml",
+   "blob_sha1": "9ed2b020b7d986108e5f1bbdce2939e6e62b3fca"
+  },
+  {
+   "path": "doc/src/sgml/charset.sgml",
+   "blob_sha1": "445fd175d8e63b703432138df387421c5761bc32"
+  },
+  {
+   "path": "doc/src/sgml/citext.sgml",
+   "blob_sha1": "59866013271fcb3524278467beadd157ca7a1562"
+  },
+  {
+   "path": "doc/src/sgml/client-auth.sgml",
+   "blob_sha1": "cc8c59206c906118c79099f2c28f04d2f08f91a8"
+  },
+  {
+   "path": "doc/src/sgml/color.sgml",
+   "blob_sha1": "5b782f7cc272cc1448c882b6f34c3f5fd3a31a5a"
+  },
+  {
+   "path": "doc/src/sgml/config.sgml",
+   "blob_sha1": "82df89b1a9e1815efff0f79f9736a0ca80212b37"
+  },
+  {
+   "path": "doc/src/sgml/contrib-spi.sgml",
+   "blob_sha1": "fed6f249328879177d10c4de48fdf5868c936408"
+  },
+  {
+   "path": "doc/src/sgml/contrib.sgml",
+   "blob_sha1": "4e7b87a42fc7dc484589ad9dac202a544c48f63e"
+  },
+  {
+   "path": "doc/src/sgml/cube.sgml",
+   "blob_sha1": "adf8dbaa91725a09cfd34082e33d74bdabf96385"
+  },
+  {
+   "path": "doc/src/sgml/custom-rmgr.sgml",
+   "blob_sha1": "baf86b1c07dc126bc0bf6cb8278d5a96c65d4a30"
+  },
+  {
+   "path": "doc/src/sgml/custom-scan.sgml",
+   "blob_sha1": "93d96f2f5669090db46d81ae5aadd5547fb6ff48"
+  },
+  {
+   "path": "doc/src/sgml/datatype.sgml",
+   "blob_sha1": "b030b36002f4ba3bfb8fc26c1ab18b9958de671a"
+  },
+  {
+   "path": "doc/src/sgml/datetime.sgml",
+   "blob_sha1": "ecc3245a469b3cd482237ce6505b8a26bad7034d"
+  },
+  {
+   "path": "doc/src/sgml/dblink.sgml",
+   "blob_sha1": "50c49f533b350cdd5c884a13d0474145e1329837"
+  },
+  {
+   "path": "doc/src/sgml/ddl.sgml",
+   "blob_sha1": "ed034a6b1da1a1c8adbc0e09863564a703fbe94c"
+  },
+  {
+   "path": "doc/src/sgml/dfunc.sgml",
+   "blob_sha1": "7bdf7f607025da44e03aa96b4e372fb44ee5bb41"
+  },
+  {
+   "path": "doc/src/sgml/dict-int.sgml",
+   "blob_sha1": "8babfdd5c245c2b7324aa60411da3676be80f3d6"
+  },
+  {
+   "path": "doc/src/sgml/dict-xsyn.sgml",
+   "blob_sha1": "256aff7c58c76c4c812be575417434196cf54aeb"
+  },
+  {
+   "path": "doc/src/sgml/diskusage.sgml",
+   "blob_sha1": "75467582e48f03b0d01fa05de4e50d46d47a6d06"
+  },
+  {
+   "path": "doc/src/sgml/dml.sgml",
+   "blob_sha1": "cbbc5e246334e4c74d25922ec551d24dfaa258d8"
+  },
+  {
+   "path": "doc/src/sgml/docguide.sgml",
+   "blob_sha1": "e1bac68604ff4ce62a816595bc5bb21f447bda77"
+  },
+  {
+   "path": "doc/src/sgml/earthdistance.sgml",
+   "blob_sha1": "4377249c361de1824d261b84b7648be1a0a0d0df"
+  },
+  {
+   "path": "doc/src/sgml/ecpg.sgml",
+   "blob_sha1": "16853ced6f20283fd6f3e1e52da02ea3f2a0000c"
+  },
+  {
+   "path": "doc/src/sgml/errcodes.sgml",
+   "blob_sha1": "861fa51f180e940b86a03d4a90fc2c1045820e66"
+  },
+  {
+   "path": "doc/src/sgml/event-trigger.sgml",
+   "blob_sha1": "f1235a2c9f77ba5ebb711848988332b51808aaf4"
+  },
+  {
+   "path": "doc/src/sgml/extend.sgml",
+   "blob_sha1": "46e873a1661b2adf42fe4937aed55a2336764940"
+  },
+  {
+   "path": "doc/src/sgml/external-projects.sgml",
+   "blob_sha1": "2d0fd723b2902cba5d1d9cfa06d1d9572bc22a0c"
+  },
+  {
+   "path": "doc/src/sgml/fdwhandler.sgml",
+   "blob_sha1": "94263c628faaaa29845ae14a0b5308d1ae832577"
+  },
+  {
+   "path": "doc/src/sgml/features.sgml",
+   "blob_sha1": "05365d890b7a2c77595a32a4a749ae711abd3910"
+  },
+  {
+   "path": "doc/src/sgml/file-fdw.sgml",
+   "blob_sha1": "5b98782064f161efda0457b2b43bae6b6f03fcb6"
+  },
+  {
+   "path": "doc/src/sgml/func.sgml",
+   "blob_sha1": "68cd4297d28236499fa909d54e488a5f46d0e534"
+  },
+  {
+   "path": "doc/src/sgml/fuzzystrmatch.sgml",
+   "blob_sha1": "382e54be918e11713add81b683ada1b2ab9a7b9e"
+  },
+  {
+   "path": "doc/src/sgml/generic-wal.sgml",
+   "blob_sha1": "a028856d2eb5a22fcf0c2857a3089ea64f085cf6"
+  },
+  {
+   "path": "doc/src/sgml/geqo.sgml",
+   "blob_sha1": "ac552efd84b1cda7b3d76909df5922f06bf6e1a1"
+  },
+  {
+   "path": "doc/src/sgml/gin.sgml",
+   "blob_sha1": "d68d12d515c2754701efc5f41f1c7dd0c42420ca"
+  },
+  {
+   "path": "doc/src/sgml/gist.sgml",
+   "blob_sha1": "9ac6b03e6e4524006862b6ab27b3cac6b345a50d"
+  },
+  {
+   "path": "doc/src/sgml/glossary.sgml",
+   "blob_sha1": "93fb149d9a26299f18d79dd5c6a8907301fdb631"
+  },
+  {
+   "path": "doc/src/sgml/hash.sgml",
+   "blob_sha1": "e35911ebf8eb4422a88fac78ce964de1b18c82dd"
+  },
+  {
+   "path": "doc/src/sgml/high-availability.sgml",
+   "blob_sha1": "f18060752871a8caaf48d4fe4939c42d6161c76b"
+  },
+  {
+   "path": "doc/src/sgml/history.sgml",
+   "blob_sha1": "aa171823a8d69e8f025a54b8304198e9b73c7fc3"
+  },
+  {
+   "path": "doc/src/sgml/hstore.sgml",
+   "blob_sha1": "335d64641ba3c0eb0bfef82e4c5afa8d766ad14a"
+  },
+  {
+   "path": "doc/src/sgml/indexam.sgml",
+   "blob_sha1": "4f83970c85147e4e6f629df3a9469f121a48c59b"
+  },
+  {
+   "path": "doc/src/sgml/indices.sgml",
+   "blob_sha1": "0c3fcfd62f8e6d86dfc01da4dddc0ba98227d6b9"
+  },
+  {
+   "path": "doc/src/sgml/info.sgml",
+   "blob_sha1": "6b9f1b5d8144882406f3942565400cf6d32ca9de"
+  },
+  {
+   "path": "doc/src/sgml/information_schema.sgml",
+   "blob_sha1": "350c75bc31ef83c7a3d25c7e3f31766bfae3aa66"
+  },
+  {
+   "path": "doc/src/sgml/install-binaries.sgml",
+   "blob_sha1": "001c3c7be01fbab0ca3d29fb8c325fe58cee3774"
+  },
+  {
+   "path": "doc/src/sgml/install-windows.sgml",
+   "blob_sha1": "bbd4960e7be46715b43d89f0813b3335e2316001"
+  },
+  {
+   "path": "doc/src/sgml/installation.sgml",
+   "blob_sha1": "319c7e69660e1e38fd0305b50a9018691fb6a1aa"
+  },
+  {
+   "path": "doc/src/sgml/intagg.sgml",
+   "blob_sha1": "c410f64f3ef51b45131acf6b654edc50ff4d49a5"
+  },
+  {
+   "path": "doc/src/sgml/intarray.sgml",
+   "blob_sha1": "18c6f8c3baec8da0058f335a94575b6021e68de9"
+  },
+  {
+   "path": "doc/src/sgml/intro.sgml",
+   "blob_sha1": "63eda059f0c9daf52b2ccd5cc4aa23952fa350bb"
+  },
+  {
+   "path": "doc/src/sgml/isn.sgml",
+   "blob_sha1": "709bc8345c7e1fdd731caef41b247fb0e20239ef"
+  },
+  {
+   "path": "doc/src/sgml/jit.sgml",
+   "blob_sha1": "0c6838930b9b12d8ac9cb2a2f7da5f1529e352dd"
+  },
+  {
+   "path": "doc/src/sgml/json.sgml",
+   "blob_sha1": "4182d691d64014c3ca1c94fe6dd219fd53d98d57"
+  },
+  {
+   "path": "doc/src/sgml/keywords.sgml",
+   "blob_sha1": "a7bf30c504681f6973a84b9a68dffb6c91a8b0c3"
+  },
+  {
+   "path": "doc/src/sgml/legal.sgml",
+   "blob_sha1": "fedaa31e4be68629b81cd0464185599bb5d21347"
+  },
+  {
+   "path": "doc/src/sgml/libpq.sgml",
+   "blob_sha1": "f9558dec3b62ea967c75ab25fd9a8400ff5603cc"
+  },
+  {
+   "path": "doc/src/sgml/limits.sgml",
+   "blob_sha1": "d5b2b627ddf059fa4bbcd636651ab780538b93c5"
+  },
+  {
+   "path": "doc/src/sgml/lo.sgml",
+   "blob_sha1": "f46cd392dff6ae845851111d0bdc258450625ebc"
+  },
+  {
+   "path": "doc/src/sgml/lobj.sgml",
+   "blob_sha1": "a27e91ecd2e16f3e0c7672b3eeb332857cf4240b"
+  },
+  {
+   "path": "doc/src/sgml/logical-replication.sgml",
+   "blob_sha1": "f8756389a3bf6121ec86fddd119626faaafd72fa"
+  },
+  {
+   "path": "doc/src/sgml/logicaldecoding.sgml",
+   "blob_sha1": "38ee69dcccc7b2bcf1bcb95b47cc91f9c1886d31"
+  },
+  {
+   "path": "doc/src/sgml/ltree.sgml",
+   "blob_sha1": "508f404ae8117be77fbd56ee98e880f73b8c00d1"
+  },
+  {
+   "path": "doc/src/sgml/maintenance.sgml",
+   "blob_sha1": "759ea5ac9c4ad5e540a01ba67e7feff80c1db238"
+  },
+  {
+   "path": "doc/src/sgml/manage-ag.sgml",
+   "blob_sha1": "192c500994545f3a6783f03b40b548d5995ddcf5"
+  },
+  {
+   "path": "doc/src/sgml/monitoring.sgml",
+   "blob_sha1": "5579b8b9e0f150ef13de3f07ae94b383bbbc4373"
+  },
+  {
+   "path": "doc/src/sgml/mvcc.sgml",
+   "blob_sha1": "337f6dd42945a2d3c1afd5452a30dcc502a11f29"
+  },
+  {
+   "path": "doc/src/sgml/nls.sgml",
+   "blob_sha1": "5a4387a03f01e72a36e28711d60e10dcbb4c3a81"
+  },
+  {
+   "path": "doc/src/sgml/notation.sgml",
+   "blob_sha1": "c3798d5f1bed9f59806a24c45e9a522a7f9d46d8"
+  },
+  {
+   "path": "doc/src/sgml/oid2name.sgml",
+   "blob_sha1": "dfe368273918181c634cc99f727d6317d40d074b"
+  },
+  {
+   "path": "doc/src/sgml/oldsnapshot.sgml",
+   "blob_sha1": "a665ae72e789c528a9dc8caba62d0d1bd252a518"
+  },
+  {
+   "path": "doc/src/sgml/pageinspect.sgml",
+   "blob_sha1": "d4ee34ee0fd949e998e0e06691d62ac4bdbf2e42"
+  },
+  {
+   "path": "doc/src/sgml/parallel.sgml",
+   "blob_sha1": "e556786e2bd96b6105d12e6d1043cf2960eccd23"
+  },
+  {
+   "path": "doc/src/sgml/passwordcheck.sgml",
+   "blob_sha1": "0d89bb95b9de4bc994639118ce9b81e63400cb42"
+  },
+  {
+   "path": "doc/src/sgml/perform.sgml",
+   "blob_sha1": "c3ee47b3d6d34c71090e5309b188577ce7f37bf3"
+  },
+  {
+   "path": "doc/src/sgml/pgbuffercache.sgml",
+   "blob_sha1": "8f314ee8ff47a04e5e7b2b2131ba31fd4614d572"
+  },
+  {
+   "path": "doc/src/sgml/pgcrypto.sgml",
+   "blob_sha1": "43fb8dbe66617debb594727b6248c428e89dc220"
+  },
+  {
+   "path": "doc/src/sgml/pgfreespacemap.sgml",
+   "blob_sha1": "4dd7a084b9ce59bdd69555d8e97a9aa9510fe848"
+  },
+  {
+   "path": "doc/src/sgml/pgprewarm.sgml",
+   "blob_sha1": "754a21a076ca4e2ecf68273f39aa9c4ccc75ffde"
+  },
+  {
+   "path": "doc/src/sgml/pgrowlocks.sgml",
+   "blob_sha1": "2914bf6e6d64a6c22c597c3ab76c830b15bbb7da"
+  },
+  {
+   "path": "doc/src/sgml/pgstatstatements.sgml",
+   "blob_sha1": "ea90365c7f2accad4f8748265afe2a97b93a5cd0"
+  },
+  {
+   "path": "doc/src/sgml/pgstattuple.sgml",
+   "blob_sha1": "b17b3c59e0d4ddbadd574e9f9458caeedde9c32e"
+  },
+  {
+   "path": "doc/src/sgml/pgsurgery.sgml",
+   "blob_sha1": "4bba14f217bd703dba935f44e52fb4731d5ef564"
+  },
+  {
+   "path": "doc/src/sgml/pgtrgm.sgml",
+   "blob_sha1": "fefe30afb7caca61265c37fe2b24a38c770e9203"
+  },
+  {
+   "path": "doc/src/sgml/pgvisibility.sgml",
+   "blob_sha1": "8090aa5207e25e21c3a9b8e92fe541e9dcb70908"
+  },
+  {
+   "path": "doc/src/sgml/pgwalinspect.sgml",
+   "blob_sha1": "1a1bee7d6a8fb5d00394cd6ea5adb04369b69a3d"
+  },
+  {
+   "path": "doc/src/sgml/planstats.sgml",
+   "blob_sha1": "df85ea5eea48c07be23c6bbf33916cac2ebf8db0"
+  },
+  {
+   "path": "doc/src/sgml/plhandler.sgml",
+   "blob_sha1": "980c95ecf39ee465496a7f723c3c44a75fbd1834"
+  },
+  {
+   "path": "doc/src/sgml/plperl.sgml",
+   "blob_sha1": "6c81ee8fbe1d72093e99d3c620397c0205fe639a"
+  },
+  {
+   "path": "doc/src/sgml/plpgsql.sgml",
+   "blob_sha1": "dda667e68e8c909d71363cbab8f49b88fc4b128b"
+  },
+  {
+   "path": "doc/src/sgml/plpython.sgml",
+   "blob_sha1": "54355effd7117006fbeb4a12167b5d098da1241c"
+  },
+  {
+   "path": "doc/src/sgml/pltcl.sgml",
+   "blob_sha1": "bf56ba6b1c60c3d9cc154ca76e1fe2c65c806ad3"
+  },
+  {
+   "path": "doc/src/sgml/postgres-fdw.sgml",
+   "blob_sha1": "527f4deaaa20d87e5001531d938a54e2d9dcb529"
+  },
+  {
+   "path": "doc/src/sgml/problems.sgml",
+   "blob_sha1": "cf432628721139f2056cd46a885a1ab7285fb2f6"
+  },
+  {
+   "path": "doc/src/sgml/protocol.sgml",
+   "blob_sha1": "5fdd429e05d33373201039ff20ce1fc506d46a35"
+  },
+  {
+   "path": "doc/src/sgml/queries.sgml",
+   "blob_sha1": "47e6369f1a46531842a5ed79a9ff4a03e9424890"
+  },
+  {
+   "path": "doc/src/sgml/query.sgml",
+   "blob_sha1": "59962d6e8563352e713888146d30168cd2f7d83f"
+  },
+  {
+   "path": "doc/src/sgml/rangetypes.sgml",
+   "blob_sha1": "92ea0e83dab7b4294e58c5e637ede51394db0710"
+  },
+  {
+   "path": "doc/src/sgml/ref/abort.sgml",
+   "blob_sha1": "16b5602487d7d792d9d9ee173c18c44788775ba5"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_aggregate.sgml",
+   "blob_sha1": "aee10a5ca2e0515c04b09354a29720572e646777"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_collation.sgml",
+   "blob_sha1": "a8c831d7286614a434aa9248f3244395afa1400f"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_conversion.sgml",
+   "blob_sha1": "a128f20f3e8a8fbc88420e4571fc9228cd4b317b"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_database.sgml",
+   "blob_sha1": "89ed261b4c2d5a8b1c0f9c2e47a8ce06c14bced7"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_default_privileges.sgml",
+   "blob_sha1": "0da295daffa5da3f097521305424c8a57f6c099b"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_domain.sgml",
+   "blob_sha1": "2db53725139ca4be57b5d22639b1f9d6bc284d52"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_event_trigger.sgml",
+   "blob_sha1": "ef5253bf37eb3e158ead771796455927cd9ced83"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_extension.sgml",
+   "blob_sha1": "c819c7bb4e3c474d4efcb25a9538a1cb5c978175"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_foreign_data_wrapper.sgml",
+   "blob_sha1": "54f34c2c015168a144f3d1826ab19c59733f2683"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_foreign_table.sgml",
+   "blob_sha1": "d056dc1bb13d7e7e795db55849b57325aa18319c"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_function.sgml",
+   "blob_sha1": "2e8e1162d821b5b489c9c7af9500c44946cf2827"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_group.sgml",
+   "blob_sha1": "b9e641818c1e335b7c5aed15fe1e1d6d75c57d27"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_index.sgml",
+   "blob_sha1": "e26efec064bee3fe5502c2060cd3bf2b33de2841"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_language.sgml",
+   "blob_sha1": "0b61c18aee3697c3e80c7f7a7074d8db1d9ed68c"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_large_object.sgml",
+   "blob_sha1": "17ea1491ba379205afdcf506e70df9b23ead26ac"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_materialized_view.sgml",
+   "blob_sha1": "040ae53f982ad8704b7604d8eca615b13d3bc4c9"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_opclass.sgml",
+   "blob_sha1": "b1db459b113c39e7052983cb0bf9265e69bbb797"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_operator.sgml",
+   "blob_sha1": "ad90c137f1491fd1625244441f05a89d66ad8aaa"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_opfamily.sgml",
+   "blob_sha1": "b2e5b9b72ec8bdf1c191ccd6224c2bdf25a47ced"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_policy.sgml",
+   "blob_sha1": "fbc262ba20d17ceed509bdda65d18c8802c4c2ed"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_procedure.sgml",
+   "blob_sha1": "20a623885f7468aad5c4f1452ae47557a962f8fd"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_publication.sgml",
+   "blob_sha1": "c84b11f47a744529bbcd08f8072a968401f48e44"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_role.sgml",
+   "blob_sha1": "5aa5648ae7b9e8972ccb49a408ffcff70bc1a1e1"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_routine.sgml",
+   "blob_sha1": "d6c9dea2ebc77af87b963ce35c84d8d0687966c9"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_rule.sgml",
+   "blob_sha1": "c20bfb35e1006bc32a70b62add2d6aefc6151c8f"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_schema.sgml",
+   "blob_sha1": "04624c5a5eb0f4189065e9eb1d0eda1704722992"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_sequence.sgml",
+   "blob_sha1": "148085d4f20797c0ea01c7d6c02f890a3351e5d7"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_server.sgml",
+   "blob_sha1": "186f38b5f82e65f15c60c80d856e9be2712bd6b3"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_statistics.sgml",
+   "blob_sha1": "ce6cdf2bb1eccca824a0b689ad958e920b7594b5"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_subscription.sgml",
+   "blob_sha1": "1e8d72062b3575d09171bb39f479bc9438ea96a3"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_system.sgml",
+   "blob_sha1": "6f8bd39eaf8e3a5956fb0a433146e3c13973d87f"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_table.sgml",
+   "blob_sha1": "43d782fea90ca4ea5fa60766369d27b542d81398"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_tablespace.sgml",
+   "blob_sha1": "6de80746d564618866d47a603765f771711bc724"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_trigger.sgml",
+   "blob_sha1": "ece9cb5acfd1d90306c887eda421b16b5334e241"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_tsconfig.sgml",
+   "blob_sha1": "8fafcd3bbd828e0652830dd14a86dd8223e10e4c"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_tsdictionary.sgml",
+   "blob_sha1": "d1923ef1609fadbe72b45b5019b4acd42b63ea51"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_tsparser.sgml",
+   "blob_sha1": "9edff4b71aeefdfe8359a0795c98740b2f985115"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_tstemplate.sgml",
+   "blob_sha1": "5d3c8265334063fe7c45eee3da390d13d0cda2b2"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_type.sgml",
+   "blob_sha1": "146065144f5338b28f319203a53323aeac7268cf"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_user.sgml",
+   "blob_sha1": "0ee89f54c5ce05a7e37012682a213d2578a64a05"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_user_mapping.sgml",
+   "blob_sha1": "ee5aee9bc9e518d11b99dc848df9774634c222d1"
+  },
+  {
+   "path": "doc/src/sgml/ref/alter_view.sgml",
+   "blob_sha1": "8bdc90a5a1c47d1468b68af6b396959572a4d5cf"
+  },
+  {
+   "path": "doc/src/sgml/ref/analyze.sgml",
+   "blob_sha1": "16c0b886fd0d0df0745d6f02e77c83c2c5035cc5"
+  },
+  {
+   "path": "doc/src/sgml/ref/begin.sgml",
+   "blob_sha1": "016b02148741164d106194671b39231b6728e7af"
+  },
+  {
+   "path": "doc/src/sgml/ref/call.sgml",
+   "blob_sha1": "9e83a77b7c9daf16a6cd2d3a2da3f4e2b22c85fa"
+  },
+  {
+   "path": "doc/src/sgml/ref/checkpoint.sgml",
+   "blob_sha1": "28a1d717b87eb28fb8ff236cb8c3e8b890f8bf1d"
+  },
+  {
+   "path": "doc/src/sgml/ref/close.sgml",
+   "blob_sha1": "32d20edd6aa421b6de9528e6b274bbe8d7108c7a"
+  },
+  {
+   "path": "doc/src/sgml/ref/cluster.sgml",
+   "blob_sha1": "c37f4236f17f12d2a2bdf351887eaa514cf05424"
+  },
+  {
+   "path": "doc/src/sgml/ref/clusterdb.sgml",
+   "blob_sha1": "c838b22c4405349928125534867592a5b1fab1d8"
+  },
+  {
+   "path": "doc/src/sgml/ref/comment.sgml",
+   "blob_sha1": "23d9029af9c0600d7e99299747862e6327365b0a"
+  },
+  {
+   "path": "doc/src/sgml/ref/commit.sgml",
+   "blob_sha1": "5f244cdd3c1d78324cc585c1e4442cd38bacfec1"
+  },
+  {
+   "path": "doc/src/sgml/ref/commit_prepared.sgml",
+   "blob_sha1": "7299f735c95665f75e4c1904dc889e493a334f41"
+  },
+  {
+   "path": "doc/src/sgml/ref/copy.sgml",
+   "blob_sha1": "c25b52d0cb277e463620c96433afcc2f2a744efa"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_access_method.sgml",
+   "blob_sha1": "dae43dbaed588ba8f58b2ec8af4877e27c2d2b07"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_aggregate.sgml",
+   "blob_sha1": "222e0aa5c9d08bf7223664438af0c9525e655581"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_cast.sgml",
+   "blob_sha1": "bad75bc1dce5bc9016bd163b2031b0043e998bbf"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_collation.sgml",
+   "blob_sha1": "58f5f0cd63a270df12ead21bc79cb5283b67415a"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_conversion.sgml",
+   "blob_sha1": "75d7b0094558f4dfefbf2dae848a1ab1db1ae1c6"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_database.sgml",
+   "blob_sha1": "ea38c647313645bd6138e25d3ab99c95fa6a8c4d"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_domain.sgml",
+   "blob_sha1": "82a0b87492932b55ab72d3b82b314cd19c5aa274"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_event_trigger.sgml",
+   "blob_sha1": "22c8119198279ca0a8f094b2a7be20713e99dbe6"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_extension.sgml",
+   "blob_sha1": "ca2b80d669c5ee568491384751fe54bc9cfe074a"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_foreign_data_wrapper.sgml",
+   "blob_sha1": "0fcba18a3471fa67e480fe1e82d1b4db1b7b5d0c"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_foreign_table.sgml",
+   "blob_sha1": "ae1f94b9de732829d4d089793f8398c501bbc249"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_function.sgml",
+   "blob_sha1": "7e6d52c7dcf36a1dc59b84e9c6909715e244eb89"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_group.sgml",
+   "blob_sha1": "d124c98eb516fc50e6116bcd1c446cc09494db37"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_index.sgml",
+   "blob_sha1": "40986aa502ffd11df4eab97e7688dcc7508aeb69"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_language.sgml",
+   "blob_sha1": "102efe5a6c7f7ea7ef43fe41f145a4aeef38a5df"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_materialized_view.sgml",
+   "blob_sha1": "0d2fea2b97f0d613c7a63ccff1980e391099d4f9"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_opclass.sgml",
+   "blob_sha1": "f1d6a4cbbe286bbe223d7842c481cd3ff56dd8bd"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_operator.sgml",
+   "blob_sha1": "e27512ff39193e0ded2e788cd98aab337ea9f3f1"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_opfamily.sgml",
+   "blob_sha1": "ba612c2f2b035ec1d7a1a4547ca7d7c871b181f6"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_policy.sgml",
+   "blob_sha1": "e76c342d3da67d9b8751056a6fa8fa69221f9e40"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_procedure.sgml",
+   "blob_sha1": "03a14c868458ebd243cdcf20eba43dec3ea7687e"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_publication.sgml",
+   "blob_sha1": "e229384e6ff35c01c2bb1cf69d310411a5ffd219"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_role.sgml",
+   "blob_sha1": "029a1933615041a102b74641e3ef1f5188b9c6db"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_rule.sgml",
+   "blob_sha1": "dbf4c937841d5ad45f6f3850a223342334c5242c"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_schema.sgml",
+   "blob_sha1": "3c2dddb1631ee74a6ccbd86e3ec458894f5f26cb"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_sequence.sgml",
+   "blob_sha1": "34e9084b5ccbf888923e7813b9d98fdbd248a824"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_server.sgml",
+   "blob_sha1": "af0a7a06fdcdfd6330238b1d01cdc909b164af94"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_statistics.sgml",
+   "blob_sha1": "3a92fc55edea799c4c9cc8813df41e7e076c0722"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_subscription.sgml",
+   "blob_sha1": "f9a1776380bfc6058cdf7a1331bcf3c1d77228fa"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_table.sgml",
+   "blob_sha1": "c98223b2a51c631f13a3faa39f1c1e4a2a265736"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_table_as.sgml",
+   "blob_sha1": "8429333e3af946577c91574d9980952dee0e768a"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_tablespace.sgml",
+   "blob_sha1": "9d5ab025261da02250137071a0f27c03d1b5f42e"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_transform.sgml",
+   "blob_sha1": "34bdc60e1309a6e44c1cfcc792ae5662ba71fd16"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_trigger.sgml",
+   "blob_sha1": "982ab6f3ee4509cc813021c734c32f20fb6b0810"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_tsconfig.sgml",
+   "blob_sha1": "390d3cfe51204a120830d33a3e4375f09502ee4c"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_tsdictionary.sgml",
+   "blob_sha1": "0608104821074d10dd7fef7a79c7a3b178a7569b"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_tsparser.sgml",
+   "blob_sha1": "088d92323a0f8ec8d4a2d33993550d0e822860c0"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_tstemplate.sgml",
+   "blob_sha1": "5b82d5564b5f39b35f9b1ad5cd158ebd80079f3e"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_type.sgml",
+   "blob_sha1": "693423e5243508222907eb1e4ac290cd99aea512"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_user.sgml",
+   "blob_sha1": "48d2089238c7ff0edf79013f591e2e5825b88a93"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_user_mapping.sgml",
+   "blob_sha1": "55debd54012df27e9e410684f3c77c4a010f0dc8"
+  },
+  {
+   "path": "doc/src/sgml/ref/create_view.sgml",
+   "blob_sha1": "3b26205f7883ce8c081612c3df3176e46f85ec03"
+  },
+  {
+   "path": "doc/src/sgml/ref/createdb.sgml",
+   "blob_sha1": "671cd362d94a4cb866bce32d9bd72050513af7e7"
+  },
+  {
+   "path": "doc/src/sgml/ref/createuser.sgml",
+   "blob_sha1": "c6a7c603f7815e4fc550e01a3ac865d1f77874b0"
+  },
+  {
+   "path": "doc/src/sgml/ref/deallocate.sgml",
+   "blob_sha1": "3875e5069e1f969f182b20595d069e88d06684ae"
+  },
+  {
+   "path": "doc/src/sgml/ref/declare.sgml",
+   "blob_sha1": "bbbd335bd0bf4fde7caed06f2ea03fd9e233da11"
+  },
+  {
+   "path": "doc/src/sgml/ref/delete.sgml",
+   "blob_sha1": "1b81b4e7d743f49c52e17deaa6035adec878a7bf"
+  },
+  {
+   "path": "doc/src/sgml/ref/discard.sgml",
+   "blob_sha1": "bf44c523cac62e94add43451aa9ff7936aacd06a"
+  },
+  {
+   "path": "doc/src/sgml/ref/do.sgml",
+   "blob_sha1": "96901b7e461f17a57d10bbb98b6621d79a872f59"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_access_method.sgml",
+   "blob_sha1": "a908a64b74c065a55360e4131d08f0849c6e4afa"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_aggregate.sgml",
+   "blob_sha1": "ba74f4f5ebad0a9a7104c2dbd23326b3567cccb9"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_cast.sgml",
+   "blob_sha1": "5cb704b7a364f5fa7049bfbfb7d5cae984bec794"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_collation.sgml",
+   "blob_sha1": "60867b01d9f2d20d71b458f30aa5e6bc5ef19a50"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_conversion.sgml",
+   "blob_sha1": "08558ad7717ba1d20964bb3cadf250809bff08c0"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_database.sgml",
+   "blob_sha1": "ff01450ba7757069219704e6c37f8f00824096fb"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_domain.sgml",
+   "blob_sha1": "b18faf391752d5f9aeb4fbef41fe2fb607148820"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_event_trigger.sgml",
+   "blob_sha1": "137884cc83dc15c83ce91078c9830beedb4f8574"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_extension.sgml",
+   "blob_sha1": "484e5d9b11a1521e65ac5871f7f7450530bbd03c"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_foreign_data_wrapper.sgml",
+   "blob_sha1": "e53178b8c712c663b50cfdca476a793257533a3d"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_foreign_table.sgml",
+   "blob_sha1": "07b3fd4251f45afd5d67b84668189b09aa07c59e"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_function.sgml",
+   "blob_sha1": "d84bebc5376d84ae406b3ceaa8d30634cbbbd333"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_group.sgml",
+   "blob_sha1": "eb7dc182c82b395077f78eaf79bea22a9ddd8b2e"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_index.sgml",
+   "blob_sha1": "aabc85e2300201f4e747694a9b152ffb6430c932"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_language.sgml",
+   "blob_sha1": "8ba6621bc4af2855276a936947ea8cecae5aebcc"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_materialized_view.sgml",
+   "blob_sha1": "c8f3bc5b0da62d27a69171c9e29dcaa4b396b907"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_opclass.sgml",
+   "blob_sha1": "4cb4cc35f774e290650596e0a4ece660044e0dca"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_operator.sgml",
+   "blob_sha1": "7bcdd082ae70d05f06a9b19c055ac402d506d63a"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_opfamily.sgml",
+   "blob_sha1": "c1bcd0d1dfd3f402e5d05f35b412bc328527b64b"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_owned.sgml",
+   "blob_sha1": "efda01a39e88bc7a008d4f0df7e826f377b6a91f"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_policy.sgml",
+   "blob_sha1": "d7d3771faea5e7a2df802c992be0ce738413826c"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_procedure.sgml",
+   "blob_sha1": "84e6b09fee8aa842b4684eb603cd4e729d309b4e"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_publication.sgml",
+   "blob_sha1": "5dcbb837d1e7e87db73f19c2541ec5fab4b94cee"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_role.sgml",
+   "blob_sha1": "13dc1cc64998a2c00cb7193213c0a15ebaf18b1b"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_routine.sgml",
+   "blob_sha1": "0a0a140ba0f425587f75e8707044027ac07e243f"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_rule.sgml",
+   "blob_sha1": "cc5d00e4dc5d6f0b69dedbec904aef1c51f8b41f"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_schema.sgml",
+   "blob_sha1": "4d5d9f55dff844b2999e0f57350c3410862e9540"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_sequence.sgml",
+   "blob_sha1": "387c98edbcd8b41e1233c7e76ccb6097af155e89"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_server.sgml",
+   "blob_sha1": "f83a661b3ebd9490cfe1dbb47813ff4ff08a8485"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_statistics.sgml",
+   "blob_sha1": "1532ca95847e3f3dfc6f62ac3c010030dee075a7"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_subscription.sgml",
+   "blob_sha1": "aee961554635a8057307baad62004c5ef665f1cd"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_table.sgml",
+   "blob_sha1": "450458fd2a42d771295d257f5c9fab74e9c04487"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_tablespace.sgml",
+   "blob_sha1": "047e4e0481015cfaf03786627ce81d96ef38967b"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_transform.sgml",
+   "blob_sha1": "544a9663d77278a6970b2ac3dd3d8b4b9a88c979"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_trigger.sgml",
+   "blob_sha1": "728541e55763ca567ac5e82840bcabbaa49ba91b"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_tsconfig.sgml",
+   "blob_sha1": "9eec4bab5323d6bf5408e08ae5806ecaedeb144f"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_tsdictionary.sgml",
+   "blob_sha1": "8d22cfdc75c1cb02a300b504560b0d2f522264c7"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_tsparser.sgml",
+   "blob_sha1": "2b647ccaa61070abb4c21f615b4af3f7565d979b"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_tstemplate.sgml",
+   "blob_sha1": "972b90a85cb8b92c4bfe868f5c5f897421c10efe"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_type.sgml",
+   "blob_sha1": "9e555c06241d9b71d48900a12e6c024da530cb66"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_user.sgml",
+   "blob_sha1": "74e736b0ebd8eac5fd75feb1b1dad7480a41b119"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_user_mapping.sgml",
+   "blob_sha1": "9e8896a307f788e95224e281c515b67e77b03f6b"
+  },
+  {
+   "path": "doc/src/sgml/ref/drop_view.sgml",
+   "blob_sha1": "a1c550ec3e147b0abc9a4b133abe0d6151cc3237"
+  },
+  {
+   "path": "doc/src/sgml/ref/dropdb.sgml",
+   "blob_sha1": "d36aed38c527df6368d31957a00d4ff4c5bdb259"
+  },
+  {
+   "path": "doc/src/sgml/ref/dropuser.sgml",
+   "blob_sha1": "81580507e826807ac2c834754b6da9657d870435"
+  },
+  {
+   "path": "doc/src/sgml/ref/ecpg-ref.sgml",
+   "blob_sha1": "f3b6034f42aef9411fa2cc8669d02dc7cefdaaf1"
+  },
+  {
+   "path": "doc/src/sgml/ref/end.sgml",
+   "blob_sha1": "498652919ad8327d723d0a7be790fc23a58c23d9"
+  },
+  {
+   "path": "doc/src/sgml/ref/execute.sgml",
+   "blob_sha1": "1d887f3d179a1529047124f06a538387c166fb54"
+  },
+  {
+   "path": "doc/src/sgml/ref/explain.sgml",
+   "blob_sha1": "d4895b9d7d4f4b8d19eeb373af870bc4afea3729"
+  },
+  {
+   "path": "doc/src/sgml/ref/fetch.sgml",
+   "blob_sha1": "83d58e54b9d82c25abc09f63193f0db64ce3c833"
+  },
+  {
+   "path": "doc/src/sgml/ref/grant.sgml",
+   "blob_sha1": "c3c585be7ef58fff374f2c51679a87e1c1c6c1d9"
+  },
+  {
+   "path": "doc/src/sgml/ref/import_foreign_schema.sgml",
+   "blob_sha1": "f07f757ac6fce6f4c1af47a3da2e876e0f13a183"
+  },
+  {
+   "path": "doc/src/sgml/ref/initdb.sgml",
+   "blob_sha1": "75dc065d31d41083e24edb66a51bc951fa6b91e1"
+  },
+  {
+   "path": "doc/src/sgml/ref/insert.sgml",
+   "blob_sha1": "7cea70329e1077f182a55300a5ce0ca85401f88c"
+  },
+  {
+   "path": "doc/src/sgml/ref/listen.sgml",
+   "blob_sha1": "2fab9d65a107e75a361482e5da6a271fffaa1067"
+  },
+  {
+   "path": "doc/src/sgml/ref/load.sgml",
+   "blob_sha1": "2c214dd726dd683c498aacc2f86597a133f49401"
+  },
+  {
+   "path": "doc/src/sgml/ref/lock.sgml",
+   "blob_sha1": "19e71942071a13bc3db7d6a12b5c5b2fdf2eb393"
+  },
+  {
+   "path": "doc/src/sgml/ref/merge.sgml",
+   "blob_sha1": "e07addaea4281659752f703481bf68a6bd30c886"
+  },
+  {
+   "path": "doc/src/sgml/ref/move.sgml",
+   "blob_sha1": "8378439debbadb11ef7bcd078c37a01e92e2e13a"
+  },
+  {
+   "path": "doc/src/sgml/ref/notify.sgml",
+   "blob_sha1": "d7dcbea02d45ec467bc9201f8a0a03c6015d7023"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_amcheck.sgml",
+   "blob_sha1": "cfef6c04655de48ea8089e0b495dbf12e97568c1"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_basebackup.sgml",
+   "blob_sha1": "9683089d6fbc6b43bebfd053d5c801270c1fe71c"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_checksums.sgml",
+   "blob_sha1": "bab9501ce098df938f1c92127625c92825b04759"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_config-ref.sgml",
+   "blob_sha1": "e177769188ba691e8a7a42cface87c687ebc0aef"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_controldata.sgml",
+   "blob_sha1": "b47fdca9dfcb2527a8e7e0bc177a635aee9052d0"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_ctl-ref.sgml",
+   "blob_sha1": "46906966eb99409b090430bdfe6da09982d015a2"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_dump.sgml",
+   "blob_sha1": "8b9d9f4cad430d9673ae533b46e77dcc439f17af"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_dumpall.sgml",
+   "blob_sha1": "e62d05e5ab58016a5076683d08a4d171bd60d022"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_isready.sgml",
+   "blob_sha1": "ba25ca65a40e00c39330eb0d44c26342ceaefb12"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_receivewal.sgml",
+   "blob_sha1": "cecc7daec976be8fab8c3e325f1cbff8d7ded130"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_recvlogical.sgml",
+   "blob_sha1": "648d3f0f62c185774b0cafe27fa2badda620567e"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_resetwal.sgml",
+   "blob_sha1": "fd539f560433d2f017b47c826ace0d58a4d63102"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_restore.sgml",
+   "blob_sha1": "47bd7dbda061413bb50a73aff5adfd1c6a3a0950"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_rewind.sgml",
+   "blob_sha1": "69d6924b3a23648a8969d4847bd4b85d10d0c6be"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_verifybackup.sgml",
+   "blob_sha1": "5f83c987063d930eb14cbc9f8d492bb55f9569e5"
+  },
+  {
+   "path": "doc/src/sgml/ref/pg_waldump.sgml",
+   "blob_sha1": "d559f091e5f954ab5a5826ff5dc3c2e1dd43c5c9"
+  },
+  {
+   "path": "doc/src/sgml/ref/pgarchivecleanup.sgml",
+   "blob_sha1": "635e7c7685473130452bb9199956885690ded0c3"
+  },
+  {
+   "path": "doc/src/sgml/ref/pgbench.sgml",
+   "blob_sha1": "40e6a50a7f546b761a69a0a1748a90393465b143"
+  },
+  {
+   "path": "doc/src/sgml/ref/pgtestfsync.sgml",
+   "blob_sha1": "e811f80bf40c123150fb49b3abd4ae04d62dfe3b"
+  },
+  {
+   "path": "doc/src/sgml/ref/pgtesttiming.sgml",
+   "blob_sha1": "a5eb3aa25e02fa10aea10357305ec31c5682335c"
+  },
+  {
+   "path": "doc/src/sgml/ref/pgupgrade.sgml",
+   "blob_sha1": "8f7a3025c368a62feb73956f5d89ed64d61a7427"
+  },
+  {
+   "path": "doc/src/sgml/ref/postgres-ref.sgml",
+   "blob_sha1": "b13a16a117fd7fac709e02d938c11228f4409702"
+  },
+  {
+   "path": "doc/src/sgml/ref/postmaster.sgml",
+   "blob_sha1": "7b544ed0b61350f074dd879b30e65c7709fe9d95"
+  },
+  {
+   "path": "doc/src/sgml/ref/prepare.sgml",
+   "blob_sha1": "aae91946c75760cb04e3415f38979e8bec0894ef"
+  },
+  {
+   "path": "doc/src/sgml/ref/prepare_transaction.sgml",
+   "blob_sha1": "f4f6118ac31659c96b664b146b31219a8fd93d1e"
+  },
+  {
+   "path": "doc/src/sgml/ref/psql-ref.sgml",
+   "blob_sha1": "d3dd638b148a1f632baecfe8a76c828cd2411541"
+  },
+  {
+   "path": "doc/src/sgml/ref/reassign_owned.sgml",
+   "blob_sha1": "ab692bd06908b34334a75790739b667e0dc35c98"
+  },
+  {
+   "path": "doc/src/sgml/ref/refresh_materialized_view.sgml",
+   "blob_sha1": "675d6090f3cd68b17da2ccfa1db851641795b47e"
+  },
+  {
+   "path": "doc/src/sgml/ref/reindex.sgml",
+   "blob_sha1": "fcbda881494a9003d8e1efbba8cc5c06f5bda46c"
+  },
+  {
+   "path": "doc/src/sgml/ref/reindexdb.sgml",
+   "blob_sha1": "8cb8bf4fa3924adb18572d4d22ec21387bd52a03"
+  },
+  {
+   "path": "doc/src/sgml/ref/release_savepoint.sgml",
+   "blob_sha1": "daf8eb9a4364ae52f36949e194d2e565299443a8"
+  },
+  {
+   "path": "doc/src/sgml/ref/reset.sgml",
+   "blob_sha1": "95599072e77c0083fb967c454fc10cea96383ed0"
+  },
+  {
+   "path": "doc/src/sgml/ref/revoke.sgml",
+   "blob_sha1": "e28d192fd306ff281a4fa9452d679671340ffb49"
+  },
+  {
+   "path": "doc/src/sgml/ref/rollback.sgml",
+   "blob_sha1": "142f71e77425d5e3ab725c0c5625b5292c8b3726"
+  },
+  {
+   "path": "doc/src/sgml/ref/rollback_prepared.sgml",
+   "blob_sha1": "175a3e93863f42974e06d6695c008f471ef24f5e"
+  },
+  {
+   "path": "doc/src/sgml/ref/rollback_to.sgml",
+   "blob_sha1": "27fa95cd1bc21df89223b5fc632b2b5649a41ad0"
+  },
+  {
+   "path": "doc/src/sgml/ref/savepoint.sgml",
+   "blob_sha1": "f84ac3d167f4a7201cce59c98046f6b7f56894da"
+  },
+  {
+   "path": "doc/src/sgml/ref/security_label.sgml",
+   "blob_sha1": "20a839ff0c32a7b30ab7c3702893ca54c299d133"
+  },
+  {
+   "path": "doc/src/sgml/ref/select.sgml",
+   "blob_sha1": "1f9538f2feb300d907968cca53043cc78793a474"
+  },
+  {
+   "path": "doc/src/sgml/ref/select_into.sgml",
+   "blob_sha1": "82a77784b99763e20eefe1903692324b9de1f761"
+  },
+  {
+   "path": "doc/src/sgml/ref/set.sgml",
+   "blob_sha1": "5459b29525969f06ca2b2a4b9abca3cb848a3097"
+  },
+  {
+   "path": "doc/src/sgml/ref/set_constraints.sgml",
+   "blob_sha1": "d91965a44b449a1ff1d71bcfccc2b9e3d95be8b8"
+  },
+  {
+   "path": "doc/src/sgml/ref/set_role.sgml",
+   "blob_sha1": "13bad1bf66eee82c832c07713e3be7fd79dd3367"
+  },
+  {
+   "path": "doc/src/sgml/ref/set_session_auth.sgml",
+   "blob_sha1": "f8fcafc1946e8ca7b54f6da9baeb2d59726d066e"
+  },
+  {
+   "path": "doc/src/sgml/ref/set_transaction.sgml",
+   "blob_sha1": "d394e622f8af9a49e656ed633ccc341d24a44ac2"
+  },
+  {
+   "path": "doc/src/sgml/ref/show.sgml",
+   "blob_sha1": "b3747b119f9d24134c49a8a540c9b84379e57d7f"
+  },
+  {
+   "path": "doc/src/sgml/ref/start_transaction.sgml",
+   "blob_sha1": "74ccd7e3456cde80aa5b865bddc90ba7be1d4ef5"
+  },
+  {
+   "path": "doc/src/sgml/ref/truncate.sgml",
+   "blob_sha1": "9d846f88c9f604eaf591f474549a67cd01b201da"
+  },
+  {
+   "path": "doc/src/sgml/ref/unlisten.sgml",
+   "blob_sha1": "687bf485c9498e24e0d16a18d0637f76aa023ca5"
+  },
+  {
+   "path": "doc/src/sgml/ref/update.sgml",
+   "blob_sha1": "2ab24b0523ef2dde94dd427c4a1cc2d64032162c"
+  },
+  {
+   "path": "doc/src/sgml/ref/vacuum.sgml",
+   "blob_sha1": "9cd880ea34a1d6073493f6ed8263164477184baa"
+  },
+  {
+   "path": "doc/src/sgml/ref/vacuumdb.sgml",
+   "blob_sha1": "841aced3bd5a98762d75902a6d9972f16399deba"
+  },
+  {
+   "path": "doc/src/sgml/ref/values.sgml",
+   "blob_sha1": "4bf7bfdffee74e423834a0f6b8339f737e4e0ef4"
+  },
+  {
+   "path": "doc/src/sgml/reference.sgml",
+   "blob_sha1": "a3b743e8c1e7c1f4b1ffff6f13a155b4f7195e4e"
+  },
+  {
+   "path": "doc/src/sgml/regress.sgml",
+   "blob_sha1": "23ea93a387349574b08c0127eb41d3e2a7fde96c"
+  },
+  {
+   "path": "doc/src/sgml/replication-origins.sgml",
+   "blob_sha1": "bb0fb624d25ce542c45ce356ffaae3e25f5249c7"
+  },
+  {
+   "path": "doc/src/sgml/rowtypes.sgml",
+   "blob_sha1": "417ccb00ded90d5a9462547f05a2a5fe20632f3e"
+  },
+  {
+   "path": "doc/src/sgml/rules.sgml",
+   "blob_sha1": "be3d17c85258faff89a6ca1684768ab563f2aa7e"
+  },
+  {
+   "path": "doc/src/sgml/runtime.sgml",
+   "blob_sha1": "66367587b29053507cc34c1a7c502e2f8cb3e31e"
+  },
+  {
+   "path": "doc/src/sgml/seg.sgml",
+   "blob_sha1": "9be69e3609fa558d7a5db3b3221958d5f2ffa18c"
+  },
+  {
+   "path": "doc/src/sgml/sepgsql.sgml",
+   "blob_sha1": "620d0636e8a8d25999fff6859403eb2bf253d384"
+  },
+  {
+   "path": "doc/src/sgml/sourcerepo.sgml",
+   "blob_sha1": "0ed7f8a3feaa36334e46a2624cc4ed53df5ee15d"
+  },
+  {
+   "path": "doc/src/sgml/sources.sgml",
+   "blob_sha1": "5186d75d6164838c78fa71192fbb0c6720ec7a30"
+  },
+  {
+   "path": "doc/src/sgml/spgist.sgml",
+   "blob_sha1": "00432512de9a8e56c8436ceb6c0dfbeddc53ece9"
+  },
+  {
+   "path": "doc/src/sgml/spi.sgml",
+   "blob_sha1": "7581661fc4ac00fa8a757436875bf1ac52f24fd0"
+  },
+  {
+   "path": "doc/src/sgml/sslinfo.sgml",
+   "blob_sha1": "2a9c45a111bdf7398a711296e371ef47c217ed42"
+  },
+  {
+   "path": "doc/src/sgml/start.sgml",
+   "blob_sha1": "f4ae1d0fcf781df6c68816b9f19565432f69fce7"
+  },
+  {
+   "path": "doc/src/sgml/storage.sgml",
+   "blob_sha1": "e5b9f3f1ffa4966638d2f5465dfbeec9f924eaba"
+  },
+  {
+   "path": "doc/src/sgml/syntax.sgml",
+   "blob_sha1": "93ad71737f51383291b37bc1bf79e1ac59f81f0e"
+  },
+  {
+   "path": "doc/src/sgml/system-views.sgml",
+   "blob_sha1": "d38b42c5cd5c5c9c1712637c80b45560526985d3"
+  },
+  {
+   "path": "doc/src/sgml/tableam.sgml",
+   "blob_sha1": "6a6eb2b766540032a6ea34be604e2003195edd1c"
+  },
+  {
+   "path": "doc/src/sgml/tablefunc.sgml",
+   "blob_sha1": "808162b89b0b535756984da5646f62dc34f17b23"
+  },
+  {
+   "path": "doc/src/sgml/tablesample-method.sgml",
+   "blob_sha1": "c821941b71bc5d72444d662b59f7860a48170dfa"
+  },
+  {
+   "path": "doc/src/sgml/tcn.sgml",
+   "blob_sha1": "82afe9ada4be0944f002ce7861963ae17bcedeea"
+  },
+  {
+   "path": "doc/src/sgml/test-decoding.sgml",
+   "blob_sha1": "9b0719542789526f1c3063eae274b9d244b7f800"
+  },
+  {
+   "path": "doc/src/sgml/textsearch.sgml",
+   "blob_sha1": "1550be5695071bb8328a69700ad00648e7ae177d"
+  },
+  {
+   "path": "doc/src/sgml/trigger.sgml",
+   "blob_sha1": "6e1f370b213b3099939ce206d8f71633362a7ca3"
+  },
+  {
+   "path": "doc/src/sgml/tsm-system-rows.sgml",
+   "blob_sha1": "d960aa3e0fbc68b5789a87e4afaf689b89d939dd"
+  },
+  {
+   "path": "doc/src/sgml/tsm-system-time.sgml",
+   "blob_sha1": "df6e83a9236ea4e88a857b28e6a97763956ee761"
+  },
+  {
+   "path": "doc/src/sgml/typeconv.sgml",
+   "blob_sha1": "2874874248668830fe49a9e91d3bbe8768737974"
+  },
+  {
+   "path": "doc/src/sgml/unaccent.sgml",
+   "blob_sha1": "5cd716a2aa5655ce4e27ee0e69355b7c7e0c84a5"
+  },
+  {
+   "path": "doc/src/sgml/user-manag.sgml",
+   "blob_sha1": "2bff4e47d07f2c5030eb5ae0a560f85035165ea5"
+  },
+  {
+   "path": "doc/src/sgml/uuid-ossp.sgml",
+   "blob_sha1": "26bfb908daea184aaede42a7f6044e3e9da1cdc0"
+  },
+  {
+   "path": "doc/src/sgml/vacuumlo.sgml",
+   "blob_sha1": "26b764d54b7d0dcbbebb41e7d4fbf723155dad56"
+  },
+  {
+   "path": "doc/src/sgml/wal.sgml",
+   "blob_sha1": "6a38b53744d305765938037e3d595f8d25c711d0"
+  },
+  {
+   "path": "doc/src/sgml/xaggr.sgml",
+   "blob_sha1": "bdad8d3dc2b0528fece013df77213b5ce187ebef"
+  },
+  {
+   "path": "doc/src/sgml/xfunc.sgml",
+   "blob_sha1": "cf5810b3c160244ceb2400ab683325f146bc36a3"
+  },
+  {
+   "path": "doc/src/sgml/xindex.sgml",
+   "blob_sha1": "c753d8005acd49e0f07fd3cb0f5b984338646e3b"
+  },
+  {
+   "path": "doc/src/sgml/xml2.sgml",
+   "blob_sha1": "47650d9dfd703e2b71a2e8d7d9e7cc8f6aaadf06"
+  },
+  {
+   "path": "doc/src/sgml/xoper.sgml",
+   "blob_sha1": "98f4c5c4aa46ad2041b9865d6588addff5d55345"
+  },
+  {
+   "path": "doc/src/sgml/xplang.sgml",
+   "blob_sha1": "31d403c4806b74f1c30f1901e1d8f70fb4b11691"
+  },
+  {
+   "path": "doc/src/sgml/xtypes.sgml",
+   "blob_sha1": "e67e5bdf4c4acfdedfb57c2b35dc57e2773a04ae"
+  }
+ ]
+}

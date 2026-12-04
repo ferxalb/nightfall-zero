@@ -1,0 +1,51 @@
+name: f3b1-validate
+# No GPU, no Modal call, no acquisition. Canonical validation of the F3-B1 continuation experiment on CPU: workflow YAML, lint/format of the F3-B1 files,
+# the F3-B1 unit tests plus the full unit suite (test-only tensors/strings, torch required), imports of the Modal modules, the plan bounds and that the
+# unsigned authorization drafts are current.
+on:
+  push:
+    branches: ["claude/awesome-turing-mqlxi7"]
+    paths:
+      - ".github/workflows/f3b1-validate.yml"
+      - "infra/modal/f3b1*.py"
+      - "src/rina/training/**"
+      - "src/rina/data/**"
+      - "tests/unit/**"
+      - "scripts/f3b*.py"
+      - "research/f3b/**"
+      - "research/f3b1/**"
+      - "data/registry/sources.yaml"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: f3b1-validate
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: "Install uv, then the environment pinned by uv.lock (+ NumPy for the duplicate audit, outside the lock)"
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer
+          uv pip install "numpy==2.2.6"
+      - name: Workflow YAML and lint
+        run: |
+          set -e
+          uv run --frozen python -c "import yaml; [yaml.safe_load(open(f)) for f in ('.github/workflows/f3b1-validate.yml', '.github/workflows/f3b1.yml')]"
+          FILES="infra/modal/f3b1.py infra/modal/f3b1_plan.py src/rina/training/f3b1.py src/rina/training/f3b1_design.py src/rina/training/f3b_mix.py scripts/f3b_manifest.py scripts/f3b_process.py scripts/f3b1_authorization_draft.py tests/unit/test_f3b1.py tests/unit/test_f3b1_design.py tests/unit/test_f3b1_plan.py tests/unit/test_f3b_mix.py tests/unit/test_f3b_manifest.py"
+          uv run --frozen ruff check $FILES
+          uv run --frozen ruff format --check $FILES
+      - name: Full unit suite on CPU (torch required, nothing skipped silently)
+        run: RINA_REQUIRE_TORCH=1 uv run --frozen pytest -q -p no:cacheprovider
+      - name: Modal modules import, plan bounds, drafts current
+        run: |
+          set -e
+          uv run --frozen python -c "import infra.modal.f3b1 as m, infra.modal.f3b1_plan as p, json; print(json.dumps(p.budget_report(), indent=1))"
+          uv run --frozen python scripts/f3b1_authorization_draft.py --check
