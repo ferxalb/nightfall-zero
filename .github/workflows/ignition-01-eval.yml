@@ -1,0 +1,55 @@
+name: ignition-01-development-evaluation
+on:
+  push:
+    branches: [ignition-01]
+    paths: [research/ignition-01/EVAL]
+permissions:
+  contents: read
+concurrency:
+  group: ignition-01-development-evaluation
+  cancel-in-progress: false
+jobs:
+  evaluate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    env:
+      PYTHONPATH: src:.
+      OMP_NUM_THREADS: "2"
+      MKL_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install CPU inference tools
+        run: |
+          python -m pip install uv
+          uv sync --frozen --extra cloud --extra tokenizer
+          uv pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0'
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+      - name: Read private Modal files
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/ignition/before" "$RUNNER_TEMP/ignition/after" "$RUNNER_TEMP/ignition/tokenizer"
+          cd "$RUNNER_TEMP/ignition"
+          modal="$GITHUB_WORKSPACE/.venv/bin/modal"
+          parent=rina-f4-02-20261204/s20261212/g4_global_no_growth_matched_lr1e-4
+          candidate=$(jq -er '.file | select(test("^step-[0-9]{6}\\.pt$"))' "$GITHUB_WORKSPACE/research/ignition-01/EVAL")
+          "$modal" volume get nz-h1 "$parent/checkpoint.pt" before/checkpoint.pt
+          "$modal" volume get nz-h1 "$parent/manifest.json" before/manifest.json
+          "$modal" volume get nz-fi "ignition-01-20261204/$candidate" after/checkpoint.pt
+          "$modal" volume get nz-fi ignition-01-20261204/manifest.json after/manifest.json
+          "$modal" volume get nz-tokenizers tokenizer-bpe8192-f3/tokenizer.model tokenizer/tokenizer.model
+          "$modal" volume get nz-tokenizers tokenizer-bpe8192-f3/manifest.json tokenizer/manifest.json
+      - name: Evaluate fixed public development probes
+        run: |
+          .venv/bin/python scripts/ignition_dev_eval.py "$RUNNER_TEMP/ignition" "$RUNNER_TEMP/ignition-development.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ignition-01-development-aggregate
+          path: ${{ runner.temp }}/ignition-development.json
+          if-no-files-found: warn
