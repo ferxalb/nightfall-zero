@@ -1,5 +1,7 @@
 # F3-B / Genesis capability evaluation — status of 2026-12-03
 
+**Update 2026-12-04 (F3-B1 preparation, evaluation complete at commit 82d9967, results preserved unchanged):** corpus acquisition resumed from the verified quarantine archive (2,482 quarantined documents, 12.1 M new unique positions before review, 9.2 M with no automatic problem; admitted F3-B size still 0): [`acquisition-status.md`](acquisition-status.md). Pre-registered, unsigned, unlaunched: continued-pretraining protocol [`continuation-protocol.md`](continuation-protocol.md) and nucleus-sampling diagnostic [`sampling-protocol.md`](sampling-protocol.md). Two programming sources registered (pinned PEPs and Developer's Guide; frames in `frames/`). No paid job was run.
+
 Preserved F3-A results (unchanged, not reopened): L0 PASS 3/3 · L1 PASS 3/3 · L2 bigram supported · L2 trigram not supported · ESA-100 failed in all seeds · L5 deferred. F1, OPT-05, RS01 are closed; no router change, no architecture change, no RS02/OPT-06.
 
 ## 1. Capability evaluation (Phase 1): ready, NOT launched, NOT authorized

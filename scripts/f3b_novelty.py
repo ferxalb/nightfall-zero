@@ -15,12 +15,20 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from rina.data.learning.tokenizer import Tokenizer
+from rina.data.quality.checks import assess
 from rina.data.scale.audit import audit_rows
 from rina.data.scale.curate import curate_text
 
 HF_DATA = Path("data/f3/hf/data")
-SOURCES = ("pmc-oa-cloud", "govinfo-bills-118-scale", "cpython-docs-v3-10-0", "standard-ebooks-github")
-OUT = Path("research/f3b/novelty.json")
+SOURCES = (
+    "pmc-oa-cloud",
+    "govinfo-bills-118-scale",
+    "cpython-docs-v3-10-0",
+    "standard-ebooks-github",
+    "python-peps-02d07ca",
+    "python-devguide-7dcba58",
+)
+OUT = Path("research/f3b/novelty-v2.json")  # novelty.json (first F3-B session) is preserved unchanged
 
 
 def main() -> int:
@@ -56,7 +64,16 @@ def main() -> int:
             rows.append(
                 {"document_id": did, "split": "candidate", "text": text, "source_id": sid, "origin": "candidate"}
             )
-            meta[did] = {"source": sid, "domain": c["domain"], "chars": len(text), "bytes": len(text.encode())}
+            blocked = list(c.get("problems") or []) + [
+                f"quality:{f.split('(')[0]}" for f in assess(text, len(text.encode())).failures
+            ]
+            meta[did] = {
+                "source": sid,
+                "domain": c["domain"],
+                "chars": len(text),
+                "bytes": len(text.encode()),
+                "auto_blocked": blocked,
+            }
     t0 = time.perf_counter()
     report = audit_rows(
         rows, 0.8, progress=lambda i, n: print(f"{i}/{n}", file=sys.stderr, flush=True) if i % 500 == 0 else None
@@ -93,15 +110,28 @@ def main() -> int:
     )
     new_positions: Counter = Counter()
     new_by_domain: Counter = Counter()
+    elig_by_domain: Counter = Counter()
+    elig_by_source: Counter = Counter()
+    block_reasons: Counter = Counter()
     for r in rows:
         if r["origin"] == "candidate" and r["document_id"] not in flagged:
             n = max(0, len(tok.encode(r["text"])) - 1)  # unique supervised positions of one document
             new_positions[r["source_id"]] += n
             new_by_domain[meta[r["document_id"]]["domain"]] += n
+            blk = meta[r["document_id"]]["auto_blocked"]
+            for b in blk:
+                block_reasons[(r["source_id"], b.split("(")[0])] += 1
+            if not blk:
+                elig_by_domain[meta[r["document_id"]]["domain"]] += n
+                elig_by_source[r["source_id"]] += n
     out = {
         "new_unique_supervised_positions_after_dedup": sum(new_positions.values()),
         "new_unique_supervised_positions_by_source": dict(new_positions),
         "new_unique_supervised_positions_by_domain": dict(new_by_domain),
+        "new_and_no_automatic_problem_supervised_positions": sum(elig_by_domain.values()),
+        "new_and_no_automatic_problem_by_domain": dict(elig_by_domain),
+        "new_and_no_automatic_problem_by_source": dict(elig_by_source),
+        "automatic_block_reasons_among_new": {f"{k[0]}:{k[1]}": v for k, v in sorted(block_reasons.items())},
         "admitted_documents_compared": admitted,
         "candidates": len(meta),
         "audit_seconds": seconds,

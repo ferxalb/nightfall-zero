@@ -1,0 +1,188 @@
+{
+ "decision_inputs": {
+  "bytes_per_token_ratio_new_over_f3a_by_domain": {
+   "legal": 0.9950316389648082,
+   "narrative_essays": 0.9803643502321092,
+   "natural_sciences": 0.9737230405935791,
+   "programming": 0.9401302598111487
+  },
+  "coverage_min_over_domains": 1.0,
+  "roundtrip_failures_total": 0,
+  "unknown_tokens_total": 0
+ },
+ "f3a_train_reference": {
+  "legal": {
+   "byte_fallback_pieces": 0,
+   "byte_fallback_rate": 0.0,
+   "bytes": 4073426,
+   "bytes_per_token": 4.962013443420934,
+   "characters": 4073426,
+   "coverage": 1.0,
+   "covered_characters": 4073426,
+   "documents": 375,
+   "roundtrip_failures": 0,
+   "tokens": 820922,
+   "unknown": 0,
+   "unknown_rate": 0.0
+  },
+  "narrative_essays": {
+   "byte_fallback_pieces": 206,
+   "byte_fallback_rate": 7.638277857559466e-05,
+   "bytes": 10013520,
+   "bytes_per_token": 3.71291495593344,
+   "characters": 9795580,
+   "coverage": 1.0,
+   "covered_characters": 9795580,
+   "documents": 22,
+   "roundtrip_failures": 0,
+   "tokens": 2696943,
+   "unknown": 0,
+   "unknown_rate": 0.0
+  },
+  "natural_sciences": {
+   "byte_fallback_pieces": 0,
+   "byte_fallback_rate": 0.0,
+   "bytes": 7608040,
+   "bytes_per_token": 4.262797148961229,
+   "characters": 7582413,
+   "coverage": 1.0,
+   "covered_characters": 7582413,
+   "documents": 285,
+   "roundtrip_failures": 0,
+   "tokens": 1784753,
+   "unknown": 0,
+   "unknown_rate": 0.0
+  },
+  "programming": {
+   "byte_fallback_pieces": 0,
+   "byte_fallback_rate": 0.0,
+   "bytes": 5593776,
+   "bytes_per_token": 4.1192797967524575,
+   "characters": 5593494,
+   "coverage": 1.0,
+   "covered_characters": 5593494,
+   "documents": 286,
+   "roundtrip_failures": 0,
+   "tokens": 1357950,
+   "unknown": 0,
+   "unknown_rate": 0.0
+  }
+ },
+ "f3a_validation_reference": {
+  "bytes_per_token": 3.9152763688782786,
+  "unigram_cross_entropy_under_f3a_train_nats": null
+ },
+ "f3b_candidates": {
+  "legal": {
+   "by_source_documents": {
+    "govinfo-bills-118-scale": 995
+   },
+   "byte_fallback_pieces": 1,
+   "byte_fallback_rate": 4.20891718029486e-07,
+   "bytes": 11730714,
+   "bytes_per_token": 4.937360369172544,
+   "characters": 11730714,
+   "coverage": 1.0,
+   "covered_characters": 11730714,
+   "distinct_token_ids_used": 6716,
+   "documents": 995,
+   "f3a_train_domain_bytes_per_token": 4.962013443420934,
+   "roundtrip_failures": 0,
+   "tokens": 2375908,
+   "unigram_cross_entropy_under_f3a_train_nats": 7.7157714111281335,
+   "unknown": 0,
+   "unknown_rate": 0.0
+  },
+  "narrative_essays": {
+   "by_source_documents": {
+    "standard-ebooks-github": 33
+   },
+   "byte_fallback_pieces": 113,
+   "byte_fallback_rate": 2.485537689989662e-05,
+   "bytes": 16548575,
+   "bytes_per_token": 3.640009458240767,
+   "characters": 16177535,
+   "coverage": 1.0,
+   "covered_characters": 16177535,
+   "distinct_token_ids_used": 6154,
+   "documents": 33,
+   "f3a_train_domain_bytes_per_token": 3.71291495593344,
+   "roundtrip_failures": 0,
+   "tokens": 4546300,
+   "unigram_cross_entropy_under_f3a_train_nats": 7.320788516014053,
+   "unknown": 0,
+   "unknown_rate": 0.0
+  },
+  "natural_sciences": {
+   "by_source_documents": {
+    "pmc-oa-cloud": 802
+   },
+   "byte_fallback_pieces": 13379,
+   "byte_fallback_rate": 0.0025183966816420193,
+   "bytes": 22051068,
+   "bytes_per_token": 4.150783801320168,
+   "characters": 21968747,
+   "coverage": 1.0,
+   "covered_characters": 21968747,
+   "distinct_token_ids_used": 7334,
+   "documents": 802,
+   "f3a_train_domain_bytes_per_token": 4.262797148961229,
+   "roundtrip_failures": 0,
+   "tokens": 5312507,
+   "unigram_cross_entropy_under_f3a_train_nats": 7.94516776010479,
+   "unknown": 0,
+   "unknown_rate": 0.0
+  },
+  "programming": {
+   "by_source_documents": {
+    "python-devguide-7dcba58": 53,
+    "python-peps-02d07ca": 599
+   },
+   "byte_fallback_pieces": 1970,
+   "byte_fallback_rate": 0.0007204228918945111,
+   "bytes": 10589807,
+   "bytes_per_token": 3.872659585555704,
+   "characters": 10586866,
+   "coverage": 1.0,
+   "covered_characters": 10586866,
+   "distinct_token_ids_used": 7109,
+   "documents": 652,
+   "f3a_train_domain_bytes_per_token": 4.1192797967524575,
+   "roundtrip_failures": 0,
+   "tokens": 2734505,
+   "unigram_cross_entropy_under_f3a_train_nats": 7.775805365122379,
+   "unknown": 0,
+   "unknown_rate": 0.0
+  }
+ },
+ "f3b_candidates_total": {
+  "byte_fallback_pieces": 15463,
+  "bytes": 60920164,
+  "bytes_per_token": 4.0696952813840666,
+  "characters": 60463862,
+  "coverage": 1.0,
+  "covered_characters": 60463862,
+  "documents": 2482,
+  "roundtrip_failures": 0,
+  "tokens": 14969220,
+  "unknown": 0,
+  "unknown_rate": 0.0
+ },
+ "f3b_progress": {
+  "best_case_if_all_admitted": 21626338,
+  "f3a_train_unique_supervised_positions": 6659600,
+  "note": "candidates are quarantined: not reviewed, not admitted, not frozen. They count toward the target only after human review, a newly signed rule and a freeze; duplicates and held-out leakage will reduce them.",
+  "quarantined_candidate_supervised_positions": 14966738,
+  "remaining_to_target_best_case": 18373662,
+  "target_unique_supervised_positions": 40000000
+ },
+ "tokenizer": {
+  "algorithm": "SentencePiece BPE (frozen F3-A fit on the F3-A train split only; not refitted)",
+  "bound_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+  "identity_unchanged": true,
+  "model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+  "pad_id": 1,
+  "unk_id": 0,
+  "vocab": 8192
+ }
+}

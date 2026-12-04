@@ -16,7 +16,13 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 REPO = "ferxalb/nightfall-zero-f3b-quarantine"
-SOURCES = ("pmc-oa-cloud", "govinfo-bills-118-scale", "standard-ebooks-github")
+SOURCES = (
+    "pmc-oa-cloud",
+    "govinfo-bills-118-scale",
+    "standard-ebooks-github",
+    "python-peps-02d07ca",
+    "python-devguide-7dcba58",
+)
 WORK = Path("data/f3")
 OUT = Path("data/f3/f3b-upload")
 
@@ -27,7 +33,7 @@ pretty_name: Nightfall Zero F3-B quarantine (private)
 # QUARANTINE: unreviewed, unadmitted, not for training
 
 Raw store (SHA-256 addressed), extracted text and candidate logs acquired for F3-B through the registered, robots-reviewed, rate-limited adapters.
-Every document keeps its own license (CC BY / CC0 for PMC, US federal works for GovInfo, US public domain for Standard Ebooks) and attribution in
+Every document keeps its own license (CC BY / CC0 for PMC, US federal works for GovInfo, US public domain for Standard Ebooks, CC0 / public-domain dedication for the pinned Python PEPs and Developer's Guide) and attribution in
 `candidates.jsonl`. United States rights scope only. Nothing here has a human review decision or a signed rule; documents become training data only
 through a human `ReviewDecision`, a newly signed rule and a frozen snapshot. Duplicates of F3-A admitted documents are present and flagged in
 `research/f3b/novelty.json` of the code repository.

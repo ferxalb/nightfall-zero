@@ -1,0 +1,221 @@
+{
+ "repo": "python/devguide",
+ "commit": "7dcba58da8005e87929f8d3397a1f46ed5ade317",
+ "commit_date": "2022-11-28T01:51:26+00:00",
+ "tree_sha1": "7a4ef98e45f05238b70bb7829a8bff6e107632f3",
+ "derivation": "git ls-tree -r <commit> filtered by pattern \\.rst$",
+ "files": [
+  {
+   "path": "README.rst",
+   "blob_sha1": "f083d9d0fb4ac49a6733c5c1b0faae2c407977b1"
+  },
+  {
+   "path": "advanced-tools/clang.rst",
+   "blob_sha1": "d626c33ea727d2c85baa1e863059bbd3310fae56"
+  },
+  {
+   "path": "advanced-tools/coverity.rst",
+   "blob_sha1": "7c165a3126b29f021f0fc6154393bca813b238d4"
+  },
+  {
+   "path": "advanced-tools/gdb.rst",
+   "blob_sha1": "1ce4049f4723d71c701661152dc468f43b4492aa"
+  },
+  {
+   "path": "advanced-tools/index.rst",
+   "blob_sha1": "afa96741f31789e9845305754cf8b9cf1a0cd164"
+  },
+  {
+   "path": "core-developers/become-core-developer.rst",
+   "blob_sha1": "1c8ef74e72af2bac9b95e8b1862013b4ca2f0f59"
+  },
+  {
+   "path": "core-developers/committing.rst",
+   "blob_sha1": "be223ba83d222b7ebce1540175e8348202c1e778"
+  },
+  {
+   "path": "core-developers/developer-log.rst",
+   "blob_sha1": "5a7ff01ddebefda6052918811728ab719e34eb15"
+  },
+  {
+   "path": "core-developers/experts.rst",
+   "blob_sha1": "e7b80febcab0902a5b7355e0d6f782366544c17f"
+  },
+  {
+   "path": "core-developers/index.rst",
+   "blob_sha1": "cf743c405c761bb88712ac1b09329e4af4d8b27a"
+  },
+  {
+   "path": "core-developers/motivations.rst",
+   "blob_sha1": "1c813730dba8c4bb951fb02a709adebc96eeaced"
+  },
+  {
+   "path": "core-developers/responsibilities.rst",
+   "blob_sha1": "aec4b98cc793c8f2608004b5516ad4ac6bcf2a07"
+  },
+  {
+   "path": "developer-workflow/c-api.rst",
+   "blob_sha1": "d51814a0f7b17ab71d027c78fbe4a705cefa6556"
+  },
+  {
+   "path": "developer-workflow/communication-channels.rst",
+   "blob_sha1": "239855bb16aa7b1331029bb413f854d63cab0995"
+  },
+  {
+   "path": "developer-workflow/development-cycle.rst",
+   "blob_sha1": "593d61b951a9fb9c1eea91e9557b9daa6f080a3b"
+  },
+  {
+   "path": "developer-workflow/extension-modules.rst",
+   "blob_sha1": "3a5a759a53829222ca040c3ac411451331b6f96b"
+  },
+  {
+   "path": "developer-workflow/grammar.rst",
+   "blob_sha1": "7ff1ed12adfdec93a1e3774b254c7c92ffaec089"
+  },
+  {
+   "path": "developer-workflow/index.rst",
+   "blob_sha1": "bc90a832afea754e0711d25775f226cfcd0e6154"
+  },
+  {
+   "path": "developer-workflow/lang-changes.rst",
+   "blob_sha1": "7d663530c0be06e3b93b7076a87d558c70df77bf"
+  },
+  {
+   "path": "developer-workflow/porting.rst",
+   "blob_sha1": "fc0c915179c47fcdc189ff0632e9e17147dd5fb7"
+  },
+  {
+   "path": "developer-workflow/stdlib.rst",
+   "blob_sha1": "176c72679692ff41a278c5ccb7c1b557a0f6c352"
+  },
+  {
+   "path": "documentation/devguide.rst",
+   "blob_sha1": "fb6998856147be6c273eb84aa96178ff4e500fe3"
+  },
+  {
+   "path": "documentation/help-documenting.rst",
+   "blob_sha1": "c8e320ccd80eef272433151ad3ce3d2d8f2d5638"
+  },
+  {
+   "path": "documentation/index.rst",
+   "blob_sha1": "3f2512bcfb80c1d97cb0084ad8a57c5bb2d285e7"
+  },
+  {
+   "path": "documentation/markup.rst",
+   "blob_sha1": "47172eb3bc6792e68e9bbbf8b1a38afb9eddc52a"
+  },
+  {
+   "path": "documentation/start-documenting.rst",
+   "blob_sha1": "8a0db24045897f92c842383dce1840496cf0eede"
+  },
+  {
+   "path": "documentation/style-guide.rst",
+   "blob_sha1": "f5dfe45704f58fe4e340e8917f435166b38d644d"
+  },
+  {
+   "path": "documentation/translating.rst",
+   "blob_sha1": "74ca846f3cd9bdb2c291f74f79bfd92781905f60"
+  },
+  {
+   "path": "getting-started/fixing-issues.rst",
+   "blob_sha1": "70d33dd77f01e9161a9771076da0c955092a743c"
+  },
+  {
+   "path": "getting-started/getting-help.rst",
+   "blob_sha1": "456403a10c64133aaa090bdb91c04218aaf0fb4c"
+  },
+  {
+   "path": "getting-started/git-boot-camp.rst",
+   "blob_sha1": "c2ca538df143975eebb04964d269ae2354ff4c3b"
+  },
+  {
+   "path": "getting-started/index.rst",
+   "blob_sha1": "420f1231c93ba209dca3ecf473e400d630459ab4"
+  },
+  {
+   "path": "getting-started/pull-request-lifecycle.rst",
+   "blob_sha1": "fa6077d51d6d710edc8f28f6bc422faca75e8ff9"
+  },
+  {
+   "path": "getting-started/setup-building.rst",
+   "blob_sha1": "cd0f47c220a7f39ac7a2c6996740416d90911502"
+  },
+  {
+   "path": "index.rst",
+   "blob_sha1": "1f8a2ce2c6e0411f2bc36726ea2519a88f0ed811"
+  },
+  {
+   "path": "internals/compiler.rst",
+   "blob_sha1": "0e31e1be47c5e8051d43337a16bcc8a22462a65f"
+  },
+  {
+   "path": "internals/exploring.rst",
+   "blob_sha1": "f27c150c0e9072723738383b2cbbbfde3f7d20d9"
+  },
+  {
+   "path": "internals/garbage-collector.rst",
+   "blob_sha1": "e79a746837d3217e2e9fdf5f0959ecba8863a643"
+  },
+  {
+   "path": "internals/index.rst",
+   "blob_sha1": "ce04c665c15223cfa630c61fbff477cf8b51e439"
+  },
+  {
+   "path": "internals/parser.rst",
+   "blob_sha1": "df5f2344456bacba74282b12db22b15d7a1d9b13"
+  },
+  {
+   "path": "testing/buildbots.rst",
+   "blob_sha1": "e9ccbcab0bd1575e74d190b67b71b45bd8fac292"
+  },
+  {
+   "path": "testing/coverage.rst",
+   "blob_sha1": "48c92899358cd6f2bc5f72ec6764feaf912ca106"
+  },
+  {
+   "path": "testing/index.rst",
+   "blob_sha1": "4a7247c985ba43e52abaf5eab4d9fc01707ec3a0"
+  },
+  {
+   "path": "testing/new-buildbot-worker.rst",
+   "blob_sha1": "53c186ea736f3caa1ffcd53affb2426d23923538"
+  },
+  {
+   "path": "testing/run-write-tests.rst",
+   "blob_sha1": "b1813be9c2869688d033d4ede259081743f0fb16"
+  },
+  {
+   "path": "testing/silence-warnings.rst",
+   "blob_sha1": "e32da9a9c3c9a685e9e893b159c8f8ca22da584a"
+  },
+  {
+   "path": "triage/github-bpo-faq.rst",
+   "blob_sha1": "d69d04fc9cc85ef7effe542cc1830f2e5b568489"
+  },
+  {
+   "path": "triage/index.rst",
+   "blob_sha1": "b2ae1c5737d30724e72fb3a2b8a277240802cf7c"
+  },
+  {
+   "path": "triage/issue-tracker.rst",
+   "blob_sha1": "976cf1891f57f4f0637e65518054ed46944ca914"
+  },
+  {
+   "path": "triage/labels.rst",
+   "blob_sha1": "e749c700a0322b29111686f0c467b4c25b4e1b70"
+  },
+  {
+   "path": "triage/triage-team.rst",
+   "blob_sha1": "6bd530c05bc547cbe572d2a795c08980918bfa7e"
+  },
+  {
+   "path": "triage/triaging.rst",
+   "blob_sha1": "0fcb7f588902aa2865f49ee2e3720d39cba4ee7e"
+  },
+  {
+   "path": "versions.rst",
+   "blob_sha1": "c4e1b049f38cab6b3c9d871ae61f443a3796842a"
+  }
+ ]
+}

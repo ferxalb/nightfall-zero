@@ -94,3 +94,39 @@ sources:
     min_interval_seconds: 2.0
     registered_by: ferxalbs (owner) by F3 directive 2026-12-03 ("Existing GovInfo sources with applicable document-level exclusions")
     registered_on: "2026-12-03"
+
+  # ---- F3-B sources (registered 2026-12-03 under the F3-B continuation directive; permit ACQUISITION into quarantine only) ----
+  - source_id: python-peps-02d07ca
+    description: >-
+      Python Enhancement Proposals (python/peps, pep-NNNN.rst|txt) pinned to commit 02d07ca846c48e8fe87ac640a2795410ec672d9e
+      (2022-11-29, tree 752abbbc08175a5d7d658074212670a56b78af4a). Frame = committed git ls-tree listing (research/f3b/frames); each fetched
+      file must match its git blob SHA-1. Human-authored design documents about programming-language and runtime behaviour.
+    allowed_hosts: [raw.githubusercontent.com]
+    allowed_content_types: [text/plain]
+    license_hint: >-
+      Per document, from its own Copyright section. PEP 1 / PEP 12 at the pinned commit: "This document is placed in the public domain or
+      under the CC0-1.0-Universal license, whichever is more permissive." Only documents that state CC0-1.0-Universal get license id
+      CC0-1.0; documents with only a "public domain" dedication are recorded with a blocking problem (no supported license id; owner decision).
+    rights_policy_url: https://peps.python.org/pep-0001/
+    robots_reviewed: true  # raw.githubusercontent.com/robots.txt returns 404 (read 2026-12-03); pinned-commit raw file URLs only
+    max_bytes: 2000000
+    min_interval_seconds: 1.0
+    registered_by: >-
+      ferxalbs (owner) by F3-B directive 2026-12-03 ("Investigate and register additional historical programming documentation sources with
+      verified rights and revisions"); PEP 1 and PEP 12 Copyright sections read at the pinned commit by Claude Code on the owner's behalf
+    registered_on: "2026-12-03"
+  - source_id: python-devguide-7dcba58
+    description: >-
+      Python Developer's Guide (python/devguide, *.rst) pinned to commit 7dcba58da8005e87929f8d3397a1f46ed5ade317 (2022-11-28, tree
+      7a4ef98e45f05238b70bb7829a8bff6e107632f3). Frame = committed git ls-tree listing; each file must match its git blob SHA-1.
+    allowed_hosts: [raw.githubusercontent.com]
+    allowed_content_types: [text/plain]
+    license_hint: >-
+      Repository LICENSE at the pinned commit is "CC0 1.0 Universal" (fetched and checked at acquisition; the run fails otherwise).
+      Per-page third-party rights markers quarantine documents for an individual human decision.
+    rights_policy_url: https://github.com/python/devguide/blob/7dcba58da8005e87929f8d3397a1f46ed5ade317/LICENSE
+    robots_reviewed: true  # raw.githubusercontent.com/robots.txt returns 404 (read 2026-12-03)
+    max_bytes: 2000000
+    min_interval_seconds: 1.0
+    registered_by: ferxalbs (owner) by F3-B directive 2026-12-03; LICENSE read by Claude Code on the owner's behalf
+    registered_on: "2026-12-03"
