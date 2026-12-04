@@ -302,6 +302,23 @@ def gpu_growth_integrity_remote(expected_source_sha256: str | None = None) -> di
     return {"source_tree": src, "hardware": hw, "environment": env, "result": checks.plain(growth_gate.run("cuda"))}
 
 
+@_fn("gpu_f5_profile")
+def gpu_f5_profile_remote(expected_source_sha256: str | None = None) -> dict:
+    import torch
+
+    from infra.modal import f5_profile
+
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    hw = checks.plain(checks.gpu_hardware(allow_bf16=False))
+    env = checks.plain(checks.env_report())
+    return {"source_tree": src, "hardware": hw, "environment": env, "result": checks.plain(f5_profile.run("cuda"))}
+
+
+RESULT_DIRS = {"gpu_f5_profile": "research/f5/results"}  # default research/f4/results (F4-00-R evidence)
+
+
 def _save_result(job: str, source_sha256: str, payload: dict) -> Path:
     """Versioned JSON evidence of one run (F4-00-R): research/f4/results/<job>-<tree12>-<UTC>.json, never overwritten.
     Not in the source tree digest (only checks.F4_EVIDENCE_FILES are), so writing it changes no binding."""
@@ -309,7 +326,8 @@ def _save_result(job: str, source_sha256: str, payload: dict) -> Path:
     from datetime import UTC, datetime
 
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
-    out = _REPO / "research/f4/results" / f"{job}-{source_sha256[:12]}-{stamp}.json"
+    out = _REPO / RESULT_DIRS.get(job, "research/f4/results") / f"{job}-{source_sha256[:12]}-{stamp}.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
     with out.open("x", encoding="utf-8") as f:  # exclusive create: append-only evidence
         record = {"job": job, "plan_sha256": JOBS[job].digest(), "source_tree_sha256": source_sha256, **payload}
         json.dump(record, f, indent=1)
@@ -359,6 +377,16 @@ def run_job(job: str, authorization: str) -> None:
         result = _run_recorded(job, cpu_test_suite_remote, local["sha256"])
         assert result["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
         print(json.dumps({k: v for k, v in result.items() if k not in ("pytest_stdout", "junit_xml")}, indent=2))
+    elif job == "gpu_f5_profile":
+        import json
+
+        local = checks.source_digest(_REPO)
+        approved = json.loads(Path(authorization).read_text()).get("source_tree_sha256")
+        if approved != local["sha256"]:  # F5 A0 REQUIRES a tree binding
+            raise PermissionError(f"source tree {local['sha256']} differs from the approved {approved}")
+        result = _run_recorded(job, gpu_f5_profile_remote, local["sha256"])
+        assert result["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
+        print(json.dumps({"hardware": result["hardware"], "rows": result["result"]["rows"]}, indent=2))
     elif job == "gpu_growth_integrity":
         import json
 

@@ -28,6 +28,11 @@ its own owner authorization.
 - Unsigned draft: `research/f4/f4-02-publish-authorization.draft.json`, made by `make_f4_02_publish_draft.py`.
 - New tag `f4-02-20261204`. The 3 F3-A and 21 F4-01 hub checkpoints are verified unchanged before and after.
 - Expected cost USD 0.021, worst case 0.063 (CPU).
+- Re-checked 2026-12-04 (F5 amendment session): the draft still binds the current plan digest, checkpoint manifest and job
+  sources, and `require_approval` refuses it unsigned.
+- Launch route, independent of every other job: the owner signs a copy of the draft and names it in
+  `research/f4/LAUNCH-F4-02-PUBLISH` as `{"publish": "<path>"}`. That push runs `.github/workflows/f4-02-publish.yml`, which
+  verifies the approval locally first, then publishes and keeps the evidence. Nothing is signed or launched.
 
 ## Consolidated (kept, maintained)
 

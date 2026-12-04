@@ -286,3 +286,23 @@ JOBS['gpu_f2_acceptance'] = JobPlan(
     'A100-80GB FP32 TF32-off: F2 engine exact resume and canonical B64 T512 AdamW validation; '
     'isolated test fixtures only, no corpus admission or learning checkpoint; no retries',
 )
+
+# F5 A0 profiling (prepared 2026-12-04; NOT launched). Body: infra/modal/f5_profile.py; research/f5/ pre-registration.
+JOBS["gpu_f5_profile"] = JobPlan(
+    "gpu-f5-profile",
+    "gpu",
+    GPU_ID_A100_80GB,
+    1,
+    2.0,
+    16.0,
+    300,
+    900,
+    0,
+    0.0,
+    0.0,
+    "SEPARATE F5 authorization, BEFORE any F5 training: infra.modal.f5_profile.run on cuda, FP32 TF32 off; "
+    "per F5 arm 5+45 AdamW steps at B64 T512 on a THROWAWAY random-init model with random-token test tensors "
+    "(step time, tokens/s, peak "
+    "memory, forward FLOPs/token) and the SEI->dense-HiRes parity check; no data, no snapshot, no checkpoint, weights "
+    "discarded; non-finite loss or failed parity raises; hard timeout 900 s; no retries",
+)

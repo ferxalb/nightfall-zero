@@ -1,0 +1,91 @@
+name: f5-a0
+# F5 A0 profiling on ONE A100-80GB (JOBS["gpu_f5_profile"], body infra/modal/f5_profile.py): throwaway random-init models,
+# random-token test tensors, no data, no checkpoint. It is NOT F5 training: no training authorization is implied.
+# INDEPENDENT authorization: runs ONLY when research/f5/LAUNCH-A0 changes on this branch. That file names ONE owner-signed
+# copy of research/f5/authorization-a0-profile.draft.json: {"a0": "<path>"}. Verified locally (no Modal call) first:
+# plan digest, source-tree binding, and worst case <= the signed A0 limit.
+on:
+  push:
+    branches: ["claude/quirky-brown-b3lrqk"]
+    paths: ["research/f5/LAUNCH-A0"]
+permissions:
+  contents: write
+concurrency:
+  group: f5
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  PYTHONPATH: src:.
+  EV: research/f5/results/ci-${{ github.run_id }}
+defaults:
+  run:
+    shell: bash
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Environment
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then echo "Modal token secrets missing"; exit 1; fi
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer --extra scale
+          mkdir -p "$EV"
+      - name: Preflight (no Modal call)
+        run: |
+          uv run --frozen python - <<'PY'
+          import json, os
+          from decimal import Decimal
+          from pathlib import Path
+          from infra.modal import checks
+          from infra.modal.jobs import JOBS
+          from infra.modal.plan import require_authorization
+          L = json.loads(Path("research/f5/LAUNCH-A0").read_text())
+          plan = JOBS["gpu_f5_profile"]
+          require_authorization(plan, Path(L["a0"]))
+          a = json.loads(Path(L["a0"]).read_text())
+          tree = checks.source_digest(Path("."))["sha256"]
+          assert a["source_tree_sha256"] == tree, ("tree", tree)
+          assert Decimal(str(round(plan.worst_case_usd(), 4))) <= Decimal(a["a0_limit_usd"]), "worst case above the signed A0 limit"
+          Path(os.environ["EV"], "preflight.json").write_text(json.dumps({"launch": L, "source_tree_sha256": tree,
+              "plan": json.loads(plan.report())}, indent=1))
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              f.write(f"AUTH_A0={L['a0']}\n")
+          print("PREFLIGHT OK", tree)
+          PY
+          uv run --frozen python -m modal app list --json > "$EV/modal-apps-before.json"
+      - name: A0 — F5 profile on ONE A100-80GB
+        run: |
+          uv run --frozen python -m modal run -m infra.modal.app::run_job --job gpu_f5_profile --authorization "$AUTH_A0" 2>&1 | tee "$EV/a0.out"
+          uv run --frozen python - <<'PY'
+          import json, sys
+          from pathlib import Path
+          from infra.modal import checks
+          tree = checks.source_digest(Path("."))["sha256"]
+          files = sorted(Path("research/f5/results").glob(f"gpu_f5_profile-{tree[:12]}-*.json"))
+          if not files:
+              sys.exit("no gpu_f5_profile evidence written: STOP")
+          r = json.loads(files[-1].read_text())
+          ok = bool(r.get("ok")) and bool(r.get("result", {}).get("result", {}).get("ok"))
+          print(files[-1], "A0 ok:", ok)
+          sys.exit(0 if ok else 1)
+          PY
+      - name: Billing view
+        if: always()
+        run: |
+          { uv run --frozen python -m modal app list --json || true; } > "$EV/modal-apps-after.json" 2>&1
+          { uv run --frozen python -m modal billing report --for today --json || true; } > "$EV/billing-today.json" 2>&1
+      - name: Preserve evidence (no checkpoints, no corpus text)
+        if: always()
+        run: |
+          git config user.name "f5-ci"; git config user.email "f5-ci@users.noreply.github.com"
+          for f in "$EV" research/f5/results/gpu_f5_profile-*.json; do
+            if [ -e "$f" ]; then git add "$f"; fi
+          done
+          git commit -m "test(f5): A0 profiling evidence from CI run ${{ github.run_id }} (outcome: ${{ job.status }})" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

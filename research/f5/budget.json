@@ -1,48 +1,139 @@
 {
  "assumptions": {
-  "tokens_per_arm": 10000000,
+  "n_train_tokens": 10000000,
   "seeds": 3,
   "f1_seconds_per_10M_tokens": 70.0,
-  "overhead_per_job_s": 250.0,
   "flop_ratio_floor": 0.6,
+  "overhead_per_job_s": 250.0,
+  "overhead_per_run_s": 40.0,
+  "sweep_fraction_of_main_compute": 0.25,
+  "lrs": [
+   0.0003,
+   0.001,
+   0.003
+  ],
   "rate": "A100-80GB 0.000747 USD/s x 1.15 region multiplier + CPU/memory, infra/modal/plan.py"
  },
- "phases": {
-  "A0 profile (throughput, memory, 50 steps per arm, all 11 arms, 1 seed)": {
-   "jobs": 1,
-   "est_s_per_job": 300,
-   "timeout_s": 900,
-   "expected_usd": 0.329,
-   "worst_case_usd": 0.887
+ "A0 profile (registered job gpu_f5_profile)": {
+  "plan_sha256": "58f75f9c6eef0413c3d6964af1798f1b4770b6055fcada562494ff9905e9fa17",
+  "expected_usd": 0.243,
+  "worst_case_usd": 0.728
+ },
+ "A primary (6 arms, equal compute, sweep + 3 seeds)": {
+  "compute_per_arm_F1_token_equivalents": 4094243,
+  "tokens_per_arm": {
+   "F1": 4094243,
+   "Thin-128": 10000000,
+   "HiNorm-128": 10000000,
+   "UT-128/384": 8343875,
+   "UT-128/384-SEI-r32": 9379444,
+   "EC-256/512": 3365027
   },
-  "A primary: 6 arms x 3 seeds, 10M tokens per arm": {
+  "est_train_seconds_per_arm": {
+   "F1": 28.7,
+   "Thin-128": 42.0,
+   "HiNorm-128": 42.0,
+   "UT-128/384": 35.0,
+   "UT-128/384-SEI-r32": 39.4,
+   "EC-256/512": 28.7
+  },
+  "lr_sweep": {
+   "runs_expected": 21.0,
+   "runs_worst": 24,
+   "est_s_expected": 1278,
+   "est_s_worst": 1425,
+   "expected_usd": 1.239,
+   "worst_case_usd": 2.701
+  },
+  "main": {
    "jobs": 3,
-   "est_s_per_job": 601,
-   "timeout_s": 1202,
-   "expected_usd": 1.827,
-   "worst_case_usd": 3.504
+   "est_s_per_job": 705,
+   "expected_usd": 2.117,
+   "worst_case_usd": 4.084
   },
-  "B controls (only if A is judged): 5 arms x 3 seeds": {
+  "expected_usd": 3.356,
+  "worst_case_usd": 6.785
+ },
+ "B controls (8 arms, only after A is judged)": {
+  "compute_per_arm_F1_token_equivalents": 4906884,
+  "tokens_per_arm": {
+   "UT-128/512": 9476839,
+   "UT-128/384-block": 10000000,
+   "HiNorm-256": 4906884,
+   "F1-dense": 4911042,
+   "EC-dense": 4035739,
+   "F1-loop1": 6219599,
+   "EC-loop1": 5256952,
+   "EC-256/512-paper": 4032931
+  },
+  "est_train_seconds_per_arm": {
+   "UT-128/512": 39.8,
+   "UT-128/384-block": 42.0,
+   "HiNorm-256": 34.3,
+   "F1-dense": 34.3,
+   "EC-dense": 34.3,
+   "F1-loop1": 34.3,
+   "EC-loop1": 34.3,
+   "EC-256/512-paper": 34.3
+  },
+  "lr_sweep": {
+   "runs_expected": 28.0,
+   "runs_worst": 32,
+   "est_s_expected": 1621,
+   "est_s_worst": 1817,
+   "expected_usd": 1.558,
+   "worst_case_usd": 3.43
+  },
+  "main": {
    "jobs": 3,
-   "est_s_per_job": 610,
-   "timeout_s": 1220,
-   "expected_usd": 1.852,
-   "worst_case_usd": 3.554
+   "est_s_per_job": 857,
+   "expected_usd": 2.541,
+   "worst_case_usd": 4.932
   },
-  "A sensitivity: 20M tokens per arm (if v2 is larger)": {
+  "expected_usd": 4.099,
+  "worst_case_usd": 8.362
+ },
+ "A sensitivity: 20M train tokens": {
+  "compute_per_arm_F1_token_equivalents": 8188487,
+  "tokens_per_arm": {
+   "F1": 8188487,
+   "Thin-128": 20000000,
+   "HiNorm-128": 20000000,
+   "UT-128/384": 16687751,
+   "UT-128/384-SEI-r32": 18758888,
+   "EC-256/512": 6730055
+  },
+  "est_train_seconds_per_arm": {
+   "F1": 57.3,
+   "Thin-128": 84.0,
+   "HiNorm-128": 84.0,
+   "UT-128/384": 70.1,
+   "UT-128/384-SEI-r32": 78.8,
+   "EC-256/512": 57.3
+  },
+  "lr_sweep": {
+   "runs_expected": 21.0,
+   "runs_worst": 24,
+   "est_s_expected": 1467,
+   "est_s_worst": 1641,
+   "expected_usd": 1.414,
+   "worst_case_usd": 3.102
+  },
+  "main": {
    "jobs": 3,
-   "est_s_per_job": 952,
-   "timeout_s": 1904,
-   "expected_usd": 2.806,
-   "worst_case_usd": 5.462
+   "est_s_per_job": 921,
+   "expected_usd": 2.72,
+   "worst_case_usd": 5.289
   },
-  "checkpoint publication (CPU)": {
-   "expected_usd": 0.021,
-   "worst_case_usd": 0.063
-  }
+  "expected_usd": 4.134,
+  "worst_case_usd": 8.392
+ },
+ "checkpoint publication (CPU)": {
+  "expected_usd": 0.021,
+  "worst_case_usd": 0.063
  },
  "total_A0_A_B_publish": {
-  "expected_usd": 4.03,
-  "worst_case_usd": 8.01
+  "expected_usd": 7.72,
+  "worst_case_usd": 15.94
  }
 }
