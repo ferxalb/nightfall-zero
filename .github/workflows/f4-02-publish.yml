@@ -5,7 +5,7 @@ name: f4-02-publish
 # The approval is verified locally (no Modal call) before anything is launched; the job re-verifies hub sha256 after upload.
 on:
   push:
-    branches: ["claude/quirky-brown-b3lrqk"]
+    branches: ["main", "claude/rina-genesis-functional-hnxhud", "claude/quirky-brown-b3lrqk"]
     paths: ["research/f4/LAUNCH-F4-02-PUBLISH"]
 permissions:
   contents: write
