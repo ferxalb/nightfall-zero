@@ -1,0 +1,81 @@
+{
+  "suite": "public-development",
+  "knowledge_sha256": "2949fe9d37af00694769f0dd2c90f00d86f9831cd9487a1fd22ccf2b7c2ebd10",
+  "code_tasks_sha256": "66f84ec8445b4750d1f683d6241ff8814eddf8743ca66536047db16753b1f041",
+  "checkpoints": {
+    "before": {
+      "sha256": "0881c9b65b7ffe7e8a647e8c1ef70846e3313c9c3b2f407a209671156329fd05",
+      "knowledge": {
+        "accuracy": 0.36363636363636365,
+        "n": 55,
+        "ci95": [
+          0.24930349342940838,
+          0.49577481851316285
+        ],
+        "p_vs_chance": 0.04047660458056183,
+        "chance": 0.25,
+        "by_domain": {
+          "legal": {
+            "accuracy": 0.7,
+            "n": 10
+          },
+          "narrative_essays": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          },
+          "natural_sciences": {
+            "accuracy": 0.2,
+            "n": 15
+          },
+          "programming": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          }
+        }
+      },
+      "code": {
+        "pass_at_1_greedy": 0.0,
+        "pass_at_k_sampled": 0.0,
+        "k": 10,
+        "n": 30
+      }
+    },
+    "after": {
+      "sha256": "b7acae501ffd0ed863487ee1ca38ee9bbe148252c2a3201ec6f7e13f2efeab99",
+      "knowledge": {
+        "accuracy": 0.32727272727272727,
+        "n": 55,
+        "ci95": [
+          0.21812895688825168,
+          0.45897023823900523
+        ],
+        "p_vs_chance": 0.12289852270091566,
+        "chance": 0.25,
+        "by_domain": {
+          "legal": {
+            "accuracy": 0.6,
+            "n": 10
+          },
+          "narrative_essays": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          },
+          "natural_sciences": {
+            "accuracy": 0.13333333333333333,
+            "n": 15
+          },
+          "programming": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          }
+        }
+      },
+      "code": {
+        "pass_at_1_greedy": 0.0,
+        "pass_at_k_sampled": 0.0,
+        "k": 10,
+        "n": 30
+      }
+    }
+  }
+}
