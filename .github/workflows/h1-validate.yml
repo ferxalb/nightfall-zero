@@ -1,0 +1,42 @@
+name: h1-validate
+# No GPU, no Modal call. CPU validation of the H1 harness, growth and plan bounds (torch required, test-only tensors).
+on:
+  push:
+    branches: ["claude/happy-tesla-fpbmik"]
+    paths:
+      - ".github/workflows/h1*.yml"
+      - "infra/modal/h1*.py"
+      - "src/rina/architecture/**"
+      - "src/rina/training/h1.py"
+      - "tests/unit/test_h1.py"
+      - "tests/unit/test_growth.py"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: h1-validate
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer
+      - name: Lint, plan bounds, Modal module import
+        run: |
+          set -e
+          uv run --frozen python -c "import yaml; [yaml.safe_load(open(f)) for f in ('.github/workflows/h1-validate.yml', '.github/workflows/h1.yml')]"
+          F="src/rina/architecture/growth.py src/rina/training/h1.py infra/modal/h1.py infra/modal/h1_plan.py tests/unit/test_h1.py tests/unit/test_growth.py"
+          uv run --frozen ruff check $F
+          uv run --frozen ruff format --check $F
+          uv run --frozen python -c "import infra.modal.h1 as m, infra.modal.h1_plan as p, json; print(json.dumps(p.budget_report(), indent=1))"
+      - name: H1 and growth tests, then the full unit suite
+        run: |
+          uv run --frozen pytest -q -p no:cacheprovider tests/unit/test_h1.py tests/unit/test_growth.py tests/unit/test_foundation.py
+          RINA_REQUIRE_TORCH=1 uv run --frozen pytest -q -p no:cacheprovider
