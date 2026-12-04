@@ -1,0 +1,18 @@
+[
+  {
+    "app_id": "ap-89oxnABoLPTpkmoBPAHxv0",
+    "description": "nightfall-zero-f4-02-publish",
+    "state": "stopped",
+    "tasks": "1",
+    "created_at": "2026-12-04 19:47:01+00:00",
+    "stopped_at": "2026-12-04 19:47:56+00:00"
+  },
+  {
+    "app_id": "ap-NfB3gY6AzOgHJSaD1bifR1",
+    "description": "nightfall-zero",
+    "state": "ephemeral",
+    "tasks": "0",
+    "created_at": "2026-12-04 19:47:00+00:00",
+    "stopped_at": null
+  }
+]

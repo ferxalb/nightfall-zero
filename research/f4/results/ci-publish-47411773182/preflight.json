@@ -1,0 +1,9 @@
+{
+ "launch": {
+  "publish": "research/f4/f4-02-publish-authorization.signed.json"
+ },
+ "tag": "f4-02-20261204",
+ "plan_sha256": "0523e1b4a60068fa132a3ee8409986425efda4450a6204397ab7cd5d49c2ed12",
+ "manifest_sha256": "20444fcb3db8aac1852b21baa93237299df180a10e4ba8fbcbdd31e03f9abb38",
+ "worst_case_usd": 0.06314399999999999
+}

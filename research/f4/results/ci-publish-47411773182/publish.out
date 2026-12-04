@@ -1,0 +1,2215 @@
+✓ Initialized. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-89oxnABoLPTpkmoBPAHxv0
+✓ Created objects.
+├── ✓ Uploaded /home/runner/work/nightfall-zero/nightfall-zero/infra
+└── ✓ Created Function publish_remote.
+
+[1AProcessing Files (0 / 0)                : |          |  0.00B /  0.00B            
+
+[1A
+[1ANew Data Upload                         : |          |  0.00B /  0.00B            [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+[1AProcessing Files (2 / 12)               :  16%|█▌        |  134MB /  833MB, 13.0MB/s  
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          |   201B / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:   1%|          |  560kB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   1%|          |  560kB / 76.6MB            [A[A[A[A[A[A[A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          |   201B / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:   1%|          |  560kB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   1%|          |  560kB / 76.6MB            [A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  24%|██▍       |  202MB /  833MB, 19.3MB/s  
+
+[1A
+[1ANew Data Upload                         :   0%|          | 1.12MB /  603MB,  108kB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 2.81kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  11%|█         | 7.29MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  10%|█         | 7.84MB / 76.6MB            [A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  26%|██▌       |  216MB /  833MB, 20.2MB/s  
+
+[1A
+[1ANew Data Upload                         :   3%|▎         | 15.1MB /  603MB, 1.45MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 5.03kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  28%|██▊       | 18.5MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  18%|█▊        | 14.0MB / 76.6MB            [A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  28%|██▊       |  233MB /  833MB, 21.3MB/s  
+
+[1A
+[1ANew Data Upload                         :   5%|▌         | 32.5MB /  603MB, 3.07MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 7.84kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+  ...growth_matched_lr1e-4/checkpoint.pt:  49%|████▊     | 32.5MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  28%|██▊       | 21.8MB / 76.6MB            [A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  31%|███       |  255MB /  833MB, 22.9MB/s  
+
+[1ANew Data Upload                         :   9%|▉         | 54.3MB /  603MB, 5.06MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 10.3kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  64%|██████▍   | 43.2MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  37%|███▋      | 28.6MB / 76.6MB            [A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  33%|███▎      |  273MB /  833MB, 24.0MB/s  
+
+[1A
+[1ANew Data Upload                         :  12%|█▏        | 71.7MB /  603MB, 6.58MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 13.7kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  81%|████████  | 54.4MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  50%|████▉     | 38.1MB / 76.6MB            [A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  35%|███▌      |  293MB /  833MB, 25.4MB/s  
+
+[1A
+[1ANew Data Upload                         :  15%|█▌        | 92.4MB /  603MB, 8.36MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 16.1kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  95%|█████████▌| 63.9MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  58%|█████▊    | 44.8MB / 76.6MB            [A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  37%|███▋      |  310MB /  833MB, 26.3MB/s  
+
+[1A
+[1ANew Data Upload                         :  18%|█▊        |  109MB /  603MB, 9.67MB/s  [A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:   6%|▌         | 3.95MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 18.7kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  68%|██████▊   | 52.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:   6%|▌         | 3.95MB / 67.0MB            [A[A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  39%|███▉      |  324MB /  833MB, 27.0MB/s  
+
+[1A
+[1ANew Data Upload                         :  20%|██        |  123MB /  603MB, 10.8MB/s  [A
+
+  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 22.1kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  80%|████████  | 61.6MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  20%|██        | 13.5MB / 67.0MB            [A[A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  41%|████      |  343MB /  833MB, 28.2MB/s  
+
+[1A
+[1ANew Data Upload                         :  24%|██▎       |  142MB /  603MB, 12.3MB/s  [A
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 24.1kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  36%|███▌      | 24.3MB / 67.0MB            [A[A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  43%|████▎     |  359MB /  833MB, 29.0MB/s  
+
+[1A
+[1ANew Data Upload                         :  26%|██▌       |  158MB /  603MB, 13.5MB/s  [A
+
+
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   5%|▌         | 3.96MB / 76.6MB            [A[A[A[A[A[A[A[A[A
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 24.1kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  55%|█████▍    | 36.7MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   5%|▌         | 3.96MB / 76.6MB            [A[A[A[A[A[A[A[A[A
+[1AProcessing Files (3 / 12)               :  45%|████▌     |  376MB /  833MB, 29.8MB/s  
+
+[1ANew Data Upload                         :  29%|██▉       |  175MB /  603MB, 14.7MB/s  [A
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 24.1kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  69%|██████▉   | 46.3MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  15%|█▍        | 11.3MB / 76.6MB            [A[A[A[A[A[A[A[A[A
+[1AProcessing Files (4 / 12)               :  47%|████▋     |  393MB /  833MB, 30.7MB/s  
+
+[1ANew Data Upload                         :  32%|███▏      |  192MB /  603MB, 15.9MB/s  [A
+
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:   1%|          |  566kB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:   1%|          |  564kB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 24.1kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  88%|████████▊ | 58.7MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  18%|█▊        | 13.6MB / 76.6MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:   1%|          |  566kB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:   1%|          |  564kB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (4 / 12)               :  49%|████▉     |  408MB /  833MB, 31.4MB/s  
+
+[1ANew Data Upload                         :  34%|███▍      |  207MB /  603MB, 16.9MB/s  [A
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 24.1kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  24%|██▎       | 18.1MB / 76.6MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:   1%|          |  566kB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:   9%|▉         | 6.21MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (4 / 12)               :  51%|█████▏    |  427MB /  833MB, 32.3MB/s  
+
+[1ANew Data Upload                         :  37%|███▋      |  226MB /  603MB, 18.2MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   0%|          | 24.1kB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  30%|███       | 23.2MB / 76.6MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:   3%|▎         | 1.70MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  [+ 1 files]                           :  20%|██        | 27.1MB /  134MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (4 / 12)               :  55%|█████▍    |  454MB /  833MB, 34.0MB/s  
+
+[1A
+[1ANew Data Upload                         :  42%|████▏     |  253MB /  603MB, 20.2MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:   1%|          |  589kB / 76.6MB            [A[A[A[A
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  36%|███▌      | 27.7MB / 76.6MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  19%|█▊        | 12.5MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  45%|████▍     | 29.9MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  30%|███       | 20.4MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (4 / 12)               :  59%|█████▉    |  493MB /  833MB, 36.7MB/s  
+
+[1A
+[1ANew Data Upload                         :  48%|████▊     |  292MB /  603MB, 23.2MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  11%|█         | 8.50MB / 76.6MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  42%|████▏     | 32.2MB / 76.6MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  30%|██▉       | 19.8MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  66%|██████▌   | 44.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  46%|████▌     | 30.6MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (4 / 12)               :  64%|██████▍   |  537MB /  833MB, 39.8MB/s  
+
+[1A
+[1ANew Data Upload                         :  53%|█████▎    |  336MB /  632MB, 26.6MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  27%|██▋       | 20.9MB / 76.6MB            [A[A[A[A
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.1MB / 76.6MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  46%|████▌     | 35.0MB / 76.6MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  47%|████▋     | 31.7MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  84%|████████▍ | 56.4MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A  [+ 1 files]                           :  31%|███       | 41.3MB /  134MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (5 / 12)               :  71%|███████   |  587MB /  833MB, 43.3MB/s  
+
+[1ANew Data Upload                         :  61%|██████    |  386MB /  632MB, 30.4MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  43%|████▎     | 33.0MB / 76.6MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.3MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  53%|█████▎    | 40.9MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  62%|██████▏   | 41.3MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  81%|████████  | 54.4MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+  ...growth_matched_lr1e-4/checkpoint.pt:   4%|▍         | 2.82MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[AProcessing Files (5 / 12)               :  77%|███████▋  |  642MB /  833MB, 47.1MB/s  
+
+[1ANew Data Upload                         :  70%|██████▉   |  441MB /  632MB, 34.4MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  57%|█████▋    | 43.7MB / 76.6MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  88%|████████▊ | 67.3MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  56%|█████▋    | 43.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  80%|████████  | 53.8MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  95%|█████████▍| 63.4MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  19%|█▉        | 13.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (5 / 12)               :  82%|████████▏ |  686MB /  833MB, 50.0MB/s  
+
+[1A
+[1ANew Data Upload                         :  77%|███████▋  |  485MB /  632MB, 37.6MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  72%|███████▏  | 54.8MB / 76.6MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  91%|█████████ | 69.4MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  66%|██████▌   | 50.3MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt:  94%|█████████▍| 62.8MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  31%|███       | 20.9MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (5 / 12)               :  87%|████████▋ |  727MB /  833MB, 52.4MB/s  
+
+[1A
+[1ANew Data Upload                         :  83%|████████▎ |  526MB /  632MB, 40.3MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  91%|█████████ | 69.7MB / 76.6MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  95%|█████████▍| 72.4MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  76%|███████▌  | 57.9MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  49%|████▉     | 32.7MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (5 / 12)               :  92%|█████████▏|  769MB /  833MB, 54.8MB/s  
+
+[1ANew Data Upload                         :  90%|████████▉ |  568MB /  632MB, 43.0MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  99%|█████████▊| 75.5MB / 76.6MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  99%|█████████▊| 75.5MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  86%|████████▌ | 66.1MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  61%|██████    | 40.6MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (6 / 12)               :  95%|█████████▌|  794MB /  833MB, 55.8MB/s  
+
+[1A
+[1ANew Data Upload                         :  94%|█████████▍|  593MB /  632MB, 44.2MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|█████████▉| 76.6MB / 76.6MB            [A[A[A
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|█████████▉| 76.6MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  91%|█████████ | 69.5MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  67%|██████▋   | 45.1MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (6 / 12)               :  97%|█████████▋|  804MB /  833MB, 55.5MB/s  
+
+[1A
+[1ANew Data Upload                         :  95%|█████████▌|  603MB /  632MB, 44.1MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|█████████▉| 76.6MB / 76.6MB            [A[A[A
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|█████████▉| 76.6MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt:  97%|█████████▋| 74.0MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  79%|███████▉  | 53.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (7 / 12)               :  98%|█████████▊|  816MB /  833MB, 55.4MB/s  
+
+[1A
+[1ANew Data Upload                         :  97%|█████████▋|  615MB /  632MB, 44.3MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|█████████▉| 76.6MB / 76.6MB            [A[A[A
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|█████████▉| 76.6MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt:  90%|█████████ | 60.4MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (9 / 12)               :  99%|█████████▉|  826MB /  833MB, 55.0MB/s  
+
+[1ANew Data Upload                         :  99%|█████████▉|  625MB /  632MB, 44.2MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|█████████▉| 76.6MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (10 / 12)              : 100%|█████████▉|  833MB /  833MB, 54.4MB/s  
+
+[1A
+[1ANew Data Upload                         : 100%|█████████▉|  632MB /  632MB, 43.8MB/s  [A
+
+  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+
+[1A
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|█████████▉| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (11 / 12)              : 100%|█████████▉|  833MB /  833MB, 50.0MB/s  
+
+[1A
+[1ANew Data Upload                         : 100%|█████████▉|  632MB /  632MB, 40.2MB/s  [A
+
+
+[1A
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A
+
+
+  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A
+
+
+
+  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A
+
+
+
+
+  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A[A[A
+
+
+
+
+
+  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A
+
+
+
+
+
+
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            [A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+[1A
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A
+
+
+
+
+
+
+
+
+
+
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            [A[A[A[A[A[A[A[A[A[A[A
+[1AProcessing Files (12 / 12)              : 100%|██████████|  833MB /  833MB, 49.0MB/s  
+
+[1ANew Data Upload                         : 100%|██████████|  632MB /  632MB, 39.4MB/s  [A
+[1AProcessing Files (12 / 12)              : 100%|██████████|  833MB /  833MB, 49.0MB/s  
+New Data Upload                         : 100%|██████████|  632MB /  632MB, 39.4MB/s  
+
+[1A  ...g1_replay_full_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            
+
+[1A  ..._global_replay_lr1e-4/checkpoint.pt: 100%|██████████| 76.6MB / 76.6MB            
+  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            
+  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            
+
+[1A  ...replay_quarter_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            
+
+[1A  ...growth_matched_lr1e-4/checkpoint.pt: 100%|██████████| 67.0MB / 67.0MB            
+{
+ "commit": "https://huggingface.co/ferxalb/nightfall-zero-checkpoints/commit/8c4185052f67d73935ff4c050e50c29548d7d1a8",
+ "report": {
+  "s20261210/g1_replay_full_lr1e-4": {
+   "sha256": "6e0cad4db09c6dfe7df65e9d0c72eff0fddf88bec5126e8f9fa6f23cb3ad5e32",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "6e0cad4db09c6dfe7df65e9d0c72eff0fddf88bec5126e8f9fa6f23cb3ad5e32",
+   "verified": true
+  },
+  "s20261210/g2_replay_quarter_lr1e-4": {
+   "sha256": "1213a9c6a2f83237bfdc85f9e0e5cbe88c5c69cfbda9a4ef4d0b386510c2b9f3",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "1213a9c6a2f83237bfdc85f9e0e5cbe88c5c69cfbda9a4ef4d0b386510c2b9f3",
+   "verified": true
+  },
+  "s20261210/g3_grow_then_global_replay_lr1e-4": {
+   "sha256": "f61a25b68083538d40e5d9f364410cc3bf2a5323969fc6939f2af886230285d5",
+   "bytes": 76644935,
+   "hub_lfs_sha256": "f61a25b68083538d40e5d9f364410cc3bf2a5323969fc6939f2af886230285d5",
+   "verified": true
+  },
+  "s20261210/g4_global_no_growth_matched_lr1e-4": {
+   "sha256": "a9e89461c5ffc8120ddf13725a482ef9edea0fccf6ed0897cdc77c466536c15a",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "a9e89461c5ffc8120ddf13725a482ef9edea0fccf6ed0897cdc77c466536c15a",
+   "verified": true
+  },
+  "s20261211/g1_replay_full_lr1e-4": {
+   "sha256": "e4e1ce31d1a19ad0d2c7cde6525434d546dd9bc1d27100412c66acf3320ff68f",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "e4e1ce31d1a19ad0d2c7cde6525434d546dd9bc1d27100412c66acf3320ff68f",
+   "verified": true
+  },
+  "s20261211/g2_replay_quarter_lr1e-4": {
+   "sha256": "6e5b6ce46c38e2a7ce8090edb1bf977e52cea19e57b455a803ecc8b9eaf14ca6",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "6e5b6ce46c38e2a7ce8090edb1bf977e52cea19e57b455a803ecc8b9eaf14ca6",
+   "verified": true
+  },
+  "s20261211/g3_grow_then_global_replay_lr1e-4": {
+   "sha256": "a5f748cde09ce7fabce1599a3fb92a252252adda4d6985266c172d2797b7a638",
+   "bytes": 76644935,
+   "hub_lfs_sha256": "a5f748cde09ce7fabce1599a3fb92a252252adda4d6985266c172d2797b7a638",
+   "verified": true
+  },
+  "s20261211/g4_global_no_growth_matched_lr1e-4": {
+   "sha256": "cf38bfa7e1ec39dce04d3cf653e00180d43f6b1b1486794c0b0986adb664251d",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "cf38bfa7e1ec39dce04d3cf653e00180d43f6b1b1486794c0b0986adb664251d",
+   "verified": true
+  },
+  "s20261212/g1_replay_full_lr1e-4": {
+   "sha256": "c839636f0a215fb534cee805c5f1cebc2a783173c12fbe5003bf83cf16b3ac50",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "c839636f0a215fb534cee805c5f1cebc2a783173c12fbe5003bf83cf16b3ac50",
+   "verified": true
+  },
+  "s20261212/g2_replay_quarter_lr1e-4": {
+   "sha256": "5f2b4d94cd95635921c3d047978218590308c8fef46866db6d014a7c1b7166bb",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "5f2b4d94cd95635921c3d047978218590308c8fef46866db6d014a7c1b7166bb",
+   "verified": true
+  },
+  "s20261212/g3_grow_then_global_replay_lr1e-4": {
+   "sha256": "b751bed03326c77cc5d19a57b2eb8558f699358ce2e57d6d7aabae0133cfc775",
+   "bytes": 76644935,
+   "hub_lfs_sha256": "b751bed03326c77cc5d19a57b2eb8558f699358ce2e57d6d7aabae0133cfc775",
+   "verified": true
+  },
+  "s20261212/g4_global_no_growth_matched_lr1e-4": {
+   "sha256": "0881c9b65b7ffe7e8a647e8c1ef70846e3313c9c3b2f407a209671156329fd05",
+   "bytes": 66981083,
+   "hub_lfs_sha256": "0881c9b65b7ffe7e8a647e8c1ef70846e3313c9c3b2f407a209671156329fd05",
+   "verified": true
+  }
+ },
+ "all_ok": true,
+ "protected_f3a_unchanged": true,
+ "protected_after": {
+  "f3a-20261210/f1-s20261210/checkpoint.pt": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+  "f3a-20261210/f1-s20261211/checkpoint.pt": "a36bdd03d34ecdda854626366725b9450b5c3cb1f07f00ea500d85a1eca40216",
+  "f3a-20261210/f1-s20261212/checkpoint.pt": "caabb869febe176cf0455609769dea8a2d92c89c253ca4079ff02927755ad79f",
+  "f4-01-20261204/s20261210/a1_h1c_child_lr3e-4/checkpoint.pt": "b18d089d2c589aaaa1098fbf78ef7ffffdc562baa96b1448eb4fc1cd30be6797",
+  "f4-01-20261204/s20261210/a1b_h1c_child_lr1e-3/checkpoint.pt": "36d95563e8dacedb6ddc297c32d84ba09677dc66c146f0450fe2c5aa7dba2620",
+  "f4-01-20261204/s20261210/a2_subrouter_lr3e-4/checkpoint.pt": "26cf4c378ff2154cdd9a20eb75d29d8a9107148215656e6ac3afb9a48a3634a6",
+  "f4-01-20261204/s20261210/a2b_subrouter_lr1e-3/checkpoint.pt": "16e6b24a40bcad16ce228eafdb8d3cc43af2076734a3f2c671d2197e173a4257",
+  "f4-01-20261204/s20261210/a3_subrouter_explore_lr3e-4/checkpoint.pt": "36ce0c1ea6d72812678a4e9f422c5dcbdf45bc052a8e74fde077d1b3f829a5ce",
+  "f4-01-20261204/s20261210/a3b_subrouter_explore_lr1e-3/checkpoint.pt": "bfd9356ea3869b337a0c00e4050471a7ff8052450f5e640f1fbc2576c71e15ba",
+  "f4-01-20261204/s20261210/a4_global_replay_lr1e-4/checkpoint.pt": "6e0cad4db09c6dfe7df65e9d0c72eff0fddf88bec5126e8f9fa6f23cb3ad5e32",
+  "f4-01-20261204/s20261211/a1_h1c_child_lr3e-4/checkpoint.pt": "a0d633147e1c7461ac7afa5ebe04984377287b37555d33d05b8a8e7270db336d",
+  "f4-01-20261204/s20261211/a1b_h1c_child_lr1e-3/checkpoint.pt": "811f45d362a7217bf1598844d75ae1db16939fcfb9049d7d4eb9936daa14f8a1",
+  "f4-01-20261204/s20261211/a2_subrouter_lr3e-4/checkpoint.pt": "2018ce127d3657af92c5f76df8ed93c23537cbbd5c01c0cd98243ee0fca89fb5",
+  "f4-01-20261204/s20261211/a2b_subrouter_lr1e-3/checkpoint.pt": "f36225a67986f6178e1db8db684527c7e893f8a726f604b63c76ac081b3f3515",
+  "f4-01-20261204/s20261211/a3_subrouter_explore_lr3e-4/checkpoint.pt": "bf56affb8a72d5e5017e227189d0e619396aa12c78da08b0fb1bb5f3f9a7d0d7",
+  "f4-01-20261204/s20261211/a3b_subrouter_explore_lr1e-3/checkpoint.pt": "c5875146b66c8781b04b005dc6f2d8c6a5cd7da94a02b9376e07cb21c05104fd",
+  "f4-01-20261204/s20261211/a4_global_replay_lr1e-4/checkpoint.pt": "e4e1ce31d1a19ad0d2c7cde6525434d546dd9bc1d27100412c66acf3320ff68f",
+  "f4-01-20261204/s20261212/a1_h1c_child_lr3e-4/checkpoint.pt": "3aefab50d6c20ca5baafd1048265f495cc664de11b532c43d5d763dc37004660",
+  "f4-01-20261204/s20261212/a1b_h1c_child_lr1e-3/checkpoint.pt": "4bb7a84555d537095af757193f806d894690d1a35adb8b8220af7c81eef98683",
+  "f4-01-20261204/s20261212/a2_subrouter_lr3e-4/checkpoint.pt": "41f1161be140c89ac735561c29c8a5d1aca1191f7f7cadb4d08bd92d59eda8d5",
+  "f4-01-20261204/s20261212/a2b_subrouter_lr1e-3/checkpoint.pt": "df4b21538f597e0b611db34d8a1885ab5ec718790f1c6447d591d85ca2080f5d",
+  "f4-01-20261204/s20261212/a3_subrouter_explore_lr3e-4/checkpoint.pt": "e163ea3924271098539128ed23aff7e35019d2be05085d78002c13e04109537c",
+  "f4-01-20261204/s20261212/a3b_subrouter_explore_lr1e-3/checkpoint.pt": "71661cbf4747265da42a4c2fbc98f5c40775bdf9ecb89eb23228b560b1f8f1e4",
+  "f4-01-20261204/s20261212/a4_global_replay_lr1e-4/checkpoint.pt": "c839636f0a215fb534cee805c5f1cebc2a783173c12fbe5003bf83cf16b3ac50"
+ }
+}
+Stopping app - local entrypoint completed.
+✓ App completed. View run at 
+https://modal.com/apps/enosislabsoff/main/ap-89oxnABoLPTpkmoBPAHxv0
