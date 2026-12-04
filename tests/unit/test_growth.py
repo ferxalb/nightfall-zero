@@ -76,3 +76,35 @@ def test_plastic_only_changes_only_plastic_paths():
     assert all(torch.equal(frozen[n], p) for n, p in m.named_parameters() if "plastic" not in n)
     assert any(not torch.equal(a, b) for a, b in zip(plastic, plastic_parameters(m), strict=True))
     assert len(set_plastic_only(m, False)) == len(list(m.parameters()))
+
+
+def test_grown_experts_are_exactly_inert_until_activated_and_then_train():
+    from rina.architecture.growth import grow_experts, set_expert_offset
+
+    m = make(expert_backend="grouped", temporal_backend="chunk_wy")
+    ids = torch.randint(0, V, (2, 12))
+    opt = torch.optim.AdamW(m.parameters(), lr=1e-2)
+    step(m, opt, ids)
+    with torch.no_grad():  # a live autograd graph would pin the router's old gradient accumulator
+        before = m.eval()(ids)
+    new = grow_experts(m, 2, optimizer=opt)
+    with torch.no_grad():
+        after = m.eval()(ids)
+    assert new == [3, 4] and m.cfg.experts == 5 and after[3].shape[-1] == 5
+    assert torch.equal(after[0], before[0]) and torch.equal(
+        after[1], before[1]
+    )  # logits and recurrent state bit-identical
+    assert (
+        torch.equal(after[3][:, :3], before[3]) and after[3][:, 3:].abs().sum() == 0
+    )  # no token routed to an inert expert
+    assert torch.allclose(after[2], before[2])  # balance statistic excludes inactive experts
+    step(m.train(), opt, ids)  # trains with grown optimizer; inert experts receive no update
+    assert all(p.grad is None or p.grad.abs().sum() == 0 for p in m.experts[3].parameters())
+    set_expert_offset(m, 3, -2.0)  # probation: bounded deviation, then a schedule would raise it
+    with torch.no_grad():
+        shock = (m.eval()(ids)[0] - before[0]).abs().max()
+    assert shock < 0.5 and torch.isfinite(shock)
+    set_expert_offset(m, 3, 50.0)  # forced activation: the expert now receives tokens and gets gradients
+    m.train()
+    step(m, opt, ids)
+    assert m.experts[3].down.weight.grad is not None

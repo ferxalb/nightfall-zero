@@ -53,3 +53,43 @@ def grow_rank(model, new_rank: int, optimizer=None, init_std: float = 0.02, seed
         _replace(b, torch.cat([b.data, torch.zeros(b.shape[0], new_rank - old).to(b)], 1), 1, optimizer)
         e.plastic_a.out_features = e.plastic_b.in_features = new_rank
     model.cfg = dataclasses.replace(model.cfg, rank=new_rank)
+
+
+@torch.no_grad()
+def grow_experts(model, n_new: int, optimizer=None, seed: int = 0) -> list[int]:
+    """Append ``n_new`` experts, INACTIVE (router offset -inf: excluded from the router softmax and the balance statistic), so the function is unchanged
+    exactly. New experts and router rows are fresh (default expert init, zero router rows, plastic ``B`` zero); the optimizer gets the new parameters and
+    zero-padded router moments. Returns the new expert indices; activate them with ``set_expert_offset``."""
+    from rina.architecture.foundation import RinaExpert
+
+    cfg, old = model.cfg, model.cfg.experts
+    device = model.router.weight.device
+    if model.router_offset is None:
+        model.router_offset = torch.zeros(old, device=device)
+    torch.manual_seed(seed)
+    new = [RinaExpert(cfg).to(device) for _ in range(n_new)]
+    model.experts.extend(new)
+    _replace(
+        model.router.weight,
+        torch.cat([model.router.weight.data, torch.zeros(n_new, cfg.width, device=device)], 0),
+        0,
+        optimizer,
+    )
+    model.router.out_features = old + n_new
+    model.router_offset = torch.cat([model.router_offset, torch.full((n_new,), float("-inf"), device=device)])
+    model.cfg = dataclasses.replace(cfg, experts=old + n_new)
+    if optimizer is not None:
+        optimizer.add_param_group(
+            {
+                **{k: v for k, v in optimizer.param_groups[0].items() if k != "params"},
+                "params": [p for e in new for p in e.parameters()],
+                "name": "grown",
+            }
+        )
+    return list(range(old, old + n_new))
+
+
+@torch.no_grad()
+def set_expert_offset(model, index: int, offset: float) -> None:
+    """Router logit offset of one expert: -inf inactive; a finite negative value is a probation level (bounded deviation, rises on a schedule); 0 = normal."""
+    model.router_offset[index] = offset
