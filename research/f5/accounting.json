@@ -74,7 +74,7 @@
    "weight_and_adamw_bytes_fp32": 101822688,
    "forward_flops_per_token_measured": 8830976.0,
    "train_flops_per_token_measured_3x": 26492928.0,
-   "saved_activation_bytes_per_token_measured": 299585.693359375,
+   "saved_activation_bytes_per_token_measured": 301633.693359375,
    "recurrent_state_bytes_per_sequence": 131072,
    "loss_at_init": 9.102547645568848,
    "per_loop_at_init": [
@@ -120,7 +120,7 @@
    "weight_and_adamw_bytes_fp32": 37284000,
    "forward_flops_per_token_measured": 3758080.0,
    "train_flops_per_token_measured_3x": 11274240.0,
-   "saved_activation_bytes_per_token_measured": 181668.474609375,
+   "saved_activation_bytes_per_token_measured": 182692.474609375,
    "recurrent_state_bytes_per_sequence": 65536,
    "loss_at_init": 9.053515434265137,
    "per_loop_at_init": [
@@ -256,7 +256,7 @@
    "weight_and_adamw_bytes_fp32": 35704992,
    "forward_flops_per_token_measured": 3561472.0,
    "train_flops_per_token_measured_3x": 10684416.0,
-   "saved_activation_bytes_per_token_measured": 173473.474609375,
+   "saved_activation_bytes_per_token_measured": 174241.474609375,
    "recurrent_state_bytes_per_sequence": 65536,
    "loss_at_init": 9.052999496459961,
    "per_loop_at_init": [
@@ -347,7 +347,7 @@
    "weight_and_adamw_bytes_fp32": 56840416,
    "forward_flops_per_token_measured": 8824832.0,
    "train_flops_per_token_measured_3x": 26474496.0,
-   "saved_activation_bytes_per_token_measured": 255597.583984375,
+   "saved_activation_bytes_per_token_measured": 257645.583984375,
    "recurrent_state_bytes_per_sequence": 131072,
    "loss_at_init": 9.088667869567871,
    "per_loop_at_init": [
@@ -474,7 +474,7 @@
    "weight_and_adamw_bytes_fp32": 101814496,
    "forward_flops_per_token_measured": 8830976.0,
    "train_flops_per_token_measured_3x": 26492928.0,
-   "saved_activation_bytes_per_token_measured": 293429.693359375,
+   "saved_activation_bytes_per_token_measured": 295477.693359375,
    "recurrent_state_bytes_per_sequence": 131072,
    "loss_at_init": 9.068037033081055,
    "per_loop_at_init": [
@@ -493,6 +493,143 @@
    "grad_norm_temporal_input_last_loop": 0.0007834775606170297,
    "grad_norm_outer_after_loop0": 0.009950531646609306,
    "forward_flops_vs_F1": 1.216704288939052
+  },
+  "HiNorm-128": {
+   "compute_width_d": 128,
+   "residual_width_D": 128,
+   "loops_B": 2,
+   "heads": 2,
+   "head_dim": 64,
+   "expert_hidden": 256,
+   "experts": 8,
+   "mode": "hinorm",
+   "params": {
+    "total": 1935876,
+    "active_per_token": 1219076,
+    "embedding_tied": 1048576,
+    "non_embedding_active": 170500,
+    "per_expert": 102400
+   },
+   "interface_params": 256,
+   "interface_param_share_of_active": 0.00020999511105132085,
+   "interface_forward_flops_per_token": 0,
+   "lm_head_forward_flops_per_token": 2097152,
+   "interface_flop_share": 0.0,
+   "entry_norm": true,
+   "outer_rank_bound_min_D_Bplus1_d": 128,
+   "weight_and_adamw_bytes_fp32": 30974016,
+   "forward_flops_per_token_measured": 2971648.0,
+   "train_flops_per_token_measured_3x": 8914944.0,
+   "saved_activation_bytes_per_token_measured": 151963.380859375,
+   "recurrent_state_bytes_per_sequence": 65536,
+   "loss_at_init": 9.055798530578613,
+   "per_loop_at_init": [
+    {
+     "loop": 0,
+     "input_rms": 0.9998497366905212,
+     "relative_update": 0.14632505178451538
+    },
+    {
+     "loop": 1,
+     "input_rms": 0.9999999403953552,
+     "relative_update": 0.1470787227153778
+    }
+   ],
+   "grad_norm_embedding_output": 0.5214065313339233,
+   "grad_norm_temporal_input_last_loop": 0.001962123904377222,
+   "forward_flops_vs_F1": 0.40942437923250563
+  },
+  "UT-128/384-SEI-r32": {
+   "compute_width_d": 128,
+   "residual_width_D": 384,
+   "loops_B": 2,
+   "heads": 2,
+   "head_dim": 64,
+   "expert_hidden": 256,
+   "experts": 8,
+   "mode": "sei",
+   "params": {
+    "total": 2034954,
+    "active_per_token": 1318154,
+    "embedding_tied": 1048576,
+    "non_embedding_active": 269578,
+    "per_expert": 102400
+   },
+   "interface_params": 99078,
+   "interface_param_share_of_active": 0.07516420691360796,
+   "interface_forward_flops_per_token": 196608,
+   "lm_head_forward_flops_per_token": 2097152,
+   "interface_flop_share": 0.062055591467356175,
+   "entry_norm": true,
+   "outer_rank_bound_min_D_Bplus1_d": 384,
+   "weight_and_adamw_bytes_fp32": 32559264,
+   "forward_flops_per_token_measured": 3168256.0,
+   "train_flops_per_token_measured_3x": 9504768.0,
+   "saved_activation_bytes_per_token_measured": 181153.521484375,
+   "recurrent_state_bytes_per_sequence": 65536,
+   "loss_at_init": 9.055407524108887,
+   "per_loop_at_init": [
+    {
+     "loop": 0,
+     "input_rms": 1.557978868484497,
+     "relative_update": 0.09390531480312347
+    },
+    {
+     "loop": 1,
+     "input_rms": 0.9841626882553101,
+     "relative_update": 0.14915791153907776
+    }
+   ],
+   "grad_norm_embedding_output": 0.5159088969230652,
+   "grad_norm_temporal_input_last_loop": 0.0020398693159222603,
+   "grad_norm_outer_after_loop0": 0.014305469579994678,
+   "forward_flops_vs_F1": 0.4365124153498871
+  },
+  "UT-128/384-block": {
+   "compute_width_d": 128,
+   "residual_width_D": 384,
+   "loops_B": 2,
+   "heads": 2,
+   "head_dim": 64,
+   "expert_hidden": 256,
+   "experts": 8,
+   "mode": "hires",
+   "params": {
+    "total": 2231562,
+    "active_per_token": 1514762,
+    "embedding_tied": 1048576,
+    "non_embedding_active": 466186,
+    "per_expert": 102400
+   },
+   "interface_params": 295686,
+   "interface_param_share_of_active": 0.19520294277252795,
+   "interface_forward_flops_per_token": 589824,
+   "lm_head_forward_flops_per_token": 2097152,
+   "interface_flop_share": 0.16561242093156986,
+   "entry_norm": true,
+   "outer_rank_bound_min_D_Bplus1_d": 384,
+   "weight_and_adamw_bytes_fp32": 35704992,
+   "forward_flops_per_token_measured": 3561472.0,
+   "train_flops_per_token_measured_3x": 10684416.0,
+   "saved_activation_bytes_per_token_measured": 174241.474609375,
+   "recurrent_state_bytes_per_sequence": 65536,
+   "loss_at_init": 9.055863380432129,
+   "per_loop_at_init": [
+    {
+     "loop": 0,
+     "input_rms": 1.557998776435852,
+     "relative_update": 0.09384088218212128
+    },
+    {
+     "loop": 1,
+     "input_rms": 0.9859691858291626,
+     "relative_update": 0.14892277121543884
+    }
+   ],
+   "grad_norm_embedding_output": 0.5157551169395447,
+   "grad_norm_temporal_input_last_loop": 0.0020263788755983114,
+   "grad_norm_outer_after_loop0": 0.014255418442189693,
+   "forward_flops_vs_F1": 0.4906884875846501
   }
  },
  "notes": [

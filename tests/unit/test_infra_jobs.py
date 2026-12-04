@@ -30,6 +30,7 @@ def test_registered_jobs_each_valid_bounded_and_gpu_only_where_needed():
         "gpu_train_step",
         "gpu_f2_acceptance",
         "gpu_growth_integrity",
+        "gpu_f5_profile",
     }
     for key, plan in JOBS.items():
         plan.validate()

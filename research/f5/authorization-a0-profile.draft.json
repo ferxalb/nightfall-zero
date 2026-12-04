@@ -1,0 +1,15 @@
+{
+ "a0_limit_usd": "1.00",
+ "action": "gpu-f5-profile (F5 A0: throughput, peak memory and SEI->dense parity of every F5 arm on ONE A100-80GB; throwaway random-init models, random-token test tensors; NOT training, no data, no checkpoint)",
+ "approver": "",
+ "expected_usd": 0.2426,
+ "f5_budget_line": "independent of the closed H1 -> F4 campaign; F5 cumulative proposal USD 8.80 through phase A (research/f5/f5-preregistration.md amendment 1 \u00a7A6), not signed here",
+ "f5_criteria_thresholds_digest": "33ea9bb8574baee602e07c55e3f8125d2ddc406035d76636c0e63f7dd63ac88a",
+ "implies_no_training_authorization": true,
+ "launcher": "modal run -m infra.modal.app::run_job --job gpu_f5_profile --authorization <signed copy>",
+ "owner": "Fernando Albornoz",
+ "plan_sha256": "58f75f9c6eef0413c3d6964af1798f1b4770b6055fcada562494ff9905e9fa17",
+ "signed_on": "",
+ "source_tree_sha256": "aadcc65772a73cf03a4529a020f97d8146a9c53f7a0a2fed7ec8d41e14748cca",
+ "worst_case_usd": 0.7278
+}

@@ -1,5 +1,8 @@
 # F5 — RiNA Elastic Core: design (before any training)
 
+> **Amendment 1 (2026-12-04):** structured elastic interfaces (SEI) and the compute-matched protocol are in `SEI.md` and in
+> `f5-preregistration.md` §A. Dense HiRes stays the reference. UT-128/384 is the prioritised research candidate (not approved).
+
 Date 2026-12-04. Status: **design and isolated prototype; nothing trained, nothing authorized.** Pre-registration:
 `research/f5/f5-preregistration.md`. Prototype: `src/rina/architecture/elastic.py` (tests `tests/unit/test_elastic.py`).
 Measurements: `research/f5/accounting.json` (`research/f5/accounting.py`). Budget: `research/f5/budget.json`.
@@ -193,6 +196,10 @@ Data gate D1: F5 training waits for a frozen release (v2 or later) that contains
 The run uses one pass over its train split, held-out validation and test from the same release, and a split of documents
 new since v1 reported separately. Approved corpus growth since v1 is **0** until that release is frozen. Nothing in F5 creates
 or admits data.
+
+**Update 2026-12-04 (amendment 1).** F5 trains only on the new release's documents that are not v1/F3-A. The HF dataset gained
+a "promoted" set of 2,483 documents (commit `c97e4f47`), which is not yet a frozen, repo-verified snapshot, so D1 is still not
+met. See `CORPUS-REQUEST.md`.
 
 ## 6. What is not introduced
 

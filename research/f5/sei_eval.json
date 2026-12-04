@@ -1,0 +1,3935 @@
+{
+ "T": 512,
+ "seeds": [
+  0,
+  1,
+  2
+ ],
+ "torch": "2.15.0+cu132",
+ "threads": 4,
+ "shapes": {
+  "UT-128/384": {
+   "dense-trunc (paper)": {
+    "interface_params_incl_norms_gates_entry": 296070,
+    "interface_forward_flops_per_token": 589824,
+    "interface_flops_vs_dense": 1.0,
+    "forward_flops_per_token_measured": 3561472.0,
+    "saved_activation_bytes_per_token_measured": 174241.474609375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557998776435852,
+      "relative_update": 0.09384088218212128
+     },
+     {
+      "loop": 1,
+      "input_rms": 1.558555006980896,
+      "relative_update": 0.09396250545978546
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5041713714599609,
+    "grad_norm_temporal_input_last_loop_init": 0.00037229241570457816,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.06368261400007214,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 306,
+       "entropy_effective_rank": 127.17891919210183
+      },
+      "spectral_norms_init": [
+       0.933471143245697,
+       0.931469738483429,
+       0.9314287900924683,
+       0.9328821301460266,
+       0.9314433336257935,
+       0.9311571717262268
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 310,
+       "entropy_effective_rank": 127.19724292201735
+      },
+      "spectral_norms_init": [
+       0.9310851097106934,
+       0.9330455660820007,
+       0.932070255279541,
+       0.9331780672073364,
+       0.9313782453536987,
+       0.9319506883621216
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 308,
+       "entropy_effective_rank": 127.18952158374361
+      },
+      "spectral_norms_init": [
+       0.9321891069412231,
+       0.9308732748031616,
+       0.9307177662849426,
+       0.9308258295059204,
+       0.9317992329597473,
+       0.9319766163825989
+      ]
+     }
+    ],
+    "all_finite": true
+   },
+   "dense-block": {
+    "interface_params_incl_norms_gates_entry": 296070,
+    "interface_forward_flops_per_token": 589824,
+    "interface_flops_vs_dense": 1.0,
+    "forward_flops_per_token_measured": 3561472.0,
+    "saved_activation_bytes_per_token_measured": 174241.474609375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557998776435852,
+      "relative_update": 0.09384088218212128
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.9859691858291626,
+      "relative_update": 0.14892277121543884
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5157551169395447,
+    "grad_norm_temporal_input_last_loop_init": 0.0020263788755983114,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.07255246600004739,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.18870219369472
+      },
+      "spectral_norms_init": [
+       0.933471143245697,
+       0.9322294592857361,
+       0.9317253232002258,
+       0.93072909116745,
+       0.9314433336257935,
+       0.932077169418335
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.57841988349568
+      },
+      "spectral_norms_init": [
+       0.9310851097106934,
+       0.9308651089668274,
+       0.9314083456993103,
+       0.9326293468475342,
+       0.9313782453536987,
+       0.9319020509719849
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.1200772381344
+      },
+      "spectral_norms_init": [
+       0.9321891069412231,
+       0.9324545860290527,
+       0.9320815205574036,
+       0.9303582310676575,
+       0.9317992329597473,
+       0.9333351850509644
+      ]
+     }
+    ],
+    "all_finite": true
+   },
+   "sei-block-r16": {
+    "interface_params_incl_norms_gates_entry": 50310,
+    "interface_forward_flops_per_token": 98304,
+    "interface_flops_vs_dense": 0.16666666666666666,
+    "forward_flops_per_token_measured": 3069952.0,
+    "saved_activation_bytes_per_token_measured": 180385.521484375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557978868484497,
+      "relative_update": 0.09390531480312347
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.9841626882553101,
+      "relative_update": 0.14915791153907776
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5159088969230652,
+    "grad_norm_temporal_input_last_loop_init": 0.0020398693159222603,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.07220863800000643,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.05569548370156
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.4548772642895
+      },
+      "spectral_norms_perturbed": [
+       1.0606213808059692,
+       1.0539332628250122,
+       1.222103238105774,
+       1.202538251876831,
+       1.2380551099777222,
+       1.072927474975586
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.33177369832992554,
+        "cos_structure_aware": 0.3222877085208893,
+        "tangent_energy_fraction": 0.15618708370996678
+       },
+       {
+        "cos_identity": 0.3400087356567383,
+        "cos_structure_aware": 0.3382401466369629,
+        "tangent_energy_fraction": 0.15876934252958705
+       },
+       {
+        "cos_identity": 0.22370359301567078,
+        "cos_structure_aware": 0.34091076254844666,
+        "tangent_energy_fraction": 0.16709462452015378
+       },
+       {
+        "cos_identity": 0.21808576583862305,
+        "cos_structure_aware": 0.32711297273635864,
+        "tangent_energy_fraction": 0.16309872271523337
+       },
+       {
+        "cos_identity": 0.22484207153320312,
+        "cos_structure_aware": 0.3284513056278229,
+        "tangent_energy_fraction": 0.15706995108076596
+       },
+       {
+        "cos_identity": 0.349559485912323,
+        "cos_structure_aware": 0.3363994359970093,
+        "tangent_energy_fraction": 0.16578384249193326
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.2016729712486267,
+        "cos_structure_aware": 0.20167304575443268,
+        "tangent_energy_fraction": 0.04285532668867806
+       },
+       {
+        "cos_identity": 0.1989663541316986,
+        "cos_structure_aware": 0.19896624982357025,
+        "tangent_energy_fraction": 0.04140878578432908
+       },
+       {
+        "cos_identity": 0.3397578001022339,
+        "cos_structure_aware": 0.3397578001022339,
+        "tangent_energy_fraction": 0.13112729949268362
+       },
+       {
+        "cos_identity": 0.33917033672332764,
+        "cos_structure_aware": 0.33917033672332764,
+        "tangent_energy_fraction": 0.13120761621060056
+       },
+       {
+        "cos_identity": 0.32304316759109497,
+        "cos_structure_aware": 0.32304316759109497,
+        "tangent_energy_fraction": 0.1207016088474749
+       },
+       {
+        "cos_identity": 0.1983242779970169,
+        "cos_structure_aware": 0.19832435250282288,
+        "tangent_energy_fraction": 0.041045647343131805
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5413771867752075,
+        "relative_update": 0.09461844712495804
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.9904207587242126,
+        "relative_update": 0.15049809217453003
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.43921746362363
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.74961808172395
+      },
+      "spectral_norms_perturbed": [
+       1.074493646621704,
+       1.0722144842147827,
+       1.2407456636428833,
+       1.2518947124481201,
+       1.2304191589355469,
+       1.079806923866272
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.34746497869491577,
+        "cos_structure_aware": 0.331788033246994,
+        "tangent_energy_fraction": 0.16106953475523608
+       },
+       {
+        "cos_identity": 0.3468758165836334,
+        "cos_structure_aware": 0.33219361305236816,
+        "tangent_energy_fraction": 0.16012845108430085
+       },
+       {
+        "cos_identity": 0.22305598855018616,
+        "cos_structure_aware": 0.33200502395629883,
+        "tangent_energy_fraction": 0.16115436086890966
+       },
+       {
+        "cos_identity": 0.21886113286018372,
+        "cos_structure_aware": 0.3216649293899536,
+        "tangent_energy_fraction": 0.15611397772779262
+       },
+       {
+        "cos_identity": 0.22025611996650696,
+        "cos_structure_aware": 0.32983893156051636,
+        "tangent_energy_fraction": 0.16143570779137625
+       },
+       {
+        "cos_identity": 0.3396760821342468,
+        "cos_structure_aware": 0.33249640464782715,
+        "tangent_energy_fraction": 0.15842101418522153
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.1970827579498291,
+        "cos_structure_aware": 0.19708281755447388,
+        "tangent_energy_fraction": 0.040601058011571996
+       },
+       {
+        "cos_identity": 0.19518065452575684,
+        "cos_structure_aware": 0.19518060982227325,
+        "tangent_energy_fraction": 0.03987137301449015
+       },
+       {
+        "cos_identity": 0.3344115912914276,
+        "cos_structure_aware": 0.3344115912914276,
+        "tangent_energy_fraction": 0.12418582108931334
+       },
+       {
+        "cos_identity": 0.3187324106693268,
+        "cos_structure_aware": 0.3187324106693268,
+        "tangent_energy_fraction": 0.1177810350070102
+       },
+       {
+        "cos_identity": 0.33568108081817627,
+        "cos_structure_aware": 0.33568108081817627,
+        "tangent_energy_fraction": 0.1263494650510151
+       },
+       {
+        "cos_identity": 0.20401731133460999,
+        "cos_structure_aware": 0.20401743054389954,
+        "tangent_energy_fraction": 0.04363642859413788
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.545734167098999,
+        "relative_update": 0.0956442728638649
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.989753246307373,
+        "relative_update": 0.14871162176132202
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 150.9630087392893
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.32739908943327
+      },
+      "spectral_norms_perturbed": [
+       1.05885910987854,
+       1.0851161479949951,
+       1.2330247163772583,
+       1.2367829084396362,
+       1.2242209911346436,
+       1.0740467309951782
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.3439447581768036,
+        "cos_structure_aware": 0.3350485563278198,
+        "tangent_energy_fraction": 0.16064989130760607
+       },
+       {
+        "cos_identity": 0.3464255928993225,
+        "cos_structure_aware": 0.32958096265792847,
+        "tangent_energy_fraction": 0.15961900584831046
+       },
+       {
+        "cos_identity": 0.22319002449512482,
+        "cos_structure_aware": 0.33871951699256897,
+        "tangent_energy_fraction": 0.1629843922396781
+       },
+       {
+        "cos_identity": 0.2215772271156311,
+        "cos_structure_aware": 0.32757651805877686,
+        "tangent_energy_fraction": 0.15652766152096972
+       },
+       {
+        "cos_identity": 0.214853897690773,
+        "cos_structure_aware": 0.33048996329307556,
+        "tangent_energy_fraction": 0.16251843925177775
+       },
+       {
+        "cos_identity": 0.3459656238555908,
+        "cos_structure_aware": 0.3355221450328827,
+        "tangent_energy_fraction": 0.16916829994305174
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.20347419381141663,
+        "cos_structure_aware": 0.20347419381141663,
+        "tangent_energy_fraction": 0.04287106127409223
+       },
+       {
+        "cos_identity": 0.18931245803833008,
+        "cos_structure_aware": 0.18931247293949127,
+        "tangent_energy_fraction": 0.03741225528108182
+       },
+       {
+        "cos_identity": 0.3364226818084717,
+        "cos_structure_aware": 0.3364226818084717,
+        "tangent_energy_fraction": 0.12754148528271866
+       },
+       {
+        "cos_identity": 0.3266436457633972,
+        "cos_structure_aware": 0.3266436457633972,
+        "tangent_energy_fraction": 0.12416700793069409
+       },
+       {
+        "cos_identity": 0.3399783968925476,
+        "cos_structure_aware": 0.3399783968925476,
+        "tangent_energy_fraction": 0.13105136980238907
+       },
+       {
+        "cos_identity": 0.2091352343559265,
+        "cos_structure_aware": 0.20913508534431458,
+        "tangent_energy_fraction": 0.04601042069357631
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5422134399414062,
+        "relative_update": 0.09403352439403534
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.989693820476532,
+        "relative_update": 0.14621524512767792
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.33168482946025,
+    "mean_cos_identity_perturbed": 0.28222892185052234,
+    "mean_tangent_energy_fraction_perturbed": 0.1609885724206595,
+    "mean_cos_structure_aware_init": 0.2661670760975944,
+    "mean_cos_identity_init": 0.2661670736140675,
+    "mean_tangent_energy_fraction_init": 0.08387917029994382,
+    "all_finite": true
+   },
+   "sei-trunc-r16": {
+    "interface_params_incl_norms_gates_entry": 50310,
+    "interface_forward_flops_per_token": 98304,
+    "interface_flops_vs_dense": 0.16666666666666666,
+    "forward_flops_per_token_measured": 3069952.0,
+    "saved_activation_bytes_per_token_measured": 180385.521484375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557978868484497,
+      "relative_update": 0.09390531480312347
+     },
+     {
+      "loop": 1,
+      "input_rms": 1.5588456392288208,
+      "relative_update": 0.09399046003818512
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5041593313217163,
+    "grad_norm_temporal_input_last_loop_init": 0.0003728569427039474,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.10388569300005202,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.61565247113604
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 176,
+       "entropy_effective_rank": 127.26473643212347
+      },
+      "spectral_norms_perturbed": [
+       1.0606213808059692,
+       1.059099793434143,
+       1.2159998416900635,
+       1.209789514541626,
+       1.2380551099777222,
+       1.051804542541504
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.3295879364013672,
+        "cos_structure_aware": 0.3202308416366577,
+        "tangent_energy_fraction": 0.15440142767123521
+       },
+       {
+        "cos_identity": 0.34301918745040894,
+        "cos_structure_aware": 0.34132081270217896,
+        "tangent_energy_fraction": 0.16181529823735735
+       },
+       {
+        "cos_identity": 0.22671407461166382,
+        "cos_structure_aware": 0.34092244505882263,
+        "tangent_energy_fraction": 0.1672177495516837
+       },
+       {
+        "cos_identity": 0.2274448424577713,
+        "cos_structure_aware": 0.33078905940055847,
+        "tangent_energy_fraction": 0.16719355823987397
+       },
+       {
+        "cos_identity": 0.22216910123825073,
+        "cos_structure_aware": 0.3280319273471832,
+        "tangent_energy_fraction": 0.15731665318613516
+       },
+       {
+        "cos_identity": 0.3496062457561493,
+        "cos_structure_aware": 0.33626168966293335,
+        "tangent_energy_fraction": 0.16568513293583997
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.20129422843456268,
+        "cos_structure_aware": 0.2012942135334015,
+        "tangent_energy_fraction": 0.04269259600063193
+       },
+       {
+        "cos_identity": 0.20048552751541138,
+        "cos_structure_aware": 0.2004854679107666,
+        "tangent_energy_fraction": 0.04204395250500562
+       },
+       {
+        "cos_identity": 0.3395956754684448,
+        "cos_structure_aware": 0.3395956754684448,
+        "tangent_energy_fraction": 0.13101703105252646
+       },
+       {
+        "cos_identity": 0.338665246963501,
+        "cos_structure_aware": 0.338665246963501,
+        "tangent_energy_fraction": 0.13082963380787413
+       },
+       {
+        "cos_identity": 0.3228680193424225,
+        "cos_structure_aware": 0.3228680193424225,
+        "tangent_energy_fraction": 0.12058466689748322
+       },
+       {
+        "cos_identity": 0.19746410846710205,
+        "cos_structure_aware": 0.1974639892578125,
+        "tangent_energy_fraction": 0.04071440069194103
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5413771867752075,
+        "relative_update": 0.09461844712495804
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.5518828630447388,
+        "relative_update": 0.09455522149801254
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.60472257464258
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 176,
+       "entropy_effective_rank": 127.23840975875487
+      },
+      "spectral_norms_perturbed": [
+       1.074493646621704,
+       1.0609287023544312,
+       1.2401467561721802,
+       1.2665245532989502,
+       1.2304191589355469,
+       1.0586353540420532
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.3465456962585449,
+        "cos_structure_aware": 0.33194535970687866,
+        "tangent_energy_fraction": 0.16107661241141338
+       },
+       {
+        "cos_identity": 0.34536296129226685,
+        "cos_structure_aware": 0.3333868086338043,
+        "tangent_energy_fraction": 0.16087718546511104
+       },
+       {
+        "cos_identity": 0.22444398701190948,
+        "cos_structure_aware": 0.3330489695072174,
+        "tangent_energy_fraction": 0.16228116819183747
+       },
+       {
+        "cos_identity": 0.21880850195884705,
+        "cos_structure_aware": 0.3196050226688385,
+        "tangent_energy_fraction": 0.1535887158871163
+       },
+       {
+        "cos_identity": 0.22362957894802094,
+        "cos_structure_aware": 0.33125990629196167,
+        "tangent_energy_fraction": 0.16286279411377558
+       },
+       {
+        "cos_identity": 0.3385716676712036,
+        "cos_structure_aware": 0.3323709964752197,
+        "tangent_energy_fraction": 0.15682371238390339
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.19724878668785095,
+        "cos_structure_aware": 0.19724875688552856,
+        "tangent_energy_fraction": 0.04067989540183571
+       },
+       {
+        "cos_identity": 0.20054340362548828,
+        "cos_structure_aware": 0.2005433291196823,
+        "tangent_energy_fraction": 0.0420709249966158
+       },
+       {
+        "cos_identity": 0.33457085490226746,
+        "cos_structure_aware": 0.33457085490226746,
+        "tangent_energy_fraction": 0.12429095928638063
+       },
+       {
+        "cos_identity": 0.32004454731941223,
+        "cos_structure_aware": 0.32004454731941223,
+        "tangent_energy_fraction": 0.11863383269533753
+       },
+       {
+        "cos_identity": 0.33599984645843506,
+        "cos_structure_aware": 0.33599984645843506,
+        "tangent_energy_fraction": 0.1265765875195392
+       },
+       {
+        "cos_identity": 0.20225109159946442,
+        "cos_structure_aware": 0.20225101709365845,
+        "tangent_energy_fraction": 0.04273997224800881
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.545734167098999,
+        "relative_update": 0.0956442728638649
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.552656888961792,
+        "relative_update": 0.09486733376979828
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.61841245505921
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 176,
+       "entropy_effective_rank": 127.246600530691
+      },
+      "spectral_norms_perturbed": [
+       1.05885910987854,
+       1.0627137422561646,
+       1.2087042331695557,
+       1.2268991470336914,
+       1.2242209911346436,
+       1.0836411714553833
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.3447173237800598,
+        "cos_structure_aware": 0.3360244631767273,
+        "tangent_energy_fraction": 0.1619256205404744
+       },
+       {
+        "cos_identity": 0.3433265686035156,
+        "cos_structure_aware": 0.3255910873413086,
+        "tangent_energy_fraction": 0.1566924909779636
+       },
+       {
+        "cos_identity": 0.22613592445850372,
+        "cos_structure_aware": 0.3399949073791504,
+        "tangent_energy_fraction": 0.16509541852635884
+       },
+       {
+        "cos_identity": 0.22298450767993927,
+        "cos_structure_aware": 0.3301214277744293,
+        "tangent_energy_fraction": 0.15967377727502274
+       },
+       {
+        "cos_identity": 0.22726289927959442,
+        "cos_structure_aware": 0.3379603922367096,
+        "tangent_energy_fraction": 0.16836498335346858
+       },
+       {
+        "cos_identity": 0.34653839468955994,
+        "cos_structure_aware": 0.3378065228462219,
+        "tangent_energy_fraction": 0.17053611130637158
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.20269402861595154,
+        "cos_structure_aware": 0.20269398391246796,
+        "tangent_energy_fraction": 0.042560873353303004
+       },
+       {
+        "cos_identity": 0.19006726145744324,
+        "cos_structure_aware": 0.19006718695163727,
+        "tangent_energy_fraction": 0.0378099878418821
+       },
+       {
+        "cos_identity": 0.33643969893455505,
+        "cos_structure_aware": 0.33643969893455505,
+        "tangent_energy_fraction": 0.12759321030541523
+       },
+       {
+        "cos_identity": 0.3273082375526428,
+        "cos_structure_aware": 0.3273082375526428,
+        "tangent_energy_fraction": 0.12453556122249608
+       },
+       {
+        "cos_identity": 0.3395569622516632,
+        "cos_structure_aware": 0.3395569622516632,
+        "tangent_energy_fraction": 0.13074326056490404
+       },
+       {
+        "cos_identity": 0.20980548858642578,
+        "cos_structure_aware": 0.2098054587841034,
+        "tangent_energy_fraction": 0.04624582245017276
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5422134399414062,
+        "relative_update": 0.09403352439403534
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.5517326593399048,
+        "relative_update": 0.09324637055397034
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.3325929244359334,
+    "mean_cos_identity_perturbed": 0.28371496664153206,
+    "mean_tangent_energy_fraction_perturbed": 0.16185713390305234,
+    "mean_cos_structure_aware_init": 0.26649458292457795,
+    "mean_cos_identity_init": 0.26649461189905804,
+    "mean_tangent_energy_fraction_init": 0.08402017604674185,
+    "all_finite": true
+   },
+   "sei-block-r32": {
+    "interface_params_incl_norms_gates_entry": 99462,
+    "interface_forward_flops_per_token": 196608,
+    "interface_flops_vs_dense": 0.3333333333333333,
+    "forward_flops_per_token_measured": 3168256.0,
+    "saved_activation_bytes_per_token_measured": 181153.521484375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557978868484497,
+      "relative_update": 0.09390531480312347
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.9841626882553101,
+      "relative_update": 0.14915791153907776
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5159088969230652,
+    "grad_norm_temporal_input_last_loop_init": 0.0020398693159222603,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.07177773199998683,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.05569548370156
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.44811070732536
+      },
+      "spectral_norms_perturbed": [
+       1.0363779067993164,
+       1.034009575843811,
+       1.1679153442382812,
+       1.1756032705307007,
+       1.1561576128005981,
+       1.0326423645019531
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.467590868473053,
+        "cos_structure_aware": 0.4480491578578949,
+        "tangent_energy_fraction": 0.3142312450144336
+       },
+       {
+        "cos_identity": 0.46056991815567017,
+        "cos_structure_aware": 0.44043248891830444,
+        "tangent_energy_fraction": 0.30413388544977354
+       },
+       {
+        "cos_identity": 0.32944029569625854,
+        "cos_structure_aware": 0.44011807441711426,
+        "tangent_energy_fraction": 0.30535690077315786
+       },
+       {
+        "cos_identity": 0.33798226714134216,
+        "cos_structure_aware": 0.44894590973854065,
+        "tangent_energy_fraction": 0.31536496257354946
+       },
+       {
+        "cos_identity": 0.3341102600097656,
+        "cos_structure_aware": 0.4420042335987091,
+        "tangent_energy_fraction": 0.3120794190782298
+       },
+       {
+        "cos_identity": 0.47174352407455444,
+        "cos_structure_aware": 0.4430902600288391,
+        "tangent_energy_fraction": 0.3139093050851886
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.2793358564376831,
+        "cos_structure_aware": 0.27933594584465027,
+        "tangent_energy_fraction": 0.08545436450392016
+       },
+       {
+        "cos_identity": 0.2814687490463257,
+        "cos_structure_aware": 0.2814688980579376,
+        "tangent_energy_fraction": 0.086212267209541
+       },
+       {
+        "cos_identity": 0.44037848711013794,
+        "cos_structure_aware": 0.44037848711013794,
+        "tangent_energy_fraction": 0.2457530290966669
+       },
+       {
+        "cos_identity": 0.4507029056549072,
+        "cos_structure_aware": 0.4507029056549072,
+        "tangent_energy_fraction": 0.24962281301645214
+       },
+       {
+        "cos_identity": 0.4446910321712494,
+        "cos_structure_aware": 0.4446910321712494,
+        "tangent_energy_fraction": 0.24839492123726054
+       },
+       {
+        "cos_identity": 0.27555209398269653,
+        "cos_structure_aware": 0.2755521535873413,
+        "tangent_energy_fraction": 0.08224774660259325
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.543287992477417,
+        "relative_update": 0.09491128474473953
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.9921679496765137,
+        "relative_update": 0.14917385578155518
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.43921746362363
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.7324029062659
+      },
+      "spectral_norms_perturbed": [
+       1.0300064086914062,
+       1.0362504720687866,
+       1.1724354028701782,
+       1.1447330713272095,
+       1.180243730545044,
+       1.0281658172607422
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.464702308177948,
+        "cos_structure_aware": 0.44195449352264404,
+        "tangent_energy_fraction": 0.30512895119303257
+       },
+       {
+        "cos_identity": 0.4649200439453125,
+        "cos_structure_aware": 0.44345325231552124,
+        "tangent_energy_fraction": 0.31453300439535686
+       },
+       {
+        "cos_identity": 0.3335486948490143,
+        "cos_structure_aware": 0.44264116883277893,
+        "tangent_energy_fraction": 0.30488152920947403
+       },
+       {
+        "cos_identity": 0.33084920048713684,
+        "cos_structure_aware": 0.44188442826271057,
+        "tangent_energy_fraction": 0.3039717074023005
+       },
+       {
+        "cos_identity": 0.33724838495254517,
+        "cos_structure_aware": 0.44598591327667236,
+        "tangent_energy_fraction": 0.3125425193290243
+       },
+       {
+        "cos_identity": 0.4726405143737793,
+        "cos_structure_aware": 0.44861775636672974,
+        "tangent_energy_fraction": 0.3150231295010305
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.27573856711387634,
+        "cos_structure_aware": 0.2757384181022644,
+        "tangent_energy_fraction": 0.08274031324027836
+       },
+       {
+        "cos_identity": 0.2764687240123749,
+        "cos_structure_aware": 0.2764686942100525,
+        "tangent_energy_fraction": 0.08390600244170138
+       },
+       {
+        "cos_identity": 0.44164425134658813,
+        "cos_structure_aware": 0.44164425134658813,
+        "tangent_energy_fraction": 0.24369896305414124
+       },
+       {
+        "cos_identity": 0.443684846162796,
+        "cos_structure_aware": 0.443684846162796,
+        "tangent_energy_fraction": 0.246520028146147
+       },
+       {
+        "cos_identity": 0.4448202848434448,
+        "cos_structure_aware": 0.4448202848434448,
+        "tangent_energy_fraction": 0.2491850763574651
+       },
+       {
+        "cos_identity": 0.2776976227760315,
+        "cos_structure_aware": 0.2776978313922882,
+        "tangent_energy_fraction": 0.08383894001384297
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5416544675827026,
+        "relative_update": 0.0964215099811554
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.9919149279594421,
+        "relative_update": 0.1482802927494049
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 150.9630087392893
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.2953377450811
+      },
+      "spectral_norms_perturbed": [
+       1.0283693075180054,
+       1.0518795251846313,
+       1.1609182357788086,
+       1.1438868045806885,
+       1.1495983600616455,
+       1.0296427011489868
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.4804280698299408,
+        "cos_structure_aware": 0.4528781771659851,
+        "tangent_energy_fraction": 0.3192278701344929
+       },
+       {
+        "cos_identity": 0.4707680940628052,
+        "cos_structure_aware": 0.44302189350128174,
+        "tangent_energy_fraction": 0.31202478737686534
+       },
+       {
+        "cos_identity": 0.33577802777290344,
+        "cos_structure_aware": 0.44656485319137573,
+        "tangent_energy_fraction": 0.3088285666113307
+       },
+       {
+        "cos_identity": 0.3353806138038635,
+        "cos_structure_aware": 0.446196585893631,
+        "tangent_energy_fraction": 0.31724768465930436
+       },
+       {
+        "cos_identity": 0.32753056287765503,
+        "cos_structure_aware": 0.4363076984882355,
+        "tangent_energy_fraction": 0.3010353939945086
+       },
+       {
+        "cos_identity": 0.47609198093414307,
+        "cos_structure_aware": 0.4504963159561157,
+        "tangent_energy_fraction": 0.3216276986159426
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.27234870195388794,
+        "cos_structure_aware": 0.2723485827445984,
+        "tangent_energy_fraction": 0.08065563321513046
+       },
+       {
+        "cos_identity": 0.2820119559764862,
+        "cos_structure_aware": 0.2820119857788086,
+        "tangent_energy_fraction": 0.08631233159437957
+       },
+       {
+        "cos_identity": 0.44096261262893677,
+        "cos_structure_aware": 0.44096261262893677,
+        "tangent_energy_fraction": 0.24698326665830672
+       },
+       {
+        "cos_identity": 0.4490843713283539,
+        "cos_structure_aware": 0.4490843713283539,
+        "tangent_energy_fraction": 0.25451611807938873
+       },
+       {
+        "cos_identity": 0.44011402130126953,
+        "cos_structure_aware": 0.44011402130126953,
+        "tangent_energy_fraction": 0.24227919703920767
+       },
+       {
+        "cos_identity": 0.2809418737888336,
+        "cos_structure_aware": 0.2809417247772217,
+        "tangent_energy_fraction": 0.08515020201865685
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5416834354400635,
+        "relative_update": 0.09398108720779419
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.9909467697143555,
+        "relative_update": 0.14542202651500702
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.4445912589629491,
+    "mean_cos_identity_perturbed": 0.4017402016454273,
+    "mean_tangent_energy_fraction_perturbed": 0.3111749200220554,
+    "mean_cos_structure_aware_init": 0.36098039150238037,
+    "mean_cos_identity_init": 0.36098038653532666,
+    "mean_tangent_energy_fraction_init": 0.16574840075139333,
+    "all_finite": true
+   },
+   "sei-trunc-r32": {
+    "interface_params_incl_norms_gates_entry": 99462,
+    "interface_forward_flops_per_token": 196608,
+    "interface_flops_vs_dense": 0.3333333333333333,
+    "forward_flops_per_token_measured": 3168256.0,
+    "saved_activation_bytes_per_token_measured": 181153.521484375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557978868484497,
+      "relative_update": 0.09390531480312347
+     },
+     {
+      "loop": 1,
+      "input_rms": 1.5588456392288208,
+      "relative_update": 0.09399046003818512
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5041593313217163,
+    "grad_norm_temporal_input_last_loop_init": 0.0003728569427039474,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.07232282999996187,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.61565247113604
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 224,
+       "entropy_effective_rank": 127.69321224779769
+      },
+      "spectral_norms_perturbed": [
+       1.0363779067993164,
+       1.035301923751831,
+       1.1462572813034058,
+       1.1690534353256226,
+       1.1561576128005981,
+       1.0333112478256226
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.4664088189601898,
+        "cos_structure_aware": 0.4468027353286743,
+        "tangent_energy_fraction": 0.3118239716383612
+       },
+       {
+        "cos_identity": 0.4576554298400879,
+        "cos_structure_aware": 0.43589264154434204,
+        "tangent_energy_fraction": 0.298712729955369
+       },
+       {
+        "cos_identity": 0.33601611852645874,
+        "cos_structure_aware": 0.4423901438713074,
+        "tangent_energy_fraction": 0.3076604866179864
+       },
+       {
+        "cos_identity": 0.3328893184661865,
+        "cos_structure_aware": 0.4462863504886627,
+        "tangent_energy_fraction": 0.30981567408189853
+       },
+       {
+        "cos_identity": 0.33112719655036926,
+        "cos_structure_aware": 0.4392567574977875,
+        "tangent_energy_fraction": 0.30903713390721577
+       },
+       {
+        "cos_identity": 0.4724339544773102,
+        "cos_structure_aware": 0.44291290640830994,
+        "tangent_energy_fraction": 0.3147046162889767
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.2790974974632263,
+        "cos_structure_aware": 0.27909740805625916,
+        "tangent_energy_fraction": 0.08528027443129653
+       },
+       {
+        "cos_identity": 0.2737829089164734,
+        "cos_structure_aware": 0.27378278970718384,
+        "tangent_energy_fraction": 0.08135882403509329
+       },
+       {
+        "cos_identity": 0.4404301643371582,
+        "cos_structure_aware": 0.4404301643371582,
+        "tangent_energy_fraction": 0.24585444609852275
+       },
+       {
+        "cos_identity": 0.44971081614494324,
+        "cos_structure_aware": 0.44971081614494324,
+        "tangent_energy_fraction": 0.2489882008305993
+       },
+       {
+        "cos_identity": 0.44459736347198486,
+        "cos_structure_aware": 0.44459736347198486,
+        "tangent_energy_fraction": 0.2484178341266409
+       },
+       {
+        "cos_identity": 0.2796895503997803,
+        "cos_structure_aware": 0.27968958020210266,
+        "tangent_energy_fraction": 0.084473965481932
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.543287992477417,
+        "relative_update": 0.09491128474473953
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.552431583404541,
+        "relative_update": 0.09439393132925034
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.60472257464258
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 224,
+       "entropy_effective_rank": 127.63391488205377
+      },
+      "spectral_norms_perturbed": [
+       1.0300064086914062,
+       1.0357677936553955,
+       1.1466513872146606,
+       1.142801284790039,
+       1.180243730545044,
+       1.028102993965149
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.46494466066360474,
+        "cos_structure_aware": 0.4412907063961029,
+        "tangent_energy_fraction": 0.30608929490157144
+       },
+       {
+        "cos_identity": 0.4678063988685608,
+        "cos_structure_aware": 0.4478911757469177,
+        "tangent_energy_fraction": 0.31795589281457864
+       },
+       {
+        "cos_identity": 0.32918107509613037,
+        "cos_structure_aware": 0.4389577805995941,
+        "tangent_energy_fraction": 0.30270294168462275
+       },
+       {
+        "cos_identity": 0.3354150056838989,
+        "cos_structure_aware": 0.4444415271282196,
+        "tangent_energy_fraction": 0.30895503755337667
+       },
+       {
+        "cos_identity": 0.33742615580558777,
+        "cos_structure_aware": 0.4473274350166321,
+        "tangent_energy_fraction": 0.3123625600312589
+       },
+       {
+        "cos_identity": 0.4730756878852844,
+        "cos_structure_aware": 0.44845783710479736,
+        "tangent_energy_fraction": 0.31572220345467855
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.2755826711654663,
+        "cos_structure_aware": 0.2755826711654663,
+        "tangent_energy_fraction": 0.08266068781556193
+       },
+       {
+        "cos_identity": 0.2762988209724426,
+        "cos_structure_aware": 0.2762987017631531,
+        "tangent_energy_fraction": 0.08362447386510487
+       },
+       {
+        "cos_identity": 0.4420022666454315,
+        "cos_structure_aware": 0.4420022666454315,
+        "tangent_energy_fraction": 0.24409177846200775
+       },
+       {
+        "cos_identity": 0.4440545439720154,
+        "cos_structure_aware": 0.4440545439720154,
+        "tangent_energy_fraction": 0.24731687420579365
+       },
+       {
+        "cos_identity": 0.4444579482078552,
+        "cos_structure_aware": 0.4444579482078552,
+        "tangent_energy_fraction": 0.24880885775386993
+       },
+       {
+        "cos_identity": 0.2786719799041748,
+        "cos_structure_aware": 0.2786719799041748,
+        "tangent_energy_fraction": 0.08436952946484336
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5416544675827026,
+        "relative_update": 0.0964215099811554
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.5534597635269165,
+        "relative_update": 0.09493252635002136
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.61841245505921
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 224,
+       "entropy_effective_rank": 127.70963150491892
+      },
+      "spectral_norms_perturbed": [
+       1.0283693075180054,
+       1.0294586420059204,
+       1.151233434677124,
+       1.1543962955474854,
+       1.1495983600616455,
+       1.0291566848754883
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.47848743200302124,
+        "cos_structure_aware": 0.4512561857700348,
+        "tangent_energy_fraction": 0.31727936264380247
+       },
+       {
+        "cos_identity": 0.46955952048301697,
+        "cos_structure_aware": 0.44316160678863525,
+        "tangent_energy_fraction": 0.3118150277914444
+       },
+       {
+        "cos_identity": 0.33781594038009644,
+        "cos_structure_aware": 0.4473738670349121,
+        "tangent_energy_fraction": 0.3128564081576609
+       },
+       {
+        "cos_identity": 0.33599215745925903,
+        "cos_structure_aware": 0.4466862976551056,
+        "tangent_energy_fraction": 0.31649008258588995
+       },
+       {
+        "cos_identity": 0.3351462185382843,
+        "cos_structure_aware": 0.44147032499313354,
+        "tangent_energy_fraction": 0.3055302976707861
+       },
+       {
+        "cos_identity": 0.4745197594165802,
+        "cos_structure_aware": 0.4463198184967041,
+        "tangent_energy_fraction": 0.3182791642099024
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.27151280641555786,
+        "cos_structure_aware": 0.27151286602020264,
+        "tangent_energy_fraction": 0.08013883630957663
+       },
+       {
+        "cos_identity": 0.28716200590133667,
+        "cos_structure_aware": 0.287162184715271,
+        "tangent_energy_fraction": 0.08915058245993983
+       },
+       {
+        "cos_identity": 0.44082099199295044,
+        "cos_structure_aware": 0.44082099199295044,
+        "tangent_energy_fraction": 0.24689829547821168
+       },
+       {
+        "cos_identity": 0.4477720558643341,
+        "cos_structure_aware": 0.4477720558643341,
+        "tangent_energy_fraction": 0.25346764085030055
+       },
+       {
+        "cos_identity": 0.4398714303970337,
+        "cos_structure_aware": 0.4398714303970337,
+        "tangent_energy_fraction": 0.2419388550382883
+       },
+       {
+        "cos_identity": 0.2736687660217285,
+        "cos_structure_aware": 0.2736687660217285,
+        "tangent_energy_fraction": 0.08106944598719219
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5416834354400635,
+        "relative_update": 0.09398108720779419
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.552040696144104,
+        "relative_update": 0.09349038451910019
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.44434311654832626,
+    "mean_cos_identity_perturbed": 0.4019944916168849,
+    "mean_tangent_energy_fraction_perturbed": 0.3109884936660767,
+    "mean_cos_structure_aware_init": 0.3605102515882916,
+    "mean_cos_identity_init": 0.36051025489966076,
+    "mean_tangent_energy_fraction_init": 0.16543941126082087,
+    "all_finite": true
+   },
+   "sei-block-r64": {
+    "interface_params_incl_norms_gates_entry": 197766,
+    "interface_forward_flops_per_token": 393216,
+    "interface_flops_vs_dense": 0.6666666666666666,
+    "forward_flops_per_token_measured": 3364864.0,
+    "saved_activation_bytes_per_token_measured": 182689.521484375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557978868484497,
+      "relative_update": 0.09390531480312347
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.9841626882553101,
+      "relative_update": 0.14915791153907776
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5159088969230652,
+    "grad_norm_temporal_input_last_loop_init": 0.0020398693159222603,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.06416667399992093,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.05569548370156
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.45296217204887
+      },
+      "spectral_norms_perturbed": [
+       1.0128968954086304,
+       1.0145957469940186,
+       1.1176942586898804,
+       1.1113139390945435,
+       1.1142393350601196,
+       1.004517674446106
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.6147161722183228,
+        "cos_structure_aware": 0.5767537951469421,
+        "tangent_energy_fraction": 0.5795078671743841
+       },
+       {
+        "cos_identity": 0.6237727403640747,
+        "cos_structure_aware": 0.5800557136535645,
+        "tangent_energy_fraction": 0.5924305891094198
+       },
+       {
+        "cos_identity": 0.5086978077888489,
+        "cos_structure_aware": 0.5807945132255554,
+        "tangent_energy_fraction": 0.5881939477609646
+       },
+       {
+        "cos_identity": 0.5040701031684875,
+        "cos_structure_aware": 0.5738509893417358,
+        "tangent_energy_fraction": 0.5801256141948647
+       },
+       {
+        "cos_identity": 0.5060820579528809,
+        "cos_structure_aware": 0.5768002867698669,
+        "tangent_energy_fraction": 0.5855263283482298
+       },
+       {
+        "cos_identity": 0.6170535683631897,
+        "cos_structure_aware": 0.5809228420257568,
+        "tangent_energy_fraction": 0.5868938770517546
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.37800318002700806,
+        "cos_structure_aware": 0.3780033588409424,
+        "tangent_energy_fraction": 0.16813054976972122
+       },
+       {
+        "cos_identity": 0.3799998164176941,
+        "cos_structure_aware": 0.37999963760375977,
+        "tangent_energy_fraction": 0.16830653868534698
+       },
+       {
+        "cos_identity": 0.5817132592201233,
+        "cos_structure_aware": 0.5817132592201233,
+        "tangent_energy_fraction": 0.5027352341600839
+       },
+       {
+        "cos_identity": 0.5747856497764587,
+        "cos_structure_aware": 0.5747856497764587,
+        "tangent_energy_fraction": 0.5005852090765192
+       },
+       {
+        "cos_identity": 0.5793757438659668,
+        "cos_structure_aware": 0.5793757438659668,
+        "tangent_energy_fraction": 0.5045068154472644
+       },
+       {
+        "cos_identity": 0.3881908655166626,
+        "cos_structure_aware": 0.38819098472595215,
+        "tangent_energy_fraction": 0.1761161868253519
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5427517890930176,
+        "relative_update": 0.09479314088821411
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.9877346158027649,
+        "relative_update": 0.14913581311702728
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.43921746362363
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.7675585882679
+      },
+      "spectral_norms_perturbed": [
+       1.0146269798278809,
+       1.029434084892273,
+       1.1164370775222778,
+       1.118613362312317,
+       1.112554907798767,
+       1.0255262851715088
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.6188541650772095,
+        "cos_structure_aware": 0.5773842930793762,
+        "tangent_energy_fraction": 0.5795081551204868
+       },
+       {
+        "cos_identity": 0.616168200969696,
+        "cos_structure_aware": 0.5732700824737549,
+        "tangent_energy_fraction": 0.5810538554579667
+       },
+       {
+        "cos_identity": 0.5052627325057983,
+        "cos_structure_aware": 0.5740000009536743,
+        "tangent_energy_fraction": 0.580041798953734
+       },
+       {
+        "cos_identity": 0.5055761933326721,
+        "cos_structure_aware": 0.5762468576431274,
+        "tangent_energy_fraction": 0.5853687365111552
+       },
+       {
+        "cos_identity": 0.5020838379859924,
+        "cos_structure_aware": 0.5707994103431702,
+        "tangent_energy_fraction": 0.5773287600074837
+       },
+       {
+        "cos_identity": 0.6172091960906982,
+        "cos_structure_aware": 0.5753718614578247,
+        "tangent_energy_fraction": 0.5840977782147666
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.3760109543800354,
+        "cos_structure_aware": 0.3760110139846802,
+        "tangent_energy_fraction": 0.16626166035538226
+       },
+       {
+        "cos_identity": 0.3788362741470337,
+        "cos_structure_aware": 0.37883612513542175,
+        "tangent_energy_fraction": 0.16805891539588896
+       },
+       {
+        "cos_identity": 0.5681422352790833,
+        "cos_structure_aware": 0.5681422352790833,
+        "tangent_energy_fraction": 0.4914690302917644
+       },
+       {
+        "cos_identity": 0.5795807838439941,
+        "cos_structure_aware": 0.5795807838439941,
+        "tangent_energy_fraction": 0.5018831200118006
+       },
+       {
+        "cos_identity": 0.5674333572387695,
+        "cos_structure_aware": 0.5674333572387695,
+        "tangent_energy_fraction": 0.49709158052299407
+       },
+       {
+        "cos_identity": 0.3852553963661194,
+        "cos_structure_aware": 0.3852553963661194,
+        "tangent_energy_fraction": 0.1734992549003872
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5432294607162476,
+        "relative_update": 0.09628941118717194
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.989585280418396,
+        "relative_update": 0.14967279136180878
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 150.9630087392893
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.27977973234024
+      },
+      "spectral_norms_perturbed": [
+       1.0224266052246094,
+       1.0119740962982178,
+       1.1114709377288818,
+       1.1260199546813965,
+       1.0970855951309204,
+       1.0126498937606812
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.627729058265686,
+        "cos_structure_aware": 0.579136073589325,
+        "tangent_energy_fraction": 0.5846525542323823
+       },
+       {
+        "cos_identity": 0.6220454573631287,
+        "cos_structure_aware": 0.5767297148704529,
+        "tangent_energy_fraction": 0.5884385384847693
+       },
+       {
+        "cos_identity": 0.5030579566955566,
+        "cos_structure_aware": 0.5736376643180847,
+        "tangent_energy_fraction": 0.580340426301579
+       },
+       {
+        "cos_identity": 0.5059093832969666,
+        "cos_structure_aware": 0.5757340788841248,
+        "tangent_energy_fraction": 0.5826627959009418
+       },
+       {
+        "cos_identity": 0.5104010701179504,
+        "cos_structure_aware": 0.5806229114532471,
+        "tangent_energy_fraction": 0.5845854855798578
+       },
+       {
+        "cos_identity": 0.6186005473136902,
+        "cos_structure_aware": 0.5715602040290833,
+        "tangent_energy_fraction": 0.575899331956525
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.3821755647659302,
+        "cos_structure_aware": 0.38217562437057495,
+        "tangent_energy_fraction": 0.16914120708422797
+       },
+       {
+        "cos_identity": 0.37889617681503296,
+        "cos_structure_aware": 0.3788962960243225,
+        "tangent_energy_fraction": 0.16803442469466146
+       },
+       {
+        "cos_identity": 0.5784303545951843,
+        "cos_structure_aware": 0.5784303545951843,
+        "tangent_energy_fraction": 0.4947453598955724
+       },
+       {
+        "cos_identity": 0.5786705613136292,
+        "cos_structure_aware": 0.5786705613136292,
+        "tangent_energy_fraction": 0.4998830265073619
+       },
+       {
+        "cos_identity": 0.582483172416687,
+        "cos_structure_aware": 0.582483172416687,
+        "tangent_energy_fraction": 0.5005027668474061
+       },
+       {
+        "cos_identity": 0.3750302195549011,
+        "cos_structure_aware": 0.3750301003456116,
+        "tangent_energy_fraction": 0.16562668089993388
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5431321859359741,
+        "relative_update": 0.09446996450424194
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.9885256290435791,
+        "relative_update": 0.1459609717130661
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.5763150718477037,
+    "mean_cos_identity_perturbed": 0.5626272360483805,
+    "mean_tangent_energy_fraction_perturbed": 0.5831475800200703,
+    "mean_cos_structure_aware_init": 0.47850075860818225,
+    "mean_cos_identity_init": 0.47850075364112854,
+    "mean_tangent_energy_fraction_init": 0.33425430896509273,
+    "all_finite": true
+   },
+   "sei-trunc-r64": {
+    "interface_params_incl_norms_gates_entry": 197766,
+    "interface_forward_flops_per_token": 393216,
+    "interface_flops_vs_dense": 0.6666666666666666,
+    "forward_flops_per_token_measured": 3364864.0,
+    "saved_activation_bytes_per_token_measured": 182689.521484375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557978868484497,
+      "relative_update": 0.09390531480312347
+     },
+     {
+      "loop": 1,
+      "input_rms": 1.5588456392288208,
+      "relative_update": 0.09399046003818512
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5041593313217163,
+    "grad_norm_temporal_input_last_loop_init": 0.0003728569427039474,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.07247813099991163,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.61565247113604
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 320,
+       "entropy_effective_rank": 128.00944283599904
+      },
+      "spectral_norms_perturbed": [
+       1.0128968954086304,
+       1.0301469564437866,
+       1.1091251373291016,
+       1.1270290613174438,
+       1.1142393350601196,
+       1.0200891494750977
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.6149941086769104,
+        "cos_structure_aware": 0.5769351720809937,
+        "tangent_energy_fraction": 0.5773157894239511
+       },
+       {
+        "cos_identity": 0.6250511407852173,
+        "cos_structure_aware": 0.5788086652755737,
+        "tangent_energy_fraction": 0.5936063373246135
+       },
+       {
+        "cos_identity": 0.5102649331092834,
+        "cos_structure_aware": 0.5819126963615417,
+        "tangent_energy_fraction": 0.5882444317191114
+       },
+       {
+        "cos_identity": 0.5056788921356201,
+        "cos_structure_aware": 0.5754786729812622,
+        "tangent_energy_fraction": 0.5839438127806997
+       },
+       {
+        "cos_identity": 0.5106112360954285,
+        "cos_structure_aware": 0.5798757076263428,
+        "tangent_energy_fraction": 0.5880320490061905
+       },
+       {
+        "cos_identity": 0.6146600246429443,
+        "cos_structure_aware": 0.5773124098777771,
+        "tangent_energy_fraction": 0.5823031988418639
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.377453088760376,
+        "cos_structure_aware": 0.377453088760376,
+        "tangent_energy_fraction": 0.16743846557801997
+       },
+       {
+        "cos_identity": 0.37712937593460083,
+        "cos_structure_aware": 0.3771292567253113,
+        "tangent_energy_fraction": 0.16580336285755018
+       },
+       {
+        "cos_identity": 0.581692636013031,
+        "cos_structure_aware": 0.581692636013031,
+        "tangent_energy_fraction": 0.5028654949333743
+       },
+       {
+        "cos_identity": 0.5752429962158203,
+        "cos_structure_aware": 0.5752429962158203,
+        "tangent_energy_fraction": 0.5012248483534297
+       },
+       {
+        "cos_identity": 0.5793030858039856,
+        "cos_structure_aware": 0.5793030858039856,
+        "tangent_energy_fraction": 0.5043333683787226
+       },
+       {
+        "cos_identity": 0.3810599148273468,
+        "cos_structure_aware": 0.3810601234436035,
+        "tangent_energy_fraction": 0.1705764392089323
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5427517890930176,
+        "relative_update": 0.09479314088821411
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.5511809587478638,
+        "relative_update": 0.0943596214056015
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.60472257464258
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 320,
+       "entropy_effective_rank": 128.02260300344463
+      },
+      "spectral_norms_perturbed": [
+       1.0146269798278809,
+       1.0220242738723755,
+       1.109351634979248,
+       1.105373501777649,
+       1.112554907798767,
+       1.0220757722854614
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.6227129697799683,
+        "cos_structure_aware": 0.5799397826194763,
+        "tangent_energy_fraction": 0.5859869909718247
+       },
+       {
+        "cos_identity": 0.6143699288368225,
+        "cos_structure_aware": 0.5704172849655151,
+        "tangent_energy_fraction": 0.5786430563873122
+       },
+       {
+        "cos_identity": 0.50591641664505,
+        "cos_structure_aware": 0.5741395354270935,
+        "tangent_energy_fraction": 0.5778968328657569
+       },
+       {
+        "cos_identity": 0.5047181844711304,
+        "cos_structure_aware": 0.5771790742874146,
+        "tangent_energy_fraction": 0.5866638731342745
+       },
+       {
+        "cos_identity": 0.5055927038192749,
+        "cos_structure_aware": 0.5743671655654907,
+        "tangent_energy_fraction": 0.5817040828862665
+       },
+       {
+        "cos_identity": 0.6173228025436401,
+        "cos_structure_aware": 0.5732890367507935,
+        "tangent_energy_fraction": 0.5829033334392592
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.37608373165130615,
+        "cos_structure_aware": 0.3760836720466614,
+        "tangent_energy_fraction": 0.1663188775935853
+       },
+       {
+        "cos_identity": 0.3749126195907593,
+        "cos_structure_aware": 0.37491267919540405,
+        "tangent_energy_fraction": 0.16447384906036835
+       },
+       {
+        "cos_identity": 0.5681391954421997,
+        "cos_structure_aware": 0.5681391954421997,
+        "tangent_energy_fraction": 0.4917163226781453
+       },
+       {
+        "cos_identity": 0.580594539642334,
+        "cos_structure_aware": 0.580594539642334,
+        "tangent_energy_fraction": 0.5033289093718519
+       },
+       {
+        "cos_identity": 0.5670144557952881,
+        "cos_structure_aware": 0.5670144557952881,
+        "tangent_energy_fraction": 0.4966424880567719
+       },
+       {
+        "cos_identity": 0.38364118337631226,
+        "cos_structure_aware": 0.3836410939693451,
+        "tangent_energy_fraction": 0.17170919073280583
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5432294607162476,
+        "relative_update": 0.09628941118717194
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.552930235862732,
+        "relative_update": 0.0953042283654213
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 128,
+       "entropy_effective_rank": 126.61841245505921
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 320,
+       "entropy_effective_rank": 127.98120524547312
+      },
+      "spectral_norms_perturbed": [
+       1.0224266052246094,
+       1.008001685142517,
+       1.1079457998275757,
+       1.1243466138839722,
+       1.0970855951309204,
+       1.010242223739624
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.6266574859619141,
+        "cos_structure_aware": 0.5778062343597412,
+        "tangent_energy_fraction": 0.5826126642950252
+       },
+       {
+        "cos_identity": 0.6227142810821533,
+        "cos_structure_aware": 0.5764540433883667,
+        "tangent_energy_fraction": 0.5894268977499559
+       },
+       {
+        "cos_identity": 0.5046365261077881,
+        "cos_structure_aware": 0.5742849111557007,
+        "tangent_energy_fraction": 0.5804126900056888
+       },
+       {
+        "cos_identity": 0.5065224766731262,
+        "cos_structure_aware": 0.5774031281471252,
+        "tangent_energy_fraction": 0.581314940250944
+       },
+       {
+        "cos_identity": 0.5088860988616943,
+        "cos_structure_aware": 0.579700231552124,
+        "tangent_energy_fraction": 0.5813198066687001
+       },
+       {
+        "cos_identity": 0.617913007736206,
+        "cos_structure_aware": 0.5686458349227905,
+        "tangent_energy_fraction": 0.5749294681419451
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.38132888078689575,
+        "cos_structure_aware": 0.3813287615776062,
+        "tangent_energy_fraction": 0.16841755565933786
+       },
+       {
+        "cos_identity": 0.3720438480377197,
+        "cos_structure_aware": 0.37204381823539734,
+        "tangent_energy_fraction": 0.16268481749311328
+       },
+       {
+        "cos_identity": 0.5785927176475525,
+        "cos_structure_aware": 0.5785927176475525,
+        "tangent_energy_fraction": 0.4948999072788502
+       },
+       {
+        "cos_identity": 0.5777122974395752,
+        "cos_structure_aware": 0.5777122974395752,
+        "tangent_energy_fraction": 0.4979241029782374
+       },
+       {
+        "cos_identity": 0.5824033617973328,
+        "cos_structure_aware": 0.5824033617973328,
+        "tangent_energy_fraction": 0.5002702552913083
+       },
+       {
+        "cos_identity": 0.3727527856826782,
+        "cos_structure_aware": 0.37275269627571106,
+        "tangent_energy_fraction": 0.16385491699816956
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5431321859359741,
+        "relative_update": 0.09446996450424194
+       },
+       {
+        "loop": 1,
+        "input_rms": 1.5508615970611572,
+        "relative_update": 0.09359098970890045
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.5763305326302847,
+    "mean_cos_identity_perturbed": 0.5632901787757874,
+    "mean_tangent_energy_fraction_perturbed": 0.5831811253274102,
+    "mean_cos_structure_aware_init": 0.4770611375570297,
+    "mean_cos_identity_init": 0.47706115080250633,
+    "mean_tangent_energy_fraction_init": 0.33302684291680973,
+    "all_finite": true
+   },
+   "sei-block-monarch4": {
+    "interface_params_incl_norms_gates_entry": 81030,
+    "interface_forward_flops_per_token": 159744,
+    "interface_flops_vs_dense": 0.2708333333333333,
+    "forward_flops_per_token_measured": 3131392.0,
+    "saved_activation_bytes_per_token_measured": 186385.521484375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.557978868484497,
+      "relative_update": 0.09390531480312347
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.9841626882553101,
+      "relative_update": 0.14915791153907776
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.5159088969230652,
+    "grad_norm_temporal_input_last_loop_init": 0.0020398693159222603,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.08986010400008126,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.05569548370156
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.40633200192696
+      },
+      "spectral_norms_perturbed": [
+       1.0305801630020142,
+       1.0167866945266724,
+       1.0787286758422852,
+       1.0927331447601318,
+       1.0780600309371948,
+       1.0025933980941772
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.40585583448410034,
+        "cos_structure_aware": 0.18850964307785034
+       },
+       {
+        "cos_identity": 0.4275420010089874,
+        "cos_structure_aware": 0.18770404160022736
+       },
+       {
+        "cos_identity": 0.42822372913360596,
+        "cos_structure_aware": 0.306017130613327
+       },
+       {
+        "cos_identity": 0.45142635703086853,
+        "cos_structure_aware": 0.3218041658401489
+       },
+       {
+        "cos_identity": 0.4276454448699951,
+        "cos_structure_aware": 0.3092016875743866
+       },
+       {
+        "cos_identity": 0.42297130823135376,
+        "cos_structure_aware": 0.1880447268486023
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.1005382388830185,
+        "cos_structure_aware": 0.1005382165312767
+       },
+       {
+        "cos_identity": 0.1007782369852066,
+        "cos_structure_aware": 0.1007782518863678
+       },
+       {
+        "cos_identity": 0.16074083745479584,
+        "cos_structure_aware": 0.16074083745479584
+       },
+       {
+        "cos_identity": 0.17247289419174194,
+        "cos_structure_aware": 0.17247289419174194
+       },
+       {
+        "cos_identity": 0.17265582084655762,
+        "cos_structure_aware": 0.17265582084655762
+       },
+       {
+        "cos_identity": 0.09650002419948578,
+        "cos_structure_aware": 0.09650004655122757
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.5422401428222656,
+        "relative_update": 0.09487514942884445
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.9918860793113708,
+        "relative_update": 0.14859528839588165
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.43921746362363
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.74382299742513
+      },
+      "spectral_norms_perturbed": [
+       1.0192358493804932,
+       1.0168589353561401,
+       1.086943507194519,
+       1.066331386566162,
+       1.0768251419067383,
+       1.01784086227417
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.4020789861679077,
+        "cos_structure_aware": 0.17792101204395294
+       },
+       {
+        "cos_identity": 0.41193893551826477,
+        "cos_structure_aware": 0.19472914934158325
+       },
+       {
+        "cos_identity": 0.4258712828159332,
+        "cos_structure_aware": 0.3131878077983856
+       },
+       {
+        "cos_identity": 0.4407491981983185,
+        "cos_structure_aware": 0.30563807487487793
+       },
+       {
+        "cos_identity": 0.43457505106925964,
+        "cos_structure_aware": 0.3135969340801239
+       },
+       {
+        "cos_identity": 0.42514437437057495,
+        "cos_structure_aware": 0.19757162034511566
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.10577303171157837,
+        "cos_structure_aware": 0.10577304661273956
+       },
+       {
+        "cos_identity": 0.0967508852481842,
+        "cos_structure_aware": 0.09675087779760361
+       },
+       {
+        "cos_identity": 0.17027290165424347,
+        "cos_structure_aware": 0.17027290165424347
+       },
+       {
+        "cos_identity": 0.17912974953651428,
+        "cos_structure_aware": 0.17912974953651428
+       },
+       {
+        "cos_identity": 0.17640063166618347,
+        "cos_structure_aware": 0.17640063166618347
+       },
+       {
+        "cos_identity": 0.10083847492933273,
+        "cos_structure_aware": 0.10083849728107452
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.541437029838562,
+        "relative_update": 0.09598136693239212
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.992565393447876,
+        "relative_update": 0.14935527741909027
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 150.9630087392893
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 384,
+       "entropy_effective_rank": 151.31936725385185
+      },
+      "spectral_norms_perturbed": [
+       1.0156208276748657,
+       1.0106499195098877,
+       1.0713739395141602,
+       1.0690116882324219,
+       1.0639780759811401,
+       1.0234054327011108
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.4385955035686493,
+        "cos_structure_aware": 0.1873437911272049
+       },
+       {
+        "cos_identity": 0.4290695786476135,
+        "cos_structure_aware": 0.18736335635185242
+       },
+       {
+        "cos_identity": 0.4317627549171448,
+        "cos_structure_aware": 0.314046710729599
+       },
+       {
+        "cos_identity": 0.42490214109420776,
+        "cos_structure_aware": 0.29672449827194214
+       },
+       {
+        "cos_identity": 0.43199992179870605,
+        "cos_structure_aware": 0.3087892532348633
+       },
+       {
+        "cos_identity": 0.41801416873931885,
+        "cos_structure_aware": 0.19467367231845856
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.0954582542181015,
+        "cos_structure_aware": 0.09545829892158508
+       },
+       {
+        "cos_identity": 0.1018599271774292,
+        "cos_structure_aware": 0.10185998678207397
+       },
+       {
+        "cos_identity": 0.16402974724769592,
+        "cos_structure_aware": 0.16402974724769592
+       },
+       {
+        "cos_identity": 0.16333724558353424,
+        "cos_structure_aware": 0.16333724558353424
+       },
+       {
+        "cos_identity": 0.17467164993286133,
+        "cos_structure_aware": 0.17467164993286133
+       },
+       {
+        "cos_identity": 0.1084037721157074,
+        "cos_structure_aware": 0.10840381681919098
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.543594241142273,
+        "relative_update": 0.09376439452171326
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.989393413066864,
+        "relative_update": 0.14611297845840454
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.24960373755958346,
+    "mean_cos_identity_perturbed": 0.426575920648045,
+    "mean_cos_structure_aware_init": 0.13558958429429266,
+    "mean_cos_identity_init": 0.1355895735323429,
+    "all_finite": true
+   }
+  },
+  "EC-256/512": {
+   "dense-trunc (paper)": {
+    "interface_params_incl_norms_gates_entry": 787974,
+    "interface_forward_flops_per_token": 1572864,
+    "interface_flops_vs_dense": 1.0,
+    "forward_flops_per_token_measured": 8830976.0,
+    "saved_activation_bytes_per_token_measured": 301633.693359375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.2723667621612549,
+      "relative_update": 0.10253918915987015
+     },
+     {
+      "loop": 1,
+      "input_rms": 1.2732244729995728,
+      "relative_update": 0.10252272337675095
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.7133669853210449,
+    "grad_norm_temporal_input_last_loop_init": 0.000806521566119045,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.11346983600003568,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 251.89297833270618
+      },
+      "spectral_norms_init": [
+       0.9452068209648132,
+       0.9443482756614685,
+       0.9458295702934265,
+       0.9449458718299866,
+       0.9450968503952026,
+       0.9456291198730469
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 251.8916394393256
+      },
+      "spectral_norms_init": [
+       0.9440793395042419,
+       0.9460517168045044,
+       0.9451874494552612,
+       0.945650577545166,
+       0.9453277587890625,
+       0.9452442526817322
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 251.93611806415373
+      },
+      "spectral_norms_init": [
+       0.9451770186424255,
+       0.9451459646224976,
+       0.946406364440918,
+       0.9449127316474915,
+       0.9445277452468872,
+       0.9459673166275024
+      ]
+     }
+    ],
+    "all_finite": true
+   },
+   "dense-block": {
+    "interface_params_incl_norms_gates_entry": 787974,
+    "interface_forward_flops_per_token": 1572864,
+    "interface_flops_vs_dense": 1.0,
+    "forward_flops_per_token_measured": 8830976.0,
+    "saved_activation_bytes_per_token_measured": 301633.693359375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.2723667621612549,
+      "relative_update": 0.10253918915987015
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.805778443813324,
+      "relative_update": 0.16203758120536804
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.7147212028503418,
+    "grad_norm_temporal_input_last_loop_init": 0.0017909067682921886,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.11241195000002335,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 257.2233128253851
+      },
+      "spectral_norms_init": [
+       0.9452068209648132,
+       0.9448080062866211,
+       0.9458133578300476,
+       0.9449458718299866,
+       0.9450968503952026,
+       0.9456291198730469
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 257.19252193831545
+      },
+      "spectral_norms_init": [
+       0.9440793395042419,
+       0.9463726282119751,
+       0.9448298215866089,
+       0.945650577545166,
+       0.9453277587890625,
+       0.9452442526817322
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 257.29125827220093
+      },
+      "spectral_norms_init": [
+       0.9451770186424255,
+       0.9480825066566467,
+       0.9439568519592285,
+       0.9449127316474915,
+       0.9445277452468872,
+       0.9459673166275024
+      ]
+     }
+    ],
+    "all_finite": true
+   },
+   "sei-block-r16": {
+    "interface_params_incl_norms_gates_entry": 75270,
+    "interface_forward_flops_per_token": 147456,
+    "interface_flops_vs_dense": 0.09375,
+    "forward_flops_per_token_measured": 7405568.0,
+    "saved_activation_bytes_per_token_measured": 302593.740234375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.2723174095153809,
+      "relative_update": 0.1025652214884758
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.8033785223960876,
+      "relative_update": 0.1623753011226654
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.7147494554519653,
+    "grad_norm_temporal_input_last_loop_init": 0.0017976675881072879,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.09735935000003337,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.83872784739805
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 259.85080835731463
+      },
+      "spectral_norms_perturbed": [
+       1.171947717666626,
+       1.1518125534057617,
+       1.2803484201431274,
+       1.267213225364685,
+       1.2789037227630615,
+       1.1659008264541626
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.24942167103290558,
+        "cos_structure_aware": 0.2822723090648651,
+        "tangent_energy_fraction": 0.09398738623143514
+       },
+       {
+        "cos_identity": 0.24693164229393005,
+        "cos_structure_aware": 0.2716422975063324,
+        "tangent_energy_fraction": 0.08883938774979304
+       },
+       {
+        "cos_identity": 0.1850200742483139,
+        "cos_structure_aware": 0.2781926989555359,
+        "tangent_energy_fraction": 0.09187542524797887
+       },
+       {
+        "cos_identity": 0.18644537031650543,
+        "cos_structure_aware": 0.28020960092544556,
+        "tangent_energy_fraction": 0.0939153510472679
+       },
+       {
+        "cos_identity": 0.18441882729530334,
+        "cos_structure_aware": 0.2736022472381592,
+        "tangent_energy_fraction": 0.09040220763049607
+       },
+       {
+        "cos_identity": 0.25335898995399475,
+        "cos_structure_aware": 0.2806379497051239,
+        "tangent_energy_fraction": 0.09447468389050284
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.1785660982131958,
+        "cos_structure_aware": 0.1785660982131958,
+        "tangent_energy_fraction": 0.03283171548086715
+       },
+       {
+        "cos_identity": 0.17036190629005432,
+        "cos_structure_aware": 0.17036190629005432,
+        "tangent_energy_fraction": 0.02995957702986325
+       },
+       {
+        "cos_identity": 0.24171756207942963,
+        "cos_structure_aware": 0.24171756207942963,
+        "tangent_energy_fraction": 0.061694648441342925
+       },
+       {
+        "cos_identity": 0.24233880639076233,
+        "cos_structure_aware": 0.24233880639076233,
+        "tangent_energy_fraction": 0.0629727935610698
+       },
+       {
+        "cos_identity": 0.2397998571395874,
+        "cos_structure_aware": 0.2397998571395874,
+        "tangent_energy_fraction": 0.06111039949452954
+       },
+       {
+        "cos_identity": 0.17604997754096985,
+        "cos_structure_aware": 0.17604997754096985,
+        "tangent_energy_fraction": 0.03205613592753006
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2698196172714233,
+        "relative_update": 0.10269533097743988
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8162304162979126,
+        "relative_update": 0.16072875261306763
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.85085241832746
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 259.7747859335649
+      },
+      "spectral_norms_perturbed": [
+       1.1505169868469238,
+       1.1769297122955322,
+       1.2715967893600464,
+       1.290086030960083,
+       1.2578619718551636,
+       1.146153450012207
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.24931028485298157,
+        "cos_structure_aware": 0.27610552310943604,
+        "tangent_energy_fraction": 0.09048359081898746
+       },
+       {
+        "cos_identity": 0.2461019903421402,
+        "cos_structure_aware": 0.2758674919605255,
+        "tangent_energy_fraction": 0.09080330978303082
+       },
+       {
+        "cos_identity": 0.18513357639312744,
+        "cos_structure_aware": 0.273305207490921,
+        "tangent_energy_fraction": 0.09101884892075914
+       },
+       {
+        "cos_identity": 0.18374870717525482,
+        "cos_structure_aware": 0.276991605758667,
+        "tangent_energy_fraction": 0.09221210527956422
+       },
+       {
+        "cos_identity": 0.18488724529743195,
+        "cos_structure_aware": 0.27715539932250977,
+        "tangent_energy_fraction": 0.09228863816560658
+       },
+       {
+        "cos_identity": 0.2503048777580261,
+        "cos_structure_aware": 0.2781178951263428,
+        "tangent_energy_fraction": 0.09236644312544036
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.17098215222358704,
+        "cos_structure_aware": 0.17098215222358704,
+        "tangent_energy_fraction": 0.030182937875040318
+       },
+       {
+        "cos_identity": 0.1718553602695465,
+        "cos_structure_aware": 0.1718553602695465,
+        "tangent_energy_fraction": 0.030700179279143903
+       },
+       {
+        "cos_identity": 0.23606958985328674,
+        "cos_structure_aware": 0.23606958985328674,
+        "tangent_energy_fraction": 0.06066339913941853
+       },
+       {
+        "cos_identity": 0.24341291189193726,
+        "cos_structure_aware": 0.24341291189193726,
+        "tangent_energy_fraction": 0.06392471419560462
+       },
+       {
+        "cos_identity": 0.24235670268535614,
+        "cos_structure_aware": 0.24235670268535614,
+        "tangent_energy_fraction": 0.06268896714445442
+       },
+       {
+        "cos_identity": 0.17739632725715637,
+        "cos_structure_aware": 0.17739632725715637,
+        "tangent_energy_fraction": 0.032492301815271386
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2688194513320923,
+        "relative_update": 0.10219485312700272
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8149898648262024,
+        "relative_update": 0.16041024029254913
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.93169917922313
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.07859153126697
+      },
+      "spectral_norms_perturbed": [
+       1.167374849319458,
+       1.1502093076705933,
+       1.2642608880996704,
+       1.3372339010238647,
+       1.2745352983474731,
+       1.1595556735992432
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.24448388814926147,
+        "cos_structure_aware": 0.27472376823425293,
+        "tangent_energy_fraction": 0.089419883727064
+       },
+       {
+        "cos_identity": 0.2500881850719452,
+        "cos_structure_aware": 0.2746080756187439,
+        "tangent_energy_fraction": 0.09154160521270127
+       },
+       {
+        "cos_identity": 0.18434971570968628,
+        "cos_structure_aware": 0.280021995306015,
+        "tangent_energy_fraction": 0.09401449140197456
+       },
+       {
+        "cos_identity": 0.1838838756084442,
+        "cos_structure_aware": 0.27599677443504333,
+        "tangent_energy_fraction": 0.0899739858769537
+       },
+       {
+        "cos_identity": 0.18242919445037842,
+        "cos_structure_aware": 0.2722018361091614,
+        "tangent_energy_fraction": 0.0897656192671195
+       },
+       {
+        "cos_identity": 0.25060057640075684,
+        "cos_structure_aware": 0.27819791436195374,
+        "tangent_energy_fraction": 0.09248904320279691
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.17384649813175201,
+        "cos_structure_aware": 0.17384649813175201,
+        "tangent_energy_fraction": 0.031096818398114866
+       },
+       {
+        "cos_identity": 0.17345336079597473,
+        "cos_structure_aware": 0.17345336079597473,
+        "tangent_energy_fraction": 0.031134096833342992
+       },
+       {
+        "cos_identity": 0.24645820260047913,
+        "cos_structure_aware": 0.24645820260047913,
+        "tangent_energy_fraction": 0.06535563399905234
+       },
+       {
+        "cos_identity": 0.23711803555488586,
+        "cos_structure_aware": 0.23711803555488586,
+        "tangent_energy_fraction": 0.059898851991488714
+       },
+       {
+        "cos_identity": 0.23875053226947784,
+        "cos_structure_aware": 0.23875053226947784,
+        "tangent_energy_fraction": 0.060713438853603106
+       },
+       {
+        "cos_identity": 0.17490634322166443,
+        "cos_structure_aware": 0.17490634322166443,
+        "tangent_energy_fraction": 0.031540471850471694
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2689021825790405,
+        "relative_update": 0.10281520336866379
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8169642090797424,
+        "relative_update": 0.16009630262851715
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.27665836612383526,
+    "mean_cos_identity_perturbed": 0.2167177051305771,
+    "mean_tangent_energy_fraction_perturbed": 0.0916595559210818,
+    "mean_cos_structure_aware_init": 0.20752445691161686,
+    "mean_cos_identity_init": 0.20752445691161686,
+    "mean_tangent_energy_fraction_init": 0.046723171183900535,
+    "all_finite": true
+   },
+   "sei-block-r32": {
+    "interface_params_incl_norms_gates_entry": 148998,
+    "interface_forward_flops_per_token": 294912,
+    "interface_flops_vs_dense": 0.1875,
+    "forward_flops_per_token_measured": 7553024.0,
+    "saved_activation_bytes_per_token_measured": 303553.740234375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.2723174095153809,
+      "relative_update": 0.1025652214884758
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.8033785223960876,
+      "relative_update": 0.1623753011226654
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.7147494554519653,
+    "grad_norm_temporal_input_last_loop_init": 0.0017976675881072879,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.10938214400005108,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.83872784739805
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.144702025405
+      },
+      "spectral_norms_perturbed": [
+       1.0911524295806885,
+       1.0948152542114258,
+       1.1879582405090332,
+       1.1929126977920532,
+       1.2026948928833008,
+       1.095890760421753
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.35134315490722656,
+        "cos_structure_aware": 0.3779614269733429,
+        "tangent_energy_fraction": 0.18003557766482167
+       },
+       {
+        "cos_identity": 0.3516179919242859,
+        "cos_structure_aware": 0.3783825635910034,
+        "tangent_energy_fraction": 0.18071280078507218
+       },
+       {
+        "cos_identity": 0.2685450613498688,
+        "cos_structure_aware": 0.37883979082107544,
+        "tangent_energy_fraction": 0.1798483984555075
+       },
+       {
+        "cos_identity": 0.2696668207645416,
+        "cos_structure_aware": 0.3768310546875,
+        "tangent_energy_fraction": 0.18085248287424122
+       },
+       {
+        "cos_identity": 0.26765069365501404,
+        "cos_structure_aware": 0.3740175664424896,
+        "tangent_energy_fraction": 0.1788209967207623
+       },
+       {
+        "cos_identity": 0.35155680775642395,
+        "cos_structure_aware": 0.3816606402397156,
+        "tangent_energy_fraction": 0.18221117328502476
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.24045024812221527,
+        "cos_structure_aware": 0.24045024812221527,
+        "tangent_energy_fraction": 0.0613941163522033
+       },
+       {
+        "cos_identity": 0.24173805117607117,
+        "cos_structure_aware": 0.24173805117607117,
+        "tangent_energy_fraction": 0.061935243568595366
+       },
+       {
+        "cos_identity": 0.33325669169425964,
+        "cos_structure_aware": 0.33325669169425964,
+        "tangent_energy_fraction": 0.124548001051276
+       },
+       {
+        "cos_identity": 0.33248355984687805,
+        "cos_structure_aware": 0.33248355984687805,
+        "tangent_energy_fraction": 0.12431476321351248
+       },
+       {
+        "cos_identity": 0.3297125995159149,
+        "cos_structure_aware": 0.3297125995159149,
+        "tangent_energy_fraction": 0.1240309876784504
+       },
+       {
+        "cos_identity": 0.24469445645809174,
+        "cos_structure_aware": 0.24469445645809174,
+        "tangent_energy_fraction": 0.06357317822770352
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2679651975631714,
+        "relative_update": 0.10290788114070892
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8156797885894775,
+        "relative_update": 0.16042661666870117
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.85085241832746
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.2135390083806
+      },
+      "spectral_norms_perturbed": [
+       1.0906057357788086,
+       1.0965150594711304,
+       1.1864339113235474,
+       1.207641839981079,
+       1.1983047723770142,
+       1.0924513339996338
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.35259878635406494,
+        "cos_structure_aware": 0.3797149658203125,
+        "tangent_energy_fraction": 0.1818446764768902
+       },
+       {
+        "cos_identity": 0.3496371805667877,
+        "cos_structure_aware": 0.38107627630233765,
+        "tangent_energy_fraction": 0.1816533812795735
+       },
+       {
+        "cos_identity": 0.2742193341255188,
+        "cos_structure_aware": 0.3812163770198822,
+        "tangent_energy_fraction": 0.18226941527239018
+       },
+       {
+        "cos_identity": 0.2661839425563812,
+        "cos_structure_aware": 0.376041978597641,
+        "tangent_energy_fraction": 0.17895480704113745
+       },
+       {
+        "cos_identity": 0.2660966217517853,
+        "cos_structure_aware": 0.37157973647117615,
+        "tangent_energy_fraction": 0.17541530743145625
+       },
+       {
+        "cos_identity": 0.35190877318382263,
+        "cos_structure_aware": 0.3757777214050293,
+        "tangent_energy_fraction": 0.1793479650603421
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.24162058532238007,
+        "cos_structure_aware": 0.24162058532238007,
+        "tangent_energy_fraction": 0.06249537773045997
+       },
+       {
+        "cos_identity": 0.24411992728710175,
+        "cos_structure_aware": 0.24411992728710175,
+        "tangent_energy_fraction": 0.06366384894019066
+       },
+       {
+        "cos_identity": 0.3343088626861572,
+        "cos_structure_aware": 0.3343088626861572,
+        "tangent_energy_fraction": 0.12617155818507572
+       },
+       {
+        "cos_identity": 0.3343035578727722,
+        "cos_structure_aware": 0.3343035578727722,
+        "tangent_energy_fraction": 0.12547990094601905
+       },
+       {
+        "cos_identity": 0.32970598340034485,
+        "cos_structure_aware": 0.32970598340034485,
+        "tangent_energy_fraction": 0.12235731309531013
+       },
+       {
+        "cos_identity": 0.23917484283447266,
+        "cos_structure_aware": 0.23917484283447266,
+        "tangent_energy_fraction": 0.060903394377113326
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2693618535995483,
+        "relative_update": 0.10192475467920303
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8155683875083923,
+        "relative_update": 0.16075736284255981
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.93169917922313
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.3478296842487
+      },
+      "spectral_norms_perturbed": [
+       1.0863142013549805,
+       1.0949009656906128,
+       1.1907182931900024,
+       1.1971629858016968,
+       1.1855900287628174,
+       1.0957022905349731
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.3534424901008606,
+        "cos_structure_aware": 0.37888556718826294,
+        "tangent_energy_fraction": 0.18087337534318235
+       },
+       {
+        "cos_identity": 0.3516392707824707,
+        "cos_structure_aware": 0.3763437867164612,
+        "tangent_energy_fraction": 0.18054971877572262
+       },
+       {
+        "cos_identity": 0.2675603926181793,
+        "cos_structure_aware": 0.37355294823646545,
+        "tangent_energy_fraction": 0.1766222058853723
+       },
+       {
+        "cos_identity": 0.26996350288391113,
+        "cos_structure_aware": 0.3767907917499542,
+        "tangent_energy_fraction": 0.17780672134236963
+       },
+       {
+        "cos_identity": 0.27082961797714233,
+        "cos_structure_aware": 0.3750090003013611,
+        "tangent_energy_fraction": 0.17662660660116153
+       },
+       {
+        "cos_identity": 0.35028401017189026,
+        "cos_structure_aware": 0.376913458108902,
+        "tangent_energy_fraction": 0.17881502528752424
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.24163150787353516,
+        "cos_structure_aware": 0.24163150787353516,
+        "tangent_energy_fraction": 0.0619849710927977
+       },
+       {
+        "cos_identity": 0.24111619591712952,
+        "cos_structure_aware": 0.24111619591712952,
+        "tangent_energy_fraction": 0.062056061303322634
+       },
+       {
+        "cos_identity": 0.3282178044319153,
+        "cos_structure_aware": 0.3282178044319153,
+        "tangent_energy_fraction": 0.1213880092161657
+       },
+       {
+        "cos_identity": 0.33053869009017944,
+        "cos_structure_aware": 0.33053869009017944,
+        "tangent_energy_fraction": 0.12263651028030435
+       },
+       {
+        "cos_identity": 0.3292696177959442,
+        "cos_structure_aware": 0.3292696177959442,
+        "tangent_energy_fraction": 0.12140831338922627
+       },
+       {
+        "cos_identity": 0.24593417346477509,
+        "cos_structure_aware": 0.24593417346477509,
+        "tangent_energy_fraction": 0.06406840141204327
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2686117887496948,
+        "relative_update": 0.10262606292963028
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8163092732429504,
+        "relative_update": 0.16073136031627655
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.37725531392627293,
+    "mean_cos_identity_perturbed": 0.31026358074612087,
+    "mean_tangent_energy_fraction_perturbed": 0.17962559086569732,
+    "mean_cos_structure_aware_init": 0.28679318643278545,
+    "mean_cos_identity_init": 0.28679318643278545,
+    "mean_tangent_energy_fraction_init": 0.09302277500332054,
+    "all_finite": true
+   },
+   "sei-block-r64": {
+    "interface_params_incl_norms_gates_entry": 296454,
+    "interface_forward_flops_per_token": 589824,
+    "interface_flops_vs_dense": 0.375,
+    "forward_flops_per_token_measured": 7847936.0,
+    "saved_activation_bytes_per_token_measured": 305473.740234375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.2723174095153809,
+      "relative_update": 0.1025652214884758
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.8033785223960876,
+      "relative_update": 0.1623753011226654
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.7147494554519653,
+    "grad_norm_temporal_input_last_loop_init": 0.0017976675881072879,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.1056958010000244,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.83872784739805
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.40824810221665
+      },
+      "spectral_norms_perturbed": [
+       1.0628279447555542,
+       1.0599980354309082,
+       1.1452147960662842,
+       1.1397150754928589,
+       1.1364328861236572,
+       1.070912480354309
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.47997230291366577,
+        "cos_structure_aware": 0.4971373379230499,
+        "tangent_energy_fraction": 0.3416971406621877
+       },
+       {
+        "cos_identity": 0.4805554151535034,
+        "cos_structure_aware": 0.49603956937789917,
+        "tangent_energy_fraction": 0.34045307945838604
+       },
+       {
+        "cos_identity": 0.39989596605300903,
+        "cos_structure_aware": 0.503149688243866,
+        "tangent_energy_fraction": 0.34915052734410557
+       },
+       {
+        "cos_identity": 0.40062955021858215,
+        "cos_structure_aware": 0.5004640221595764,
+        "tangent_energy_fraction": 0.3456257833627201
+       },
+       {
+        "cos_identity": 0.40004462003707886,
+        "cos_structure_aware": 0.5025743842124939,
+        "tangent_energy_fraction": 0.3462600283906564
+       },
+       {
+        "cos_identity": 0.4800109267234802,
+        "cos_structure_aware": 0.5001395344734192,
+        "tangent_energy_fraction": 0.3427204545073721
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.3332933783531189,
+        "cos_structure_aware": 0.3332933783531189,
+        "tangent_energy_fraction": 0.12539728041597126
+       },
+       {
+        "cos_identity": 0.3314843475818634,
+        "cos_structure_aware": 0.3314843475818634,
+        "tangent_energy_fraction": 0.12395776739233264
+       },
+       {
+        "cos_identity": 0.45353275537490845,
+        "cos_structure_aware": 0.45353275537490845,
+        "tangent_energy_fraction": 0.2561957780766034
+       },
+       {
+        "cos_identity": 0.44673556089401245,
+        "cos_structure_aware": 0.44673556089401245,
+        "tangent_energy_fraction": 0.2485743335541582
+       },
+       {
+        "cos_identity": 0.44930875301361084,
+        "cos_structure_aware": 0.44930875301361084,
+        "tangent_energy_fraction": 0.2521413744617372
+       },
+       {
+        "cos_identity": 0.33616989850997925,
+        "cos_structure_aware": 0.33616989850997925,
+        "tangent_energy_fraction": 0.12676939468043766
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2693188190460205,
+        "relative_update": 0.10307780653238297
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8157466650009155,
+        "relative_update": 0.1608322262763977
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.85085241832746
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.43558736455543
+      },
+      "spectral_norms_perturbed": [
+       1.0510480403900146,
+       1.0492843389511108,
+       1.1428879499435425,
+       1.1286038160324097,
+       1.149627685546875,
+       1.0617763996124268
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.4794681668281555,
+        "cos_structure_aware": 0.4991605579853058,
+        "tangent_energy_fraction": 0.34003049078563385
+       },
+       {
+        "cos_identity": 0.48130911588668823,
+        "cos_structure_aware": 0.4964858591556549,
+        "tangent_energy_fraction": 0.3405556675004946
+       },
+       {
+        "cos_identity": 0.3961679935455322,
+        "cos_structure_aware": 0.4970911741256714,
+        "tangent_energy_fraction": 0.3421540660873801
+       },
+       {
+        "cos_identity": 0.3979714810848236,
+        "cos_structure_aware": 0.5010602474212646,
+        "tangent_energy_fraction": 0.342994073965454
+       },
+       {
+        "cos_identity": 0.4031676650047302,
+        "cos_structure_aware": 0.5020506381988525,
+        "tangent_energy_fraction": 0.3456972705505176
+       },
+       {
+        "cos_identity": 0.48610055446624756,
+        "cos_structure_aware": 0.5024290680885315,
+        "tangent_energy_fraction": 0.3449492201073831
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.33220505714416504,
+        "cos_structure_aware": 0.33220505714416504,
+        "tangent_energy_fraction": 0.1254078139898075
+       },
+       {
+        "cos_identity": 0.3319149613380432,
+        "cos_structure_aware": 0.3319149613380432,
+        "tangent_energy_fraction": 0.12349983025095157
+       },
+       {
+        "cos_identity": 0.44522470235824585,
+        "cos_structure_aware": 0.44522470235824585,
+        "tangent_energy_fraction": 0.24862907750768767
+       },
+       {
+        "cos_identity": 0.4520682692527771,
+        "cos_structure_aware": 0.4520682692527771,
+        "tangent_energy_fraction": 0.2519554549904725
+       },
+       {
+        "cos_identity": 0.4479769468307495,
+        "cos_structure_aware": 0.4479769468307495,
+        "tangent_energy_fraction": 0.2501086529662649
+       },
+       {
+        "cos_identity": 0.3325454890727997,
+        "cos_structure_aware": 0.3325454890727997,
+        "tangent_energy_fraction": 0.1240751556641371
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.268248438835144,
+        "relative_update": 0.10260879993438721
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.816456139087677,
+        "relative_update": 0.1614057719707489
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.93169917922313
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.63607016130425
+      },
+      "spectral_norms_perturbed": [
+       1.0628793239593506,
+       1.063141942024231,
+       1.133291244506836,
+       1.1361452341079712,
+       1.1425244808197021,
+       1.062052607536316
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.4855327606201172,
+        "cos_structure_aware": 0.49871987104415894,
+        "tangent_energy_fraction": 0.3404412710578838
+       },
+       {
+        "cos_identity": 0.48733243346214294,
+        "cos_structure_aware": 0.5013744235038757,
+        "tangent_energy_fraction": 0.345842486925885
+       },
+       {
+        "cos_identity": 0.4001884460449219,
+        "cos_structure_aware": 0.5018581748008728,
+        "tangent_energy_fraction": 0.3476581394703982
+       },
+       {
+        "cos_identity": 0.39875081181526184,
+        "cos_structure_aware": 0.49741172790527344,
+        "tangent_energy_fraction": 0.341562976035647
+       },
+       {
+        "cos_identity": 0.3946862518787384,
+        "cos_structure_aware": 0.49579182267189026,
+        "tangent_energy_fraction": 0.341284144388782
+       },
+       {
+        "cos_identity": 0.4840374290943146,
+        "cos_structure_aware": 0.5010800957679749,
+        "tangent_energy_fraction": 0.3467474277958719
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.3344835042953491,
+        "cos_structure_aware": 0.3344835042953491,
+        "tangent_energy_fraction": 0.12575786499774017
+       },
+       {
+        "cos_identity": 0.3311178684234619,
+        "cos_structure_aware": 0.3311178684234619,
+        "tangent_energy_fraction": 0.12402786008179154
+       },
+       {
+        "cos_identity": 0.4501015245914459,
+        "cos_structure_aware": 0.4501015245914459,
+        "tangent_energy_fraction": 0.253527887862583
+       },
+       {
+        "cos_identity": 0.4443332552909851,
+        "cos_structure_aware": 0.4443332552909851,
+        "tangent_energy_fraction": 0.24780232633670563
+       },
+       {
+        "cos_identity": 0.44396546483039856,
+        "cos_structure_aware": 0.44396546483039856,
+        "tangent_energy_fraction": 0.24845643146860372
+       },
+       {
+        "cos_identity": 0.3323187232017517,
+        "cos_structure_aware": 0.3323187232017517,
+        "tangent_energy_fraction": 0.1246174916712142
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2670773267745972,
+        "relative_update": 0.10277999937534332
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.816325306892395,
+        "relative_update": 0.16036319732666016
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.499667677614424,
+    "mean_cos_identity_perturbed": 0.4408789939350552,
+    "mean_tangent_energy_fraction_perturbed": 0.34365690268870885,
+    "mean_cos_structure_aware_init": 0.39048780335320366,
+    "mean_cos_identity_init": 0.39048780335320366,
+    "mean_tangent_energy_fraction_init": 0.18782787646495555,
+    "all_finite": true
+   },
+   "sei-block-monarch4": {
+    "interface_params_incl_norms_gates_entry": 207366,
+    "interface_forward_flops_per_token": 411648,
+    "interface_flops_vs_dense": 0.26171875,
+    "forward_flops_per_token_measured": 7669760.0,
+    "saved_activation_bytes_per_token_measured": 312457.740234375,
+    "per_loop_at_init": [
+     {
+      "loop": 0,
+      "input_rms": 1.2723174095153809,
+      "relative_update": 0.1025652214884758
+     },
+     {
+      "loop": 1,
+      "input_rms": 0.8033785223960876,
+      "relative_update": 0.1623753011226654
+     }
+    ],
+    "grad_norm_embedding_output_init": 0.7147494554519653,
+    "grad_norm_temporal_input_last_loop_init": 0.0017976675881072879,
+    "cpu_fwd_bwd_seconds_median_b1_T512": 0.13388756199992713,
+    "per_seed": [
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.83872784739805
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.7748968514837
+      },
+      "spectral_norms_perturbed": [
+       1.0406317710876465,
+       1.0474969148635864,
+       1.076167345046997,
+       1.073051929473877,
+       1.0698857307434082,
+       1.0565223693847656
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.40502262115478516,
+        "cos_structure_aware": 0.16708998382091522
+       },
+       {
+        "cos_identity": 0.40716516971588135,
+        "cos_structure_aware": 0.16810153424739838
+       },
+       {
+        "cos_identity": 0.42450475692749023,
+        "cos_structure_aware": 0.2379484474658966
+       },
+       {
+        "cos_identity": 0.422365665435791,
+        "cos_structure_aware": 0.23522168397903442
+       },
+       {
+        "cos_identity": 0.4118826985359192,
+        "cos_structure_aware": 0.22960491478443146
+       },
+       {
+        "cos_identity": 0.41335269808769226,
+        "cos_structure_aware": 0.16617482900619507
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.09021395444869995,
+        "cos_structure_aware": 0.09021395444869995
+       },
+       {
+        "cos_identity": 0.08834406733512878,
+        "cos_structure_aware": 0.08834406733512878
+       },
+       {
+        "cos_identity": 0.1223595142364502,
+        "cos_structure_aware": 0.1223595142364502
+       },
+       {
+        "cos_identity": 0.12286949157714844,
+        "cos_structure_aware": 0.12286949157714844
+       },
+       {
+        "cos_identity": 0.11834205687046051,
+        "cos_structure_aware": 0.11834205687046051
+       },
+       {
+        "cos_identity": 0.08605694770812988,
+        "cos_structure_aware": 0.08605694770812988
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.269350528717041,
+        "relative_update": 0.10279873758554459
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8160693049430847,
+        "relative_update": 0.15956580638885498
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.85085241832746
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.61432453748233
+      },
+      "spectral_norms_perturbed": [
+       1.0507742166519165,
+       1.0376697778701782,
+       1.0753109455108643,
+       1.0866063833236694,
+       1.0751432180404663,
+       1.0308281183242798
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.4053995609283447,
+        "cos_structure_aware": 0.1625978946685791
+       },
+       {
+        "cos_identity": 0.41740933060646057,
+        "cos_structure_aware": 0.17363828420639038
+       },
+       {
+        "cos_identity": 0.42551010847091675,
+        "cos_structure_aware": 0.23164673149585724
+       },
+       {
+        "cos_identity": 0.42028331756591797,
+        "cos_structure_aware": 0.2381700873374939
+       },
+       {
+        "cos_identity": 0.4212307929992676,
+        "cos_structure_aware": 0.23091661930084229
+       },
+       {
+        "cos_identity": 0.4256981313228607,
+        "cos_structure_aware": 0.1723523736000061
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.08427546918392181,
+        "cos_structure_aware": 0.08427546918392181
+       },
+       {
+        "cos_identity": 0.08669032901525497,
+        "cos_structure_aware": 0.08669032901525497
+       },
+       {
+        "cos_identity": 0.12625372409820557,
+        "cos_structure_aware": 0.12625372409820557
+       },
+       {
+        "cos_identity": 0.12365233898162842,
+        "cos_structure_aware": 0.12365233898162842
+       },
+       {
+        "cos_identity": 0.1244107037782669,
+        "cos_structure_aware": 0.1244107037782669
+       },
+       {
+        "cos_identity": 0.093050017952919,
+        "cos_structure_aware": 0.093050017952919
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2693281173706055,
+        "relative_update": 0.10216300189495087
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8160772323608398,
+        "relative_update": 0.15867117047309875
+       }
+      ]
+     },
+     {
+      "outer_rank_init": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 255.93169917922313
+      },
+      "spectral_norms_init": [
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421,
+       0.8999999761581421
+      ],
+      "outer_rank_perturbed": {
+       "numerical_rank_1e-5": 512,
+       "entropy_effective_rank": 260.8887493970977
+      },
+      "spectral_norms_perturbed": [
+       1.0305222272872925,
+       1.0459589958190918,
+       1.0670803785324097,
+       1.0741941928863525,
+       1.077074408531189,
+       1.0455830097198486
+      ],
+      "alignment_perturbed": [
+       {
+        "cos_identity": 0.4308450222015381,
+        "cos_structure_aware": 0.16435500979423523
+       },
+       {
+        "cos_identity": 0.41835781931877136,
+        "cos_structure_aware": 0.1752624362707138
+       },
+       {
+        "cos_identity": 0.42095059156417847,
+        "cos_structure_aware": 0.23529013991355896
+       },
+       {
+        "cos_identity": 0.4252156615257263,
+        "cos_structure_aware": 0.23380860686302185
+       },
+       {
+        "cos_identity": 0.4057709872722626,
+        "cos_structure_aware": 0.22473491728305817
+       },
+       {
+        "cos_identity": 0.3950650095939636,
+        "cos_structure_aware": 0.16806071996688843
+       }
+      ],
+      "alignment_init": [
+       {
+        "cos_identity": 0.08910424262285233,
+        "cos_structure_aware": 0.08910424262285233
+       },
+       {
+        "cos_identity": 0.09045576304197311,
+        "cos_structure_aware": 0.09045576304197311
+       },
+       {
+        "cos_identity": 0.12248483300209045,
+        "cos_structure_aware": 0.12248483300209045
+       },
+       {
+        "cos_identity": 0.12007217109203339,
+        "cos_structure_aware": 0.12007217109203339
+       },
+       {
+        "cos_identity": 0.12527090311050415,
+        "cos_structure_aware": 0.12527090311050415
+       },
+       {
+        "cos_identity": 0.08838610351085663,
+        "cos_structure_aware": 0.08838610351085663
+       }
+      ],
+      "per_loop_perturbed": [
+       {
+        "loop": 0,
+        "input_rms": 1.2685149908065796,
+        "relative_update": 0.10267244279384613
+       },
+       {
+        "loop": 1,
+        "input_rms": 0.8168159127235413,
+        "relative_update": 0.1602577567100525
+       }
+      ]
+     }
+    ],
+    "mean_cos_structure_aware_perturbed": 0.20083195633358425,
+    "mean_cos_identity_perturbed": 0.41644610795709824,
+    "mean_cos_structure_aware_init": 0.10568292397591803,
+    "mean_cos_identity_init": 0.10568292397591803,
+    "all_finite": true
+   }
+  }
+ },
+ "rank_selection": {
+  "A": {
+   "16": 0.33168482946025,
+   "32": 0.4445912589629491,
+   "64": 0.5763150718477037
+  },
+  "F": {
+   "16": 0.16666666666666666,
+   "32": 0.3333333333333333,
+   "64": 0.6666666666666666
+  },
+  "stable": {
+   "16": true,
+   "32": true,
+   "64": true
+  },
+  "qualifying": [],
+  "r_star": 32,
+  "rule_met": false
+ }
+}

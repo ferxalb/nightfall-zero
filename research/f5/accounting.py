@@ -16,7 +16,13 @@ import torch
 from torch.utils.flop_counter import FlopCounterMode
 
 from rina.architecture.config import FoundationConfig
-from rina.architecture.elastic import ElasticFoundation, interface_forward_flops_per_token, interface_parameter_count
+from rina.architecture.elastic import (
+    ElasticFoundation,
+    interface_forward_flops_per_token,
+    interface_parameter_count,
+    sei_forward_flops_per_token,
+    sei_parameter_count,
+)
 from rina.architecture.foundation import foundation_loss
 from rina.architecture.growth import set_expert_offset
 
@@ -35,6 +41,14 @@ CANDIDATES = {
     "F1-loop1": ({"loops": 1}, None, "vanilla", False),  # no weight-shared recurrence (half the compute)
     "EC-loop1": ({"loops": 1}, 512, "hires", False),
     "EC-256/512-paper": ({}, 512, "hires", False),  # paper-faithful: no entry norm (A1 off)
+    # amendment 1 (research/f5/SEI.md): structured elastic interfaces and the thin regulation-only control
+    "HiNorm-128": ({"width": 128, "heads": 2, "hidden": 256}, None, "hinorm", False),
+    "UT-128/384-SEI-r32": ({"width": 128, "heads": 2, "hidden": 256}, 384, "sei", False),
+    "UT-128/384-block": ({"width": 128, "heads": 2, "hidden": 256}, 384, "hires", False),  # dense, block projection
+}
+EXTRA = {
+    "UT-128/384-SEI-r32": {"projection": "block", "correction": "lowrank", "interface_rank": 32},
+    "UT-128/384-block": {"projection": "block"},
 }
 NO_ENTRY = {"EC-256/512-paper"}
 
@@ -43,7 +57,8 @@ def build(name):
     over, D, mode, dense = CANDIDATES[name]
     cfg = FoundationConfig(**{"temporal_backend": "chunk_wy", **over})
     torch.manual_seed(0)
-    m = ElasticFoundation(cfg, residual_width=D, mode=mode, entry_norm=mode != "vanilla" and name not in NO_ENTRY)
+    m = ElasticFoundation(cfg, residual_width=D, mode=mode, entry_norm=mode != "vanilla" and name not in NO_ENTRY,
+                          **EXTRA.get(name, {}))  # fmt: skip
     if dense:
         m.router_offset = torch.zeros(cfg.experts)
         set_expert_offset(m, 1, float("-inf"))  # expert 1 never routed: a dense FFN control
@@ -96,7 +111,7 @@ def measure(cfg, m):
         return hook
 
     hooks = [m.temporal_norm.register_full_backward_hook(keep("temporal_input_last_loop", "in"))]
-    if m.mode == "hires":
+    if m.mode in ("hires", "sei"):
         hooks.append(m.outer_norms[0].register_full_backward_hook(keep("outer_after_loop0", "out")))
     emb_out = {}
     hooks.append(m.embedding.register_forward_hook(lambda mod, i, o: emb_out.setdefault("x", o)))
@@ -133,6 +148,12 @@ def main():
         meas = measure(cfg, m)
         iface_p = interface_parameter_count(d, Dw, b) if mode == "hires" else (b * d if mode == "hinorm" else 0)
         iface_f = interface_forward_flops_per_token(d, Dw, b) if mode == "hires" else 0
+        if mode == "sei":
+            k = EXTRA[name]["interface_rank"]
+            iface_p, iface_f = (
+                sei_parameter_count(d, Dw, b, "lowrank", k),
+                sei_forward_flops_per_token(d, Dw, b, "lowrank", k),
+            )
         head_f = 2 * d * cfg.vocab
         rows[name] = {
             "compute_width_d": d, "residual_width_D": Dw, "loops_B": b, "heads": cfg.heads, "head_dim": d // cfg.heads,
@@ -141,7 +162,7 @@ def main():
             "interface_forward_flops_per_token": iface_f, "lm_head_forward_flops_per_token": head_f,
             "interface_flop_share": iface_f / meas["forward_flops_per_token_measured"],
             "entry_norm": m.entry_norm is not None,
-            "outer_rank_bound_min_D_Bplus1_d": min(Dw, (b + 1) * d) if mode == "hires" else d,
+            "outer_rank_bound_min_D_Bplus1_d": min(Dw, (b + 1) * d) if mode in ("hires", "sei") else d,
             "weight_and_adamw_bytes_fp32": 16 * c["total"],
             **meas,
         }  # fmt: skip
