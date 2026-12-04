@@ -98,14 +98,19 @@ def set_expert_offset(model, index: int, offset: float) -> None:
 
 
 @torch.no_grad()
-def branch_expert(model, parent: int, z_reach: torch.Tensor, share: float = 0.5, seed: int = 0) -> int:
+def branch_expert(
+    model, parent: int, z_reach: torch.Tensor, share: float = 0.5, seed: int = 0, allow_recursion: bool = False
+) -> int:
     """Branch ``parent``: append a clone (the child) that takes ``share`` of the tokens that currently reach ``parent``. ``z_reach`` [n, d] are the router
     inputs of those tokens (TRAIN tokens), used only to set the gate bias so the child gets ``share`` of them. The gate is a fixed random hyperplane (no
     learning). The router is not changed; the child has router offset -inf (never chosen by the router), the output weight stays the router probability.
-    The child may itself be branched later (recursion). Returns the child index."""
+    Branching a child (recursion) is EXPERIMENTAL and needs ``allow_recursion=True``: H1c measured depth 3 worse than depth 1 (research/h1/SERIES-CLOSURE.md).
+    Returns the child index."""
     old = model.cfg.experts
     if not 0.0 < share < 1.0:
         raise ValueError("share must be in (0, 1)")
+    if model.branch_child is not None and not allow_recursion and parent in model.branch_child.tolist():
+        raise ValueError(f"expert {parent} is a child; recursive branching is experimental (allow_recursion=True)")
     if model.branch_child is not None and int(model.branch_child[parent]) >= 0:
         raise ValueError(f"expert {parent} is already branched; branch its child instead")
     n = z_reach.shape[0]

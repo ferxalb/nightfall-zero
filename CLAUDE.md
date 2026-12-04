@@ -59,7 +59,7 @@ Canonical architecture: `research/architecture.md` (wins over older specs). `res
 
 ## F3 corpus (private copy, not in Git)
 
-Admitted F3-A corpus: private HF dataset `ferxalb/nightfall-zero-f3-corpus` (US scope only). Restore with `python scripts/f3_hf.py pull`; details, growth and maintenance in `research/f3/DATASET-HF.md`. Never commit corpus text.
+The Hugging Face dataset `ferxalb/nightfall-zero-corpus` is the permanent home of the Nightfall Zero corpus (US rights scope only). Publish every approved expansion there as a versioned release. Use release versions and snapshot IDs for current work. F3-A and F3-B are historical labels. Keep immutable snapshots and their provenance, and keep candidates awaiting technical admission outside training splits. Restore the corpus with `python scripts/f3_hf.py pull`. See `research/data-policy.md` and `research/f3/DATASET-HF.md`. Never commit corpus text.
 
 ## Read Code and Context
 

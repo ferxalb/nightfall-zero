@@ -80,6 +80,15 @@ def test_branch_share_and_validation_errors():
         branch_expert(m, child, z[:1], 0.5)  # too few tokens
 
 
+def test_recursion_is_experimental_and_opt_in():
+    m = make("loop")
+    z = torch.randn(64, 16)
+    c = branch_expert(m, 0, z, 0.5)
+    with pytest.raises(ValueError, match="experimental"):
+        branch_expert(m, c, z, 0.5)
+    assert branch_expert(m, c, z, 0.5, allow_recursion=True) == c + 1
+
+
 def test_child_only_training_freezes_every_original_tensor():
     m = make("grouped")
     before = copy.deepcopy(m.state_dict())

@@ -16,7 +16,7 @@ from pathlib import Path
 
 import pyarrow.parquet as pq
 
-REPO = "ferxalb/nightfall-zero-f3-corpus"
+REPO = "ferxalb/nightfall-zero-corpus"
 HF = "https://huggingface.co"
 OUT = Path("data/f3/hf")
 SHARD_BYTES = 8_000_000

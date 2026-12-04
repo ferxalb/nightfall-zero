@@ -60,7 +60,7 @@ def branch_leaves(
         leaves = [int(i) for i in count.argsort(descending=True)[:n_roots]]
     pairs = []
     for k, p in enumerate(leaves):
-        pairs.append((p, branch_expert(model, p, z[idx == p], share, seed=seed + 1 + k)))
+        pairs.append((p, branch_expert(model, p, z[idx == p], share, seed=seed + 1 + k, allow_recursion=True)))
     return pairs
 
 
