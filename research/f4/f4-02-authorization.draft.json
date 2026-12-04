@@ -44,7 +44,7 @@
   "research/f4/results/s20261212/f4-01-result.json": "a5374f66701d4eb091f323f77f8739b105b522ab23c97186452953f2b16cd665",
   "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
   "src/rina/architecture/dispatch.py": "87f94f53573160f5fdfbf6f655d7262497b74eb8c969967e1b351e13633548bd",
-  "src/rina/architecture/foundation.py": "862cbc07e7b0fba3a4a81cb53ebd7846f096d20dee95a1384be21c6146d0563e",
+  "src/rina/architecture/foundation.py": "2003b9164740d1f1fecd990b09e31c1a3d4013fbb772b2114878674d3e27c2a6",
   "src/rina/architecture/growth.py": "24d1132ffda26a1c2d32f0a401a597ae001067639b5b8b4233606bd9362ad998",
   "src/rina/architecture/subrouter.py": "6a53b4c1532938f4270d01804bbd8247cd41bd00183e889dc2e9642abd356c6f",
   "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",

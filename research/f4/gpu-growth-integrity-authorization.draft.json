@@ -1,0 +1,10 @@
+{
+ "action": "gpu-growth-integrity (F4-00-R functional-preservation gate on ONE A100-80GB, before any F4-02 training)",
+ "approver": "",
+ "expected_usd": 0.1941,
+ "launcher": "modal run -m infra.modal.app::run_job --job gpu_growth_integrity --authorization <signed copy>",
+ "plan_sha256": "e16023ea68f071beb331a5e86f8c4cd6995727c567acb9ec5ae0b8105a9093d8",
+ "signed_on": "",
+ "source_tree_sha256": "46fa856fc9b8e46ec1b3329a8ae6901effa0116f11b9d9eb32840a38c00a8d6b",
+ "worst_case_usd": 0.4852
+}

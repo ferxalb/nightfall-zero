@@ -450,6 +450,12 @@ def neural_suite(repo: Path, expected_source_sha256: str | None = None) -> dict:
         "junit_xml": xml_path.read_text() if xml_path.exists() else None,
         "pytest_tail": "\n".join(proc.stdout.splitlines()[-8:]),
         "init_report": report.stdout,
+        # F4-00-R: FP32 rounding depends on the CPU and the BLAS code path; record both with the result
+        "environment": {
+            **env_report(),
+            "torch_cpu_capability": torch.backends.cpu.get_cpu_capability(),
+            "torch_config": torch.__config__.show(),
+        },
     }
     if problems:
         raise RuntimeError(json.dumps(out, indent=2))

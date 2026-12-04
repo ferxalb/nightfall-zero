@@ -1,4 +1,5 @@
-"""Write the UNSIGNED authorization drafts for F4-02 (GPU), the F4-01 checkpoint publication (CPU) and the CPU test suite. Run from the repo root after the final code state:
+"""Write the UNSIGNED authorization drafts for F4-02 (GPU), the F4-01 checkpoint publication (CPU), the CPU test suite and the
+F4-00-R A100 growth-integrity gate. Run from the repo root after the final code state:
 
     PYTHONPATH=src:. python research/f4/make_authorizations.py
 
@@ -69,6 +70,20 @@ def main() -> None:
             "plan_sha256": JOBS["cpu_test_suite"].digest(),
             "signed_on": "",
             "source_tree_sha256": checks.source_digest(ROOT)["sha256"],
+        },
+    )
+    gate = JOBS["gpu_growth_integrity"]
+    write(
+        ROOT / "research/f4/gpu-growth-integrity-authorization.draft.json",
+        {
+            "action": "gpu-growth-integrity (F4-00-R functional-preservation gate on ONE A100-80GB, before any F4-02 training)",
+            "approver": "",
+            "plan_sha256": gate.digest(),
+            "signed_on": "",
+            "source_tree_sha256": checks.source_digest(ROOT)["sha256"],
+            "expected_usd": round(gate.expected_usd(), 4),
+            "worst_case_usd": round(gate.worst_case_usd(), 4),
+            "launcher": "modal run -m infra.modal.app::run_job --job gpu_growth_integrity --authorization <signed copy>",
         },
     )
 

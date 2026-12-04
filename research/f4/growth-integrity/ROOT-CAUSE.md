@@ -216,3 +216,57 @@ on the owner's behalf.
   automated reading and arXiv shows no journal reference, so they were not independently verified here.
 - N. J. Higham, *Accuracy and Stability of Numerical Algorithms*, 2nd ed., SIAM 2002, §3.1 (summation error bound). Standard result,
   cited from the book's well-known statement, not re-read in this session.
+
+## 10. Final validation (F4-00-R-V, 2026-12-04): status per item
+
+Source tree `46fa856fc9b8…` (292 files). Local evidence: `evidence/local-validation-46fa856fc9b8.json`, `evidence/gate-cpu-*.json`,
+`evidence/budget-preflight.json`. **Canonical (pinned Modal image) and A100 runs: NOT executed.** No authorization for this tree has been
+signed, and this environment has no Modal client or credentials. F4-00-R stays open.
+
+| item | local result (pinned lock, this CPU, native + `MKL_CBWR=COMPATIBLE`) | canonical result |
+|---|---|---|
+| zero neural failures, zero unjustified infra failures | 1006 passed; 1 failed, environment-only (`modal` not installed, fails identically on `3c9a44d`); 4 skips, environment-only | pending: `cpu_test_suite` |
+| bitwise inert growth: logits, recurrent state, balance, load, CE, every gradient | 120/120 gate cases (tiny + canonical 5.58M size; 4 backends × 3 seeds × 5 growths) on both MKL paths; 72 growth-integrity tests | pending: `cpu_test_suite`, then `gpu_growth_integrity` on A100-80GB |
+| ExpertPlan cache invalidation | grow, offset edit / reset, branch, device move: all pass. Review found and fixed a crash for growth under `torch.inference_mode` (inference tensors have no version counter; they are now never cached) | same as above |
+| rank-segment persistence, historical checkpoints | multi-growth segments round-trip through topology. Fixture **written by the pre-fix code `3c9a44d`**: ungrown checkpoint reproduces logits and state **bitwise**; grown (rank, inert experts, branch) rebuilds with the **same topology digest**, loads strictly, routes every token identically, logits within 8.9e-8 (old code evaluated the shape-changed plan) | in suite |
+| no circular digests | `source_manifest` refuses any shipped JSON binding `source_tree_sha256`; the four drafts: the two tree-binding ones (CPU suite, A100 gate) are outside the tree; the F4-02 and publication drafts are inside it and bind no tree digest | in suite |
+| remote CPU and BLAS identification | `neural_suite` and the A100 gate now return `cpu_model`, BLAS env, torch CPU capability and `torch.__config__` | pending |
+| versioned JSON evidence | `run_job` writes `research/f4/results/<job>-<tree12>-<UTC>.json` (exclusive create, pass or fail) | written by the runs |
+
+### A100 functional-preservation gate (new, registered, not launched)
+
+Job `gpu_growth_integrity` (plan `e16023ea…`) runs `infra.modal.growth_gate.run("cuda")`:
+
+- one A100-80GB, deterministic algorithms, TF32 off;
+- random-init models and test tensors only, no optimizer, nothing written;
+- 600 s timeout, no retries; expected USD 0.19, worst case 0.49;
+- any non-identical output, state or gradient, or any plan/segment check failing, raises and stops the job.
+
+The CPU suite runs the same code, so the CPU suite exercises the A100 job's logic. It does not modify F4-02, its criteria or its registered limits.
+
+### Budget (projection, `evidence/budget-preflight.json`)
+
+| item | USD |
+|---|---|
+| billed (`billing.json`) | 2.2992 |
+| pending CPU suite, worst | 0.040 |
+| pending A100 gate, worst | 0.485 |
+| pending publication, worst | 0.063 |
+| F4-02, worst | 3.425 |
+| delayed-billing margin | 0.20 |
+| **projected cumulative** | **6.51** |
+| F4-02 registered cumulative limit | 6.00 |
+
+Even at the expected cost of the pending jobs, the projection is 6.15. **After these validation runs, F4-02's worst case no longer
+fits the owner-registered cumulative limit.** This is a decision for the owner: raise the limit or reduce F4-02. It is not changed here.
+Recompute from real billing after the publication, as instructed.
+
+### Order to run (owner)
+
+1. Review and sign `research/f4/cpu-suite-authorization.draft.json`, then run
+   `modal run -m infra.modal.app::run_job --job cpu_test_suite --authorization <signed>`.
+2. If it passes with zero neural failures, sign `f4-01-publish-authorization.draft.json` and publish the 21 checkpoints
+   (`infra/modal/f4_01_publish.py`, its own authorization).
+3. Sign `gpu-growth-integrity-authorization.draft.json`, then run
+   `modal run -m infra.modal.app::run_job --job gpu_growth_integrity --authorization <signed>`. Stop on any regression.
+4. Recompute the cumulative budget from billing; resolve the cumulative-limit gap; only then sign `f4-02-authorization.draft.json`.

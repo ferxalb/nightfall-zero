@@ -243,6 +243,23 @@ JOBS: dict[str, JobPlan] = {
         "repeats on identical inputs, per-operator attribution at B256; 450 s internal budget, 60 GiB allocator "
         "cap, OOM/time skips recorded; NO optimizer; random-token test tensors; no data; no retries",
     ),
+    "gpu_growth_integrity": JobPlan(
+        "gpu-growth-integrity",
+        "gpu",
+        GPU_ID_A100_80GB,
+        1,
+        2.0,
+        16.0,
+        240,
+        600,
+        0,
+        0.0,
+        0.0,
+        "SEPARATE authorization, BEFORE any F4-02 training (F4-00-R): infra.modal.growth_gate.run on cuda with "
+        "deterministic algorithms and TF32 off; random-init models and random-token test tensors only, no data, "
+        "no checkpoint, no optimizer, nothing written; any non-bit-identical output/state/gradient after inert "
+        "growth or any plan-cache/rank-segment check failing raises and stops the job; hard timeout 600 s; no retries",
+    ),
     "gpu_train_step": JobPlan(
         "gpu-train-step",
         "gpu",

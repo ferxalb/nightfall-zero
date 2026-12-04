@@ -252,6 +252,10 @@ class Foundation(nn.Module):
         """
         off, child = self.router_offset, self.branch_child
         device = self.depth.device  # not router.weight: the router is replaceable by any module (tests do)
+        if any(t is not None and t.is_inference() for t in (off, child)):
+            # inference tensors have no version counter: an in-place edit could not be detected, so never cache
+            self._plan_cache = None
+            return build_expert_plan(len(self.experts), off, child, self.branch_depth, device)
         key = (
             len(self.experts),
             self.branch_depth,

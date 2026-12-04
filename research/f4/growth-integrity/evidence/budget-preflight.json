@@ -1,0 +1,26 @@
+{
+ "billed_usd_per_billing_json": "2.29920086",
+ "not_in_billing_json": "the two 2026-12-04 cpu_test_suite attempts (research/f4/cpu-suite-f4-02-result.md); billing may lag",
+ "pending_expected_usd": {
+  "cpu_test_suite": "0.0106",
+  "gpu_growth_integrity": "0.1941",
+  "f4_01_publish": "0.021"
+ },
+ "pending_worst_case_usd": {
+  "cpu_test_suite": "0.0396",
+  "gpu_growth_integrity": "0.4852",
+  "f4_01_publish": "0.0631"
+ },
+ "f4_02_expected_usd": "1.7873",
+ "f4_02_worst_case_usd": "3.4246",
+ "f4_02_registered": {
+  "limit_usd": "3.50",
+  "cumulative_limit_usd": "6.00",
+  "prior_spend_basis_usd": "2.30"
+ },
+ "projected_cumulative_worst_usd": "6.51170086",
+ "projected_cumulative_if_pending_cost_expected_usd": "6.14950086",
+ "fits_cumulative_limit_worst": false,
+ "fits_cumulative_limit_if_pending_cost_expected": false,
+ "note": "Projection only. Recompute from the real Modal billing after the publication; F4-02 limits are owner-registered and NOT changed here."
+}

@@ -203,3 +203,99 @@ def test_inert_growth_is_bitwise_identical_on_mkl_non_avx_path():
         timeout=600,
     )
     assert r.returncode == 0, r.stdout[-4000:] + r.stderr[-2000:]
+
+
+def test_plan_is_rebuilt_for_inference_tensors_and_follows_their_edits():
+    """Growth under torch.inference_mode makes router_offset an inference tensor (no version counter): never cached."""
+    m = make(0, expert_backend="grouped")
+    ids = batch(0)[0]
+    with torch.inference_mode():
+        before = m(ids)[0].clone()
+        grow_experts(m, 2)
+        assert torch.equal(m(ids)[0], before)
+        set_expert_offset(m, 3, 50.0)  # in-place edit of an inference tensor: must take effect
+        assert m.expert_plan().routable == (0, 1, 2, 3) and m(ids)[3][:, 3].sum() > 0
+
+
+HISTORICAL = (
+    REPO / "tests/fixtures/f4_00_r/historical-3c9a44d.pt"
+)  # written by the pre-F4-00-R code (3c9a44d); test-only tensors
+
+
+def _historical():
+    return torch.load(HISTORICAL, map_location="cpu", weights_only=True)
+
+
+def test_historical_ungrown_checkpoint_loads_strictly_and_reproduces_routing_and_logits():
+    """Same shapes as before F4-00-R for an ungrown model, so the computational plan is unchanged; the fixture was written on
+    another CPU/BLAS path than this run may use, hence routing equality plus an FP32 tolerance across machines."""
+    h = _historical()
+    m = Foundation(FoundationConfig(**h["config"]))
+    m.load_state_dict(h["ungrown"]["state"], strict=True)
+    m.eval()
+    with torch.no_grad():
+        logits, state, _, load = m(h["ids"])
+    assert torch.equal(load, h["ungrown"]["load"])
+    assert torch.allclose(logits, h["ungrown"]["logits"], rtol=1e-5, atol=1e-5)
+    assert torch.allclose(state, h["ungrown"]["state_out"], rtol=1e-5, atol=1e-5)
+
+
+def test_historical_grown_topology_rebuilds_with_the_same_digest_and_function():
+    """A topology captured by the old code (single rank growth, inert experts, one branched child) rebuilds on the new code with
+    the SAME digest (no rank_segments key for a single growth), loads strictly and routes every token identically."""
+    from rina.architecture.topology import apply_topology, capture_topology, topology_digest
+
+    h = _historical()
+    g = h["grown"]
+    base = FoundationConfig(**h["config"])
+    m = Foundation(base)
+    apply_topology(m, g["topology"])
+    m.load_state_dict(g["state"], strict=True)
+    assert all(e.rank_segments == (4, 8) for e in m.experts)
+    assert topology_digest(capture_topology(m, base)) == g["topology_digest"] == topology_digest(g["topology"])
+    plan = m.expert_plan()
+    assert plan.routable == (0, 1, 2) and g["child"] in plan.executable and 3 not in plan.executable
+    m.eval()
+    with torch.no_grad():
+        logits, state, _, load = m(h["ids"])
+    assert torch.equal(load, g["load"])
+    assert torch.allclose(logits, g["logits"], rtol=1e-5, atol=1e-5)
+    assert torch.allclose(state, g["state_out"], rtol=1e-5, atol=1e-5)
+
+
+def test_a100_gate_logic_passes_on_cpu_and_detects_a_regression():
+    """infra.modal.growth_gate is what the gpu_growth_integrity job runs on the A100; exercise the same code here."""
+    from infra.modal import growth_gate
+
+    out = growth_gate.run("cpu", sizes=("tiny",))
+    assert out["ok"] and out["cases"] == 4 * 3 * len(growth_gate.GROWTHS) and all(out["plan_checks"].values())
+    canonical = growth_gate.run("cpu", sizes=("canonical",), seeds=(0,), growths=("experts+2", "rank+experts"))
+    assert canonical["ok"] and canonical["cases"] == 8
+    m = make(0, expert_backend="grouped")  # the comparator must flag a real (non-inert) change
+    ids, valid = batch(0)
+    before = growth_gate._outputs_and_grads(copy.deepcopy(m), ids, valid)
+    with torch.no_grad():
+        m.router.weight[0, 0] += 1e-3
+    assert "logits" in growth_gate.compare(before, growth_gate._outputs_and_grads(m, ids, valid), 3)
+
+
+def test_gpu_gate_job_is_registered_bounded_and_records_evidence():
+    from infra.modal.jobs import JOBS
+    from infra.modal.plan import GPU_ID_A100_80GB
+
+    plan = JOBS["gpu_growth_integrity"]
+    plan.validate()
+    assert plan.gpu == GPU_ID_A100_80GB and plan.gpu_count == 1 and plan.max_retries == 0 and plan.timeout_s <= 600
+    assert (
+        plan.termination.startswith("SEPARATE authorization, BEFORE any F4-02 training") and plan.worst_case_usd() < 0.6
+    )
+    src = (REPO / "infra/modal/app.py").read_text()
+    block = src[src.index("def gpu_growth_integrity_remote") :].split("\n\n\n")[0]
+    assert (
+        "checks.verify_source(" in block
+        and "use_deterministic_algorithms(True)" in block
+        and "allow_tf32 = False" in block
+    )
+    assert 'growth_gate.run("cuda")' in block and "checks.env_report()" in block
+    assert "_run_recorded(job, cpu_test_suite_remote" in src and "_run_recorded(job, gpu_growth_integrity_remote" in src
+    assert 'out.open("x"' in src  # evidence is never overwritten

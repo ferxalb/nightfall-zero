@@ -284,6 +284,57 @@ def gpu_train_step_remote(expected_source_sha256: str | None = None) -> dict:
     return {"source_tree": src, "hardware": hw, "result": checks.plain(opt05.train_step_validation("cuda"))}
 
 
+@_fn("gpu_growth_integrity")
+def gpu_growth_integrity_remote(expected_source_sha256: str | None = None) -> dict:
+    import os
+
+    os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")  # before CUDA init: deterministic cuBLAS
+    import torch
+
+    from infra.modal import growth_gate
+
+    src = checks.verify_source(Path("/repo"), expected_source_sha256)
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+    torch.use_deterministic_algorithms(True)
+    hw = checks.plain(checks.gpu_hardware(allow_bf16=False))
+    env = checks.plain(checks.env_report())
+    return {"source_tree": src, "hardware": hw, "environment": env, "result": checks.plain(growth_gate.run("cuda"))}
+
+
+def _save_result(job: str, source_sha256: str, payload: dict) -> Path:
+    """Versioned JSON evidence of one run (F4-00-R): research/f4/results/<job>-<tree12>-<UTC>.json, never overwritten.
+    Not in the source tree digest (only checks.F4_EVIDENCE_FILES are), so writing it changes no binding."""
+    import json
+    from datetime import UTC, datetime
+
+    stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
+    out = _REPO / "research/f4/results" / f"{job}-{source_sha256[:12]}-{stamp}.json"
+    with out.open("x", encoding="utf-8") as f:  # exclusive create: append-only evidence
+        record = {"job": job, "plan_sha256": JOBS[job].digest(), "source_tree_sha256": source_sha256, **payload}
+        json.dump(record, f, indent=1)
+    print(f"evidence: {out}")
+    return out
+
+
+def _run_recorded(job: str, fn, local_sha256: str) -> dict:
+    """Run ``fn.remote`` and record the outcome as JSON whether it passes or fails (the failure is re-raised)."""
+    import json
+
+    try:
+        result = fn.remote(local_sha256)
+    except Exception as exc:
+        text = str(exc)
+        try:
+            detail = json.loads(text[text.index("{") :])
+        except ValueError:
+            detail = {"error": text}
+        _save_result(job, local_sha256, {"ok": False, "exception": type(exc).__name__, "detail": detail})
+        raise
+    _save_result(job, local_sha256, {"ok": True, "result": result})
+    return result
+
+
 @app.local_entrypoint()
 def plan_all() -> None:
     """Dry run: prints every job plan and cost; performs no remote computation."""
@@ -305,9 +356,20 @@ def run_job(job: str, authorization: str) -> None:
         approved = json.loads(Path(authorization).read_text()).get("source_tree_sha256")
         if approved is not None and approved != local["sha256"]:
             raise PermissionError(f"source tree {local['sha256']} differs from the approved {approved}")
-        result = cpu_test_suite_remote.remote(local["sha256"])
+        result = _run_recorded(job, cpu_test_suite_remote, local["sha256"])
         assert result["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
-        print(json.dumps(result, indent=2))
+        print(json.dumps({k: v for k, v in result.items() if k not in ("pytest_stdout", "junit_xml")}, indent=2))
+    elif job == "gpu_growth_integrity":
+        import json
+
+        local = checks.source_digest(_REPO)
+        approved = json.loads(Path(authorization).read_text()).get("source_tree_sha256")
+        if approved != local["sha256"]:  # this job REQUIRES a tree binding
+            raise PermissionError(f"source tree {local['sha256']} differs from the approved {approved}")
+        result = _run_recorded(job, gpu_growth_integrity_remote, local["sha256"])
+        assert result["source_tree"]["sha256"] == local["sha256"]  # noqa: S101
+        summary = {k: result[k] for k in ("hardware", "environment")} | {"ok": result["result"]["ok"]}
+        print(json.dumps(summary, indent=2))
     elif job == "volume_integrity":
         from uuid import uuid4
 
