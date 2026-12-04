@@ -156,6 +156,14 @@ class Foundation(nn.Module):
         self.branch_dir = None
         self.branch_bias = None
         self.branch_depth = 0
+        # F4-01 hooks, all inert by default (forward unchanged):
+        #  branch_force {parent: 0|1}: that parent's gate sends every token to the parent (0) or the child (1).
+        #  branch_explore_eps/_gen: this fraction of gate-kept-on-parent tokens goes to the child, only if training.
+        #  branch_trace (a list): records (z, route_index) at every branch_route call.
+        self.branch_force = None
+        self.branch_explore_eps = 0.0
+        self.branch_explore_gen = None
+        self.branch_trace = None
         self._init_canonical()
 
     def _init_canonical(self):
@@ -178,9 +186,17 @@ class Foundation(nn.Module):
             return index
         with torch.autocast(device_type=z.device.type, enabled=False):
             s = z.float() @ self.branch_dir.T + self.branch_bias
+        if self.branch_trace is not None:
+            self.branch_trace.append((z.detach(), index.detach()))
         for _ in range(self.branch_depth):
             child = self.branch_child[index]
             go = (child >= 0) & (s.gather(1, index[:, None])[:, 0] > 0)
+            if self.branch_force:
+                for parent, side in self.branch_force.items():
+                    go = torch.where(index == parent, torch.full_like(go, bool(side)), go) & (child >= 0)
+            if self.training and self.branch_explore_eps > 0.0:
+                draw = torch.rand(go.shape, device=go.device, generator=self.branch_explore_gen)
+                go = ((go | (draw < self.branch_explore_eps)) & (child >= 0)) if not self.branch_force else go
             index = torch.where(go, child, index)
         return index
 

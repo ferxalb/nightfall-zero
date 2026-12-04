@@ -165,5 +165,6 @@ Evidence labels as above; all numbers are **[V]** from the H1/H1b/H1c logs (3 se
 - **Rank growth** (`growth.grow_rank`): optional; more plastic learning, F/L not improved.
 - **Recursion** (depth > 1): experimental, opt-in (`allow_recursion=True`); depth 3 measured worse than depth 1.
 - **Not in Genesis**: router-row activation of untrained clones; unconstrained full-weight adaptation on retained domains.
-- Limitation to carry: the branch tables (`branch_child`, `branch_dir`, `branch_bias`, `branch_depth`) are not part of `state_dict`, so a branched model must be rebuilt by re-running the branching or the tables must be saved explicitly before any checkpoint of a branched model is stored.
+- Persistence (F4-01, 2026-12-04): the branch tables, router offsets, grown rank and expert count are not part of `state_dict`; `rina.architecture.topology` saves them beside the weights (`branched_checkpoint_state`, sha256 digest) and rebuilds them on a base-architecture model (`restore_branched_checkpoint`). Round trip bit-identical on test tensors (CPU); not yet exercised on GPU.
+- Utility subrouter and exploration (F4-01, **designed, not yet run**): `rina.architecture.subrouter` refits the gate from the counterfactual `CE_parent - CE_child` on TRAIN tokens; `Foundation.branch_force/branch_explore_*/branch_trace` are inert hooks (forward unchanged when unset). No benefit is claimed: see `research/f4/f4-01-preregistration.md`.
 
