@@ -1,0 +1,11 @@
+{
+ "checkpoint": "/vol/checkpoints/rina-f3a-20261210/f1-s20261210/checkpoint.pt",
+ "protected": [
+  "f1-s20261210",
+  "f1-s20261211",
+  "f1-s20261212"
+ ],
+ "sha256_after": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+ "sha256_before": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+ "unchanged": true
+}

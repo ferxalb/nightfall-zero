@@ -1,0 +1,81 @@
+{
+ "arm": "g4_global_no_growth_matched_lr1e-4",
+ "checkpoint_sha256": "a9e89461c5ffc8120ddf13725a482ef9edea0fccf6ed0897cdc77c466536c15a",
+ "data_seed": 20261210,
+ "experiment": "f4-02-elastic-continual-learning",
+ "explore": false,
+ "f3a_binding": {
+  "config_sha256": "3acf62ddaf377e6ae45a021da51e93e0e12757a186acc3297f3cbfec5826800c",
+  "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+  "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6"
+ },
+ "f3a_checkpoint": "/vol/checkpoints/rina-f3a-20261210/f1-s20261210/checkpoint.pt",
+ "f3a_config": {
+  "accumulation": 1,
+  "balance_coef": 0.01,
+  "batch_size": 64,
+  "betas": [
+   0.9,
+   0.95
+  ],
+  "clip_norm": 1.0,
+  "data_seed": 20261210,
+  "device": "cuda",
+  "eps": 1e-08,
+  "eval_steps_extended": [
+   200,
+   300,
+   400,
+   500,
+   650,
+   800,
+   1000
+  ],
+  "eval_steps_original": [
+   10,
+   20,
+   50,
+   100
+  ],
+  "foundation": "F1",
+  "hourly_rate_usd": 3.274574,
+  "init_seed": 20261210,
+  "kind": "f1",
+  "loss_impl": "ignore_index",
+  "lr": 0.001,
+  "max_cost_usd": 0.75,
+  "max_epochs": 10,
+  "max_seconds": 800,
+  "max_steps": 1000,
+  "max_supervised_tokens": 40000000,
+  "min_lr_ratio": 0.1,
+  "model": {
+   "chunk_size": 64,
+   "expert_backend": "grouped",
+   "grouped_layout": "v2",
+   "grouped_select": "index",
+   "temporal_backend": "chunk_wy",
+   "train_seq_len": 512,
+   "vocab": 8192
+  },
+  "name": "f1-s20261210",
+  "precision": "fp32",
+  "router_diag_every": 10,
+  "router_diag_until": 100,
+  "router_lr": 0.001,
+  "subset_seed": 20261202,
+  "target_parameters": 5575944,
+  "tf32": false,
+  "variant": "E",
+  "warmup_steps": 50,
+  "weight_decay": 0.1
+ },
+ "init_seed": 20261210,
+ "kind": "global_replay",
+ "lr": 0.0001,
+ "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+ "thresholds_digest": "ff16ad24ae93311f5b439fd9a5a6ac8980e1468d0be5c7cb762bcf6820f61338",
+ "tokenizer": "tokenizer-bpe8192-f3",
+ "topology_digest": "00e141e8fef40e67415e677129792dceccfb827efdfe0ec82e6e6224d4807ee7"
+}
