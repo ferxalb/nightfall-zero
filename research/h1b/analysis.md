@@ -30,7 +30,7 @@ Method: the 2 busiest experts on 4 adaptation-domain TRAIN batches (262,144 rout
 Findings:
 6. The starvation is solved at the routing level: load went from 2e-6..1.3e-4 (H1) to 2-11% per clone, and is controllable. The cause was confirmed by effect: an exact-copy or zero router row never wins (top-1, ties go to the first index); a split row plus calibrated offset does.
 7. Validation load is below the train target because calibration used only the adaptation domain and validation spans all four domains (the clones win mostly programming-like tokens). Not tuned afterwards.
-8. NEGATIVE: activation is not free. Every domain gets worse (+0.009 to +0.022 CE) while the clones are untrained copies, because routing share moves between identical experts and the softmax gate weights change. The perturbation (~0.013) is about a quarter to a third of the plastic learning measured above (0.037-0.065). Whether training the activated clones recovers this or adds learning was NOT tested; activation alone is not shown to be useful.
+8. NEGATIVE: activation is not free. Every domain gets worse (+0.009 to +0.022 CE) while the clones are untrained copies, because routing share moves between identical experts and the softmax gate weights change. The perturbation (~0.013) is about a fifth to a third of the plastic learning measured above (0.037-0.065). Whether training the activated clones recovers this or adds learning was NOT tested; activation alone is not shown to be useful.
 
 ## What is not established
 - Any benefit of trained, activated clones (needs a training experiment; not run).
