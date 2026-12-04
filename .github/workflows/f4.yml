@@ -1,0 +1,105 @@
+name: f4
+# Paid Modal execution of the F4-00-R canonical validation and F4-02, in the owner's order, stopping at the first failure:
+#   1 cpu_test_suite  2 F4-01 checkpoint publication  3 gpu_growth_integrity (A100-80GB)  4 F4-02 (3 seeds, no retries)
+# Runs ONLY when research/f4/LAUNCH changes on this branch. LAUNCH names OWNER-SIGNED authorization files:
+#   {"cpu_suite": "...", "publish": "...", "growth_gate": "...", "f4_02": "..."}
+# Every file is verified locally (no Modal call) before anything is launched; each job re-verifies its own binding.
+# Exposure is recomputed from Modal billing before each paid step; F4-02 needs billed + margin <= the signed prior spend.
+on:
+  push:
+    branches: ["claude/quirky-brown-b3lrqk"]
+    paths: ["research/f4/LAUNCH"]
+permissions:
+  contents: write
+concurrency:
+  group: f4
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  PYTHONPATH: src:.
+  EV: research/f4/results/ci-${{ github.run_id }}
+defaults:
+  run:
+    shell: bash  # explicit: -eo pipefail, so `modal run ... | tee` fails when modal fails
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Environment
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then echo "Modal token secrets missing"; exit 1; fi
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra dev --extra cloud --extra tokenizer --extra scale
+          mkdir -p "$EV"
+      - name: Preflight (no Modal call) — every signed authorization against this exact tree
+        run: |
+          uv run --frozen python - <<'EOF'
+          import json, os
+          from pathlib import Path
+          from infra.modal import checks, f4_02_plan as plan, f4_01_publish_plan as pub
+          from infra.modal.jobs import JOBS
+          from infra.modal.plan import require_authorization
+          R = Path("."); L = json.loads(Path("research/f4/LAUNCH").read_text())
+          tree = checks.source_digest(R)["sha256"]
+          for key, job in (("cpu_suite", "cpu_test_suite"), ("growth_gate", "gpu_growth_integrity")):
+              require_authorization(JOBS[job], Path(L[key]))
+              assert json.loads(Path(L[key]).read_text())["source_tree_sha256"] == tree, (key, tree)
+          pub.require_approval(L["publish"], R)
+          for s in plan.SEEDS:
+              plan.require_approval(L["f4_02"], s, R)
+          rep = {"source_tree_sha256": tree, "launch": L, "f4_02_budget": plan.budget_report()}
+          Path(os.environ["EV"], "preflight.json").write_text(json.dumps(rep, indent=1))
+          with open(os.environ["GITHUB_ENV"], "a") as f:
+              for k, v in L.items():
+                  f.write(f"AUTH_{k.upper()}={v}\n")
+          print("PREFLIGHT OK", tree)
+          EOF
+          uv run --frozen python -m modal app list --json > "$EV/modal-apps-before.json"
+      - name: Exposure before step 1
+        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-1-cpu-suite.json"
+      - name: 1 — canonical CPU suite (pinned image)
+        run: |
+          uv run --frozen python -m modal run -m infra.modal.app::run_job --job cpu_test_suite --authorization "$AUTH_CPU_SUITE" 2>&1 | tee "$EV/1-cpu-suite.log"
+          uv run --frozen python - <<'EOF'
+          import json, sys
+          from pathlib import Path
+          from infra.modal import checks
+          tree = checks.source_digest(Path("."))["sha256"]
+          f = sorted(Path("research/f4/results").glob(f"cpu_test_suite-{tree[:12]}-*.json"))[-1]
+          r = json.loads(f.read_text())
+          ok = r.get("ok") and r["result"].get("ok")
+          print(f, "suite ok:", ok, r.get("result", {}).get("problems"))
+          sys.exit(0 if ok else 1)
+          EOF
+      - name: Exposure before step 2
+        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-2-publish.json"
+      - name: 2 — publish the 21 F4-01 checkpoints (CPU, own authorization)
+        run: uv run --frozen python -m modal run -m infra.modal.f4_01_publish --authorization "$AUTH_PUBLISH" 2>&1 | tee "$EV/2-publish.log"
+      - name: Exposure before step 3
+        run: uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-3-growth-gate.json"
+      - name: 3 — growth-integrity gate on ONE A100-80GB
+        run: uv run --frozen python -m modal run -m infra.modal.app::run_job --job gpu_growth_integrity --authorization "$AUTH_GROWTH_GATE" 2>&1 | tee "$EV/3-growth-gate.log"
+      - name: 4 — F4-02, three seeds sequentially, exposure re-checked before each, stop on first failure
+        run: |
+          for S in 20261210 20261211 20261212; do
+            uv run --frozen python research/f4/ci_exposure.py --out "$EV/exposure-4-f4-02-s$S.json" --f4-02-authorization "$AUTH_F4_02"
+            uv run --frozen python -m modal run -m infra.modal.f4_02 --authorization "$AUTH_F4_02" --seed $S 2>&1 | tee "$EV/4-f4-02-s$S.log"
+          done
+      - name: Billing and app view
+        if: always()
+        run: |
+          { uv run --frozen python -m modal app list --json || true; } > "$EV/modal-apps-after.json" 2>&1
+          { uv run --frozen python -m modal billing report --for today --json || true; } > "$EV/billing-today.json" 2>&1
+      - name: Preserve evidence (metrics, logs, versioned JSON; no checkpoints, no corpus text)
+        if: always()
+        run: |
+          git config user.name "f4-ci"; git config user.email "f4-ci@users.noreply.github.com"
+          git add "$EV" research/f4/results/cpu_test_suite-*.json research/f4/results/gpu_growth_integrity-*.json || true
+          git commit -m "test(f4): F4-00-R canonical validation / F4-02 evidence from CI run ${{ github.run_id }} (outcome: ${{ job.status }}; tests: see evidence)" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

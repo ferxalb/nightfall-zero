@@ -1,0 +1,90 @@
+"""Exposure check before each paid F4 step (.github/workflows/f4.yml). Fail-closed: exits non-zero when billing cannot be read
+or the projected cumulative spend of this line of work exceeds the registered limit. Changes no limit.
+
+billed = union of research/f4/results/billing.json and live Modal billing (`modal billing report`), per (app id, interval),
+taking the larger cost, over apps named nightfall-zero*. F4-02's own spend is bounded by its worst case and counted once.
+Before F4-02 it also requires prior spend (excluding F4-02) + delayed-billing margin
+<= the prior spend stated in the signed F4-02 authorization, which is the amount the authorization binds.
+
+Usage: python research/f4/ci_exposure.py --out <json> [--f4-02-authorization <signed.json>]
+"""
+
+import argparse
+import json
+import subprocess
+import sys
+from decimal import Decimal
+from pathlib import Path
+
+from infra.modal import f4_01_publish_plan as pub
+from infra.modal import f4_02_plan as plan
+from infra.modal.jobs import JOBS
+
+ROOT = Path(__file__).resolve().parents[2]
+MARGIN = Decimal("0.20")
+
+
+def _report(*args: str) -> list[dict]:
+    out = subprocess.run(  # noqa: S603
+        [sys.executable, "-m", "modal", "billing", "report", "--json", *args],
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    return json.loads(out.stdout)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--f4-02-authorization")
+    a = ap.parse_args()
+    rows = json.loads((ROOT / "research/f4/results/billing.json").read_text())
+    try:
+        live = _report("--start", "2026-11-01") + _report("--for", "today")
+    except (subprocess.CalledProcessError, json.JSONDecodeError) as exc:
+        print(f"billing unreadable, refusing to launch: {exc}", file=sys.stderr)
+        return 1
+    best: dict[tuple, Decimal] = {}
+    for r in [*rows, *live]:
+        if not str(r.get("description", "")).startswith("nightfall-zero"):
+            continue
+        k = (r["object_id"], r["interval_start"])
+        best[k] = max(best.get(k, Decimal(0)), Decimal(str(r["cost"])))
+    billed = sum(best.values(), Decimal(0))
+    f4_02_ids = {r["object_id"] for r in live if str(r.get("description", "")).startswith("nightfall-zero-f4-02")}
+    f4_02_billed = sum((v for (oid, _), v in best.items() if oid in f4_02_ids), Decimal(0))
+    prior = billed - f4_02_billed  # F4-02's own spend is bounded by its worst case, counted once below
+    other = sum(
+        (Decimal(str(r["cost"])) for r in live if not str(r.get("description", "")).startswith("nightfall-zero")),
+        Decimal(0),
+    )
+    f4w = Decimal(str(plan.budget_report()["worst_case_total_usd"]))
+    pending_worst = Decimal(str(round(pub.PLAN.worst_case_usd() + JOBS["gpu_growth_integrity"].worst_case_usd(), 4)))
+    projected = prior + MARGIN + f4w
+    rec = {
+        "billed_nightfall_zero_usd": str(billed),
+        "billed_f4_02_so_far_usd": str(f4_02_billed),
+        "prior_spend_excluding_f4_02_usd": str(prior),
+        "other_workspace_apps_usd_not_counted": str(other),
+        "delayed_billing_margin_usd": str(MARGIN),
+        "f4_02_worst_case_usd": str(f4w),
+        "upper_bound_remaining_cpu_publish_and_gate_worst_usd": str(pending_worst),
+        "projected_cumulative_usd": str(projected),
+        "cumulative_limit_usd": str(plan.CUMULATIVE_LIMIT_USD),
+        "f4_02_limit_usd": str(plan.LIMIT_USD),
+        "live_rows": live,
+    }
+    ok = projected <= plan.CUMULATIVE_LIMIT_USD and f4w <= plan.LIMIT_USD
+    if a.f4_02_authorization:
+        stated = Decimal(str(json.loads(Path(a.f4_02_authorization).read_text())["prior_spend_usd_with_margin"]))
+        rec["signed_prior_spend_usd_with_margin"] = str(stated)
+        ok = ok and prior + MARGIN <= stated
+    rec["ok"] = ok
+    Path(a.out).write_text(json.dumps(rec, indent=1) + "\n")
+    print(json.dumps({k: v for k, v in rec.items() if k != "live_rows"}, indent=1))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
