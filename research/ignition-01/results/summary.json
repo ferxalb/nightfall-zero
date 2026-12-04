@@ -1,0 +1,43 @@
+{
+ "name": "ignition-01-20261204",
+ "parameters": 5575944,
+ "stop": "epoch_limit",
+ "steps": 1632,
+ "epochs_completed": 8,
+ "supervised_tokens": 53276800,
+ "unique_supervised_positions_per_epoch": 6659600,
+ "parent": {
+  "sha256": "0881c9b65b7ffe7e8a647e8c1ef70846e3313c9c3b2f407a209671156329fd05",
+  "topology_sha256": "00e141e8fef40e67415e677129792dceccfb827efdfe0ec82e6e6224d4807ee7",
+  "step": 321,
+  "validation_ce": 5.112814881114053,
+  "historical_supervised_exposures": 53645471,
+  "optimizer": "restored_adamw_moments_and_step_counts",
+  "schedule": "new warmup and cosine for the new full-corpus stream; F4-02 did not store its scheduler"
+ },
+ "cumulative_supervised_exposures": 106922271,
+ "peak_cuda_memory_bytes": 7383268352,
+ "end_to_end_tokens_per_second": 235047.71348238035,
+ "passes_over_train": 8.0,
+ "best_step": 1632,
+ "best_validation_bits_per_byte": 1.8307500822280371,
+ "best_checkpoint": "step-001632.pt",
+ "best_checkpoint_sha256": "b7acae501ffd0ed863487ee1ca38ee9bbe148252c2a3201ec6f7e13f2efeab99",
+ "final_train_ce_last50_mean": 4.725197219848633,
+ "evaluations": {
+  "0": 1.8838821054550319,
+  "200": 1.8720882210824064,
+  "400": 1.8634810701296975,
+  "600": 1.8524767105699855,
+  "800": 1.8446717761257372,
+  "1000": 1.8397111024539547,
+  "1200": 1.8355138549994856,
+  "1400": 1.8327591163834736,
+  "1600": 1.8311986283383768,
+  "1632": 1.8307500822280371
+ },
+ "train_seconds": 156.6541504399992,
+ "wall_seconds": 226.663766308,
+ "train_tokens_per_second": 340091.85106401495,
+ "estimated_usd_at_config_rate": 0.19471676769003354
+}

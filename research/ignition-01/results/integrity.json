@@ -1,0 +1,54 @@
+{
+ "files": {
+  "checkpoint.pt": {
+   "sha256": "2b1b4a41f9ff00568aeb1013d55b600b39330ca484ae13a1072c377395bc656b",
+   "bytes": 66983835
+  },
+  "step-000000.pt": {
+   "sha256": "1e830d80ef2e8d230c442f3ce92016a114f3702f4c3f75429ee465798e7566af",
+   "bytes": 66992107
+  },
+  "step-000200.pt": {
+   "sha256": "e210decad1ecf784e3b9f157b1e33c27ac54825452e30a3e1025ab319ce7f6f9",
+   "bytes": 66992107
+  },
+  "step-000400.pt": {
+   "sha256": "dbea05f157e9ee47771e3418ab7d65ac6cc56c1971891bf768bf89eb3dee2e66",
+   "bytes": 66992107
+  },
+  "step-000600.pt": {
+   "sha256": "d967f3db0425c652f74f0e1b542e6bc4a44efbc9081d0240e29cfeeb690c697e",
+   "bytes": 66992107
+  },
+  "step-000800.pt": {
+   "sha256": "9e3ffac460d1d77fa60659f72aeb00e0b5546a0e0c128e04b6836fd9ab0033b6",
+   "bytes": 66992107
+  },
+  "step-001000.pt": {
+   "sha256": "7bb8823ae9b2add5e1e3874cd0ecec55f1fd6238551451bf12bd4457fc93fa38",
+   "bytes": 66992107
+  },
+  "step-001200.pt": {
+   "sha256": "6b20a2564e10f48cd1d44bbef400dbd99fb35b5c49b18ba13d9e27a6b4a7d2e8",
+   "bytes": 66992107
+  },
+  "step-001400.pt": {
+   "sha256": "719dd21287bb8a3b864a42abc5133fe3b9a9a2b983f8655a539f48fba58e14eb",
+   "bytes": 66992107
+  },
+  "step-001600.pt": {
+   "sha256": "64b53049714b7283d8399c55cd625c3503d79194d7356b925aad1f4840343e23",
+   "bytes": 66992107
+  },
+  "step-001632.pt": {
+   "sha256": "b7acae501ffd0ed863487ee1ca38ee9bbe148252c2a3201ec6f7e13f2efeab99",
+   "bytes": 66992107
+  }
+ },
+ "binding": {
+  "config_sha256": "953cec902538828737a158bb5243408278e6aa8401af25b37369cfb92bfcbc62",
+  "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+  "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6"
+ }
+}
