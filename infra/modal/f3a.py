@@ -65,7 +65,8 @@ DETERMINISTIC_CUBLAS = {":4096:8", ":16:8"}
 app = modal.App(APP_NAME, include_source=False)
 _REPO = Path(__file__).resolve().parents[2] if modal.is_local() else Path("/repo")
 
-HF_DATASET = "ferxalb/nightfall-zero-f3-corpus"
+HF_DATASET = "ferxalb/nightfall-zero-corpus"
+HF_DATASET_REVISION = "7422bfa80e31010daca29c901007f47abcf8232d"
 HF_SECRET = "huggingface-secret"  # noqa: S105 - the NAME of a Modal secret already held by the owner; no value is read or printed
 STAGE_PARTS = 6
 ARCHIVE_B64_SHA256 = "f4034e085cbacbf42db857bb17d3c73c32d7a5a68a5d651a6fd27a11bf2b585a"
@@ -383,7 +384,7 @@ def _stage_job(approval: dict) -> str:
     work = Path(tempfile.mkdtemp())
     text = b""
     for i in range(STAGE_PARTS):
-        url = f"https://huggingface.co/datasets/{HF_DATASET}/resolve/main/frozen/f3-frozen-b64.part{i:02d}.txt"
+        url = f"https://huggingface.co/datasets/{HF_DATASET}/resolve/{HF_DATASET_REVISION}/frozen/f3-frozen-b64.part{i:02d}.txt"
         request = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})  # noqa: S310 - fixed https host
         with urllib.request.urlopen(request, timeout=300) as response:  # noqa: S310
             text += response.read()

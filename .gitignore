@@ -21,3 +21,5 @@ artifacts/*
 !data/manifests/.gitkeep
 data/pilot/*
 data/f3/*
+*.log
+*.txt

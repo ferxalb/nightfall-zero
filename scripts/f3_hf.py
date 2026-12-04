@@ -58,6 +58,10 @@ def build(snapshot: Path) -> list[str]:
 
 
 def push(message: str) -> None:
+    with _req("GET", f"/api/datasets/{REPO}") as response:
+        info = json.load(response)
+    if info.get("private") is not True:
+        raise PermissionError(f"{REPO} must be private before publishing corpus files")
     lines = [json.dumps({"key": "header", "value": {"summary": message}})]
     for p in sorted(x for x in OUT.rglob("*") if x.is_file()):
         if p.stat().st_size and p.suffix != ".model":  # the hub rejects binaries in plain commits

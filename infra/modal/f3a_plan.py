@@ -61,7 +61,7 @@ STAGE = JobPlan(
     est_storage_gib=0.05,
     termination=(
         "provider timeout 600 s; CPU only, never a GPU; downloads only the six archive parts of the private dataset "
-        "ferxalb/nightfall-zero-f3-corpus, verifies every hash and writes only new paths of nz-snapshots and nz-tokenizers"
+        "ferxalb/nightfall-zero-corpus, verifies every hash and writes only new paths of nz-snapshots and nz-tokenizers"
     ),
 )
 INTEGRITY_BEFORE = JobPlan(
