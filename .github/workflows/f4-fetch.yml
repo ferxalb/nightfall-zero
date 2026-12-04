@@ -1,0 +1,59 @@
+name: f4-fetch
+# Read-only: copies the F4-02 JSON evidence (NO checkpoint.pt) from Modal volume nz-h1 into research/f4/results-f4-02/,
+# runs the pre-registered judge (research/f4/analyze_f4_02.py) and commits. Launches no Modal function. Runs only when
+# research/f4/FETCH changes on this branch.
+on:
+  push:
+    branches: ["claude/quirky-brown-b3lrqk"]
+    paths: ["research/f4/FETCH"]
+permissions:
+  contents: write
+concurrency:
+  group: f4
+  cancel-in-progress: false
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  PYTHONPATH: src:.
+defaults:
+  run:
+    shell: bash
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: |
+          python -m pip install uv
+          uv sync --frozen --extra dev --extra cloud
+      - name: Fetch JSON evidence only
+        run: |
+          TAG=$(python -c "import json;print(json.load(open('research/f4/FETCH'))['tag'])")
+          D=research/f4/results-f4-02
+          for S in 20261210 20261211 20261212; do
+            mkdir -p "$D/s$S"
+            uv run --frozen python -m modal volume get --force nz-h1 "rina-f4-02-$TAG/s$S/f4-02-result.json" "$D/s$S/f4-02-result.json"
+            for f in protected.json f4-02-job.json; do
+              uv run --frozen python -m modal volume get --force nz-h1 "rina-f4-02-$TAG/s$S/$f" "$D/s$S/$f" || echo "MISSING s$S/$f"
+            done
+            for A in g1_replay_full_lr1e-4 g2_replay_quarter_lr1e-4 g3_grow_then_global_replay_lr1e-4 g4_global_no_growth_matched_lr1e-4; do
+              mkdir -p "$D/s$S/$A"
+              for f in summary.json manifest.json integrity.json status.json init_report.json metrics.jsonl; do
+                uv run --frozen python -m modal volume get --force nz-h1 "rina-f4-02-$TAG/s$S/$A/$f" "$D/s$S/$A/$f" || echo "MISSING s$S/$A/$f"
+              done
+            done
+          done
+          find "$D" -name checkpoint.pt -delete
+      - name: Pre-registered judge
+        run: uv run --frozen python research/f4/analyze_f4_02.py research/f4/results-f4-02 2>&1 | tee research/f4/results-f4-02/analysis.txt
+      - name: Commit
+        if: always()
+        run: |
+          git config user.name "f4-ci"; git config user.email "f4-ci@users.noreply.github.com"
+          if [ -d research/f4/results-f4-02 ]; then git add research/f4/results-f4-02; fi
+          git commit -m "test(f4-02): F4-02 results fetched from volume nz-h1 and judged (run ${{ github.run_id }}, outcome ${{ job.status }})" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done
