@@ -1,0 +1,6 @@
+[modal-client] 2026-12-03T22:52:43-0500 Warning: Received Status.RESOURCE_EXHAUSTED
+App create rate limit exceeded. Please wait and retry.
+for /modal.client.ModalClient/AppCreate (6d4c842d). Retrying...
+╭─ Error ──────────────────────────────────────────────────────────────────────╮
+│ App create rate limit exceeded. Please wait and retry.                       │
+╰──────────────────────────────────────────────────────────────────────────────╯

@@ -1,0 +1,30 @@
+{
+ "action": "h1c-recursive-expert-branching",
+ "approver": "Fernando Albornoz (owner, written authorization in session: execute H1c on all three seeds through Modal from the Mac, maximum additional budget USD 2.00, no expansion of scope, no further experiments, no GitHub Actions)",
+ "cumulative_limit_usd": "4.50",
+ "execution_sources": {
+  "infra/modal/h1c.py": "04d963eac5a2b51f476de3c7f038495bf1468b1fce51445b23f9db8aa6644d45",
+  "infra/modal/h1c_plan.py": "18876686a3dc5fd9c31f5cbbe41f6cb038f812ddbdf6cd5a7ed37d07fe3e2570",
+  "src/rina/architecture/foundation.py": "9cafc7a79af8ef2a2f2d2eab7e367a01c55e566dbea57113a56163a225b5419c",
+  "src/rina/architecture/growth.py": "cc522f23470075c63cc2147ca0ab82a41442a66326915823d3ce1eea8d1bdb42",
+  "src/rina/training/h1.py": "1f1dca838f6f34e1da43ec2e5d2b495bf411c40c9ff1a386f98c5dfc37c4a5fa",
+  "src/rina/training/h1b.py": "feb8c6fad85b2772d0075b99460094c8b63aa7e86ca521910c38cef385fb5045",
+  "src/rina/training/h1c.py": "e1e3c4fdf04eeeb932e3a936b8106811cb08c9f2cdb12ec60d73079bc90844ce"
+ },
+ "f3a_checkpoint_sha256": {
+  "20261210": "d93644130b2de8b07b129c1d7d5f3a3a75c6ee0506f80a9e941f7fe3c490f86b",
+  "20261211": "a36bdd03d34ecdda854626366725b9450b5c3cb1f07f00ea500d85a1eca40216",
+  "20261212": "caabb869febe176cf0455609769dea8a2d92c89c253ca4079ff02927755ad79f"
+ },
+ "owner": "Fernando Albornoz",
+ "plans": {
+  "20261210": "83f861b66bbfcaefcebe390086ab621decbfb68041afc6f62d08aa919e88374e",
+  "20261211": "874057a6815cc13655529bbeb9b15aeb7fdcd3635ddd3dbf5cc3ef5476c4ed27",
+  "20261212": "b2ba7810b2f0c8303dc7231f02008a0ed29dc6264f53fb9fa31e94bd52470e60"
+ },
+ "prior_spend_basis": "H1 billing USD 0.6239 + H1b ~USD 0.33 (research/h1b/analysis.md) = ~0.95, rounded up with margin for delayed billing",
+ "prior_spend_usd_with_margin": "1.10",
+ "signed_on": "2026-12-03",
+ "spend_limit_usd": "2.00",
+ "tag": "20261203"
+}
