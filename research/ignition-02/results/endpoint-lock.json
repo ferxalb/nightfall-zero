@@ -1,0 +1,12 @@
+{
+  "control": {
+    "file": "step-000125.pt",
+    "sha256": "928992ea3cca51820984a924c656aee35b6c398cad39308de6c66faf5de7e235",
+    "steps": 125
+  },
+  "candidate": {
+    "file": "step-000125.pt",
+    "sha256": "bbc4a56d9cd7f572cf87eace4c96567fd32b450df1b192f76fcf9f61923e36ca",
+    "steps": 125
+  }
+}

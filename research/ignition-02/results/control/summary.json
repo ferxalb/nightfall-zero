@@ -1,0 +1,35 @@
+{
+ "name": "ignition-02-20261204",
+ "parameters": 5575944,
+ "stop": "epoch_limit",
+ "steps": 125,
+ "epochs_completed": 1,
+ "supervised_tokens": 4088000,
+ "unique_supervised_positions_per_epoch": 4088000,
+ "parent": {
+  "sha256": "b7acae501ffd0ed863487ee1ca38ee9bbe148252c2a3201ec6f7e13f2efeab99",
+  "step": 1632,
+  "validation_ce": 4.96861573073619,
+  "historical_supervised_exposures": 106922271,
+  "optimizer": "restored_adamw_and_rng",
+  "schedule": "shared new warmup and cosine"
+ },
+ "cumulative_supervised_exposures": 111010271,
+ "peak_cuda_memory_bytes": 7382875136,
+ "end_to_end_tokens_per_second": 189595.17334900316,
+ "passes_over_train": 1.0,
+ "best_step": 0,
+ "best_validation_bits_per_byte": 1.8307500822280371,
+ "best_checkpoint": "step-000000.pt",
+ "best_checkpoint_sha256": "5242b5774e3d718bcc8eba26d505b0a42a04a33f49d8ffaf310c43a573b0ab63",
+ "final_train_ce_last50_mean": 4.600429382324219,
+ "evaluations": {
+  "0": 1.8307500822280371,
+  "63": 1.8319888376988378,
+  "125": 1.8308938831728454
+ },
+ "train_seconds": 11.886644640999961,
+ "wall_seconds": 21.561730332000003,
+ "train_tokens_per_second": 343915.3876864025,
+ "estimated_usd_at_config_rate": 0.018522724229095337
+}

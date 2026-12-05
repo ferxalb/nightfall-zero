@@ -1,0 +1,1097 @@
+{
+  "suite": "public-development",
+  "knowledge_sha256": "2949fe9d37af00694769f0dd2c90f00d86f9831cd9487a1fd22ccf2b7c2ebd10",
+  "code_tasks_sha256": "66f84ec8445b4750d1f683d6241ff8814eddf8743ca66536047db16753b1f041",
+  "checkpoints": {
+    "parent": {
+      "sha256": "b7acae501ffd0ed863487ee1ca38ee9bbe148252c2a3201ec6f7e13f2efeab99",
+      "knowledge": {
+        "accuracy": 0.32727272727272727,
+        "n": 55,
+        "ci95": [
+          0.21812895688825168,
+          0.45897023823900523
+        ],
+        "p_vs_chance": 0.12289852270091566,
+        "chance": 0.25,
+        "by_domain": {
+          "legal": {
+            "accuracy": 0.6,
+            "n": 10
+          },
+          "narrative_essays": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          },
+          "natural_sciences": {
+            "accuracy": 0.13333333333333333,
+            "n": 15
+          },
+          "programming": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          }
+        },
+        "items": [
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          }
+        ]
+      },
+      "code": {
+        "pass_at_1_greedy": 0.0,
+        "pass_at_k_sampled": 0.0,
+        "k": 10,
+        "n": 30,
+        "tasks": [
+          {
+            "name": "add",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "subtract",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "multiply",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "square",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_even",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "negate",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "first",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "last",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "length",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "total",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "largest",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "smallest",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "reverse_string",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "to_upper",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "to_lower",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "absolute",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_empty",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "contains",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "average",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "double_all",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "keep_positive",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "count_char",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "factorial",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "fibonacci",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_palindrome",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "join_words",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "split_words",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "get_key",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "sort_numbers",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "max_of_two",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          }
+        ]
+      }
+    },
+    "control": {
+      "sha256": "928992ea3cca51820984a924c656aee35b6c398cad39308de6c66faf5de7e235",
+      "knowledge": {
+        "accuracy": 0.32727272727272727,
+        "n": 55,
+        "ci95": [
+          0.21812895688825168,
+          0.45897023823900523
+        ],
+        "p_vs_chance": 0.12289852270091566,
+        "chance": 0.25,
+        "by_domain": {
+          "legal": {
+            "accuracy": 0.6,
+            "n": 10
+          },
+          "narrative_essays": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          },
+          "natural_sciences": {
+            "accuracy": 0.13333333333333333,
+            "n": 15
+          },
+          "programming": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          }
+        },
+        "items": [
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          }
+        ]
+      },
+      "code": {
+        "pass_at_1_greedy": 0.0,
+        "pass_at_k_sampled": 0.0,
+        "k": 10,
+        "n": 30,
+        "tasks": [
+          {
+            "name": "add",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "subtract",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "multiply",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "square",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_even",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "negate",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "first",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "last",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "length",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "total",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "largest",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "smallest",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "reverse_string",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "to_upper",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "to_lower",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "absolute",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_empty",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "contains",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "average",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "double_all",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "keep_positive",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "count_char",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "factorial",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "fibonacci",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_palindrome",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "join_words",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "split_words",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "get_key",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "sort_numbers",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "max_of_two",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          }
+        ]
+      }
+    },
+    "candidate": {
+      "sha256": "bbc4a56d9cd7f572cf87eace4c96567fd32b450df1b192f76fcf9f61923e36ca",
+      "knowledge": {
+        "accuracy": 0.32727272727272727,
+        "n": 55,
+        "ci95": [
+          0.21812895688825168,
+          0.45897023823900523
+        ],
+        "p_vs_chance": 0.12289852270091566,
+        "chance": 0.25,
+        "by_domain": {
+          "legal": {
+            "accuracy": 0.6,
+            "n": 10
+          },
+          "narrative_essays": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          },
+          "natural_sciences": {
+            "accuracy": 0.13333333333333333,
+            "n": 15
+          },
+          "programming": {
+            "accuracy": 0.3333333333333333,
+            "n": 15
+          }
+        },
+        "items": [
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": true
+          },
+          {
+            "correct": false
+          },
+          {
+            "correct": true
+          }
+        ]
+      },
+      "code": {
+        "pass_at_1_greedy": 0.0,
+        "pass_at_k_sampled": 0.0,
+        "k": 10,
+        "n": 30,
+        "tasks": [
+          {
+            "name": "add",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "subtract",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "multiply",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "square",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_even",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "negate",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "first",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "last",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "length",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "total",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "largest",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "smallest",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "reverse_string",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "to_upper",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "to_lower",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "absolute",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_empty",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "contains",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "average",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "double_all",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "keep_positive",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "count_char",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "factorial",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "fibonacci",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "is_palindrome",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "join_words",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "split_words",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "get_key",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "sort_numbers",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          },
+          {
+            "name": "max_of_two",
+            "greedy_pass": false,
+            "sampled_passes": 0
+          }
+        ]
+      }
+    }
+  },
+  "candidate_comparisons": {
+    "parent": {
+      "knowledge": {
+        "wins": 1,
+        "losses": 1
+      },
+      "code": {
+        "wins": 0,
+        "losses": 0
+      }
+    },
+    "control": {
+      "knowledge": {
+        "wins": 1,
+        "losses": 1
+      },
+      "code": {
+        "wins": 0,
+        "losses": 0
+      }
+    }
+  }
+}

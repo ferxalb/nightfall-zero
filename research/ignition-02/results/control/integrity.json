@@ -1,0 +1,70 @@
+{
+ "files": {
+  "checkpoint.pt": {
+   "sha256": "35ee5fa846daa1a9831b3a12996decdfafbbdbcf8062e41f0d3397f457740b53",
+   "bytes": 66985115
+  },
+  "step-000000.pt": {
+   "sha256": "5242b5774e3d718bcc8eba26d505b0a42a04a33f49d8ffaf310c43a573b0ab63",
+   "bytes": 66993387
+  },
+  "step-000063.pt": {
+   "sha256": "8bb3f99a3646e3edd60cebc0feb848d6809c5b4072b6edd68e0ac55f7adebb7f",
+   "bytes": 66993387
+  },
+  "step-000125.pt": {
+   "sha256": "928992ea3cca51820984a924c656aee35b6c398cad39308de6c66faf5de7e235",
+   "bytes": 66993387
+  }
+ },
+ "binding": {
+  "config_sha256": "1e62ad8bfdb0abf1dfb12596cf6b5c042fd1cbe3c3e28084bfe902077afc7b91",
+  "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+  "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
+  "training_stream": {
+   "role": "control",
+   "a1": {
+    "snapshot": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121",
+    "manifest_sha256": "e2226b3b9a153f59f803735d542c52714715cd9e1aab692d3bbd5ad7707ac2ef",
+    "admission_sha256": "36c2ae393189a2b48bc1b7d6d11aa82c7d4ae7cbdb641bedb44c4590130c97ff"
+   },
+   "comparison": {
+    "seed": 20261219,
+    "paired_window_schedule_sha256": "1f3dd35edddf013b8a7ba3d01882e41ec11c598504d9765e4ff81acf42631735",
+    "sequence_length": 512,
+    "batch_size": 64,
+    "updates_per_arm": 125,
+    "supervised_positions_per_arm": 4088000,
+    "a1_unique_supervised_positions_in_candidate": 2044000,
+    "per_arm_supervised_positions_by_domain": {
+     "narrative_essays": 2671508,
+     "natural_sciences": 140014,
+     "programming": 1276478
+    },
+    "candidate_fresh_rows_by_domain": {
+     "narrative_essays": 2614,
+     "natural_sciences": 137,
+     "programming": 1249
+    },
+    "windows_by_arm_and_source": {
+     "control": {
+      "cpython-docs-v3-10-0": 2498,
+      "pmc-oa-cloud": 274,
+      "standard-ebooks-github": 5228
+     },
+     "candidate": {
+      "cpython-docs-v3-10-0": 1283,
+      "pmc-oa-cloud": 274,
+      "standard-ebooks-github": 5228,
+      "django-docs-0db8bf3": 894,
+      "rust-reference-b17be54": 242,
+      "python-devguide-7dcba58": 79
+     }
+    },
+    "precision": "fp32",
+    "generation_tokens": 96
+   }
+  }
+ }
+}
