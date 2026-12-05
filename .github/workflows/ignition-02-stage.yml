@@ -1,0 +1,33 @@
+name: ignition-02-a1-freeze
+on:
+  push:
+    branches: [ignition-02]
+    paths: [research/ignition-02/stage-authorization.json]
+permissions:
+  contents: read
+concurrency:
+  group: ignition-02-a1-freeze
+  cancel-in-progress: false
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      PYTHONPATH: src:.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python -m pip install uv
+          uv sync --frozen --extra cloud
+          .venv/bin/python -m modal run -m infra.modal.ignition_02_stage
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ignition-02-measured
+          path: ignition-02-measured.json
+          if-no-files-found: error

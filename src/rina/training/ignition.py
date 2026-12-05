@@ -56,8 +56,13 @@ def restore_parent(path, model, cfg, *, sha256, topology_sha256, validation_ce):
     }
 
 
-@torch.no_grad()
 def paired_diagnostics(parent, candidate, snapshot, tokenizer_dir, output, cfg, persist, *, new_tokens=64):
+    checkpoints = (("before", parent), ("after", candidate))
+    return checkpoint_diagnostics(checkpoints, snapshot, tokenizer_dir, output, cfg, persist, new_tokens=new_tokens)
+
+
+@torch.no_grad()
+def checkpoint_diagnostics(checkpoints, snapshot, tokenizer_dir, output, cfg, persist, *, new_tokens):
     """Keep raw validation continuations and their references on the private volume."""
     import json
 
@@ -79,13 +84,19 @@ def paired_diagnostics(parent, candidate, snapshot, tokenizer_dir, output, cfg, 
     full_set = EvalSet("validation", list(pack(docs, tok, cfg["seq_len"])), tok, docs, domains, device)
     rows = RowDomains(full_set)
     rows.rows = rows.rows[: len(batches)]
-    for role, path in (("before", parent), ("after", candidate)):
+    for role, path in checkpoints:
         state = torch.load(path, map_location="cpu", weights_only=True)
         model = Foundation(validate_config(cfg)).to(device).eval()
         model.load_state_dict(state["model"], strict=True)
         short = context_ce(model, batches, rows, device, 32).summary(rows.names)
         long = context_ce(model, batches, rows, device, 512).summary(rows.names)
-        raw = {"checkpoint_sha256": file_sha256(path), "context_32": short, "context_512": long, "items": []}
+        raw = {
+            "checkpoint_sha256": file_sha256(path),
+            "generation_tokens": new_tokens,
+            "context_32": short,
+            "context_512": long,
+            "items": [],
+        }
         private = output / f"diagnostics-{role}.private.json"
         for prompt in prompts:
             row = generation_study(model, [prompt], tok, device, new_tokens=new_tokens)["items"][0]

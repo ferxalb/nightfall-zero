@@ -1,0 +1,102 @@
+name: ignition-02
+on:
+  push:
+    branches: [ignition-02]
+    paths: [research/ignition-02/authorization.json]
+permissions:
+  contents: read
+concurrency:
+  group: ignition-02-owner-approved
+  cancel-in-progress: false
+jobs:
+  train-and-evaluate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 58
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+      PYTHONPATH: src:.
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      TAG: ignition-02-20261204
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify one owner authorization
+        run: |
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          python -c 'import json; from pathlib import Path; from infra.modal.ignition_02_plan import AUTH, require_approval; require_approval(json.loads(AUTH.read_text()), json.loads(Path("research/ignition-02/measured.json").read_text()))'
+          python -m pip install uv
+          uv sync --frozen --extra cloud --extra tokenizer --extra scale
+      - name: Run the matched FP32 pair
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          set -o pipefail
+          .venv/bin/python -m modal run -m infra.modal.ignition_02 2>&1 | tee "$RUNNER_TEMP/modal-train.log"
+      - name: Recover aggregate evidence and scoped billing
+        if: always() && github.run_attempt == 1
+        run: |
+          dest="$RUNNER_TEMP/evidence"
+          mkdir -p "$dest/control" "$dest/candidate"
+          modal=.venv/bin/modal
+          for name in endpoint-lock.json a1-validation-parent.json a1-validation-control.json a1-validation-candidate.json diagnostics-parent.json diagnostics-control.json diagnostics-candidate.json; do
+            "$modal" volume get nz-fi "$TAG/$name" "$dest/$name" || true
+          done
+          for arm in control candidate; do
+            for name in manifest.json metrics.jsonl summary.json status.json integrity.json diagnostics-before.json diagnostics-after.json; do
+              "$modal" volume get nz-fi "$TAG/$arm/$name" "$dest/$arm/$name" || true
+            done
+          done
+          if [[ ! -f "$RUNNER_TEMP/modal-train.log" ]]; then exit 0; fi
+          app=$(sed -nE 's@.*https://modal.com/apps/[^ /]+/[^ /]+/(ap-[A-Za-z0-9]+).*@\1@p' "$RUNNER_TEMP/modal-train.log" | head -1)
+          if [[ ! "$app" =~ ^ap-[A-Za-z0-9]+$ ]]; then exit 0; fi
+          for attempt in 1 2 3; do
+            if "$modal" billing report --for today --json > "$RUNNER_TEMP/modal-billing.json"; then
+              jq --arg app "$app" '{app_id: $app, rows: [.[] | select(.object_id == $app)]}' "$RUNNER_TEMP/modal-billing.json" > "$dest/billing.json"
+              if jq -e '.rows | length > 0' "$dest/billing.json" >/dev/null; then break; fi
+            fi
+            if [[ "$attempt" != 3 ]]; then sleep 25; fi
+          done
+      - name: Install isolated CPU evaluator
+        run: |
+          uv pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0'
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libcap-dev meson ninja-build
+          git clone --quiet --depth 1 --branch v0.11.0 https://github.com/containers/bubblewrap.git "$RUNNER_TEMP/bubblewrap"
+          test "$(git -C "$RUNNER_TEMP/bubblewrap" rev-parse HEAD)" = 9ca3b05ec787acfb4b17bed37db5719fa777834f
+          meson setup "$RUNNER_TEMP/bubblewrap/build" "$RUNNER_TEMP/bubblewrap" -Dtests=false -Dman=disabled -Dselinux=disabled -Dbash_completion=disabled -Dzsh_completion=disabled
+          meson compile -C "$RUNNER_TEMP/bubblewrap/build"
+          echo "$RUNNER_TEMP/bubblewrap/build" >> "$GITHUB_PATH"
+      - name: Score the parent and both exact endpoints
+        run: |
+          work="$RUNNER_TEMP/private"
+          dest="$RUNNER_TEMP/evidence"
+          mkdir -p "$work/parent" "$work/control" "$work/candidate" "$work/tokenizer"
+          cp "$dest/endpoint-lock.json" "$work/"
+          modal=.venv/bin/modal
+          "$modal" volume get nz-fi ignition-01-20261204/step-001632.pt "$work/parent/checkpoint.pt"
+          "$modal" volume get nz-fi ignition-01-20261204/manifest.json "$work/parent/manifest.json"
+          for arm in control candidate; do
+            file=$(jq -er --arg arm "$arm" '.[$arm].file | select(test("^step-[0-9]{6}\\.pt$"))' "$dest/endpoint-lock.json")
+            "$modal" volume get nz-fi "$TAG/$arm/$file" "$work/$arm/checkpoint.pt"
+            cp "$dest/$arm/manifest.json" "$work/$arm/manifest.json"
+          done
+          for file in manifest.json tokenizer.model; do
+            "$modal" volume get nz-tokenizers "tokenizer-bpe8192-f3/$file" "$work/tokenizer/$file"
+          done
+          unset MODAL_TOKEN_ID MODAL_TOKEN_SECRET
+          .venv/bin/python scripts/ignition_02_eval.py "$work"
+      - name: Recover incremental development results
+        if: always() && github.run_attempt == 1
+        run: |
+          if [[ -f "$RUNNER_TEMP/private/capability.json" ]]; then
+            cp "$RUNNER_TEMP/private/capability.json" "$RUNNER_TEMP/evidence/"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always() && github.run_attempt == 1
+        with:
+          name: ignition-02-aggregate
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: warn

@@ -128,6 +128,8 @@ def run(
     smoke: bool = False,
     *,
     continuation=None,
+    fixed_stream=None,
+    stream_binding=None,
     persist=None,
     action=ACTION,
 ) -> dict:
@@ -141,7 +143,13 @@ def run(
         "tokenizer_manifest_sha256": digest(tokenizer_dir / "manifest.json"),
     }
     check_authorization(authorization, cfg, binding, smoke, action)
+    if stream_binding is not None:
+        binding["training_stream"] = stream_binding
     device = cfg["device"]
+    if fixed_stream is not None and (
+        cfg["max_epochs"] != 1 or len(fixed_stream) != cfg["max_steps"] * cfg["batch_size"]
+    ):
+        raise ValueError("fixed stream must contain exactly one registered epoch of complete updates")
 
     train_docs = fast.verified_rows(snapshot, "train")
     val_docs = fast.verified_rows(snapshot, "validation")
@@ -154,7 +162,7 @@ def run(
     seq = cfg["seq_len"]
     eval_set = EvalSet("validation", list(pack(val_docs, tok, seq)), tok, val_docs, domains, device)
     probe_set = None
-    if continuation:
+    if continuation and fixed_stream is None:
         probe_docs = [
             doc
             for domain in eval_set.domain_names
@@ -164,7 +172,13 @@ def run(
             )[:4]
         ]
         probe_set = EvalSet("train-probe", list(pack(probe_docs, tok, seq)), tok, probe_docs, domains, device)
-    unique_per_epoch = sum(max(0, len(tok.encode(d["text"])) - 1) for d in train_docs)
+    unique_per_epoch = (
+        sum(row.supervised_tokens for row in fixed_stream)
+        if fixed_stream is not None
+        else sum(max(0, len(tok.encode(d["text"])) - 1) for d in train_docs)
+    )
+    if fixed_stream is not None and unique_per_epoch != cfg["max_supervised_tokens"]:
+        raise ValueError("fixed stream differs from the registered exposure")
 
     if torch.device(device).type == "cuda":
         torch.backends.cuda.matmul.allow_tf32 = cfg["precision"] == "tf32"
@@ -259,7 +273,7 @@ def run(
         )
         if persist:
             persist()
-        signal = stopper.update(step, res["bits_per_byte"])
+        signal = stopper.update(step, res["bits_per_byte"]) if fixed_stream is None else None
         return "validation_train_gap_widening" if memorization_warnings >= 2 else signal
 
     started = time.monotonic()
@@ -274,7 +288,7 @@ def run(
         if epoch >= cfg["max_epochs"]:
             stop = "epoch_limit"
             break
-        packed = list(pack(train_docs, tok, seq, cfg["data_seed"], epoch))
+        packed = fixed_stream if fixed_stream is not None else list(pack(train_docs, tok, seq, cfg["data_seed"], epoch))
         for offset in range(0, len(packed), cfg["batch_size"]):
             if step >= cfg["max_steps"]:
                 stop = "step_limit"
