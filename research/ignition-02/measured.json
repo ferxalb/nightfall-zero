@@ -1,0 +1,152 @@
+{
+  "status": "UNSIGNED_COMPUTE_DRAFT",
+  "parent": {
+    "repo": "ferxalb/nightfall-zero-checkpoints",
+    "revision": "8062760eac1e2afb99fe66bc3dec7bd64a480053",
+    "path": "ignition-01-20261204/checkpoint.pt",
+    "sha256": "b7acae501ffd0ed863487ee1ca38ee9bbe148252c2a3201ec6f7e13f2efeab99",
+    "manifest": "ignition-01-20261204/manifest.json",
+    "private": true
+  },
+  "v1": {
+    "snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+    "manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78"
+  },
+  "a1": {
+    "snapshot": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121",
+    "manifest_sha256": "e2226b3b9a153f59f803735d542c52714715cd9e1aab692d3bbd5ad7707ac2ef",
+    "admission_sha256": "36c2ae393189a2b48bc1b7d6d11aa82c7d4ae7cbdb641bedb44c4590130c97ff"
+  },
+  "tokenizer_manifest_sha256": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6",
+  "counts": {
+    "v1": {
+      "train": {
+        "documents": 968,
+        "unique_tokens": {
+          "programming": 1357950,
+          "legal": 820922,
+          "natural_sciences": 1784753,
+          "narrative_essays": 2696943
+        },
+        "unique_supervised_positions": {
+          "programming": 1357664,
+          "legal": 820547,
+          "natural_sciences": 1784468,
+          "narrative_essays": 2696921
+        },
+        "full_rows": {
+          "programming": 2517,
+          "legal": 1418,
+          "natural_sciences": 3350,
+          "narrative_essays": 5267
+        }
+      },
+      "validation": {
+        "documents": 105,
+        "unique_tokens": {
+          "programming": 120416,
+          "legal": 76715,
+          "natural_sciences": 160958,
+          "narrative_essays": 297466
+        },
+        "unique_supervised_positions": {
+          "programming": 120375,
+          "legal": 76680,
+          "natural_sciences": 160932,
+          "narrative_essays": 297463
+        },
+        "full_rows": {
+          "programming": 215,
+          "legal": 133,
+          "natural_sciences": 303,
+          "narrative_essays": 581
+        }
+      }
+    },
+    "a1_only": {
+      "train": {
+        "documents": 332,
+        "unique_tokens": {
+          "programming": 963767,
+          "natural_sciences": 72840,
+          "narrative_essays": 2169132
+        },
+        "unique_supervised_positions": {
+          "programming": 963461,
+          "natural_sciences": 72830,
+          "narrative_essays": 2169116
+        },
+        "full_rows": {
+          "programming": 1735,
+          "natural_sciences": 138,
+          "narrative_essays": 4238
+        }
+      },
+      "validation": {
+        "documents": 24,
+        "unique_tokens": {
+          "programming": 85588,
+          "natural_sciences": 7366
+        },
+        "unique_supervised_positions": {
+          "programming": 85565,
+          "natural_sciences": 7365
+        },
+        "full_rows": {
+          "programming": 154,
+          "natural_sciences": 14
+        }
+      }
+    }
+  },
+  "comparison": {
+    "seed": 20261219,
+    "paired_window_schedule_sha256": "1f3dd35edddf013b8a7ba3d01882e41ec11c598504d9765e4ff81acf42631735",
+    "sequence_length": 512,
+    "batch_size": 64,
+    "updates_per_arm": 125,
+    "supervised_positions_per_arm": 4088000,
+    "a1_unique_supervised_positions_in_candidate": 2044000,
+    "per_arm_supervised_positions_by_domain": {
+      "narrative_essays": 2671508,
+      "natural_sciences": 140014,
+      "programming": 1276478
+    },
+    "candidate_fresh_rows_by_domain": {
+      "narrative_essays": 2614,
+      "natural_sciences": 137,
+      "programming": 1249
+    },
+    "windows_by_arm_and_source": {
+      "control": {
+        "cpython-docs-v3-10-0": 2498,
+        "pmc-oa-cloud": 274,
+        "standard-ebooks-github": 5228
+      },
+      "candidate": {
+        "cpython-docs-v3-10-0": 1283,
+        "pmc-oa-cloud": 274,
+        "standard-ebooks-github": 5228,
+        "django-docs-0db8bf3": 894,
+        "rust-reference-b17be54": 242,
+        "python-devguide-7dcba58": 79
+      }
+    },
+    "precision": "fp32",
+    "generation_tokens": 96
+  },
+  "planning": {
+    "measured_ignition_01_end_to_end_targets_per_second": 235047.71348238035,
+    "projected_matched_pair_seconds_at_that_rate": 34.78,
+    "gpu_plan_sha256": "8ebeee276e11cb6eb3927977f990ee3632d177a7ab528560f4ce5ca22045ed3f",
+    "gpu_timeout_seconds": 600,
+    "pair_expected_usd_with_storage": 0.791559,
+    "pair_projected_max_usd_with_storage": 1.038017,
+    "pricing": "historical Modal rates; refresh before signing",
+    "separate_bounds_required": [
+      "input staging",
+      "CPU executable-code evaluation"
+    ]
+  },
+  "draft_sha256": "bff1d874af11d3ebf0cff3cf32c1dd0f7a5d68436fc971fc302743ccd2272bfe"
+}
