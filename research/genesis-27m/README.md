@@ -1,8 +1,11 @@
 # RiNA Genesis 27M campaign
 
 Status: architecture, bounded profile plan, conversation packing, Stage B/C trainer,
-local multi-turn UI, corpus audit, and evaluation protocol are prepared. No model
-training has run. No paid remote execution has been authorized. The first profile
+local multi-turn UI code, corpus audit, and evaluation protocol are prepared. No
+Genesis 27M checkpoint, GPU measurement, model generation, sealed human-authored
+evaluation suite, or blinded scores exist yet; the UI is not usable as a Genesis
+assistant until a checkpoint is trained. No paid remote execution has been
+authorized. The first profile
 authorization is a separate, sub-dollar gate and permits no corpus access or saved
 weights. See the [authorization runbook](authorization-runbook.md) for the exact
 signing and launch steps.
@@ -20,15 +23,16 @@ The `accepted/train.parquet` contains 4,413 distinct, deduplicated training
 documents. Re-tokenized with that exact tokenizer, it contains **21,515,745 token
 positions** and **21,511,332 next-token targets**. “Token positions” means
 occurrences across unique documents, not distinct vocabulary IDs. The current
-owner-signed v1+A1 admissions total **9,866,307 unique training token positions
-/ 9,865,007 next-token targets**. Of those, the only locally available,
-independently verified frozen training snapshot is v1 at **6,660,568 positions
-/ 6,659,600 targets**. The signed A1 tranche adds **3,205,739 positions /
-3,205,407 targets** across 332 train documents, but its predicted frozen
-snapshot `217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121`
-is not present locally, so it cannot be used in the initial run until restored
-and verified. The audit records the admission digest and keeps this distinction
-explicit.
+owner-signed v1+A1 admission is now frozen locally as
+`217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121` and passes
+the repository's full snapshot verifier. It contains **1,537 documents** (1,300
+train, 129 validation, 108 test). Directly re-tokenizing its train split with
+the preserved BPE-8192 model gives **9,866,307 unique training token positions
+/ 9,865,007 next-token targets**. The A1 tranche adds 3,205,739 positions /
+3,205,407 targets to frozen v1. The A1 approval has `checklist_attested:false`;
+that rights checklist remains required before broader redistribution or
+publication. The local training snapshot is content-addressed and verified, but
+this campaign still needs a separate signed paid-execution plan.
 
 The 21.516M remote count is a measured accepted-train candidate count, not a
 trainable approved count. The release is blocked because:
@@ -43,43 +47,50 @@ trainable approved count. The release is blocked because:
   requirement that it remain private.
 - No new 4,413-document frozen snapshot exists at that Hub revision.
 
-Therefore the strict fail-closed count currently usable by the training job is
-**6,659,600 supervised targets** from the 968-document frozen v1 train split.
-The owner-signed A1 admission brings the cumulative approved source material to
-**9,865,007 targets**, pending restoration and verification of its frozen
-snapshot. Those positions occur across deduplicated documents, not vocabulary
-IDs. Both counts and their distinct readiness status are recorded in
+The strict fail-closed count from frozen v1 alone is **6,659,600 supervised
+targets**. The now-restored owner-signed v1+A1 snapshot contains **9,865,007
+verified train targets**. These positions occur across deduplicated documents,
+not vocabulary IDs. Both counts, the snapshot and manifest digests, and the
+remaining rights-checklist caveat are recorded in
 [`corpus-audit.json`](corpus-audit.json). The expanded 21,511,332 target count
 from the latest canonical candidate becomes eligible only after its source
 records are reconciled, the repo is private, and a new snapshot is verified. The full metadata-only report is
 [`corpus-audit.json`](corpus-audit.json); the pinned parquet and tokenizer remain
 under gitignored `data/quarantine/` and are never training inputs.
 
-The approved v1 snapshot is locally available for an initial Stage A as soon
+The verified v1+A1 snapshot is locally available for an initial Stage A as soon
 as the bounded profile is measured and a separate Stage A plan is signed. Its
-6,659,600 supervised targets per pass and four-epoch cap yield at most
-**26,638,400 target presentations**. This lets the new architecture start while
+9,865,007 supervised targets per pass and exact four-epoch packed schedule yield
+at most **39,460,028 target presentations** before validation early stopping.
+This lets the new architecture start while
 the larger corpus is repaired; the 100M/250M/500M unique-token milestones count
 new deduplicated text, not replayed exposure.
 
-| Milestone | From locally frozen v1 (available) | Including signed A1 (snapshot pending) | If latest 21.516M candidate is repaired and approved |
+| Milestone | From locally frozen v1 | Including signed A1 (frozen and verified) | If latest 21.516M candidate is repaired and approved |
 | --- | ---: | ---: | ---: |
 | 100M | 93,339,432 | 90,133,693 | 78,484,255 |
 | 250M | 243,339,432 | 240,133,693 | 228,484,255 |
 | 500M | 493,339,432 | 490,133,693 | 478,484,255 |
 
 These are text-token occurrences across deduplicated train documents, not
-distinct vocabulary IDs. Only the first column is currently executable from a
-locally present, verified snapshot; the second is owner-signed but awaits its
-local frozen snapshot, and the last is an unreconciled candidate.
+distinct vocabulary IDs. The first two columns are locally frozen; the final
+column is an unreconciled candidate.
 
-The packed-schedule calculation is preserved in
-[`stage-a-v1-budget.json`](stage-a-v1-budget.json): 3,260 planned updates, 99.79%
-objective-target density after row packing, and 26,695,680 model input positions
-before any validation early stop. This is a pre-profile exposure bound, not a
-throughput claim or authorization.
+The current A1 packed-schedule calculation is preserved in
+[`stage-a-a1-budget.json`](stage-a-a1-budget.json): 4,828 planned updates, 99.79%
+objective-target density after row packing, and 39,542,784 model input positions
+before any validation early stop. The earlier v1-only calculation remains in
+[`stage-a-v1-budget.json`](stage-a-v1-budget.json) for provenance. These are
+pre-profile exposure bounds, not throughput claims or authorizations.
 
-The current accepted train mix is strongly skewed toward programming:
+The executable owner-signed v1+A1 train mix is 49.3% narrative, 23.5%
+programming, 18.8% natural science, and 8.3% legal by tokenizer positions. Its
+per-domain counts are recorded in `corpus-audit.json`. This adds literary
+coverage, but no admitted authentic dialogue or instruction pairs; OASST1 and
+Dolly remain quarantined candidates and contribute zero approved tokens until
+their privacy and source gates pass.
+
+The unreconciled latest accepted-train candidate remains strongly skewed toward programming:
 
 | Domain | Token positions | Share | Existing target |
 | --- | ---: | ---: | ---: |
@@ -149,15 +160,15 @@ external model weights enter Genesis.
 
 1. **A — foundational language acquisition.** From random initialization using
    the exact Foundation configuration in `configs/models/genesis-27m.yaml` and
-   an approved balanced frozen corpus. The first eligible input can be frozen
-   v1 while the unreconciled extension and additional human-written material
-   are repaired and reviewed in parallel. The existing FI trainer
+   an approved frozen corpus. The first eligible input is the verified v1+A1
+   snapshot while the unreconciled extension and additional human-written
+   material are repaired and reviewed in parallel. The existing FI trainer
    supplies Stage A's validation, early stopping, held-out isolation,
    hash-bound checkpointing, and usable-v0 language benchmarks. The initial
    run should use the latest eligible snapshot as soon as it passes freeze;
    corpus growth toward 100M unique approved token positions proceeds in
    parallel. The Stage A configuration has a 100M exposure ceiling and four-pass
-   limit; for v1 the exact packed snapshot limits the first run to 26.6384M
+   limit; the current exact A1 packed snapshot limits the first run to 39.460028M
    target presentations. Each authorization binds the smaller of the configured
    ceiling and the exact eligible packed stream.
 2. **B — communicative acquisition.** Continue from A with verified human
@@ -246,9 +257,10 @@ Each stage's unsigned authorization binds both its Modal cap and runner cap.
 Public-repository standard runners are free; private-repository charges depend
 on included-minute balance. Account credits and remaining included minutes were
 not inspected. The implied minimum rates for the full configured token caps are
-4.63k t/s for A, 2.78k t/s for B, and 0.56k t/s for C; the exact v1 Stage A
-schedule needs only 26.6384M targets, and its draft will be re-costed from the
-measured profile. Re-cost from the measured profile and exact frozen datasets;
+4.63k t/s for A, 2.78k t/s for B, and 0.56k t/s for C; the exact Stage A
+schedule uses at most 39.460028M targets before early stopping, and its draft
+will be re-costed from the measured profile. Re-cost from the measured profile
+and exact frozen datasets;
 do not sign or launch training if these budgets cannot deliver the registered
 token ceilings. Pricing must be rechecked at signature time.
 

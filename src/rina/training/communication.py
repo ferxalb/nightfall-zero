@@ -159,7 +159,7 @@ def save_communication_checkpoint(
     epoch: int = 0,
     cursor: int = 0,
 ) -> dict[str, Any]:
-    """Persist an append-only resumable stage checkpoint and integrity record."""
+    """Persist an append-only stage checkpoint, optimizer state, cursor, and integrity record."""
     if stage not in {"B-dialogue", "C-instruction"} or step < 0:
         raise ValueError("stage must be B-dialogue or C-instruction and step non-negative")
     required = {
@@ -259,9 +259,10 @@ def run_communication_stage(
     """Run bounded Stage B/C training from an admitted conversation snapshot.
 
     Stage A is ``rina.training.fi.run``. Stage B/C require an owner-signed
-    authorization bound to this exact config and the parent checkpoint/source
-    manifests. The caller supplies a model already restored from the preceding
-    append-only checkpoint.
+    authorization bound to this exact config and parent checkpoint/source
+    manifests. The function verifies the parent and starts a fresh optimizer
+    for the new stage; its append-only checkpoints record optimizer and cursor
+    state for later inspection or explicit continuation planning.
     """
     from rina.data.learning.conversations import load_snapshot_conversations, pack_conversations
 

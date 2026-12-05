@@ -42,19 +42,27 @@ See the README for the per-stage breakdown and billing sources.
 
 ## Stage A after profile review
 
-The initial eligible snapshot is the frozen v1 snapshot in
-[`stage-a-v1-budget.json`](stage-a-v1-budget.json). The report binds 6,659,600
-targets per pass and no more than 26,638,400 target presentations over four
-passes. Before launching, confirm that the exact snapshot and tokenizer are
-present in the private read-only Modal volumes. If they are absent, upload only
-those verified directories (without `--force`):
+The current eligible snapshot is owner-signed v1+A1, frozen and verified at
+`217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121`. Its exact
+schedule is in [`stage-a-a1-budget.json`](stage-a-a1-budget.json): 9,865,007
+targets per pass and no more than 39,460,028 target presentations over four
+passes. The historical v1-only schedule remains in
+[`stage-a-v1-budget.json`](stage-a-v1-budget.json). The A1 approval's
+`checklist_attested` field is false; resolve that rights checklist before
+broader redistribution or publication. Before a training launch, confirm that
+the exact snapshot and tokenizer are present in the private read-only Modal
+volumes. The signed Stage A plan must explicitly bind the private Modal training
+use and this exact snapshot; the corpus signature alone does not authorize a
+paid remote run. No corpus upload occurs before that plan and launch record are
+signed. If the artifacts are absent after authorization, upload only those
+verified directories (without `--force`):
 
 ```sh
 uv run --frozen --extra cloud python -m modal volume put nz-snapshots \
-  data/f3/snapshots/1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb \
-  1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb
+  data/f3/snapshots/217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121 \
+  217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121
 uv run --frozen --extra cloud python -m modal volume put nz-tokenizers \
-  data/f3/tokenizer-bpe8192 tokenizer-bpe8192
+  data/f3/tokenizer-bpe8192-a1 tokenizer-bpe8192-a1
 ```
 
 Use the profile report stored in the repository to build a data-bound Stage A
@@ -65,8 +73,8 @@ unique campaign tag:
 uv run --frozen --extra cloud --extra tokenizer python -m scripts.genesis27m_training_authorization \
   --stage A \
   --config configs/fi/genesis-27m-stage-a.json \
-  --snapshot data/f3/snapshots/1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb \
-  --tokenizer-dir data/f3/tokenizer-bpe8192 \
+  --snapshot data/f3/snapshots/217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121 \
+  --tokenizer-dir data/f3/tokenizer-bpe8192-a1 \
   --profile-evidence <profile-report> \
   --tag <new-unique-campaign-tag> \
   --output research/genesis-27m/stage-a-authorization.json
@@ -84,7 +92,7 @@ limits at 80% of measured profile throughput. Then fill `approver` and
   "stage": "A",
   "authorization": "research/genesis-27m/stage-a-authorization.json",
   "config": "configs/fi/genesis-27m-stage-a.json",
-  "tokenizer_name": "tokenizer-bpe8192",
+  "tokenizer_name": "tokenizer-bpe8192-a1",
   "parent_path": ""
 }
 ```

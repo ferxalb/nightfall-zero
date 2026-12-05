@@ -1,24 +1,14 @@
 {
-  "accepted_split_counts": {
-    "test": 89,
-    "train": 4413,
-    "unassigned": 857,
-    "validation": 105
-  },
-  "accepted_total_documents": 5464,
-  "approved_train_documents": 4413,
-  "combined_v1_plus_extension_supervised_targets": 21511332,
-  "combined_v1_plus_extension_token_positions": 21515745,
-  "cumulative_signed_owner_approved_train_material": {
+  "cumulative_owner_signed_frozen_train_material": {
+    "snapshot_manifest_sha256": "e0815ddc5361c8816786259f33e3ce7f8cf947beb0a7e73c3175b4eff328691a",
     "token_counts_are_positions_across_deduplicated_documents": true,
-    "training_ready_snapshot_positions": 6660568,
-    "training_ready_snapshot_targets": 6659600,
-    "unfrozen_signed_admission_positions": 3205739,
-    "unfrozen_signed_admission_targets": 3205407,
+    "training_ready_snapshot_positions": 9866307,
+    "training_ready_snapshot_targets": 9865007,
+    "unfrozen_signed_admission_positions": 0,
+    "unfrozen_signed_admission_targets": 0,
     "unique_next_token_targets": 9865007,
     "unique_token_positions": 9866307
   },
-  "curated_text_hash_mismatches": [],
   "currently_approved_frozen_v1": {
     "snapshot_id": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
     "token_counts_are_positions_across_deduplicated_documents": true,
@@ -27,24 +17,20 @@
     "unique_next_token_targets": 6659600,
     "unique_token_positions": 6660568
   },
-  "distinct_curated_text_hashes": 4413,
-  "distinct_document_ids": 4413,
-  "distinct_family_ids": 4222,
-  "manifest_conflict": {
+  "latest_hub_candidate_accepted_train_rows_not_eligible": 4413,
+  "latest_hub_candidate_combined_v1_plus_extension_supervised_targets": 21511332,
+  "latest_hub_candidate_combined_v1_plus_extension_token_positions": 21515745,
+  "latest_hub_candidate_curated_text_hash_mismatches": [],
+  "latest_hub_candidate_distinct_curated_text_hashes": 4413,
+  "latest_hub_candidate_distinct_document_ids": 4413,
+  "latest_hub_candidate_distinct_family_ids": 4222,
+  "latest_hub_candidate_manifest_conflict": {
     "accepted_audit_train": 4413,
     "details": "current accepted/train data contains v1 plus a 3,445-document extension, while top-level release and snapshot manifests still describe v1's 1,162 documents",
     "release_manifest_admitted": 1162,
     "top_level_snapshot_documents": 1162
   },
-  "metadata_sha256": {
-    "accepted/audit.json": "01f805b4a8b58f0a52d26a265bbeddbcbb95c779721599268469b7298a619c3b",
-    "release-manifest.json": "8f7102e2d443bf76ac68df4ccaba9cb5580a33c82ddddef90811908de8d24061",
-    "releases/2026-12-04-training-74c4eff9/audit.json": "74c4eff9fe5d6c85ae63ea14629cb66e0a09562d727596671a9999e98173aff0",
-    "releases/2026-12-04-training-74c4eff9/tokenizer/manifest.json": "9e6bfb2d69d114798756a01b696f0e7562a59f59e84fb13f08345b697957fdf4",
-    "snapshot-manifest.json": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
-    "tokenizer-manifest.json": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6"
-  },
-  "missing_record_evidence_counts": {
+  "latest_hub_candidate_missing_record_evidence_counts": {
     "author": 0,
     "authorship_evidence": 0,
     "canonical_url": 0,
@@ -57,7 +43,7 @@
     "rights_evidence": 0,
     "text": 0
   },
-  "record_statuses": {
+  "latest_hub_candidate_record_statuses": {
     "approval_status": {
       "owner_approved": 4413
     },
@@ -69,46 +55,37 @@
       "not_synthetic": 968
     }
   },
-  "repo": "ferxalb/nightfall-zero-corpus",
-  "repo_visibility": "public at audit time; conflicts with project policy requiring private corpus",
-  "revision": "a62c2a146310a0f594cca173f90f5c62b51dc8cc",
-  "signed_a1_admission_not_locally_frozen": {
-    "approval_sha256": "36c2ae393189a2b48bc1b7d6d11aa82c7d4ae7cbdb641bedb44c4590130c97ff",
-    "checklist_attested": false,
-    "counts_are_positions_across_deduplicated_documents": true,
-    "frozen_snapshot_verified_locally": false,
-    "signed_on": "2026-12-05T01:28:09+00:00",
-    "signer": "Fernando Albornoz",
-    "snapshot_id": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121",
-    "snapshot_present_locally": false,
-    "train_documents": 332,
-    "training_blocker": "owner-signed A1 admission is not backed by a locally available, independently verified frozen snapshot",
-    "training_ready": false,
-    "unique_next_token_targets": 3205407,
-    "unique_token_positions": 3205739
+  "latest_hub_candidate_release_manifest_admitted": 1162,
+  "latest_hub_candidate_release_manifest_pending": 1498,
+  "latest_hub_candidate_repo": "ferxalb/nightfall-zero-corpus",
+  "latest_hub_candidate_repo_visibility": "public at audit time; conflicts with project policy requiring private corpus",
+  "latest_hub_candidate_revision": "a62c2a146310a0f594cca173f90f5c62b51dc8cc",
+  "latest_hub_candidate_snapshot_manifest_documents": 1162,
+  "latest_hub_candidate_split_counts": {
+    "test": 89,
+    "train": 4413,
+    "unassigned": 857,
+    "validation": 105
   },
-  "token_count_semantics": "token positions across distinct, deduplicated documents; not distinct vocabulary IDs",
-  "tokenizer_binding_snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
-  "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
-  "top_level_release_manifest_admitted": 1162,
-  "top_level_release_manifest_pending": 1498,
-  "top_level_snapshot_documents": 1162,
-  "train_parquet_sha256": "969e325cb71f560d798f36b27bdb5636cca9295789832f4c31f3939af5b34dc6",
-  "train_ready_reasons": [
+  "latest_hub_candidate_total_documents_including_unassigned": 5464,
+  "latest_hub_candidate_train_next_token_targets_not_eligible": 21511332,
+  "latest_hub_candidate_train_parquet_sha256": "969e325cb71f560d798f36b27bdb5636cca9295789832f4c31f3939af5b34dc6",
+  "latest_hub_candidate_train_ready_blockers": [
     "3,445 extension rows lack explicit synthetic_status=not_synthetic",
     "3,445 extension rows lack review_evidence and raw_sha256 in the accepted train records",
     "top-level accepted/release/snapshot manifests disagree on the canonical release",
     "canonical corpus repository is public while repository policy requires private storage",
     "the 4,413-row accepted table has not been wrapped in a new verified frozen snapshot"
   ],
-  "train_ready_under_local_fail_closed_schema": false,
-  "train_tokens_by_domain": {
+  "latest_hub_candidate_train_ready_under_local_fail_closed_schema": false,
+  "latest_hub_candidate_train_token_positions_not_eligible": 21515745,
+  "latest_hub_candidate_train_tokens_by_domain": {
     "legal": 820922,
     "narrative_essays": 2696943,
     "natural_sciences": 6244745,
     "programming": 11753135
   },
-  "train_tokens_by_source": {
+  "latest_hub_candidate_train_tokens_by_source": {
     "CMake": 844231,
     "cpython-docs-v3-10-0": 1392479,
     "django-docs-0db8bf3": 852242,
@@ -130,10 +107,55 @@
     "standard-ebooks-github": 2696943,
     "sympy": 627139
   },
-  "training_audit_extension_documents": 3445,
-  "training_audit_extension_supervised_targets": 14851732,
-  "training_audit_extension_token_positions": 14855177,
-  "training_audit_frozen_snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
-  "training_supervised_next_token_targets": 21511332,
-  "training_unique_token_positions": 21515745
+  "latest_hub_candidate_training_audit_extension_documents": 3445,
+  "latest_hub_candidate_training_audit_extension_supervised_targets": 14851732,
+  "latest_hub_candidate_training_audit_extension_token_positions": 14855177,
+  "latest_hub_candidate_training_audit_frozen_snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "metadata_sha256": {
+    "accepted/audit.json": "01f805b4a8b58f0a52d26a265bbeddbcbb95c779721599268469b7298a619c3b",
+    "release-manifest.json": "8f7102e2d443bf76ac68df4ccaba9cb5580a33c82ddddef90811908de8d24061",
+    "releases/2026-12-04-training-74c4eff9/audit.json": "74c4eff9fe5d6c85ae63ea14629cb66e0a09562d727596671a9999e98173aff0",
+    "releases/2026-12-04-training-74c4eff9/tokenizer/manifest.json": "9e6bfb2d69d114798756a01b696f0e7562a59f59e84fb13f08345b697957fdf4",
+    "snapshot-manifest.json": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+    "tokenizer-manifest.json": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6"
+  },
+  "owner_signed_frozen_v1_plus_a1": {
+    "approval_sha256": "36c2ae393189a2b48bc1b7d6d11aa82c7d4ae7cbdb641bedb44c4590130c97ff",
+    "checklist_attested": false,
+    "counts_are_positions_across_deduplicated_documents": true,
+    "freeze_report_sha256": "e1cb8ae37e6ea9d449b1620fbb7f10ecaffa63f2f34d61e7cfaac06efa076d95",
+    "frozen_snapshot_verified_locally": true,
+    "next_token_targets_by_domain": {
+      "legal": 820547,
+      "narrative_essays": 4866037,
+      "natural_sciences": 1857298,
+      "programming": 2321125
+    },
+    "signed_on": "2026-12-05T01:28:09+00:00",
+    "signer": "Fernando Albornoz",
+    "snapshot_id": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121",
+    "snapshot_manifest_sha256": "e0815ddc5361c8816786259f33e3ce7f8cf947beb0a7e73c3175b4eff328691a",
+    "snapshot_parquet_sha256": "391aedd70f70bff4071ccec408717f18269fe5a2231d634bfa78b2230881f06d",
+    "snapshot_present_locally": true,
+    "source_manifest_sha256": "0bb71daea6b5f5cc7c3e032b182a556eacfe7db37e1f7938afd1567d67bdc6ef",
+    "test_documents": 108,
+    "token_positions_by_domain": {
+      "legal": 820922,
+      "narrative_essays": 4866075,
+      "natural_sciences": 1857593,
+      "programming": 2321717
+    },
+    "tokenizer_manifest_sha256": "1af063e3eb153fcee739d23ea8d47aa63e1397579d1039103bb4401db6fdf54b",
+    "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+    "train_documents": 1300,
+    "training_authorization_still_required": true,
+    "training_ready_under_local_fail_closed_schema": true,
+    "unique_next_token_targets": 9865007,
+    "unique_token_positions": 9866307,
+    "validation_documents": 129,
+    "verify_problems": []
+  },
+  "token_count_semantics": "token positions across distinct, deduplicated documents; not distinct vocabulary IDs",
+  "tokenizer_binding_snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9"
 }

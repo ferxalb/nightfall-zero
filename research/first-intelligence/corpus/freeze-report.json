@@ -1,0 +1,107 @@
+{
+ "batch_documents": 375,
+ "documents": 1537,
+ "per_source": {
+  "cpython-docs-v3-10-0": {
+   "excluded": {},
+   "gate": {
+    "approved": 10,
+    "conflicting_decisions": [],
+    "decided": 10,
+    "decisions_outside_sample": 0,
+    "family_quarantined": false,
+    "passed": true,
+    "rejected_by_class": {},
+    "sample_size": 10,
+    "undecided": 0
+   }
+  },
+  "django-docs-0db8bf3": {
+   "excluded": {},
+   "gate": {
+    "approved": 50,
+    "conflicting_decisions": [],
+    "decided": 50,
+    "decisions_outside_sample": 0,
+    "family_quarantined": false,
+    "passed": true,
+    "rejected_by_class": {},
+    "sample_size": 50,
+    "undecided": 0
+   }
+  },
+  "pmc-oa-cloud": {
+   "excluded": {
+    "rejected_by_reviewer": 1
+   },
+   "gate": {
+    "approved": 12,
+    "conflicting_decisions": [],
+    "decided": 13,
+    "decisions_outside_sample": 0,
+    "family_quarantined": false,
+    "passed": true,
+    "rejected_by_class": {
+     "quality": 1
+    },
+    "sample_size": 13,
+    "undecided": 0
+   }
+  },
+  "python-devguide-7dcba58": {
+   "excluded": {
+    "rejected_by_reviewer": 4
+   },
+   "gate": {
+    "approved": 31,
+    "conflicting_decisions": [],
+    "decided": 35,
+    "decisions_outside_sample": 0,
+    "family_quarantined": false,
+    "passed": true,
+    "rejected_by_class": {
+     "quality": 4
+    },
+    "sample_size": 35,
+    "undecided": 0
+   }
+  },
+  "rust-reference-b17be54": {
+   "excluded": {
+    "rejected_by_reviewer": 5
+   },
+   "gate": {
+    "approved": 48,
+    "conflicting_decisions": [],
+    "decided": 50,
+    "decisions_outside_sample": 3,
+    "family_quarantined": false,
+    "passed": true,
+    "rejected_by_class": {
+     "quality": 2
+    },
+    "sample_size": 50,
+    "undecided": 0
+   }
+  },
+  "standard-ebooks-github": {
+   "excluded": {},
+   "gate": {
+    "approved": 18,
+    "conflicting_decisions": [],
+    "decided": 18,
+    "decisions_outside_sample": 0,
+    "family_quarantined": false,
+    "passed": true,
+    "rejected_by_class": {},
+    "sample_size": 18,
+    "undecided": 0
+   }
+  }
+ },
+ "predicted_snapshot_id_matched": true,
+ "removed_chars_total": 0,
+ "snapshot": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121",
+ "v1_documents": 1162,
+ "verify_problems": []
+}

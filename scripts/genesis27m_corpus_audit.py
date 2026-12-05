@@ -1,8 +1,9 @@
-"""Reproduce the direct, pinned audit of the current canonical HF corpus revision.
+"""Reproduce the pinned canonical audit and verify the frozen owner-approved corpus.
 
-Training data and source text are read only from ``data/quarantine``. This
-script emits metadata and token counts only; it never approves, freezes, or
-exports the corpus.
+The latest Hub candidate is read from ``data/quarantine``. The owner-approved
+training count is remeasured from its locally frozen, content-addressed snapshot
+through the sanctioned snapshot loader. This script emits metadata only; it
+never approves, freezes, or exports the corpus.
 """
 
 from __future__ import annotations
@@ -27,6 +28,8 @@ def sha(path: Path) -> str:
 
 def audit(root: Path) -> dict:
     import sentencepiece as spm
+
+    from rina.data.snapshots import load_snapshot, verify_snapshot
 
     train_path = root / "train.parquet"
     tokenizer_path = root / "tokenizer.model"
@@ -94,34 +97,84 @@ def audit(root: Path) -> dict:
     a1_tokens = sum(a1["unique_tokens"].values())
     a1_targets = sum(a1["unique_supervised_positions"].values())
     a1_snapshot_path = Path("data/f3/snapshots") / a1_approval["predicted_snapshot_id"]
+    freeze_report_path = Path("research/first-intelligence/corpus/freeze-report.json")
+    freeze_report = json.loads(freeze_report_path.read_text(encoding="utf-8"))
+    if not a1_snapshot_path.is_dir():
+        raise ValueError(f"signed A1 snapshot is missing: {a1_snapshot_path}")
+    snapshot_problems = verify_snapshot(a1_snapshot_path)
+    if snapshot_problems:
+        raise ValueError("signed A1 snapshot failed verification: " + "; ".join(snapshot_problems))
+    if (
+        freeze_report.get("snapshot") != a1_approval["predicted_snapshot_id"]
+        or freeze_report.get("predicted_snapshot_id_matched") is not True
+        or freeze_report.get("verify_problems") != []
+    ):
+        raise ValueError("freeze report does not verify the owner-signed predicted snapshot")
+    a1_manifest_path = a1_snapshot_path / "manifest.json"
+    a1_manifest = json.loads(a1_manifest_path.read_text(encoding="utf-8"))
+    a1_manifest_sha256 = sha(a1_manifest_path)
+    a1_tokenizer_dir = Path("data/f3/tokenizer-bpe8192-a1")
+    a1_tokenizer_manifest_path = a1_tokenizer_dir / "manifest.json"
+    a1_tokenizer_model_path = a1_tokenizer_dir / "tokenizer.model"
+    a1_tokenizer_manifest = json.loads(a1_tokenizer_manifest_path.read_text(encoding="utf-8"))
+    if (
+        a1_tokenizer_manifest.get("snapshot") != a1_approval["predicted_snapshot_id"]
+        or a1_tokenizer_manifest.get("snapshot_manifest_sha256") != a1_manifest_sha256
+        or a1_tokenizer_manifest.get("model_sha256") != sha(a1_tokenizer_model_path)
+        or a1_tokenizer_manifest.get("model_sha256") != sha(tokenizer_path)
+        or a1_tokenizer_manifest.get("tokenizer_refit") is not False
+    ):
+        raise ValueError("preserved tokenizer manifest is not bound to the verified A1 snapshot")
+    a1_table = load_snapshot(a1_snapshot_path)
+    a1_rows = a1_table.to_pylist()
+    a1_train_rows = [row for row in a1_rows if row["split"] == "train"]
+    a1_sp = spm.SentencePieceProcessor(model_file=str(a1_tokenizer_model_path))
+    a1_train_positions = 0
+    a1_train_targets = 0
+    a1_positions_by_domain = collections.Counter()
+    a1_targets_by_domain = collections.Counter()
+    for row in a1_train_rows:
+        n = len(a1_sp.encode(row["text"], out_type=int))
+        a1_train_positions += n
+        targets = max(0, n - 1)
+        a1_train_targets += targets
+        a1_positions_by_domain[row["domain"]] += n
+        a1_targets_by_domain[row["domain"]] += targets
+    if len(a1_train_rows) != a1_manifest["statistics"]["by_split"]["train"]:
+        raise ValueError("verified snapshot train row count differs from its manifest")
+    if (a1_train_positions, a1_train_targets) != (v1_tokens + a1_tokens, v1_targets + a1_targets):
+        raise ValueError("re-tokenized frozen snapshot counts differ from the signed v1+A1 audit totals")
     extension_totals = extension["token_counts"]["all"]
     return {
-        "repo": REPO,
-        "revision": REVISION,
-        "repo_visibility": "public at audit time; conflicts with project policy requiring private corpus",
-        "accepted_split_counts": accepted["splits"],
-        "accepted_total_documents": accepted["total"],
-        "approved_train_documents": len(rows),
-        "training_unique_token_positions": counts["token_positions"],
-        "training_supervised_next_token_targets": counts["next_token_targets"],
+        "latest_hub_candidate_repo": REPO,
+        "latest_hub_candidate_revision": REVISION,
+        "latest_hub_candidate_repo_visibility": (
+            "public at audit time; conflicts with project policy requiring private corpus"
+        ),
+        "latest_hub_candidate_split_counts": accepted["splits"],
+        "latest_hub_candidate_total_documents_including_unassigned": accepted["total"],
+        "latest_hub_candidate_accepted_train_rows_not_eligible": len(rows),
+        "latest_hub_candidate_train_token_positions_not_eligible": counts["token_positions"],
+        "latest_hub_candidate_train_next_token_targets_not_eligible": counts["next_token_targets"],
         "token_count_semantics": "token positions across distinct, deduplicated documents; not distinct vocabulary IDs",
-        "train_tokens_by_domain": dict(sorted(tokens_by_domain.items())),
-        "train_tokens_by_source": dict(sorted(tokens_by_source.items())),
-        "record_statuses": by_field,
-        "missing_record_evidence_counts": missing,
-        "distinct_document_ids": len({r["document_id"] for r in rows}),
-        "distinct_curated_text_hashes": len({r["curated_sha256"] for r in rows}),
-        "distinct_family_ids": len({r["family_id"] for r in rows}),
-        "curated_text_hash_mismatches": content_hash_mismatches,
-        "top_level_release_manifest_admitted": published_release["admitted"],
-        "top_level_release_manifest_pending": published_release["pending_review"],
-        "top_level_snapshot_documents": frozen["statistics"]["documents"],
-        "training_audit_extension_documents": extension_totals["documents"],
-        "training_audit_extension_token_positions": extension_totals["tokens"],
-        "training_audit_extension_supervised_targets": extension_totals["supervised_tokens"],
-        "training_audit_frozen_snapshot": extension["frozen_snapshot"],
-        "combined_v1_plus_extension_token_positions": v1_tokens + extension_totals["tokens"],
-        "combined_v1_plus_extension_supervised_targets": v1_targets + extension_totals["supervised_tokens"],
+        "latest_hub_candidate_train_tokens_by_domain": dict(sorted(tokens_by_domain.items())),
+        "latest_hub_candidate_train_tokens_by_source": dict(sorted(tokens_by_source.items())),
+        "latest_hub_candidate_record_statuses": by_field,
+        "latest_hub_candidate_missing_record_evidence_counts": missing,
+        "latest_hub_candidate_distinct_document_ids": len({r["document_id"] for r in rows}),
+        "latest_hub_candidate_distinct_curated_text_hashes": len({r["curated_sha256"] for r in rows}),
+        "latest_hub_candidate_distinct_family_ids": len({r["family_id"] for r in rows}),
+        "latest_hub_candidate_curated_text_hash_mismatches": content_hash_mismatches,
+        "latest_hub_candidate_release_manifest_admitted": published_release["admitted"],
+        "latest_hub_candidate_release_manifest_pending": published_release["pending_review"],
+        "latest_hub_candidate_snapshot_manifest_documents": frozen["statistics"]["documents"],
+        "latest_hub_candidate_training_audit_extension_documents": extension_totals["documents"],
+        "latest_hub_candidate_training_audit_extension_token_positions": extension_totals["tokens"],
+        "latest_hub_candidate_training_audit_extension_supervised_targets": extension_totals["supervised_tokens"],
+        "latest_hub_candidate_training_audit_frozen_snapshot": extension["frozen_snapshot"],
+        "latest_hub_candidate_combined_v1_plus_extension_token_positions": v1_tokens + extension_totals["tokens"],
+        "latest_hub_candidate_combined_v1_plus_extension_supervised_targets": v1_targets
+        + extension_totals["supervised_tokens"],
         "tokenizer_model_sha256": sha(tokenizer_path),
         "tokenizer_binding_snapshot": tokenizer_manifest["snapshot"],
         "currently_approved_frozen_v1": {
@@ -132,35 +185,45 @@ def audit(root: Path) -> dict:
             "token_counts_are_positions_across_deduplicated_documents": True,
             "train_ready_under_local_fail_closed_schema": True,
         },
-        "signed_a1_admission_not_locally_frozen": {
+        "owner_signed_frozen_v1_plus_a1": {
             "snapshot_id": a1_approval["predicted_snapshot_id"],
             "approval_sha256": sha(approval_path),
+            "freeze_report_sha256": sha(freeze_report_path),
+            "snapshot_manifest_sha256": a1_manifest_sha256,
+            "snapshot_parquet_sha256": a1_manifest["parquet_sha256"],
+            "source_manifest_sha256": a1_manifest["source_manifest_sha256"],
+            "tokenizer_manifest_sha256": sha(a1_tokenizer_manifest_path),
+            "tokenizer_model_sha256": a1_tokenizer_manifest["model_sha256"],
             "signer": a1_approval["signer"],
             "signed_on": a1_approval["signed_on"],
             "checklist_attested": a1_approval.get("checklist_attested"),
-            "train_documents": a1["documents"],
-            "unique_token_positions": a1_tokens,
-            "unique_next_token_targets": a1_targets,
-            "snapshot_present_locally": a1_snapshot_path.is_dir(),
-            "frozen_snapshot_verified_locally": False,
+            "train_documents": len(a1_train_rows),
+            "validation_documents": a1_manifest["statistics"]["by_split"]["validation"],
+            "test_documents": a1_manifest["statistics"]["by_split"]["test"],
+            "unique_token_positions": a1_train_positions,
+            "unique_next_token_targets": a1_train_targets,
+            "token_positions_by_domain": dict(sorted(a1_positions_by_domain.items())),
+            "next_token_targets_by_domain": dict(sorted(a1_targets_by_domain.items())),
+            "snapshot_present_locally": True,
+            "frozen_snapshot_verified_locally": True,
+            "verify_problems": snapshot_problems,
             "counts_are_positions_across_deduplicated_documents": True,
-            "training_ready": False,
-            "training_blocker": (
-                "owner-signed A1 admission is not backed by a locally available, independently verified frozen snapshot"
-            ),
+            "training_ready_under_local_fail_closed_schema": True,
+            "training_authorization_still_required": True,
         },
-        "cumulative_signed_owner_approved_train_material": {
+        "cumulative_owner_signed_frozen_train_material": {
             "unique_token_positions": v1_tokens + a1_tokens,
             "unique_next_token_targets": v1_targets + a1_targets,
             "token_counts_are_positions_across_deduplicated_documents": True,
-            "training_ready_snapshot_positions": v1_tokens,
-            "training_ready_snapshot_targets": v1_targets,
-            "unfrozen_signed_admission_positions": a1_tokens,
-            "unfrozen_signed_admission_targets": a1_targets,
+            "training_ready_snapshot_positions": a1_train_positions,
+            "training_ready_snapshot_targets": a1_train_targets,
+            "unfrozen_signed_admission_positions": 0,
+            "unfrozen_signed_admission_targets": 0,
+            "snapshot_manifest_sha256": a1_manifest_sha256,
         },
-        "train_parquet_sha256": sha(train_path),
+        "latest_hub_candidate_train_parquet_sha256": sha(train_path),
         "metadata_sha256": {str(p.relative_to(metadata)): sha(p) for p in sorted(metadata.rglob("*.json"))},
-        "manifest_conflict": {
+        "latest_hub_candidate_manifest_conflict": {
             "accepted_audit_train": accepted["splits"]["train"],
             "release_manifest_admitted": published_release["admitted"],
             "top_level_snapshot_documents": frozen["statistics"]["documents"],
@@ -169,8 +232,8 @@ def audit(root: Path) -> dict:
                 "release and snapshot manifests still describe v1's 1,162 documents"
             ),
         },
-        "train_ready_under_local_fail_closed_schema": False,
-        "train_ready_reasons": [
+        "latest_hub_candidate_train_ready_under_local_fail_closed_schema": False,
+        "latest_hub_candidate_train_ready_blockers": [
             "3,445 extension rows lack explicit synthetic_status=not_synthetic",
             "3,445 extension rows lack review_evidence and raw_sha256 in the accepted train records",
             "top-level accepted/release/snapshot manifests disagree on the canonical release",
@@ -193,11 +256,11 @@ def main() -> int:
             {
                 k: result[k]
                 for k in (
-                    "revision",
-                    "approved_train_documents",
-                    "training_unique_token_positions",
-                    "training_supervised_next_token_targets",
-                    "train_ready_under_local_fail_closed_schema",
+                    "latest_hub_candidate_revision",
+                    "latest_hub_candidate_accepted_train_rows_not_eligible",
+                    "latest_hub_candidate_train_token_positions_not_eligible",
+                    "latest_hub_candidate_train_next_token_targets_not_eligible",
+                    "latest_hub_candidate_train_ready_under_local_fail_closed_schema",
                 )
             },
             sort_keys=True,

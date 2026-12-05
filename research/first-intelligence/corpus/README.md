@@ -1,6 +1,6 @@
 # Corpus v2 reconciliation (promoted release → canonical pipeline)
 
-Status 2026-12-05 UTC: the 2,254-document reconciliation remains a candidate pool, but a **partial owner-signed A1 admission now covers 375 documents** across six sources (332 train, 24 validation, 19 test). Its signed approval records `checklist_attested: false` and defers 16 flagged records; the remaining candidates are still pending. The measured A1 subset adds 3,205,739 train token positions / 3,205,407 next-token targets over v1. Its predicted snapshot is `217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121`, but that snapshot directory is not present locally, so the only executable frozen corpus remains v1.
+Status 2026-12-05 UTC: the 2,254-document reconciliation remains a candidate pool, but a **partial owner-signed A1 admission covers 375 documents** across six sources (332 train, 24 validation, 19 test). Its signed approval records `checklist_attested: false` and defers 16 flagged records; the remaining candidates are still pending. The A1 subset adds 3,205,739 train token positions / 3,205,407 next-token targets over v1. Its predicted snapshot `217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121` is now restored locally, independently verified, and used for the exact Stage A schedule. The checklist remains required before broader redistribution or publication.
 Input: `ferxalb/nightfall-zero-corpus@c97e4f47…`, `releases/2026-12-04-promoted-49577067/` (parquet sha256 `49577067…`), against
 v1 snapshot `1c148df3…` (load_snapshot-verified) and tokenizer `tokenizer-bpe8192` (model sha256 `29302e67…`).
 Reproduce: `python scripts/fi_corpus_reconcile.py fetch && python scripts/fi_corpus_reconcile.py reconcile` (≈ 6 min, 4 CPU).
@@ -54,12 +54,12 @@ GovInfo documents are admitted now and how training excludes them.
 
 ## Remaining owner and corpus work
 1. Keep the signed 375-document A1 admission bound to its recorded list and rule digests. Its explicit rights checklist was not attested, so resolve that item before broader redistribution or publication.
-2. Restore the exact pinned source release needed for A1, freeze the signed subset, and verify the output against predicted snapshot id `217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121` and the signed approval. Do not substitute the full 2,254-document candidate list.
+2. **Completed locally:** restored the exact pinned source release needed for A1, froze the signed subset, and verified it against predicted snapshot id `217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121` and the signed approval. Do not substitute the full 2,254-document candidate list.
 3. Review any remaining unapproved records marked `must_decide_individually` in the 2,254-document draft (475 were flagged in the original reconciliation), then admit them in a new, source-bound approval after the current signed subset is frozen.
 4. Publish only after the canonical dataset repository is private. Build/push the verified snapshot and update `release-manifest.json` with its snapshot id, HF commit, and tokenizer hash.
 
 ## Still blocked
-- The partially signed A1 tranche needs its exact local frozen snapshot; the remaining candidate sources and documents are not admitted.
+- The A1 freeze is locally verified; `checklist_attested:false` still blocks broader redistribution/publication, and remaining candidate sources/documents are not admitted.
 - **The HF dataset reports `private: false`** (API, 2026-12-04). `f3_hf.py push` refuses a non-private repo; CLAUDE.md forbids public.
 - `main` moved after `c97e4f47` (`da248d13` "training extension with 14,851,732 targets", `04c74d3b`); not reconciled here.
 - GovInfo now totals 1,242 documents for a source registered as "≤ 450 documents" (F3-B ran `--total 1000`); owner to confirm scope.

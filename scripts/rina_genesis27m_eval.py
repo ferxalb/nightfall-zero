@@ -57,6 +57,7 @@ def load_suite(path: Path, expected_sha256: str) -> dict:
     ids = set()
     counts = Counter()
     difficulty_by_capability = {name: set() for name in CAPABILITIES}
+    difficulty_counts = {name: Counter() for name in CAPABILITIES}
     code_tasks = []
     for item in items:
         if not isinstance(item, dict):
@@ -73,6 +74,7 @@ def load_suite(path: Path, expected_sha256: str) -> dict:
         ids.add(item_id)
         counts[capability] += 1
         difficulty_by_capability[capability].add(difficulty)
+        difficulty_counts[capability][difficulty] += 1
         if capability == "grammar":
             if not all(str(item.get(key, "")).strip() for key in ("prefix", "preferred", "alternative")):
                 raise ValueError(f"grammar item {item_id} needs prefix, preferred, and alternative continuations")
@@ -103,9 +105,14 @@ def load_suite(path: Path, expected_sha256: str) -> dict:
     absent = sorted(CAPABILITIES - set(counts))
     if absent:
         raise ValueError(f"suite lacks capability groups: {absent}")
-    undersized = sorted(name for name, count in counts.items() if count < 10)
+    undersized = sorted(
+        f"{name}:difficulty-{difficulty}={difficulty_counts[name][difficulty]}"
+        for name in CAPABILITIES
+        for difficulty in DIFFICULTIES
+        if difficulty_counts[name][difficulty] < 10
+    )
     if undersized:
-        raise ValueError(f"independent capability groups need at least 10 items each: {undersized}")
+        raise ValueError(f"each capability needs at least 10 items at each difficulty: {undersized}")
     incomplete = sorted(name for name, levels in difficulty_by_capability.items() if levels != DIFFICULTIES)
     if incomplete:
         raise ValueError(f"each capability needs easy, medium, and hard items: {incomplete}")
@@ -205,7 +212,7 @@ def _run_model(rina, suite: dict) -> dict:
         from rina.inference import capability as capability_suite
 
         task_rows = [{"name": item["id"], "prompt": item["prompt"], "tests": item["tests"]} for item in code_items]
-        code_results = capability_suite.code(rina, task_rows, samples=3, retain_samples=True)
+        code_results = capability_suite.code(rina, task_rows, samples=10, retain_samples=True)
         for code_row in code_results["tasks"]:
             code_by_id[code_row["name"]]["automated_code_result"] = code_row
     after = weights_sha256(rina.model)

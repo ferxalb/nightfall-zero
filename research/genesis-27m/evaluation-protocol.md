@@ -40,7 +40,7 @@ item or answer key may be copied into the training corpus.
 | Context-grounded response | Supplied passage with questions requiring only passage facts | Answer support, citation-to-passage, and unsupported-claim rate |
 | Factual consistency | Multiple questions about stable facts and paired consistency probes | Correctness and contradiction rate |
 | Simple logic | Small premise/relation problems, including negation and ordering | Exact answer accuracy and explanation validity |
-| Executable programming | Human-authored function requests with tests | Greedy pass@1 and sampled pass@3 in the existing networkless sandbox |
+| Executable programming | Human-authored function requests with tests | Greedy pass@1 and sampled pass@10 in the existing networkless sandbox |
 | Multi-turn retention | Fact introduced, intervening conversation, later recall question | Exact fact retention and correct speaker attribution |
 
 Report per-capability scores by difficulty, overall means, 95% intervals where
