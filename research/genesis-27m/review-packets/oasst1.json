@@ -1,0 +1,98 @@
+{
+  "audit_sha256": "282f7d495360294184ad50be1fc27c8f34c2f8032f85a9ec015ac7eeba76365f",
+  "audit_source": "research/genesis-27m/source-candidate-audit.json",
+  "decision": "PENDING_OWNER_REVIEW",
+  "license": "Apache-2.0",
+  "packet_id": "oasst1",
+  "required_gates": [
+    "Confirm Apache-2.0 redistribution compliance and exclusion of user_id fields",
+    "Spot-check English human-only (synthetic=false) branches and regex-excluded contact hits",
+    "Sign ReviewDecision and freeze conversation snapshot + conversation-manifest.json sidecar"
+  ],
+  "reviewed_on": "",
+  "reviewer": "",
+  "schema": "rina-genesis27m-review-packet-v1",
+  "summary": {
+    "branch_exposure_tokenizer_coverage": {
+      "exact_decode_roundtrip_failures": 0,
+      "mean_utf8_bytes_per_token": 3.639784602685183,
+      "role_marker_piece_counts": {
+        "\n<|end_turn|>\n": 9,
+        "<|assistant|>\n": 6,
+        "<|system|>\n": 5,
+        "<|user|>\n": 5
+      },
+      "texts": 35132,
+      "token_positions": 5148625,
+      "tokens_per_utf8_byte": 0.274741532579227,
+      "unknown_token_rate": 0.0,
+      "unknown_tokens": 0,
+      "utf8_bytes": 18739886
+    },
+    "human_authorship_basis": "dataset card describes human-generated and human-annotated conversations",
+    "identity_handling": "user_id is never copied to normalized records",
+    "license": "Apache-2.0 (Hub card metadata at pinned revision)",
+    "manual_privacy_review_still_required": true,
+    "privacy_pattern_flags": {
+      "email_pattern": 62,
+      "phone_pattern": 71
+    },
+    "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+    "splits": {
+      "train": {
+        "branch_decisions": {
+          "accepted_branches": 10739,
+          "branch_does_not_end_with_assistant": 4410,
+          "branch_length_or_duplicate": 2645,
+          "contact_pattern": 54,
+          "deleted_or_unknown": 829,
+          "non_english": 45154,
+          "not_approved_for_export": 671,
+          "positive_privacy_or_content_label": 3486,
+          "unknown_pii_label": 1709
+        },
+        "candidate_human_dialogue_branches": 10739,
+        "file_sha256": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e",
+        "message_tree_families": 3129,
+        "messages": 84437
+      },
+      "validation": {
+        "branch_decisions": {
+          "accepted_branches": 535,
+          "branch_does_not_end_with_assistant": 227,
+          "branch_length_or_duplicate": 142,
+          "contact_pattern": 1,
+          "deleted_or_unknown": 40,
+          "non_english": 2379,
+          "not_approved_for_export": 46,
+          "positive_privacy_or_content_label": 190,
+          "unknown_pii_label": 30
+        },
+        "candidate_human_dialogue_branches": 535,
+        "file_sha256": "24002597bb13a7edd42d92f773762f25e285f72c31a70449393d0ded1dc7b416",
+        "message_tree_families": 171,
+        "messages": 4401
+      }
+    },
+    "synthetic_filter": "retain only rows explicitly marked synthetic=false",
+    "unique_message_tokenizer_coverage": {
+      "exact_decode_roundtrip_failures": 0,
+      "mean_utf8_bytes_per_token": 3.8318764402837915,
+      "role_marker_piece_counts": {
+        "\n<|end_turn|>\n": 9,
+        "<|assistant|>\n": 6,
+        "<|system|>\n": 5,
+        "<|user|>\n": 5
+      },
+      "texts": 21228,
+      "token_positions": 3494537,
+      "tokens_per_utf8_byte": 0.2609687487537931,
+      "unknown_token_rate": 0.0,
+      "unknown_tokens": 0,
+      "utf8_bytes": 13390634
+    },
+    "unique_training_message_text_hashes": 21228,
+    "unique_training_messages_after_branch_filter": 21345
+  },
+  "title": "OpenAssistant OASST1 (Stage B dialogue / Stage C pairs)"
+}

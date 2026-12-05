@@ -1,0 +1,25 @@
+{
+  "packets": [
+    {
+      "decision": "PENDING_OWNER_REVIEW",
+      "packet_id": "oasst1",
+      "path": "research/genesis-27m/review-packets/oasst1.json"
+    },
+    {
+      "decision": "PENDING_OWNER_REVIEW",
+      "packet_id": "dolly15k",
+      "path": "research/genesis-27m/review-packets/dolly15k.json"
+    },
+    {
+      "decision": "PENDING_OWNER_REVIEW",
+      "packet_id": "standard-ebooks",
+      "path": "research/genesis-27m/review-packets/standard-ebooks.json"
+    },
+    {
+      "decision": "PENDING_OWNER_REVIEW",
+      "packet_id": "common-pile",
+      "path": "research/genesis-27m/review-packets/common-pile.json"
+    }
+  ],
+  "schema": "rina-genesis27m-review-packets-index-v1"
+}

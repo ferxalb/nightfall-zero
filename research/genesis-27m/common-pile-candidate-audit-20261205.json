@@ -1,0 +1,87 @@
+{
+  "human_approval_status": "not reviewed; quarantined candidates only",
+  "output_contains_source_text": false,
+  "schema": "rina-genesis27m-common-pile-candidate-audit-v1",
+  "sources": {
+    "libretexts_filtered": {
+      "candidate_next_token_targets": 2002140,
+      "candidate_token_positions": 2002872,
+      "counts": {
+        "accepted_candidate": 732,
+        "rejected_license": 60,
+        "rejected_missing_provenance": 43,
+        "streamed": 835
+      },
+      "domain": "natural_sciences",
+      "exact_decode_roundtrip_failures": 0,
+      "filename": "libretexts-0000.json.gz",
+      "licenses": {
+        "CC-BY-3.0": 145,
+        "CC-BY-4.0": 491,
+        "CC-BY-SA-4.0": 96
+      },
+      "quarantine_file": "data/quarantine/human-language-candidates/common-pile/libretexts_filtered/records.jsonl",
+      "repo": "common-pile/libretexts_filtered",
+      "revision": "70388bca52b4a93515e14b1d56618fd7944988fd",
+      "tokens_per_utf8_byte": 0.2730176195540545,
+      "training_eligible": false,
+      "unknown_tokens": 0,
+      "utf8_bytes": 7336054
+    },
+    "pressbooks_filtered": {
+      "candidate_next_token_targets": 668654,
+      "candidate_token_positions": 669654,
+      "counts": {
+        "accepted_candidate": 1000,
+        "rejected_contact_pattern": 7,
+        "rejected_missing_provenance": 35,
+        "rejected_synthetic_marker": 9,
+        "rejected_too_short": 1,
+        "streamed": 1052
+      },
+      "domain": "natural_sciences",
+      "exact_decode_roundtrip_failures": 0,
+      "filename": "pressbooks-0000.json.gz",
+      "licenses": {
+        "CC-BY-4.0": 848,
+        "CC-BY-SA-4.0": 110,
+        "CC0-1.0": 35,
+        "PD": 7
+      },
+      "quarantine_file": "data/quarantine/human-language-candidates/common-pile/pressbooks_filtered/records.jsonl",
+      "repo": "common-pile/pressbooks_filtered",
+      "revision": "1a1d3b50d77f834370f8eb4c0d174668dd1676bb",
+      "tokens_per_utf8_byte": 0.2716870625150367,
+      "training_eligible": false,
+      "unknown_tokens": 0,
+      "utf8_bytes": 2464799
+    },
+    "public_domain_review_filtered": {
+      "candidate_next_token_targets": 1609091,
+      "candidate_token_positions": 1609742,
+      "counts": {
+        "accepted_candidate": 651,
+        "rejected_missing_provenance": 754,
+        "rejected_synthetic_marker": 1,
+        "streamed": 1406
+      },
+      "domain": "narrative_essays",
+      "exact_decode_roundtrip_failures": 0,
+      "filename": "public-domain-review-0000.json.gz",
+      "licenses": {
+        "CC-BY-SA-4.0": 651
+      },
+      "quarantine_file": "data/quarantine/human-language-candidates/common-pile/public_domain_review_filtered/records.jsonl",
+      "repo": "common-pile/public_domain_review_filtered",
+      "revision": "efc7f21259d069a27d6ca3655f74fda969f82b01",
+      "tokens_per_utf8_byte": 0.27835336415423734,
+      "training_eligible": false,
+      "unknown_tokens": 0,
+      "utf8_bytes": 5783088
+    }
+  },
+  "tokenizer_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+  "total_candidate_next_token_targets": 4279885,
+  "total_candidate_token_positions": 4282268,
+  "training_eligible": false
+}

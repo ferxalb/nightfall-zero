@@ -226,7 +226,12 @@ def run(
     def evaluate(step: int) -> str | None:
         nonlocal memorization_warnings
         res = evaluate_f3(model, eval_set, cfg["batch_size"])
-        if parent and step == 0 and abs(res["ce"] - parent["validation_ce"]) > 1e-5:
+        if (
+            parent
+            and step == 0
+            and parent.get("validation_ce") is not None
+            and abs(res["ce"] - parent["validation_ce"]) > 1e-5
+        ):
             raise ValueError("parent validation loss failed reproduction before training")
         if not math.isfinite(res["bits_per_byte"]):
             log({"step": step, "failure": "nonfinite_validation"})

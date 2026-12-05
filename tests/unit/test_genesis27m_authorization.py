@@ -98,3 +98,33 @@ def test_conversation_stage_scope_pins_parent_and_read_only_inputs():
     approval["parent_checkpoint_path"] = "another-campaign/A/model.pt"
     with pytest.raises(ValueError, match="same-campaign parent"):
         execution_environment("B-dialogue", approval)
+
+
+def test_stage_a_allows_proportionate_caps_and_optional_continuation():
+    scope = execution_environment(
+        "A",
+        {
+            "tag": "genesis27m-stage-a-v2",
+            "snapshot": "a" * 64,
+            "snapshot_manifest_sha256": "b" * 64,
+            "tokenizer_manifest_sha256": "c" * 64,
+            "tokenizer_sha256": "d" * 64,
+            "parent_checkpoint_path": "genesis27m-stage-a-v1/A/checkpoint.pt",
+            "parent_checkpoint_sha256": "e" * 64,
+        },
+    )
+    assert scope["output"]["parent_checkpoint_path"] == "genesis27m-stage-a-v1/A/checkpoint.pt"
+    assert scope["output"]["parent_checkpoint_sha256"] == "e" * 64
+
+    with pytest.raises(ValueError, match="both parent_checkpoint_path"):
+        execution_environment(
+            "A",
+            {
+                "tag": "genesis27m-stage-a-v2",
+                "snapshot": "a" * 64,
+                "snapshot_manifest_sha256": "b" * 64,
+                "tokenizer_manifest_sha256": "c" * 64,
+                "tokenizer_sha256": "d" * 64,
+                "parent_checkpoint_path": "genesis27m-stage-a-v1/A/checkpoint.pt",
+            },
+        )

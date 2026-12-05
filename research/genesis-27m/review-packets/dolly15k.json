@@ -1,0 +1,62 @@
+{
+  "audit_sha256": "282f7d495360294184ad50be1fc27c8f34c2f8032f85a9ec015ac7eeba76365f",
+  "audit_source": "research/genesis-27m/source-candidate-audit.json",
+  "decision": "PENDING_OWNER_REVIEW",
+  "license": "CC-BY-SA-3.0",
+  "packet_id": "dolly15k",
+  "required_gates": [
+    "Confirm CC-BY-SA-3.0 attribution and share-alike policy for Stage C weights/outputs",
+    "Confirm exclusion of 4,467 copied-context rows lacking Wikipedia page IDs (10,526 no-context pairs)",
+    "Sign ReviewDecision and freeze instruction snapshot + conversation-manifest.json sidecar"
+  ],
+  "reviewed_on": "",
+  "reviewer": "",
+  "schema": "rina-genesis27m-review-packet-v1",
+  "summary": {
+    "admission_status": "quarantined candidate; no record-level privacy attestation or frozen source manifest",
+    "categories": {
+      "brainstorming": 1766,
+      "classification": 2136,
+      "closed_qa": 1773,
+      "creative_writing": 709,
+      "general_qa": 2191,
+      "information_extraction": 1506,
+      "open_qa": 3742,
+      "summarization": 1188
+    },
+    "context_admission_policy": "exclude all non-empty copied contexts until row-level Wikipedia page attribution is resolved",
+    "distinct_exact_prompt_context_response_hashes": 14996,
+    "distinct_instruction_hashes_casefolded": 14761,
+    "duplicate_exact_prompt_context_response_rows": 15,
+    "human_authorship_basis": "dataset card says employees wrote instructions/responses and were told not to use generative AI",
+    "license": "CC-BY-SA-3.0 (Hub card metadata at pinned revision)",
+    "manual_privacy_review_still_required": true,
+    "no_context_contact_clean_unique_pair_tokenizer_coverage": {
+      "exact_decode_roundtrip_failures": 0,
+      "mean_utf8_bytes_per_token": 3.5466377972238674,
+      "role_marker_piece_counts": {
+        "\n<|end_turn|>\n": 9,
+        "<|assistant|>\n": 6,
+        "<|system|>\n": 5,
+        "<|user|>\n": 5
+      },
+      "texts": 10526,
+      "token_positions": 1345829,
+      "tokens_per_utf8_byte": 0.28195718231581207,
+      "unknown_token_rate": 0.0,
+      "unknown_tokens": 0,
+      "utf8_bytes": 4773168
+    },
+    "privacy_pattern_flags": {
+      "email_pattern": 7,
+      "phone_pattern": 5
+    },
+    "records": 15011,
+    "records_with_copied_context": 4467,
+    "redistribution_requirements": "retain Databricks attribution and share-alike; cited Wikipedia context needs row-level attribution review",
+    "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+    "source_file_sha256": "2df9083338b4abd6bceb5635764dab5d833b393b55759dffb0959b6fcbf794ec",
+    "unique_no_context_human_pair_candidates_after_contact_filter": 10526
+  },
+  "title": "Databricks Dolly 15K (Stage C human-authored instruction tuning)"
+}

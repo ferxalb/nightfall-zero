@@ -13,6 +13,8 @@ import re
 from pathlib import Path
 
 from infra.modal.genesis27m_train import (
+    GITHUB_ACTIONS_LINUX_USD_PER_MINUTE,
+    GITHUB_ACTIONS_MAX_JOB_MINUTES,
     OWNER,
     STAGE_LIMITS,
     canonical_sha256,
@@ -22,6 +24,7 @@ from infra.modal.genesis27m_train import (
     plan_payload,
     stopping_conditions,
     verify_profile_document,
+    worst_case_modal_cost_usd,
 )
 
 PROFILE_SAFETY_FRACTION = 0.80
@@ -268,7 +271,7 @@ def draft(
         raise ValueError("tokenizer manifest is not bound to the frozen snapshot and model bytes")
     if stage == "A":
         if "parent_checkpoint" in config:
-            raise ValueError("Stage A must be trained from random initialization")
+            raise ValueError("Stage A config must not embed parent_checkpoint")
         from rina.data.learning.fast import verified_rows
 
         train_rows = verified_rows(snapshot_path, "train")
@@ -277,9 +280,31 @@ def draft(
             raise ValueError("Stage A requires nonempty verified train and validation splits")
         if config.get("model") is None or config.get("model", {}).get("vocab") != 8192:
             raise ValueError("Stage A must bind the preserved 8,192-piece tokenizer shape")
-        if parent_checkpoint is not None or parent_volume_path is not None:
-            raise ValueError("Stage A cannot bind a parent checkpoint")
-        binding = None
+        if (parent_checkpoint is None) != (parent_volume_path is None):
+            raise ValueError("Stage A continuation requires both --parent-checkpoint and --parent-volume-path")
+        if parent_checkpoint is not None:
+            parent_checkpoint = parent_checkpoint.resolve()
+            if not parent_checkpoint.is_file():
+                raise FileNotFoundError(parent_checkpoint)
+            parent_volume = Path(parent_volume_path)
+            if (
+                parent_volume.is_absolute()
+                or ".." in parent_volume.parts
+                or len(parent_volume.parts) != 3
+                or parent_volume.parts[1] != "A"
+                or parent_volume.name != parent_checkpoint.name
+            ):
+                raise ValueError("Stage A continuation parent_volume_path must be <prior_tag>/A/<file>")
+            parent_sha256 = digest(parent_checkpoint)
+            binding = {
+                "snapshot_id": snapshot_id,
+                "snapshot_manifest_sha256": snapshot_manifest_sha256,
+                "tokenizer_manifest_sha256": tokenizer_manifest_sha256,
+                "tokenizer_sha256": tokenizer_sha256,
+                "parent_checkpoint_sha256": parent_sha256,
+            }
+        else:
+            binding = None
     else:
         from rina.data.learning.conversations import load_snapshot_conversations
 
@@ -347,8 +372,18 @@ def draft(
 
     limits = STAGE_LIMITS[stage]
     action = limits["action"]
-    if config.get("max_cost_usd") != limits["max_cost_usd"]:
-        raise ValueError("config max_cost_usd differs from the registered per-stage signed cap")
+    eff_max_cost_usd = float(config.get("max_cost_usd", limits["max_cost_usd"]))
+    if not 0 < eff_max_cost_usd <= limits["max_cost_usd"]:
+        raise ValueError("config max_cost_usd exceeds the registered per-stage signed cap")
+    eff_timeout = int(config.get("max_seconds", limits["timeout"]))
+    if not 0 < eff_timeout <= limits["timeout"]:
+        raise ValueError("config max_seconds exceeds the registered per-stage timeout ceiling")
+    min_cost = worst_case_modal_cost_usd(eff_timeout, limits["startup_timeout"])
+    if eff_max_cost_usd < min_cost:
+        raise ValueError(f"config max_cost_usd ({eff_max_cost_usd}) is below worst-case Modal cost ({min_cost})")
+    eff_gh_minutes = min(GITHUB_ACTIONS_MAX_JOB_MINUTES, max(30, (eff_timeout + limits["startup_timeout"]) // 60 + 20))
+    eff_gh_cost = round(eff_gh_minutes * GITHUB_ACTIONS_LINUX_USD_PER_MINUTE, 4)
+    eff_combined_cost = round(eff_max_cost_usd + eff_gh_cost, 2)
     if config.get("max_supervised_tokens", 0) > (
         100_000_000 if stage == "A" else 10_000_000 if stage == "B-dialogue" else 2_000_000
     ):
@@ -374,7 +409,12 @@ def draft(
         "measured_profile_tokens_per_second": profile["throughput"]["measured_supervised_tokens_per_second"],
         "data_budget": data_budget,
         "throughput_plan": throughput_plan,
-        "stopping_conditions": stopping_conditions(stage, config),
+        "stopping_conditions": stopping_conditions(
+            stage,
+            config,
+            timeout_seconds=eff_timeout,
+            github_actions_max_job_minutes=eff_gh_minutes,
+        ),
         "execution_sources": execution_digests(stage),
         "execution_environment": execution_environment(
             stage,
@@ -388,13 +428,13 @@ def draft(
                 "parent_checkpoint_sha256": binding.get("parent_checkpoint_sha256") if binding else None,
             },
         ),
-        "timeout_seconds": limits["timeout"],
+        "timeout_seconds": eff_timeout,
         "startup_timeout_seconds": limits["startup_timeout"],
-        "max_cost_usd": limits["max_cost_usd"],
-        "github_actions_max_job_minutes": limits["github_actions_max_job_minutes"],
-        "github_actions_rate_usd_per_minute": limits["github_actions_rate_usd_per_minute"],
-        "github_actions_max_cost_usd": limits["github_actions_max_cost_usd"],
-        "combined_max_cost_usd": limits["combined_max_cost_usd"],
+        "max_cost_usd": eff_max_cost_usd,
+        "github_actions_max_job_minutes": eff_gh_minutes,
+        "github_actions_rate_usd_per_minute": GITHUB_ACTIONS_LINUX_USD_PER_MINUTE,
+        "github_actions_max_cost_usd": eff_gh_cost,
+        "combined_max_cost_usd": eff_combined_cost,
         "max_supervised_tokens": config["max_supervised_tokens"],
         "source_artifacts": {
             "config_file_sha256": digest(config_path),

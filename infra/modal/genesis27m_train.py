@@ -120,6 +120,31 @@ def execution_digests(stage: str, root: Path = ROOT) -> dict[str, str]:
     return {name: sha256(root / name) for name in files}
 
 
+def worst_case_modal_cost_usd(timeout_seconds: int, startup_timeout_seconds: int) -> float:
+    from decimal import Decimal
+
+    total = (
+        genesis27m_plan.per_second_usd() * (timeout_seconds + startup_timeout_seconds) + genesis27m_plan.EXTRA_INFRA_USD
+    )
+    return float(total.quantize(Decimal("0.01")))
+
+
+def _validate_relative_checkpoint_path(parent_path: str, expected_stage: str, expected_tag: str | None = None) -> Path:
+    parsed = Path(str(parent_path or ""))
+    if (
+        parsed.is_absolute()
+        or ".." in parsed.parts
+        or len(parsed.parts) != 3
+        or parsed.parts[1] != expected_stage
+        or not re.fullmatch(r"[a-z0-9][a-z0-9-]{1,63}", parsed.parts[0])
+        or not re.fullmatch(r"[A-Za-z0-9._-]+", parsed.name)
+    ):
+        raise ValueError("parent checkpoint path must be a safe <tag>/<stage>/<file> path inside nz-genesis27m")
+    if expected_tag is not None and parsed.parts[0] != expected_tag:
+        raise ValueError("conversation-stage execution scope must bind its same-campaign parent checkpoint")
+    return parsed
+
+
 def execution_environment(stage: str, authorization: dict) -> dict:
     """Describe the exact data, checkpoint, and network scope for a paid stage."""
     if stage not in STAGE_LIMITS:
@@ -139,20 +164,17 @@ def execution_environment(stage: str, authorization: dict) -> dict:
     parent = authorization.get("parent_checkpoint_path")
     parent_sha256 = authorization.get("parent_checkpoint_sha256")
     if stage == "A":
-        if parent is not None or parent_sha256 is not None:
-            raise ValueError("Stage A execution scope cannot read a parent checkpoint")
+        if (parent is None) != (parent_sha256 is None):
+            raise ValueError("Stage A continuation requires both parent_checkpoint_path and parent_checkpoint_sha256")
+        if parent is not None:
+            _validate_relative_checkpoint_path(parent, "A")
+            if not re.fullmatch(r"[0-9a-f]{64}", str(parent_sha256 or "")):
+                raise ValueError("Stage A continuation requires a valid 64-hex parent_checkpoint_sha256")
     else:
-        parent_path = Path(str(parent or ""))
         expected_parent_stage = "A" if stage == "B-dialogue" else "B"
-        if (
-            parent_path.is_absolute()
-            or ".." in parent_path.parts
-            or len(parent_path.parts) != 3
-            or parent_path.parts[:2] != (authorization.get("tag"), expected_parent_stage)
-            or not re.fullmatch(r"[A-Za-z0-9._-]+", parent_path.name)
-            or not re.fullmatch(r"[0-9a-f]{64}", str(parent_sha256 or ""))
-        ):
-            raise ValueError("conversation-stage execution scope must bind its same-campaign parent checkpoint")
+        _validate_relative_checkpoint_path(parent, expected_parent_stage, expected_tag=authorization.get("tag"))
+        if not re.fullmatch(r"[0-9a-f]{64}", str(parent_sha256 or "")):
+            raise ValueError("conversation-stage execution scope must bind a valid 64-hex parent_checkpoint_sha256")
     return {
         "provider": "modal",
         "region": REGION,
@@ -189,7 +211,22 @@ def execution_environment(stage: str, authorization: dict) -> dict:
     }
 
 
-def stopping_conditions(stage: str, config: dict) -> dict:
+def stopping_conditions(
+    stage: str,
+    config: dict,
+    *,
+    timeout_seconds: int | None = None,
+    github_actions_max_job_minutes: int | None = None,
+) -> dict:
+    limits = STAGE_LIMITS[stage]
+    eff_timeout = limits["timeout"] if timeout_seconds is None else int(timeout_seconds)
+    eff_gh_minutes = (
+        GITHUB_ACTIONS_MAX_JOB_MINUTES
+        if github_actions_max_job_minutes is None
+        else int(github_actions_max_job_minutes)
+    )
+    eff_gh_cost = round(eff_gh_minutes * GITHUB_ACTIONS_LINUX_USD_PER_MINUTE, 4)
+    eff_combined = round(float(config["max_cost_usd"]) + eff_gh_cost, 2)
     if stage == "A":
         early_stop = {
             "metric": "validation_bits_per_byte",
@@ -210,14 +247,14 @@ def stopping_conditions(stage: str, config: dict) -> dict:
         "max_supervised_tokens": config["max_supervised_tokens"],
         "max_seconds": config["max_seconds"],
         "max_cost_usd": config["max_cost_usd"],
-        "max_combined_cost_usd": STAGE_LIMITS[stage]["combined_max_cost_usd"],
-        "github_actions_max_job_minutes": GITHUB_ACTIONS_MAX_JOB_MINUTES,
+        "max_combined_cost_usd": eff_combined,
+        "github_actions_max_job_minutes": eff_gh_minutes,
         "evaluation_every_steps": config["eval_every"],
         "early_stopping": early_stop,
         "abort_on_nonfinite_loss_or_gradient": True,
         "honor_private_volume_STOP_file": True,
-        "provider_timeout_seconds": STAGE_LIMITS[stage]["timeout"],
-        "provider_startup_timeout_seconds": STAGE_LIMITS[stage]["startup_timeout"],
+        "provider_timeout_seconds": eff_timeout,
+        "provider_startup_timeout_seconds": limits["startup_timeout"],
         "provider_retries": 0,
     }
 
@@ -280,20 +317,29 @@ def verify_training_approval(stage: str, authorization: dict, config: dict) -> N
     actual_config_sha = config_sha256(stage, config)
     if authorization.get("config_sha256") != actual_config_sha:
         raise PermissionError("authorization does not bind the exact training configuration")
-    if authorization.get("timeout_seconds") != limits["timeout"]:
-        raise PermissionError("authorization timeout differs from the registered stage ceiling")
+    timeout_seconds = authorization.get("timeout_seconds")
+    if not isinstance(timeout_seconds, int) or not 0 < timeout_seconds <= limits["timeout"]:
+        raise PermissionError("authorization timeout exceeds or violates the registered stage ceiling")
     if authorization.get("startup_timeout_seconds") != limits["startup_timeout"]:
         raise PermissionError("authorization startup timeout differs from the registered stage ceiling")
-    if float(authorization.get("max_cost_usd", 0)) != limits["max_cost_usd"]:
-        raise PermissionError("authorization cost differs from the registered stage ceiling")
-    for key in (
-        "github_actions_max_job_minutes",
-        "github_actions_rate_usd_per_minute",
-        "github_actions_max_cost_usd",
-        "combined_max_cost_usd",
-    ):
-        if authorization.get(key) != limits[key]:
-            raise PermissionError(f"authorization does not bind the current {key}")
+    max_cost_usd = float(authorization.get("max_cost_usd", 0))
+    if not 0 < max_cost_usd <= limits["max_cost_usd"]:
+        raise PermissionError("authorization cost exceeds or violates the registered stage ceiling")
+    if max_cost_usd < worst_case_modal_cost_usd(timeout_seconds, limits["startup_timeout"]):
+        raise PermissionError("authorization cost cap is below worst-case Modal timeout cost")
+    gh_minutes = authorization.get("github_actions_max_job_minutes")
+    if not isinstance(gh_minutes, int) or not 0 < gh_minutes <= GITHUB_ACTIONS_MAX_JOB_MINUTES:
+        raise PermissionError("authorization github_actions_max_job_minutes exceeds ceiling")
+    if authorization.get("github_actions_rate_usd_per_minute") != GITHUB_ACTIONS_LINUX_USD_PER_MINUTE:
+        raise PermissionError("authorization does not bind the current github_actions_rate_usd_per_minute")
+    expected_gh_cost = round(gh_minutes * GITHUB_ACTIONS_LINUX_USD_PER_MINUTE, 4)
+    if round(float(authorization.get("github_actions_max_cost_usd", -1)), 4) != expected_gh_cost:
+        raise PermissionError("authorization does not bind the current github_actions_max_cost_usd")
+    expected_combined = round(max_cost_usd + expected_gh_cost, 2)
+    if round(float(authorization.get("combined_max_cost_usd", -1)), 2) != expected_combined:
+        raise PermissionError("authorization does not bind the current combined_max_cost_usd")
+    if expected_combined > limits["combined_max_cost_usd"]:
+        raise PermissionError("authorization combined cost exceeds the registered stage ceiling")
     if authorization.get("plan_sha256") != canonical_sha256(plan_payload(stage, authorization)):
         raise PermissionError("authorization plan digest is invalid")
     if not re.fullmatch(r"[0-9a-f]{64}", str(authorization.get("profile_sha256", ""))):
@@ -307,7 +353,13 @@ def verify_training_approval(stage: str, authorization: dict, config: dict) -> N
         or measured_profile_tps <= 0
     ):
         raise PermissionError("training authorization must bind a positive measured profile throughput")
-    if authorization.get("stopping_conditions") != stopping_conditions(stage, config):
+    expected_stopping = stopping_conditions(
+        stage,
+        config,
+        timeout_seconds=timeout_seconds,
+        github_actions_max_job_minutes=gh_minutes,
+    )
+    if authorization.get("stopping_conditions") != expected_stopping:
         raise PermissionError("training authorization stopping conditions differ from the exact configuration")
     if authorization.get("max_supervised_tokens") != config.get("max_supervised_tokens"):
         raise PermissionError("authorization token ceiling differs from the training configuration")
@@ -482,6 +534,36 @@ def _run_stage(
             raise PermissionError("Stage A snapshot or tokenizer manifest differs from its signed digest")
         from rina.training.fi import run
 
+        continuation_fn = None
+        if authorization.get("parent_checkpoint_path") is not None:
+            if not parent_path or parent_path != authorization.get("parent_checkpoint_path"):
+                raise PermissionError("Stage A continuation parent_path differs from signed authorization")
+            output_root = Path("/vol/genesis27m").resolve()
+            parent = (output_root / parent_path).resolve()
+            if output_root not in parent.parents or not parent.is_file():
+                raise ValueError("Stage A continuation parent checkpoint must exist inside nz-genesis27m")
+            if sha256(parent) != authorization.get("parent_checkpoint_sha256"):
+                raise PermissionError("Stage A continuation parent checkpoint digest mismatch")
+
+            def continuation_fn(model, cfg):
+                import torch
+
+                from rina.training.rs01 import make_optimizer
+
+                ckpt = torch.load(parent, map_location="cpu", weights_only=False)
+                state = ckpt.get("training", ckpt)
+                model.load_state_dict(state.get("model", ckpt.get("model")))
+                opt = make_optimizer(model, cfg)
+                if "optimizer" in state:
+                    opt.load_state_dict(state["optimizer"])
+                parent_meta = {
+                    "checkpoint": parent_path,
+                    "checkpoint_sha256": authorization["parent_checkpoint_sha256"],
+                    "historical_supervised_exposures": int(ckpt.get("supervised", 0)),
+                    "validation_ce": None,
+                }
+                return opt, parent_meta
+
         output = Path("/vol/genesis27m") / tag / "A"
         result = run(
             config,
@@ -489,6 +571,7 @@ def _run_stage(
             tokenizer_dir,
             output,
             authorization=authorization,
+            continuation=continuation_fn,
             persist=output_volume.commit,
             action=STAGE_LIMITS[stage]["action"],
         )
@@ -560,8 +643,8 @@ def _decorate(timeout: int, startup_timeout: int):
 
 
 @_decorate(STAGE_LIMITS["A"]["timeout"], STAGE_LIMITS["A"]["startup_timeout"])
-def train_stage_a(authorization_json: str, config_json: str, tokenizer_name: str) -> str:
-    return _run_stage("A", authorization_json, config_json, tokenizer_name)
+def train_stage_a(authorization_json: str, config_json: str, tokenizer_name: str, parent_path: str = "") -> str:
+    return _run_stage("A", authorization_json, config_json, tokenizer_name, parent_path)
 
 
 @_decorate(STAGE_LIMITS["B-dialogue"]["timeout"], STAGE_LIMITS["B-dialogue"]["startup_timeout"])
@@ -582,9 +665,9 @@ def main(stage: str, authorization: str, config: str, tokenizer_name: str, paren
     auth_json = json.dumps(auth, sort_keys=True)
     cfg_json = json.dumps(cfg, sort_keys=True)
     if stage == "A":
-        if parent_path:
-            raise ValueError("Stage A cannot have a parent checkpoint")
-        result = train_stage_a.remote(auth_json, cfg_json, tokenizer_name)
+        if bool(parent_path) != bool(auth.get("parent_checkpoint_path")):
+            raise ValueError("Stage A parent_path must match authorization parent_checkpoint_path")
+        result = train_stage_a.remote(auth_json, cfg_json, tokenizer_name, parent_path)
     elif stage == "B-dialogue":
         if not parent_path:
             raise ValueError("Stage B requires a signed parent checkpoint")
