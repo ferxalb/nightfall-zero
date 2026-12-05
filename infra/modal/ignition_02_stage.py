@@ -29,8 +29,7 @@ if modal.is_local():
         image = image.add_local_dir(ROOT / name, f"/repo/{name}")
 
 
-def staging_request(path):
-    payload = json.loads(Path(path).read_text())
+def validate_staging_request(payload):
     if (
         payload.get("approver") != "Fernando Albornoz"
         or payload.get("spend_limit_usd") != str(STAGING_LIMIT)
@@ -65,6 +64,7 @@ def stage(request):
 
     from rina.data.snapshots import verify_snapshot
 
+    validate_staging_request(request)
     if not os.environ.get("MODAL_REGION", "").lower().startswith("us"):
         raise RuntimeError("A1 staging requires US execution")
     os.chdir("/repo")
@@ -113,6 +113,6 @@ def stage(request):
 
 @app.local_entrypoint()
 def main(authorization: str = "research/ignition-02/stage-authorization.json"):
-    request = staging_request(authorization)
+    request = validate_staging_request(json.loads(Path(authorization).read_text()))
     result = stage.remote(request)
     Path("ignition-02-measured.json").write_text(json.dumps(result, indent=2) + "\n")

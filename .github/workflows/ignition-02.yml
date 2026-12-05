@@ -36,6 +36,7 @@ jobs:
           set -o pipefail
           .venv/bin/python -m modal run -m infra.modal.ignition_02 2>&1 | tee "$RUNNER_TEMP/modal-train.log"
       - name: Recover aggregate evidence and scoped billing
+        id: recover
         if: always() && github.run_attempt == 1
         run: |
           dest="$RUNNER_TEMP/evidence"
@@ -49,6 +50,7 @@ jobs:
               "$modal" volume get nz-fi "$TAG/$arm/$name" "$dest/$arm/$name" || true
             done
           done
+          if [[ -s "$dest/endpoint-lock.json" ]]; then echo "endpoints=true" >> "$GITHUB_OUTPUT"; fi
           if [[ ! -f "$RUNNER_TEMP/modal-train.log" ]]; then exit 0; fi
           app=$(sed -nE 's@.*https://modal.com/apps/[^ /]+/[^ /]+/(ap-[A-Za-z0-9]+).*@\1@p' "$RUNNER_TEMP/modal-train.log" | head -1)
           if [[ ! "$app" =~ ^ap-[A-Za-z0-9]+$ ]]; then exit 0; fi
@@ -60,6 +62,8 @@ jobs:
             if [[ "$attempt" != 3 ]]; then sleep 25; fi
           done
       - name: Install isolated CPU evaluator
+        id: evaluator
+        if: always() && steps.recover.outputs.endpoints == 'true'
         run: |
           uv pip install --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0'
           sudo apt-get update -qq
@@ -70,6 +74,7 @@ jobs:
           meson compile -C "$RUNNER_TEMP/bubblewrap/build"
           echo "$RUNNER_TEMP/bubblewrap/build" >> "$GITHUB_PATH"
       - name: Score the parent and both exact endpoints
+        if: always() && steps.evaluator.outcome == 'success'
         run: |
           work="$RUNNER_TEMP/private"
           dest="$RUNNER_TEMP/evidence"

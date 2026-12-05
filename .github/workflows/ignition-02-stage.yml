@@ -25,9 +25,26 @@ jobs:
           test "$GITHUB_RUN_ATTEMPT" = 1
           python -m pip install uv
           uv sync --frozen --extra cloud
-          .venv/bin/python -m modal run -m infra.modal.ignition_02_stage
+          set -o pipefail
+          .venv/bin/python -m modal run -m infra.modal.ignition_02_stage 2>&1 | tee "$RUNNER_TEMP/modal-stage.log"
+      - name: Recover app-scoped staging billing
+        if: always() && github.run_attempt == 1
+        run: |
+          if [[ ! -f "$RUNNER_TEMP/modal-stage.log" ]]; then exit 0; fi
+          app=$(sed -nE 's@.*https://modal.com/apps/[^ /]+/[^ /]+/(ap-[A-Za-z0-9]+).*@\1@p' "$RUNNER_TEMP/modal-stage.log" | head -1)
+          if [[ ! "$app" =~ ^ap-[A-Za-z0-9]+$ ]]; then exit 0; fi
+          for attempt in 1 2 3; do
+            if .venv/bin/modal billing report --for today --json > "$RUNNER_TEMP/modal-billing.json"; then
+              jq --arg app "$app" '{app_id: $app, rows: [.[] | select(.object_id == $app)]}' "$RUNNER_TEMP/modal-billing.json" > ignition-02-stage-billing.json
+              if jq -e '.rows | length > 0' ignition-02-stage-billing.json >/dev/null; then break; fi
+            fi
+            if [[ "$attempt" != 3 ]]; then sleep 25; fi
+          done
       - uses: actions/upload-artifact@v4
+        if: always() && github.run_attempt == 1
         with:
           name: ignition-02-measured
-          path: ignition-02-measured.json
-          if-no-files-found: error
+          path: |
+            ignition-02-measured.json
+            ignition-02-stage-billing.json
+          if-no-files-found: warn
