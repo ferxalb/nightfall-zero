@@ -10,16 +10,6 @@ import torch
 
 BACKENDS = ("chunk", "reference", "chunk_wy", "triton_wy", "fla")
 
-try:
-    import triton
-    import triton.language as tl
-
-    _HAS_TRITON = True
-except ImportError:
-    triton = None
-    tl = None
-    _HAS_TRITON = False
-
 
 def effective_gates(alpha, beta, reset=None, valid=None):
     """Apply R3/R4. alpha, beta [B,H,T]; reset, valid [B,T] bool.
@@ -176,191 +166,8 @@ class _UnitTriSolve(torch.autograd.Function):
         return dL, dX
 
 
-if _HAS_TRITON:
-
-    @triton.jit
-    def _state_scan_fwd_kernel(
-        U_ptr,
-        W_ptr,
-        Kd_ptr,
-        last_ptr,
-        s0_ptr,
-        S0_ptr,
-        E_ptr,
-        sf_ptr,
-        C,
-        N: tl.constexpr,
-        DV: tl.constexpr,
-        DK: tl.constexpr,
-        BN: tl.constexpr,
-        BDV: tl.constexpr,
-        BDK: tl.constexpr,
-    ):
-        bh = tl.program_id(0)
-        offs_n = tl.arange(0, BN)
-        offs_v = tl.arange(0, BDV)
-        offs_k = tl.arange(0, BDK)
-        mask_n = offs_n < N
-        mask_v = offs_v < DV
-        mask_k = offs_k < DK
-        mask_nv = mask_n[:, None] & mask_v[None, :]
-        mask_nk = mask_n[:, None] & mask_k[None, :]
-        mask_vk = mask_v[:, None] & mask_k[None, :]
-
-        s_off = bh * DV * DK + offs_v[:, None] * DK + offs_k[None, :]
-        s = tl.load(s0_ptr + s_off, mask=mask_vk, other=0.0).to(tl.float32)
-
-        stride_u_c = N * DV
-        stride_w_c = N * DK
-        stride_s_c = DV * DK
-        u_base = bh * C * stride_u_c
-        w_base = bh * C * stride_w_c
-        s_base = bh * C * stride_s_c
-
-        for i in range(C):
-            tl.store(S0_ptr + s_base + i * stride_s_c + offs_v[:, None] * DK + offs_k[None, :], s, mask=mask_vk)
-            u_off = u_base + i * stride_u_c + offs_n[:, None] * DV + offs_v[None, :]
-            w_off = w_base + i * stride_w_c + offs_n[:, None] * DK + offs_k[None, :]
-            u = tl.load(U_ptr + u_off, mask=mask_nv, other=0.0).to(tl.float32)
-            w = tl.load(W_ptr + w_off, mask=mask_nk, other=0.0).to(tl.float32)
-            e = u - tl.dot(w, tl.trans(s), allow_tf32=False)
-            tl.store(E_ptr + u_off, e, mask=mask_nv)
-            kd = tl.load(Kd_ptr + w_off, mask=mask_nk, other=0.0).to(tl.float32)
-            lam = tl.load(last_ptr + bh * C + i).to(tl.float32)
-            s = lam * s + tl.dot(tl.trans(e), kd, allow_tf32=False)
-
-        tl.store(sf_ptr + s_off, s, mask=mask_vk)
-
-    @triton.jit
-    def _state_scan_bwd_kernel(
-        W_ptr,
-        Kd_ptr,
-        last_ptr,
-        S0_ptr,
-        E_ptr,
-        dS0_ptr,
-        dE_ptr,
-        dsf_ptr,
-        dU_ptr,
-        dW_ptr,
-        dKd_ptr,
-        dlast_ptr,
-        ds0_ptr,
-        C,
-        N: tl.constexpr,
-        DV: tl.constexpr,
-        DK: tl.constexpr,
-        BN: tl.constexpr,
-        BDV: tl.constexpr,
-        BDK: tl.constexpr,
-    ):
-        bh = tl.program_id(0)
-        offs_n = tl.arange(0, BN)
-        offs_v = tl.arange(0, BDV)
-        offs_k = tl.arange(0, BDK)
-        mask_n = offs_n < N
-        mask_v = offs_v < DV
-        mask_k = offs_k < DK
-        mask_nv = mask_n[:, None] & mask_v[None, :]
-        mask_nk = mask_n[:, None] & mask_k[None, :]
-        mask_vk = mask_v[:, None] & mask_k[None, :]
-
-        s_off = bh * DV * DK + offs_v[:, None] * DK + offs_k[None, :]
-        ds = tl.load(dsf_ptr + s_off, mask=mask_vk, other=0.0).to(tl.float32)
-
-        stride_u_c = N * DV
-        stride_w_c = N * DK
-        stride_s_c = DV * DK
-        u_base = bh * C * stride_u_c
-        w_base = bh * C * stride_w_c
-        s_base = bh * C * stride_s_c
-
-        for step in range(C):
-            i = C - 1 - step
-            u_off = u_base + i * stride_u_c + offs_n[:, None] * DV + offs_v[None, :]
-            w_off = w_base + i * stride_w_c + offs_n[:, None] * DK + offs_k[None, :]
-            s_c_off = s_base + i * stride_s_c + offs_v[:, None] * DK + offs_k[None, :]
-
-            de_up = tl.load(dE_ptr + u_off, mask=mask_nv, other=0.0).to(tl.float32)
-            ds0_up = tl.load(dS0_ptr + s_c_off, mask=mask_vk, other=0.0).to(tl.float32)
-            kd = tl.load(Kd_ptr + w_off, mask=mask_nk, other=0.0).to(tl.float32)
-            w = tl.load(W_ptr + w_off, mask=mask_nk, other=0.0).to(tl.float32)
-            s_prev = tl.load(S0_ptr + s_c_off, mask=mask_vk, other=0.0).to(tl.float32)
-            e_val = tl.load(E_ptr + u_off, mask=mask_nv, other=0.0).to(tl.float32)
-            lam = tl.load(last_ptr + bh * C + i).to(tl.float32)
-
-            d_lam = tl.sum(ds * s_prev)
-            tl.store(dlast_ptr + bh * C + i, d_lam)
-            d_kd = tl.dot(e_val, ds, allow_tf32=False)
-            tl.store(dKd_ptr + w_off, d_kd, mask=mask_nk)
-
-            de = de_up + tl.dot(kd, tl.trans(ds), allow_tf32=False)
-            tl.store(dU_ptr + u_off, de, mask=mask_nv)
-            d_w = -tl.dot(de, s_prev, allow_tf32=False)
-            tl.store(dW_ptr + w_off, d_w, mask=mask_nk)
-
-            ds = ds0_up + lam * ds - tl.dot(tl.trans(de), w, allow_tf32=False)
-
-        tl.store(ds0_ptr + s_off, ds, mask=mask_vk)
-
-
-class _TritonStateScan(torch.autograd.Function):
-    """Fused inter-chunk state scan over chunks c with exact FP32 backward."""
-
-    @staticmethod
-    def forward(ctx, U, W, Kd, last, s):
-        bsz, h, c, n, dv = U.shape
-        dk = W.shape[-1]
-        bh = bsz * h
-        Uc = U.reshape(bh, c, n, dv).contiguous()
-        Wc = W.reshape(bh, c, n, dk).contiguous()
-        Kdc = Kd.reshape(bh, c, n, dk).contiguous()
-        lc = last.reshape(bh, c).contiguous()
-        sc = s.reshape(bh, dv, dk).contiguous()
-
-        S0 = torch.empty((bh, c, dv, dk), dtype=U.dtype, device=U.device)
-        E = torch.empty((bh, c, n, dv), dtype=U.dtype, device=U.device)
-        sf = torch.empty((bh, dv, dk), dtype=U.dtype, device=U.device)
-
-        bn = max(16, 1 << (n - 1).bit_length())
-        bdv = max(16, 1 << (dv - 1).bit_length())
-        bdk = max(16, 1 << (dk - 1).bit_length())
-        _state_scan_fwd_kernel[(bh,)](
-            Uc, Wc, Kdc, lc, sc, S0, E, sf, c, n, dv, dk, bn, bdv, bdk, num_warps=4
-        )
-        ctx.save_for_backward(Wc, Kdc, lc, S0, E)
-        ctx.dims = (bsz, h, c, n, dv, dk, bn, bdv, bdk)
-        return S0.view(bsz, h, c, dv, dk), E.view(bsz, h, c, n, dv), sf.view(bsz, h, dv, dk)
-
-    @staticmethod
-    def backward(ctx, dS0, dE, dsf):
-        Wc, Kdc, lc, S0, E = ctx.saved_tensors
-        bsz, h, c, n, dv, dk, bn, bdv, bdk = ctx.dims
-        bh = bsz * h
-        dS0c = dS0.reshape(bh, c, dv, dk).contiguous()
-        dEc = dE.reshape(bh, c, n, dv).contiguous()
-        dsfc = dsf.reshape(bh, dv, dk).contiguous()
-
-        dU = torch.empty((bh, c, n, dv), dtype=Wc.dtype, device=Wc.device)
-        dW = torch.empty((bh, c, n, dk), dtype=Wc.dtype, device=Wc.device)
-        dKd = torch.empty((bh, c, n, dk), dtype=Wc.dtype, device=Wc.device)
-        dlast = torch.empty((bh, c), dtype=lc.dtype, device=lc.device)
-        ds0 = torch.empty((bh, dv, dk), dtype=Wc.dtype, device=Wc.device)
-
-        _state_scan_bwd_kernel[(bh,)](
-            Wc, Kdc, lc, S0, E, dS0c, dEc, dsfc, dU, dW, dKd, dlast, ds0, c, n, dv, dk, bn, bdv, bdk, num_warps=4
-        )
-        return (
-            dU.view(bsz, h, c, n, dv),
-            dW.view(bsz, h, c, n, dk),
-            dKd.view(bsz, h, c, n, dk),
-            dlast.view(bsz, h, c),
-            ds0.view(bsz, h, dv, dk),
-        )
-
-
 def _chunked_triton_wy(q, k, v, a, b, s, chunk):
-    """Sync-free WY/UT chunk form: block-inversion triangular solve + fused Triton inter-chunk state scan."""
+    """Sync-free WY/UT chunk form: exact recursive block-Schur triangular solve + cuBLAS chunk state recurrence."""
     bsz, h, t, dk = q.shape
     dv = v.shape[-1]
     pad = (-t) % chunk
@@ -386,17 +193,14 @@ def _chunked_triton_wy(q, k, v, a, b, s, chunk):
     Qp = prefix.unsqueeze(-1) * Q
     Kd = K * D[..., -1, :, None]
     last = prefix[..., -1]
-    if _HAS_TRITON and q.is_cuda and max(chunk, dv, dk) <= 128:
-        S0, E, s = _TritonStateScan.apply(U, W, Kd, last, s)
-    else:
-        starts, es = [], []
-        for i in range(c):
-            starts.append(s)
-            e = U[:, :, i] - W[:, :, i] @ s.transpose(-1, -2)
-            es.append(e)
-            s = last[:, :, i, None, None] * s + e.transpose(-1, -2) @ Kd[:, :, i]
-        S0 = torch.stack(starts, 2)
-        E = torch.stack(es, 2)
+    starts, es = [], []
+    for i in range(c):
+        starts.append(s)
+        e = U[:, :, i] - W[:, :, i] @ s.transpose(-1, -2)
+        es.append(e)
+        s = last[:, :, i, None, None] * s + e.transpose(-1, -2) @ Kd[:, :, i]
+    S0 = torch.stack(starts, 2)
+    E = torch.stack(es, 2)
     Y = Qp @ S0.transpose(-1, -2) + intra @ E
     return Y.reshape(bsz, h, c * chunk, dv)[:, :, :t], s
 

@@ -374,6 +374,11 @@ def run(
             ids = ids_all[offset:end].to(device, non_blocking=non_blocking)
             valid = valid_all[offset:end].to(device, non_blocking=non_blocking)
             reset = reset_all[offset:end].to(device, non_blocking=non_blocking)
+            if compile_mode and ids.shape[0] < cfg["batch_size"]:
+                pad_b = cfg["batch_size"] - ids.shape[0]
+                ids = torch.cat((ids, torch.zeros((pad_b, seq), dtype=ids.dtype, device=ids.device)), 0)
+                valid = torch.cat((valid, torch.zeros((pad_b, seq), dtype=valid.dtype, device=valid.device)), 0)
+                reset = torch.cat((reset, torch.zeros((pad_b, seq), dtype=reset.dtype, device=reset.device)), 0)
             optimizer.zero_grad(set_to_none=True)
             activity = model.expert_activity() if grouped else None
             if use_hidden_path:
