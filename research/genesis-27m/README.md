@@ -191,7 +191,11 @@ already been admitted. Actual stage configs must bind the frozen snapshot,
 conversation sidecar, tokenizer, parent checkpoint, source manifests, runtime,
 and measured-throughput cost plan. Each stage writes an initial checkpoint and
 append-only checkpoints on evaluation, with private-volume commits after each.
-Validation is read-only; training never reads the test split.
+Validation is read-only; training never reads the test split. Stage A's
+integrity manifest inventories every `.pt` file. Stages B/C write a consolidated
+integrity manifest for every checkpoint and per-checkpoint manifest; the Actions
+job preserves those sidecar manifests with the run metadata, without copying
+weights or corpus text into Git.
 
 ## Architecture accounting
 

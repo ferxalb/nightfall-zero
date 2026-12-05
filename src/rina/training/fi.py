@@ -194,6 +194,7 @@ def run(
     output.mkdir(parents=True, exist_ok=False)  # append-only: never reuse a directory
     manifest = {
         "action": action,
+        "campaign_tag": authorization.get("tag") if authorization else None,
         "binding": binding,
         "config": cfg,
         "smoke": smoke,

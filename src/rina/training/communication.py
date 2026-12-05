@@ -20,6 +20,7 @@ import torch
 from torch.nn import functional as F
 
 from rina.architecture.foundation import target_mask
+from rina.training.artifacts import communication_integrity, file_sha256, write_json_atomic
 from rina.training.step import checkpoint_state
 
 
@@ -191,7 +192,7 @@ def save_communication_checkpoint(
     temp = dest.with_suffix(".tmp")
     torch.save(state, temp)
     os.replace(temp, dest)
-    digest = hashlib.sha256(dest.read_bytes()).hexdigest()
+    digest = file_sha256(dest)
     manifest = {
         "format": state["format"],
         "stage": stage,
@@ -377,6 +378,7 @@ def run_communication_stage(
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, schedule)
     manifest = {
         "action": authorization["action"],
+        "campaign_tag": authorization["tag"],
         "stage": stage,
         "config": config,
         "config_sha256": config_hash,
@@ -389,7 +391,7 @@ def run_communication_stage(
         "test_split_read": False,
         "assistant_only_loss": assistant_only,
     }
-    (output / "manifest.json").write_text(json.dumps(manifest, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+    write_json_atomic(output / "manifest.json", manifest)
 
     @torch.no_grad()
     def evaluate(rows):
@@ -449,6 +451,7 @@ def run_communication_stage(
         stop = "epoch_limit"
         best_validation = initial["cross_entropy"]
         best_step = 0
+        failure = None
         try:
             while epoch < config["max_epochs"]:
                 # Reorder examples by seed and epoch; text content and within-tree order stay fixed.
@@ -539,6 +542,10 @@ def run_communication_stage(
             if final_validation["cross_entropy"] < best_validation:
                 best_validation = final_validation["cross_entropy"]
                 best_step = step
+        except Exception as exc:
+            stop = "exception"
+            failure = {"type": type(exc).__name__, "message": str(exc)}
+            raise
         finally:
             final = {
                 "stage": stage,
@@ -553,7 +560,13 @@ def run_communication_stage(
                 "best_checkpoint": f"{stage}-step-{best_step:08d}.pt",
             }
             save_checkpoint(step, epoch, cursor)
-            (output / "summary.json").write_text(json.dumps(final, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+            write_json_atomic(output / "summary.json", final)
+            integrity = communication_integrity(output, stage=stage, binding=binding)
+            write_json_atomic(output / "integrity.json", integrity)
+            write_json_atomic(
+                output / "status.json",
+                {"ok": failure is None, "stop": stop, "stage": stage, "failure": failure},
+            )
             if persist is not None:
                 persist()
     return final

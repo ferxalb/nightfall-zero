@@ -119,6 +119,21 @@ jobs:
             for file in manifest.json metrics.jsonl summary.json integrity.json status.json; do
               uv run --frozen python -m modal volume get nz-genesis27m "$TAG/$SUBDIR/$file" "$EV/$file" >/dev/null 2>&1 || true
             done
+            if [ -s "$EV/integrity.json" ]; then
+              uv run --frozen python - <<'PY' > "$EV/checkpoint-manifests.list"
+          import json, re
+          from pathlib import Path
+          integrity = json.loads(Path(__import__("os").environ["EV"], "integrity.json").read_text())
+          for name in sorted(integrity.get("checkpoint_manifests", {})):
+              if not re.fullmatch(r"[A-Za-z0-9._-]+\.pt\.manifest\.json", name):
+                  raise ValueError(f"unsafe checkpoint manifest name: {name!r}")
+              print(name)
+          PY
+              while IFS= read -r file; do
+                [ -n "$file" ] && uv run --frozen python -m modal volume get nz-genesis27m "$TAG/$SUBDIR/$file" "$EV/$file" >/dev/null 2>&1 || true
+              done < "$EV/checkpoint-manifests.list"
+              rm -f "$EV/checkpoint-manifests.list"
+            fi
           fi
           { uv run --frozen python -m modal billing report --for today --json || true; } > "$EV/billing-today.json" 2>&1
       - name: Preserve metadata evidence
