@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 SCHEMA = "rina-genesis27m-independent-v1"
+KEY_SCHEMA = "rina-genesis27m-blind-key-v1"
 CAPABILITIES = {
     "grammar",
     "sentence_continuation",
@@ -268,20 +269,29 @@ def main() -> int:
         "models": {},
     }
     save_report(private_out, blinded)
-    key = {"suite_sha256": args.suite_sha256, "blind_to_role": {label: role for role, label in labels.items()}}
+    key = {
+        "schema": KEY_SCHEMA,
+        "suite_sha256": args.suite_sha256,
+        "blind_to_role": {label: role for role, label in labels.items()},
+        "checkpoint_integrity_by_blinded_label": {},
+    }
     for role, (checkpoint, checkpoint_sha256, tokenizer_dir, snapshot_id) in assignments:
         label = labels[role]
         rina = Rina.from_paths(checkpoint, tokenizer_dir, snapshot_id, expected_sha256=checkpoint_sha256)
-        blinded["models"][label] = {
+        model_result = _run_model(rina, suite)
+        key["checkpoint_integrity_by_blinded_label"][label] = {
             "checkpoint_sha256": checkpoint_sha256,
+            "model_weights_sha256": model_result.pop("weights_sha256"),
             "tokenizer_manifest_sha256": rina.info["tokenizer_manifest_sha256"],
             "tokenizer_sha256": tokenizer_hashes[role],
-            **_run_model(rina, suite),
+            "snapshot_id": snapshot_id,
         }
+        blinded["models"][label] = model_result
         del rina
         save_report(private_out, blinded)
     blinded["complete"] = True
     save_report(private_out, blinded)
+    key["results_sha256"] = hashlib.sha256(private_out.read_bytes()).hexdigest()
     save_report(private_out.with_name(private_out.name + ".key.json"), key)
     return 0
 

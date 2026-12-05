@@ -60,7 +60,9 @@ jobs:
       - name: Fetch profile metadata
         if: always()
         run: |
-          uv run --frozen python -m modal volume get nz-genesis27m "profiles/$TAG/profile.json" "$EV/profile.json" >/dev/null 2>&1 || true
+          for name in profile.json profile-progress.jsonl profile-failure.json; do
+            uv run --frozen python -m modal volume get nz-genesis27m "profiles/$TAG/$name" "$EV/$name" >/dev/null 2>&1 || true
+          done
           { uv run --frozen python -m modal billing report --for today --json || true; } > "$EV/billing-today.json" 2>&1
       - name: Preserve metadata evidence
         if: always()

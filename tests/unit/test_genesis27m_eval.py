@@ -31,7 +31,7 @@ def _suite():
     return {
         "schema": "rina-genesis27m-independent-v1",
         "corpus_eligible": False,
-        "authorship": "human-authored test fixture",
+        "authorship": "schema-validation fixture; not a real evaluation suite",
         "sealed_on": "2026-12-05",
         "items": [
             _item(capability, difficulty, suffix)

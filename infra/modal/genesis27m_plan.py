@@ -20,7 +20,7 @@ from infra.modal.plan import GPU_ID_A100_80GB
 ROOT = Path(__file__).resolve().parents[2]
 OWNER = "Fernando Albornoz"
 ACTION = "genesis27m-profile"
-TAG = "genesis27m-profile-20261204"
+TAG = "genesis27m-profile-20261205-v1"
 REGION = ["us"]
 REGION_MULTIPLIER = Decimal("1.15")
 GPU_USD_PER_SECOND = Decimal("0.000747")

@@ -212,9 +212,10 @@ measured yet**. Recurrent-state size is not a guaranteed recall capacity.
 
 ## First remote action and authorization
 
-[`authorization.draft.20261204.v3.json`](authorization.draft.20261204.v3.json) is the unsigned, cost-bound profile
-draft. The preserved `authorization.draft.superseded-*.json` files have stale
-plan digests and must not be signed or launched. The current draft
+[`authorization.draft.20261205.v4.json`](authorization.draft.20261205.v4.json) is the unsigned, cost-bound profile
+draft. The preserved `authorization.draft.superseded-*.json` files and the
+older `authorization.draft.20261204.v3.json` have stale plan digests and must
+not be signed or launched. The current draft
 binds one 10-warmup +
 50-measured-step profile to the exact width-640 configuration and source hashes.
 It requests one A100-80GB in the broad U.S. region, FP32, batch 16 × sequence
@@ -222,7 +223,9 @@ It requests one A100-80GB in the broad U.S. region, FP32, batch 16 × sequence
 timeout plus 180-second startup timeout. It measures instantiated parameter
 count, initial/gradient stability, peak GPU memory, throughput, recurrent state,
 and initial/post-profile expert routes. Random IDs are test tensors; all
-temporary profile weights are discarded.
+temporary profile weights are discarded. The job commits compact progress
+metadata every ten updates and records caught failures, so a timeout preserves
+the latest measurements without saving weights.
 
 At Modal's published A100-80GB, CPU, and memory rates with the broad-U.S. 1.15
 multiplier, the maximum profile estimate is **USD 0.8870**, below the signed cap

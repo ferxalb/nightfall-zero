@@ -1,0 +1,70 @@
+{
+  "action": "genesis27m-profile",
+  "approver": "",
+  "checkpoint_writes": false,
+  "combined_profile_maximum_cost_usd": "1.0500",
+  "config_sha256": "4ceb1c5bdae0073a8ba96aa5b8bbcf123c425d49ce3f110ca18d938b7ff06c64",
+  "cost_basis": {
+    "a100_80gb_usd_per_second": "0.000747",
+    "broad_us_region_multiplier": "1.15",
+    "cpu_usd_per_core_second": "0.0000131",
+    "extra_infrastructure_usd": "0.05",
+    "github_actions_linux_usd_per_minute": "0.006",
+    "github_actions_source": "https://docs.github.com/en/billing/concepts/product-billing/github-actions, checked 2026-12-04",
+    "memory_usd_per_gib_second": "0.00000222",
+    "source": "https://modal.com/pricing and https://modal.com/docs/guide/region-selection, checked 2026-12-04"
+  },
+  "data_access": "none; random test tensors only; no corpus mounted",
+  "expected_cost_usd": "0.6080",
+  "github_actions_max_cost_usd": "0.1500",
+  "github_actions_max_job_minutes": 25,
+  "github_actions_rate_usd_per_minute": "0.006",
+  "gpu": "A100-80GB",
+  "gpu_count": 1,
+  "implies_no_training_authorization": true,
+  "maximum_cost_usd": "0.90",
+  "measurements": [
+    "instantiated parameter count vs exact analytical count",
+    "FP32 loss and gradient finiteness at initialization",
+    "median, p95, and end-to-end supervised tokens per second",
+    "peak allocated and reserved A100 memory",
+    "initial and final top-1 expert routing by recurrent loop",
+    "actual recurrent state bytes for batch 16"
+  ],
+  "owner": "Fernando Albornoz",
+  "plan_sha256": "2082db387c50fde8d856f53573717783b6f0a569e75a50f25a20e7ea834b44ac",
+  "profile": {
+    "batch_size": 16,
+    "measured_steps": 50,
+    "seed": 20261204,
+    "seq_len": 512,
+    "warmup_steps": 10
+  },
+  "region": [
+    "us"
+  ],
+  "retry_count": 0,
+  "signed_on": "",
+  "source_digests": {
+    ".github/workflows/genesis27m-profile.yml": "c74d77a6b22c43c617ab5302f4006aecd2ee983dfebb66f3f71e3a1e2c5fbb84",
+    "configs/models/genesis-27m.yaml": "4ceb1c5bdae0073a8ba96aa5b8bbcf123c425d49ce3f110ca18d938b7ff06c64",
+    "infra/modal/genesis27m_plan.py": "a9b02733a13a4db9987513286acc5d0fdd969c42eb401494c5055f81ab495989",
+    "infra/modal/genesis27m_profile.py": "e3cf92ece69aa711d4a541eb6e119a0e19a2866464ee2419b220361c4dcdb70e",
+    "infra/modal/plan.py": "15f6cc8022472f3296ae338874baac97e526fe46b53e2ec18292078a043e3d0d",
+    "pyproject.toml": "f1af85d38ab37ec2c71affd0a5a26e2371352effcdff2b99475c382e962747d9",
+    "scripts/genesis27m_accounting.py": "0056b4adfe05cc47f79cb09c60080c18262fc3db02714e9873f9bc39d2613529",
+    "src/rina/architecture/config.py": "5a03eaa3540494b98cf52fb73d5940a414be35cc47bc47f63c739339d860337a",
+    "src/rina/architecture/dispatch.py": "87f94f53573160f5fdfbf6f655d7262497b74eb8c969967e1b351e13633548bd",
+    "src/rina/architecture/foundation.py": "2003b9164740d1f1fecd990b09e31c1a3d4013fbb772b2114878674d3e27c2a6",
+    "src/rina/architecture/temporal.py": "c6b78b52d731956be7fd05cb36e5d98612c2fae2c6b0fc5066d1a7e38e1e6440",
+    "src/rina/training/step.py": "22647c5649b9ba1ebc8a3d6572958b44198d3aaf442a3568ef85e7b1cc2f1e4c",
+    "uv.lock": "add190d9d19f3f5a671e1d31d76881e65f21de0d4ee592834ef0ca2e66e94222"
+  },
+  "source_sha256": "c8ccefaa7974e5b4ee70128150d2750751fd022e01d9bdef803ce831a03f79ba",
+  "startup_timeout_seconds": 180,
+  "tag": "genesis27m-profile-20261205-v1",
+  "termination": "one A100-80GB, no retries; 10 warmup + 50 measured updates at batch 16 x sequence 512; hard 720 s function timeout plus 180 s startup timeout; abort on OOM, nonfinite loss/gradient, parameter mismatch, or region/GPU mismatch",
+  "timeout_seconds": 720,
+  "weight_updates": "temporary profile updates only; all weights discarded",
+  "worst_case_cost_usd": "0.8870"
+}

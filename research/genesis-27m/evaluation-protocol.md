@@ -55,6 +55,54 @@ first-intelligence usable-v0 thresholds remain mandatory regression results.
 Next-token loss is reported alongside these measures, never as a proxy for
 interactive usefulness.
 
+## Blinded rating and unblinding procedure
+
+The model runner writes a private result JSON and a separate `.key.json` file.
+Give raters only the result JSON. Each primary rater submits a private JSON file
+with this shape; ratings use the item's rubric and an ordinal score from 1
+(incorrect or unusable) to 5 (correct and useful):
+
+```json
+{
+  "schema": "rina-genesis27m-ratings-v1",
+  "suite_sha256": "<sealed suite digest>",
+  "results_sha256": "<blinded result file digest>",
+  "rater_id": "rater-a",
+  "rater_role": "primary",
+  "ratings": [
+    {"model_label": "model-1", "item_id": "opaque-item-id", "score": 4}
+  ]
+}
+```
+
+Both primary raters score every output. If their scores differ by more than one
+point, a third, blinded adjudicator rates only those disputed outputs. The
+scorer refuses to lock results until every such disagreement has a third score.
+Checkpoint and weight digests stay in the separate key, so raters do not receive
+model fingerprints before the score report is locked.
+It reports per-capability and per-difficulty means with item-bootstrap 95%
+intervals and quadratic weighted kappa between the primary raters. It also
+reports the automated grammar pair-preference rate and programming greedy
+pass@1 / sampled pass@10 rates by difficulty. It never reads the key while
+computing blinded scores.
+
+Keep the runner result, rating files, score reports, and key outside the Git
+checkout. Score first, retain the digest of the resulting locked report, and
+only then unblind paired Stage-A/B/C differences:
+
+```sh
+uv run --frozen --python 3.11 --extra dev python scripts/rina_genesis27m_eval_scores.py score \
+  --results /private/genesis/blinded-results.json \
+  --ratings /private/genesis/rater-a.json \
+  --ratings /private/genesis/rater-b.json \
+  --out /private/genesis/blinded-scores.json
+uv run --frozen --python 3.11 --extra dev python scripts/rina_genesis27m_eval_scores.py unblind \
+  --blinded-score /private/genesis/blinded-scores.json \
+  --blinded-score-sha256 <locked-score-sha256> \
+  --key /private/genesis/blinded-results.json.key.json \
+  --out /private/genesis/unblinded-comparisons.json
+```
+
 ## Sealed-suite record schema
 
 The private JSON has this top-level shape:

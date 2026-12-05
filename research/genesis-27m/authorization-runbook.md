@@ -15,15 +15,18 @@ See the README for the per-stage breakdown and billing sources.
 
 ## Profile only
 
-1. Review [`authorization.draft.20261204.v3.json`](authorization.draft.20261204.v3.json). It authorizes
+1. Review [`authorization.draft.20261205.v4.json`](authorization.draft.20261205.v4.json). It authorizes
    one A100-80GB, 10 warmup updates and 50 measured updates at batch 16 × 512,
-   for random test tensors only. No corpus is mounted and no checkpoint is
-   written. The Modal hard cap is USD 0.90; including the 25-minute Actions job,
+   for random test tensors only. No corpus is mounted and no model checkpoint is
+   written. The profile commits progress metadata every 10 updates and records
+   caught failures. The Modal hard cap is USD 0.90; including the 25-minute Actions job,
    the gross profile ceiling is USD 1.05 before available credits.
 2. Copy the draft to a new file named `profile-authorization.json`. Set
    `approver` to `Fernando Albornoz` and `signed_on` to the approval date. Keep
    every plan, source, hardware, time, and cost field unchanged. The CI preflight
-   rejects a draft whose bound fields differ.
+   rejects a draft whose bound fields differ. The older
+   `authorization.draft.20261204.v3.json` and `authorization.draft.superseded-*.json`
+   files have stale digests and must not be signed.
 3. Add `research/genesis-27m/LAUNCH` with this JSON, replacing the path if the
    approval file has a different name:
 
@@ -34,8 +37,10 @@ See the README for the per-stage breakdown and billing sources.
 4. Push the signed authorization and `LAUNCH` to `main`. GitHub Actions checks
    the signature fields, exact source/config hashes, and cap before making one
    Modal call. It commits metadata evidence to
-   `research/genesis-27m/results/ci-<run-id>/profile.json`. Review instantiated
-   parameter count, finite initialization/gradients, peak memory, measured
+   `research/genesis-27m/results/ci-<run-id>/profile.json`, plus any
+   `profile-progress.jsonl` or `profile-failure.json`. If it times out, inspect
+   the last committed progress row. Review instantiated parameter count, finite
+   initialization/gradients, peak memory, measured
    throughput, recurrent state, and router distribution before preparing any
    training authorization. Profile routing is not evidence of trained expert
    specialization.
@@ -81,7 +86,10 @@ uv run --frozen --extra cloud --extra tokenizer python -m scripts.genesis27m_tra
 ```
 
 Review the generated `data_budget`, `throughput_plan`, source digests, stopping
-conditions, parent absence, and cost ceiling. The generator refuses a plan if
+conditions, private `execution_environment`, parent absence, and cost ceiling.
+The signed environment pins the frozen snapshot and tokenizer digests to
+read-only volumes, allows train/validation access only, blocks training network
+access, and names the private checkpoint destination. The generator refuses a plan if
 the actual packed target schedule cannot fit the signed wall-time and cost
 limits at 80% of measured profile throughput. Then fill `approver` and
 `signed_on` in a copy of that generated file and create

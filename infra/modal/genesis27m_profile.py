@@ -67,7 +67,7 @@ def _expert_summary(load) -> dict:
     return {"per_recurrent_loop": rows}
 
 
-def _profile() -> dict:
+def _profile(progress_callback=None) -> dict:
     import torch
     from scripts.genesis27m_accounting import account
 
@@ -140,6 +140,19 @@ def _profile() -> dict:
             raise FloatingPointError("nonfinite disposable profile update")
         if index >= profile["warmup_steps"]:
             samples.append(duration)
+        if progress_callback is not None and ((index + 1) % 10 == 0 or index + 1 == n_total):
+            progress_callback(
+                {
+                    "update": index + 1,
+                    "phase": "warmup" if index < profile["warmup_steps"] else "measured",
+                    "step_seconds": duration,
+                    "last_loss": float(update["loss"]),
+                    "supervised_tokens_per_update": int(update["supervised_tokens"]),
+                    "latest_gradient_norm": norms[-1] if norms else None,
+                    "peak_cuda_allocated_bytes": torch.cuda.max_memory_allocated(),
+                    "peak_cuda_reserved_bytes": torch.cuda.max_memory_reserved(),
+                }
+            )
     optimizer_state_bytes = sum(
         value.numel() * value.element_size()
         for state in optimizer.state.values()
@@ -239,7 +252,33 @@ def profile_target(authorization_json: str) -> str:
         approval = genesis27m_plan.require_profile_approval(Path(approval_file.name))
     output = Path("/vol/genesis27m/profiles") / approval["tag"]
     output.mkdir(parents=True, exist_ok=False)
-    result = _profile()
+    progress_path = output / "profile-progress.jsonl"
+    last_progress = {"update": 0}
+
+    def persist_progress(row):
+        last_progress.update(row)
+        with progress_path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(row, sort_keys=True, allow_nan=False) + "\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        evidence_volume.commit()
+
+    try:
+        result = _profile(progress_callback=persist_progress)
+    except Exception as exc:
+        failure = {
+            "schema": "rina-genesis27m-profile-failure-v1",
+            "tag": approval["tag"],
+            "plan_sha256": approval["plan_sha256"],
+            "exception_type": type(exc).__name__,
+            "exception_message": str(exc),
+            "last_committed_progress": last_progress,
+        }
+        (output / "profile-failure.json").write_text(
+            json.dumps(failure, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8"
+        )
+        evidence_volume.commit()
+        raise
     result["authorization"] = {
         "approver": approval["approver"],
         "signed_on": approval["signed_on"],

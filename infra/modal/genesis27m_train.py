@@ -120,6 +120,75 @@ def execution_digests(stage: str, root: Path = ROOT) -> dict[str, str]:
     return {name: sha256(root / name) for name in files}
 
 
+def execution_environment(stage: str, authorization: dict) -> dict:
+    """Describe the exact data, checkpoint, and network scope for a paid stage."""
+    if stage not in STAGE_LIMITS:
+        raise ValueError("stage must be A, B-dialogue, or C-instruction")
+    snapshot_id = authorization.get("snapshot") or authorization.get("binding", {}).get("snapshot_id")
+    if not re.fullmatch(r"[0-9a-f]{64}", str(snapshot_id or "")):
+        raise ValueError("execution scope must bind one frozen snapshot digest")
+    for field in ("snapshot_manifest_sha256", "tokenizer_manifest_sha256", "tokenizer_sha256"):
+        if not re.fullmatch(r"[0-9a-f]{64}", str(authorization.get(field, ""))):
+            raise ValueError(f"execution scope must bind a valid {field}")
+    if stage == "A":
+        output_stage = "A"
+    elif stage == "B-dialogue":
+        output_stage = "B"
+    else:
+        output_stage = "C"
+    parent = authorization.get("parent_checkpoint_path")
+    parent_sha256 = authorization.get("parent_checkpoint_sha256")
+    if stage == "A":
+        if parent is not None or parent_sha256 is not None:
+            raise ValueError("Stage A execution scope cannot read a parent checkpoint")
+    else:
+        parent_path = Path(str(parent or ""))
+        expected_parent_stage = "A" if stage == "B-dialogue" else "B"
+        if (
+            parent_path.is_absolute()
+            or ".." in parent_path.parts
+            or len(parent_path.parts) != 3
+            or parent_path.parts[:2] != (authorization.get("tag"), expected_parent_stage)
+            or not re.fullmatch(r"[A-Za-z0-9._-]+", parent_path.name)
+            or not re.fullmatch(r"[0-9a-f]{64}", str(parent_sha256 or ""))
+        ):
+            raise ValueError("conversation-stage execution scope must bind its same-campaign parent checkpoint")
+    return {
+        "provider": "modal",
+        "region": REGION,
+        "gpu": GPU_ID_A100_80GB,
+        "gpu_count": 1,
+        "network_access": "blocked",
+        "inputs": {
+            "snapshot": {
+                "volume": "nz-snapshots",
+                "mount": "/vol/snapshots",
+                "access": "read_only",
+                "path": f"/vol/snapshots/{snapshot_id}",
+                "manifest_sha256": authorization.get("snapshot_manifest_sha256"),
+                "splits_read": ["train", "validation"],
+                "test_split_read": False,
+            },
+            "tokenizer": {
+                "volume": "nz-tokenizers",
+                "mount": "/vol/tokenizers",
+                "access": "read_only",
+                "manifest_sha256": authorization.get("tokenizer_manifest_sha256"),
+                "model_sha256": authorization.get("tokenizer_sha256"),
+            },
+        },
+        "output": {
+            "volume": "nz-genesis27m",
+            "mount": "/vol/genesis27m",
+            "access": "private_read_write",
+            "path": f"/vol/genesis27m/{authorization.get('tag')}/{output_stage}",
+            "parent_checkpoint_path": parent,
+            "parent_checkpoint_sha256": parent_sha256,
+            "publication": "none",
+        },
+    }
+
+
 def stopping_conditions(stage: str, config: dict) -> dict:
     if stage == "A":
         early_stop = {
@@ -179,6 +248,7 @@ def plan_payload(stage: str, authorization: dict) -> dict:
         "throughput_plan": authorization.get("throughput_plan"),
         "stopping_conditions": authorization.get("stopping_conditions"),
         "execution_sources": authorization.get("execution_sources"),
+        "execution_environment": authorization.get("execution_environment"),
         "timeout_seconds": authorization.get("timeout_seconds"),
         "startup_timeout_seconds": authorization.get("startup_timeout_seconds"),
         "max_cost_usd": authorization.get("max_cost_usd"),
@@ -205,6 +275,8 @@ def verify_training_approval(stage: str, authorization: dict, config: dict) -> N
         raise ValueError("authorization tag is invalid")
     if authorization.get("execution_sources") != execution_digests(stage):
         raise PermissionError("authorization does not bind the exact stage source files")
+    if authorization.get("execution_environment") != execution_environment(stage, authorization):
+        raise PermissionError("authorization does not bind the exact private data and checkpoint scope")
     actual_config_sha = config_sha256(stage, config)
     if authorization.get("config_sha256") != actual_config_sha:
         raise PermissionError("authorization does not bind the exact training configuration")
