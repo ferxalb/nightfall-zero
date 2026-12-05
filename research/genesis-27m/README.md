@@ -139,6 +139,20 @@ Databricks employees authored the instruction and response fields and were
 asked not to use generative AI; it applies CC BY-SA 3.0. Human review is still
 required. Neither dataset contributes to approved-token totals yet.
 
+A separate Standard Ebooks intake added **16 new public-domain work candidates**
+after 155 metadata inspections (139 were rejected before downloading their
+text). The extracted files were hash-verified and measured against the preserved
+tokenizer: **2,529,181 token positions** / **2,529,165 within-document next-token
+targets**, with zero unknown IDs, zero round-trip failures, and no exact duplicate
+texts within this batch. Three acquired works contain third-party “courtesy of”
+rights markers. All 16 remain unreviewed quarantine candidates and contribute
+**zero approved training tokens**; there has been no cross-source deduplication
+or human rights/privacy review. The metadata-only evidence is in
+[`standard-ebooks-candidate-audit-20261205.json`](standard-ebooks-candidate-audit-20261205.json),
+reproducible with [`genesis27m_standard_ebooks_audit.py`](../../scripts/genesis27m_standard_ebooks_audit.py).
+The intake made 643 network fetches and reported no acquisition-store integrity
+problems. Source texts and candidate logs stay in gitignored `data/f3/`.
+
 | Source | Best role | Decision and gate |
 | --- | --- | --- |
 | OpenAssistant OASST1 | B dialogue; selected pairs for C | Human crowd-sourced conversation trees. Keep English, human/non-synthetic, reviewed, exported, non-deleted branches; require PII and content-label checks; do not retain user IDs. Resolve the OASST1 Apache-2.0 card against Common Pile's Apache-2.0/CC-BY-4.0 provenance before admission. |

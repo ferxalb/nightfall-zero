@@ -1,0 +1,81 @@
+{
+  "admission_gates": [
+    "per-work human review of rights evidence and third-party rights markers",
+    "human authorship and edition provenance review",
+    "privacy/content review and split-family deduplication",
+    "owner-signed ReviewDecision and immutable snapshot before training"
+  ],
+  "candidate_log": {
+    "path": "data/f3/standard-ebooks-github/candidates-20261205-v1.jsonl",
+    "sha256": "cc93e11333f40a354f501cd025540fca31c024fd0861e9dfd516fae567263e60"
+  },
+  "candidate_problem_flags": {
+    "edition_modified_after_genai_cutoff(2023-02-21)": 1,
+    "edition_modified_after_genai_cutoff(2023-03-05)": 1,
+    "edition_modified_after_genai_cutoff(2023-03-29)": 1,
+    "edition_modified_after_genai_cutoff(2023-04-24)": 1,
+    "edition_modified_after_genai_cutoff(2023-05-30)": 1,
+    "edition_modified_after_genai_cutoff(2023-11-26)": 1,
+    "edition_modified_after_genai_cutoff(2024-02-06)": 1,
+    "edition_modified_after_genai_cutoff(2024-02-29)": 1,
+    "edition_modified_after_genai_cutoff(2024-03-15)": 1,
+    "edition_modified_after_genai_cutoff(2024-03-26)": 1,
+    "edition_modified_after_genai_cutoff(2024-07-15)": 1,
+    "edition_modified_after_genai_cutoff(2024-12-19)": 1,
+    "edition_modified_after_genai_cutoff(2024-12-23)": 1,
+    "edition_modified_after_genai_cutoff(2025-01-01)": 1,
+    "edition_modified_after_genai_cutoff(2025-01-21)": 1,
+    "edition_modified_after_genai_cutoff(2025-02-23)": 1,
+    "edition_modified_after_genai_cutoff(2025-03-04)": 1,
+    "edition_modified_after_genai_cutoff(2025-09-22)": 1,
+    "edition_modified_after_genai_cutoff(2025-11-09)": 1,
+    "edition_modified_after_genai_cutoff(2026-03-06)": 1,
+    "edition_modified_after_genai_cutoff(2026-04-08)": 1,
+    "edition_modified_after_genai_cutoff(2026-05-03)": 1,
+    "edition_modified_after_genai_cutoff(2026-05-29)": 1,
+    "edition_modified_after_genai_cutoff(2026-06-22)": 1,
+    "edition_modified_after_genai_cutoff(2026-08-09)": 1,
+    "edition_modified_after_genai_cutoff(2026-09-08)": 1,
+    "metadata_unavailable(RuntimeError)": 104,
+    "original_publication_year_unverified_or_after_1930(1952)": 2,
+    "original_publication_year_unverified_or_after_1930(1958)": 1,
+    "original_publication_year_unverified_or_after_1930(1961)": 1,
+    "original_publication_year_unverified_or_after_1930(None)": 11,
+    "third_party_rights_marker(courtesy of)": 3,
+    "translation_requires_translator_rights_review": 11
+  },
+  "deduplicated_candidate_text_measurements": {
+    "characters": 9204262,
+    "exact_decode_roundtrip_failures": 0,
+    "token_positions": 2529181,
+    "tokens_per_utf8_byte": 0.2685953954638132,
+    "unknown_token_rate": 0.0,
+    "unknown_tokens": 0,
+    "utf8_bytes": 9416323,
+    "within_document_next_token_targets": 2529165
+  },
+  "human_approval_status": "not reviewed; no records admitted",
+  "output_contains_source_text": false,
+  "records": {
+    "acquired_records": 16,
+    "candidate_rows_by_stage": {
+      "acquired": 16,
+      "prefetch_rejected": 139
+    },
+    "exact_duplicate_acquired_records": 0,
+    "unique_extracted_texts": 16
+  },
+  "rights_scope": "US-only public-domain basis; non-US status is not established",
+  "run_report": {
+    "path": "data/f3/standard-ebooks-github/run-se-candidates-20261205-v1.json",
+    "sha256": "46edcdc2c8fa65f6b4395846b0afc337e27916be9d51becce6ea71b9b18c8b50"
+  },
+  "schema": "rina-genesis27m-standard-ebooks-candidate-audit-v1",
+  "source_id": "standard-ebooks-github",
+  "tokenizer": {
+    "path": "data/quarantine/rina-genesis-canonical-20261204/tokenizer.model",
+    "sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+    "vocabulary_size": 8192
+  },
+  "training_eligible": false
+}

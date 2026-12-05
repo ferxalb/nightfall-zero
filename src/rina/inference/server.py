@@ -7,6 +7,7 @@ POST /api/generate {"prompt", ...GenerationConfig}  -> NDJSON stream of token ev
 POST /api/score    {"text"}                         -> bits/byte and per-token NLL
 POST /api/top      {"prompt", "k"}                  -> next-token distribution
 POST /api/route    {"prompt"}                       -> expert load per loop
+POST /api/chat     {"session_id", "message", ...}   -> stateful multi-turn response
 """
 
 from __future__ import annotations
@@ -193,7 +194,7 @@ $('top').onclick=async()=>{const r=await (await post('/api/top',{prompt:$('promp
  $('side').innerHTML=`<span class="mut">next token</span><table>${r.map(x=>`<tr><td>${(x.p*100).toFixed(1)}%</td><td>${JSON.stringify(x.piece)}</td></tr>`).join('')}</table>`};
 function bubble(role,text){const el=document.createElement('div');el.className='bubble '+role;el.textContent=text;$('chatlog').append(el);el.scrollIntoView({block:'nearest'});return el}
 $('chatsend').onclick=async()=>{const msg=$('chatinput').value.trim();if(!msg)return;$('chatinput').value='';bubble('user',msg);$('chatsend').disabled=true;$('chatstat').textContent='RiNA is responding…';
- try{const r=await post('/api/chat',{session_id:chatSession,message:msg,...cfg()});const out=await r.json();if(!r.ok)throw new Error(out.error||'chat failed');bubble('assistant',out.response);$('chatstat').textContent=`${out.new_tokens} tokens · ${out.stop_reason} · turn ${out.turn_count}`}
+ try{const r=await post('/api/chat',{session_id:chatSession,message:msg,...cfg()});const out=await r.json();if(!r.ok)throw new Error(out.error||'chat failed');bubble('assistant',out.response);$('chatstat').textContent=`${out.new_tokens} tokens · ${out.stop_reason} · ${out.termination_generated?'turn end sampled':'turn closed'} · turn ${out.turn_count}`}
  catch(e){$('chatstat').textContent=e.message}finally{$('chatsend').disabled=false}};
 $('chatinput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('chatsend').click()}});
 $('chatreset').onclick=async()=>{await post('/api/chat',{session_id:chatSession,reset:true});chatSession=crypto.randomUUID();$('chatlog').textContent='';$('chatstat').textContent='Conversation reset'};

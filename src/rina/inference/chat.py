@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import copy
+
 from rina.inference.runtime import GenerationConfig, next_token_probs
 
 USER_TAG = "<|user|>\n"
@@ -9,6 +11,11 @@ ASSISTANT_TAG = "<|assistant|>\n"
 SYSTEM_TAG = "<|system|>\n"
 TURN_END = "<|end_turn|>"
 MAX_SESSION_TOKENS = 16_384
+
+
+def _partial_turn_end_suffix(text: str) -> int:
+    """Length of the longest suffix that is only a prefix of the end marker."""
+    return max((n for n in range(2, len(TURN_END)) if text.endswith(TURN_END[:n])), default=0)
 
 
 class ConversationSession:
@@ -51,6 +58,7 @@ class ConversationSession:
         scores = self._feed(prefix)
         if scores is None:
             raise RuntimeError("empty chat prefix")
+        assistant_start_state = copy.deepcopy(self.state)
         # Sampling is deliberately CPU/fp64, just like Rina.stream, for reproducibility.
         import torch
 
@@ -60,6 +68,7 @@ class ConversationSession:
         logp_sum = 0.0
         stop_reason = "max_new_tokens"
         response = ""
+        sampled_text = ""
         for _ in range(cfg.max_new_tokens):
             masked = scores.clone()
             if self.rina.banned:
@@ -72,24 +81,39 @@ class ConversationSession:
             generated.append(token_id)
             # Include every generated token in recurrent state, including the explicit turn end.
             scores, self.state = self.rina._forward([token_id], self.state)
-            text = self.rina.tok.decode(generated)
-            end = text.find(TURN_END)
-            stop = next((s for s in cfg.stop if s and s in text), None)
-            if end >= 0:
-                response = text[:end]
+            sampled_text = self.rina.tok.decode(generated)
+            end = sampled_text.find(TURN_END)
+            stop = min(
+                ((sampled_text.index(s), s) for s in cfg.stop if s and s in sampled_text),
+                default=None,
+            )
+            if end >= 0 and (stop is None or end <= stop[0]):
+                response = sampled_text[:end]
+                if response.endswith("\n"):
+                    response = response[:-1]  # the newline before TURN_END is structural
                 stop_reason = "end_turn"
                 break
             if stop is not None:
-                response = text[: text.index(stop)]
+                response = sampled_text[: stop[0]]
                 stop_reason = "stop"
                 break
-            response = text
-        self.history_ids.extend(generated)
+            response = sampled_text
+
+        # Replay only the response the user will see, then append the exact
+        # training suffix. This drops hidden custom-stop text and closes turns
+        # that reached the length limit, keeping recurrent state and history in
+        # sync with the displayed conversation.
+        response = response[: len(response) - _partial_turn_end_suffix(response)]
+        assistant_ids = self.rina.tok.encode(response) + self.rina.tok.encode(f"\n{TURN_END}\n")
+        self.state = assistant_start_state
+        self._feed(assistant_ids)
         self.turn_count += 1
         return {
             "response": response,
             "new_tokens": len(generated),
             "mean_logp": logp_sum / max(1, len(generated)),
             "stop_reason": stop_reason,
+            "turn_terminated": True,
+            "termination_generated": stop_reason == "end_turn",
             "turn_count": self.turn_count,
         }

@@ -13,6 +13,7 @@ torch = pytest.importorskip("torch")
 
 from rina.architecture.config import FoundationConfig  # noqa: E402
 from rina.architecture.foundation import Foundation  # noqa: E402
+from rina.inference.chat import ConversationSession  # noqa: E402
 from rina.inference.runtime import (  # noqa: E402
     GenerationConfig,
     Rina,
@@ -123,6 +124,28 @@ class CycleModel(torch.nn.Module):
         return logits, state, None, None
 
 
+class ScriptedChatModel(torch.nn.Module):
+    """Emit fixed byte tokens while tracking how many tokens entered recurrent state."""
+
+    def __init__(self, text):
+        super().__init__()
+        self.script = ByteTok().encode(text)
+        self.next = 0
+        self.received_states = []
+
+    def forward(self, ids, state=None):
+        self.received_states.append(state)
+        if ids.shape[1] > 1:
+            self.next = 0
+        vocab = CFG["vocab"]
+        logits = torch.full((1, ids.shape[1], vocab), -10.0)
+        token = self.script[min(self.next, len(self.script) - 1)]
+        logits[0, -1, token] = 10.0
+        if ids.shape[1] == 1:
+            self.next += 1
+        return logits, (state or 0) + ids.shape[1], None, None
+
+
 def test_stop_sequence_truncates_and_utf8_streams_whole():
     r = Rina(CycleModel(), ByteTok(), {"checkpoint": "stub", "step": 0, "parameters": 0, "architecture": {}})
     full = r.generate("a", GenerationConfig(max_new_tokens=10, temperature=0))
@@ -131,6 +154,76 @@ def test_stop_sequence_truncates_and_utf8_streams_whole():
     assert out["stop_reason"] == "stop" and out["text"] == "bcd"
     deltas = [e["text"] for e in r.stream("a", GenerationConfig(max_new_tokens=10, temperature=0)) if "done" not in e]
     assert "".join(deltas) == full["text"]
+
+
+def test_chat_closes_turns_and_replays_only_visible_response():
+    tok = ByteTok()
+    r = Rina(
+        ScriptedChatModel("answer\n<|end_turn|>\n"),
+        tok,
+        {"checkpoint": "stub", "step": 0, "parameters": 0, "architecture": {}},
+    )
+    session = ConversationSession(r)
+    result = session.respond("question", GenerationConfig(max_new_tokens=64, temperature=0))
+    assert result["response"] == "answer"
+    assert result["stop_reason"] == "end_turn"
+    assert result["termination_generated"] is True
+    assert tok.decode(session.history_ids).endswith("<|assistant|>\nanswer\n<|end_turn|>\n")
+    assert session.state == len(session.history_ids)
+
+
+def test_chat_length_and_custom_stop_force_canonical_turn_termination():
+    tok = ByteTok()
+    r = Rina(
+        ScriptedChatModel("abcSTOPhidden\n<|end_turn|>\n"),
+        tok,
+        {"checkpoint": "stub", "step": 0, "parameters": 0, "architecture": {}},
+    )
+    session = ConversationSession(r)
+    length_result = session.respond("q", GenerationConfig(max_new_tokens=3, temperature=0))
+    assert length_result["response"] == "abc"
+    assert length_result["stop_reason"] == "max_new_tokens"
+    assert length_result["termination_generated"] is False
+    assert tok.decode(session.history_ids).endswith("<|assistant|>\nabc\n<|end_turn|>\n")
+    assert session.state == len(session.history_ids)
+
+    partial = ConversationSession(
+        Rina(
+            ScriptedChatModel("answer<|end"),
+            tok,
+            {"checkpoint": "stub", "step": 0, "parameters": 0, "architecture": {}},
+        )
+    )
+    partial_result = partial.respond("q", GenerationConfig(max_new_tokens=len("answer<|end"), temperature=0))
+    assert partial_result["response"] == "answer"
+    assert tok.decode(partial.history_ids).endswith("<|assistant|>\nanswer\n<|end_turn|>\n")
+
+    session.reset()
+    stop_result = session.respond("q", GenerationConfig(max_new_tokens=32, temperature=0, stop=("STOP",)))
+    assert stop_result["response"] == "abc"
+    assert stop_result["stop_reason"] == "stop"
+    assert "hidden" not in tok.decode(session.history_ids)
+    assert tok.decode(session.history_ids).endswith("<|assistant|>\nabc\n<|end_turn|>\n")
+    assert session.state == len(session.history_ids)
+
+
+def test_chat_carries_context_between_turns_and_reset_clears_it():
+    tok = ByteTok()
+    model = ScriptedChatModel("x\n<|end_turn|>\n")
+    session = ConversationSession(
+        Rina(model, tok, {"checkpoint": "stub", "step": 0, "parameters": 0, "architecture": {}})
+    )
+    session.respond("first", GenerationConfig(max_new_tokens=32, temperature=0))
+    prior_state = session.state
+    assert prior_state == len(session.history_ids)
+    session.respond("second", GenerationConfig(max_new_tokens=32, temperature=0))
+    assert session.turn_count == 2
+    assert session.state == len(session.history_ids)
+    assert any(state == prior_state for state in model.received_states)
+    session.reset()
+    assert session.state is None
+    assert session.history_ids == []
+    assert session.turn_count == 0
 
 
 def test_load_f3a_layout_and_hash_check(tmp_path):
@@ -185,6 +278,16 @@ def test_server_localhost_only_and_streams():
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/generate", data=body) as resp:  # noqa: S310
             events = [json.loads(x) for x in resp.read().decode().splitlines()]
         assert len(events) == 6 and events[-1]["done"] and events[-1]["new_tokens"] == 5
+        chat_body = json.dumps(
+            {"session_id": "test-session", "message": "hello", "max_new_tokens": 2, "temperature": 0}
+        ).encode()
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/chat", data=chat_body) as resp:  # noqa: S310
+            chat = json.loads(resp.read())
+        assert chat["turn_terminated"] is True and chat["termination_generated"] is False
+        reset_body = json.dumps({"session_id": "test-session", "reset": True}).encode()
+        with urllib.request.urlopen(f"http://127.0.0.1:{port}/api/chat", data=reset_body) as resp:  # noqa: S310
+            reset = json.loads(resp.read())
+        assert reset == {"reset": True, "turn_count": 0}
         bad = json.dumps({"prompt": "ab", "temperature": -1}).encode()
         with pytest.raises(urllib.error.HTTPError):
             urllib.request.urlopen(f"http://127.0.0.1:{port}/api/generate", data=bad)  # noqa: S310
