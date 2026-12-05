@@ -1,0 +1,3837 @@
+{
+ "attests": [
+  "I reviewed the listed documents (at least every must_decide_individually document) and their recorded evidence.",
+  "Each document's own license/rights status allows reuse within the United States rights scope.",
+  "The text is human-authored source material; curriculum objectives are metadata and are not in any document text."
+ ],
+ "checklist_attested": false,
+ "deferred": [
+  "django-docs-0db8bf3--docs/ref/class-based-views/flattened-index.txt",
+  "django-docs-0db8bf3--docs/ref/class-based-views/generic-date-based.txt",
+  "django-docs-0db8bf3--docs/ref/class-based-views/generic-display.txt",
+  "django-docs-0db8bf3--docs/ref/class-based-views/generic-editing.txt",
+  "django-docs-0db8bf3--docs/ref/contrib/gis/geoquerysets.txt",
+  "django-docs-0db8bf3--docs/ref/forms/formsets.txt",
+  "django-docs-0db8bf3--docs/topics/db/examples/many_to_many.txt",
+  "django-docs-0db8bf3--docs/topics/db/examples/one_to_one.txt",
+  "rust-reference-b17be54--src/expressions/path-expr.md",
+  "rust-reference-b17be54--src/influences.md",
+  "rust-reference-b17be54--src/items.md",
+  "rust-reference-b17be54--src/keywords.md",
+  "rust-reference-b17be54--src/macros.md",
+  "rust-reference-b17be54--src/names.md",
+  "rust-reference-b17be54--src/types/function-pointer.md",
+  "rust-reference-b17be54--src/whitespace.md"
+ ],
+ "document_count": 375,
+ "documents": [
+  {
+   "curated_sha256": "1340e01f0ab8687718db75f26200b1f9e8317a3d5249b3435c4c3ffe6fd7b012",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/code.rst",
+   "domain": "programming",
+   "evidence_digest": "8a85a21d9619222fd67f651d7a37ec4adf98d8f3329356d0645fa7d3eb573310",
+   "extracted_sha256": "1340e01f0ab8687718db75f26200b1f9e8317a3d5249b3435c4c3ffe6fd7b012",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "b506cde694de10b079198205b2a73dab6e212f74fc261bfd8e0eb44de1cf75fb",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/collections.abc.rst",
+   "domain": "programming",
+   "evidence_digest": "089e67d4c7acbb2ea962db2677866266824a6ebd276810a28cda89d8d9fb97bb",
+   "extracted_sha256": "b506cde694de10b079198205b2a73dab6e212f74fc261bfd8e0eb44de1cf75fb",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "43f5933cfff4e406f5894def88634fe0f6f47baac128c23d2b3b90cc95ceb9b5",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/configparser.rst",
+   "domain": "programming",
+   "evidence_digest": "2e3a653ba7b2d2e6f1efd68f8277241fcd4f73f5d16c17f7956e0021ff1b9441",
+   "extracted_sha256": "43f5933cfff4e406f5894def88634fe0f6f47baac128c23d2b3b90cc95ceb9b5",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "20e723c069ddb9e63e5aae1ede525f174b3f268650d991db90bdde8d28e86ed2",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/getpass.rst",
+   "domain": "programming",
+   "evidence_digest": "febb71e468c65398f6790af6131d658bda99820ed0d3743386fa1f48e94c023d",
+   "extracted_sha256": "20e723c069ddb9e63e5aae1ede525f174b3f268650d991db90bdde8d28e86ed2",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "7098ab5664f3d9bc2244bbba717bef5fc7ead8ee96cc478c6998694f3d4703b4",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/pyclbr.rst",
+   "domain": "programming",
+   "evidence_digest": "58a3f11c6ef2f21f2eea3efdedc111149b84054e30f96b1098788208aee6919a",
+   "extracted_sha256": "7098ab5664f3d9bc2244bbba717bef5fc7ead8ee96cc478c6998694f3d4703b4",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "04ab1a2cdf011881691860c4680de8511062d7d9e37a2e8a876c5a3fb3da71ea",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/select.rst",
+   "domain": "programming",
+   "evidence_digest": "0fdc4dd2c0a9c14b7d416b19aa969a79592bdb83be140c03e012aa5658475fac",
+   "extracted_sha256": "04ab1a2cdf011881691860c4680de8511062d7d9e37a2e8a876c5a3fb3da71ea",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "12632b3f9524c826d5871a964f4dba0924482b6d41ab98e63e0a0d8446c9c03f",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/selectors.rst",
+   "domain": "programming",
+   "evidence_digest": "5c48cc5acf20737e087536b8fa67068a912f2a4b2132e4c8351214924db50209",
+   "extracted_sha256": "12632b3f9524c826d5871a964f4dba0924482b6d41ab98e63e0a0d8446c9c03f",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "23de6bb18fe7574480634b99c99fd2eb25575aa6388e312f65ad2bb2e02e5cd9",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/stat.rst",
+   "domain": "programming",
+   "evidence_digest": "290fda1034ebccf7c3a1b771dca20c5b26acb4fd7a52dc366b80442646a140a4",
+   "extracted_sha256": "23de6bb18fe7574480634b99c99fd2eb25575aa6388e312f65ad2bb2e02e5cd9",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "70ffcebd6a061fdc3f2a4a755ca2a27892189eef4d9955f1b67966fc49f3b3b6",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/tokenize.rst",
+   "domain": "programming",
+   "evidence_digest": "bd5c4806b7d4ba3a66fc9746a23619f887b36211e972c2af4204461f3c53d91b",
+   "extracted_sha256": "70ffcebd6a061fdc3f2a4a755ca2a27892189eef4d9955f1b67966fc49f3b3b6",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "7bbeb9b464da463ebef61eac79056e1c0028816f9371ef850cc0956c6807f98e",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/warnings.rst",
+   "domain": "programming",
+   "evidence_digest": "a358c4f84e3db9d6fd66cca1710032dbee042e403a6d7f5fd70df5c90f380dec",
+   "extracted_sha256": "7bbeb9b464da463ebef61eac79056e1c0028816f9371ef850cc0956c6807f98e",
+   "must_decide_individually": true,
+   "source_id": "cpython-docs-v3-10-0",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b",
+   "document_id": "django-docs-0db8bf3--docs/_theme/djangodocs/static/fontawesome/LICENSE.txt",
+   "domain": "programming",
+   "evidence_digest": "28c2f79e14f0a055fb1fbfb0049acaa259cf1b945f6f28d55c33afe07418a402",
+   "extracted_sha256": "6de8d0e48e1a0c7ae7584d1b102bf3ead55b45777a8a8042d4c6bc1e27d88e0b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d6ec55a5c396c23792f1986d3ca1a21ed72459b37a6232a4f42e841e2ce7915a",
+   "document_id": "django-docs-0db8bf3--docs/faq/admin.txt",
+   "domain": "programming",
+   "evidence_digest": "1a7c1df201496915954ab6b32d49abcc83d3b0bc46108c121c9dff93f44a490e",
+   "extracted_sha256": "d6ec55a5c396c23792f1986d3ca1a21ed72459b37a6232a4f42e841e2ce7915a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b4e05a63b0cab341a5474f67484bc9af09bd7b515d9801da0a805ddab419ed33",
+   "document_id": "django-docs-0db8bf3--docs/faq/contributing.txt",
+   "domain": "programming",
+   "evidence_digest": "b3975d01400ca9a3bb9e87eb151039aefde062ce3b5b8d0ff43aa2f53f816d0d",
+   "extracted_sha256": "b4e05a63b0cab341a5474f67484bc9af09bd7b515d9801da0a805ddab419ed33",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d6cf6dea1116701f0d722efe410cb02a2b47500d94a8857124e6a3f88e84dc4b",
+   "document_id": "django-docs-0db8bf3--docs/faq/general.txt",
+   "domain": "programming",
+   "evidence_digest": "75274598aa88445d2fca284a53cb51b1d87c63ebb88a19aa6c3719a2280fead7",
+   "extracted_sha256": "d6cf6dea1116701f0d722efe410cb02a2b47500d94a8857124e6a3f88e84dc4b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d3f5f945b2f6da1e23175d464897bb1332fecec57b47a580d8b86482e68f1b95",
+   "document_id": "django-docs-0db8bf3--docs/faq/install.txt",
+   "domain": "programming",
+   "evidence_digest": "b29b044fafefcf88d9b6d92daf7be661ae7f1a3b1e3de9c12e72aac7e5e07548",
+   "extracted_sha256": "d3f5f945b2f6da1e23175d464897bb1332fecec57b47a580d8b86482e68f1b95",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a9218ada9c02411785dc69682b0f19d7acf6f4b2baae9bdb16f31e69354c9f50",
+   "document_id": "django-docs-0db8bf3--docs/faq/models.txt",
+   "domain": "programming",
+   "evidence_digest": "147f84ab0924774117ff140dbee7111200cf74932ba8f35febc26e4832ffd713",
+   "extracted_sha256": "a9218ada9c02411785dc69682b0f19d7acf6f4b2baae9bdb16f31e69354c9f50",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8fd432bc725d855f3875f61fb1840a85b8ba03e0e53f172d35976addb0ffbecf",
+   "document_id": "django-docs-0db8bf3--docs/faq/troubleshooting.txt",
+   "domain": "programming",
+   "evidence_digest": "69e085d658409080c6ba0e1adb1b8882918353315e36558d7932a3beb8d4df17",
+   "extracted_sha256": "8fd432bc725d855f3875f61fb1840a85b8ba03e0e53f172d35976addb0ffbecf",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "2a5ad5d657614e914aa208378bb49efb3524c9449303b5eac179d55ebac6d117",
+   "document_id": "django-docs-0db8bf3--docs/faq/usage.txt",
+   "domain": "programming",
+   "evidence_digest": "25d43745ee02ea04bb2cd884b4da546ff3eb5f04b10b7607c7d65e7fef1735df",
+   "extracted_sha256": "2a5ad5d657614e914aa208378bb49efb3524c9449303b5eac179d55ebac6d117",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "a41bfb58d100aa09b64e1e359edbaabc05084c484f9cb7eef8fea7a8faa6a82a",
+   "document_id": "django-docs-0db8bf3--docs/glossary.txt",
+   "domain": "programming",
+   "evidence_digest": "21236283439c3dd12568e0aa95b76583ad44c785c2e20105a4359e316cfe1522",
+   "extracted_sha256": "a41bfb58d100aa09b64e1e359edbaabc05084c484f9cb7eef8fea7a8faa6a82a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "227c00a923726e0795e1688071debb28a252b670f3f9da8afd0c703c7249a952",
+   "document_id": "django-docs-0db8bf3--docs/howto/auth-remote-user.txt",
+   "domain": "programming",
+   "evidence_digest": "268c8a8e8bf9186828eb04c3aebc139634b9db8261f29fbe3e9ac7eff0e2b833",
+   "extracted_sha256": "227c00a923726e0795e1688071debb28a252b670f3f9da8afd0c703c7249a952",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0c2d812f52c8ae33d818fb2a67f4b90bb5649412cbc076783b2bfe6229e5241b",
+   "document_id": "django-docs-0db8bf3--docs/howto/csrf.txt",
+   "domain": "programming",
+   "evidence_digest": "adf35b62edc6542f332cbf6720c0a02f7d0e00babe7d48a9d3771683fd56a8bb",
+   "extracted_sha256": "0c2d812f52c8ae33d818fb2a67f4b90bb5649412cbc076783b2bfe6229e5241b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "aa7b81c0b4b8d69ca0bdc5d8fec62d18cbbca4f0a64b2902c9223b458a4bae60",
+   "document_id": "django-docs-0db8bf3--docs/howto/custom-file-storage.txt",
+   "domain": "programming",
+   "evidence_digest": "d5c96aaf8bdd9140551657c7fb002939dd3b6450763343cce943fc691e87f46e",
+   "extracted_sha256": "aa7b81c0b4b8d69ca0bdc5d8fec62d18cbbca4f0a64b2902c9223b458a4bae60",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ab5854d2ab9ea11f6e267c24401d4992bc0be373554f65baa81d8570787e894d",
+   "document_id": "django-docs-0db8bf3--docs/howto/custom-lookups.txt",
+   "domain": "programming",
+   "evidence_digest": "273b2e47113699ba03ac04803e08f019b92f7d4821b2b5c41fb771881b23e0d9",
+   "extracted_sha256": "ab5854d2ab9ea11f6e267c24401d4992bc0be373554f65baa81d8570787e894d",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "98de935843385514682e0515236724dc6ecb629f71dc9054257161df9d97f4c1",
+   "document_id": "django-docs-0db8bf3--docs/howto/custom-management-commands.txt",
+   "domain": "programming",
+   "evidence_digest": "1ce89963c0cd08acd28c1c834b90a614b1de40cd18cb688e56ad31b5e107e72e",
+   "extracted_sha256": "98de935843385514682e0515236724dc6ecb629f71dc9054257161df9d97f4c1",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "33d1de754221f7bdc5e958ccfcc7ab98514099f442186d2085102d97932ee353",
+   "document_id": "django-docs-0db8bf3--docs/howto/custom-model-fields.txt",
+   "domain": "programming",
+   "evidence_digest": "413534b16c7788f391c4ddcd5c385334d314ae3cc581e9ac370284f09e9a5eba",
+   "extracted_sha256": "33d1de754221f7bdc5e958ccfcc7ab98514099f442186d2085102d97932ee353",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "01adad15341879a939f0f6a8acc0a085908410071339f1ac5c08130010a02899",
+   "document_id": "django-docs-0db8bf3--docs/howto/custom-template-backend.txt",
+   "domain": "programming",
+   "evidence_digest": "bc0da7f0860351d4036017a97ff34724e1486c03f0942d35f585fdcd1b6f7989",
+   "extracted_sha256": "01adad15341879a939f0f6a8acc0a085908410071339f1ac5c08130010a02899",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "3f980c7e21c66c2a5bf4501f5d72972ea52fb8321f52a1a84ea2414f2a06ffef",
+   "document_id": "django-docs-0db8bf3--docs/howto/custom-template-tags.txt",
+   "domain": "programming",
+   "evidence_digest": "1ea7506dd34bb5a5c6a6ab5f3c975edf646afb07f007ae38a5e120115c662f65",
+   "extracted_sha256": "3f980c7e21c66c2a5bf4501f5d72972ea52fb8321f52a1a84ea2414f2a06ffef",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "47f419100cee2ac81e0ccd8278a2a406ccedeb6ff59db941e28be1993036eeee",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/asgi/daphne.txt",
+   "domain": "programming",
+   "evidence_digest": "696c8c11a75bd68ab228a3ff631e8f64eab8af369a491aeedd7133fc15576480",
+   "extracted_sha256": "47f419100cee2ac81e0ccd8278a2a406ccedeb6ff59db941e28be1993036eeee",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "57d7447123becf761bb933f09f2651ad11ec6fc6de6dab19a4a50b6b8e01526d",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/asgi/hypercorn.txt",
+   "domain": "programming",
+   "evidence_digest": "94fad5dfb74440b962e3a1b12f50bf86c4cdfc80057f36ffe0288e6b5c68d1e3",
+   "extracted_sha256": "57d7447123becf761bb933f09f2651ad11ec6fc6de6dab19a4a50b6b8e01526d",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "985fd105415f3c0d60368af895a586615db4ba1c681f881f74b39d41a0041160",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/asgi/index.txt",
+   "domain": "programming",
+   "evidence_digest": "75642328bbf50b866568f239e1ac92aa660021f2e24e45791e12403a445c3d77",
+   "extracted_sha256": "985fd105415f3c0d60368af895a586615db4ba1c681f881f74b39d41a0041160",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "7d445ed5c0c5ea43c86bde961ae6db914e7f2f3b4315ff5d44096fd431779fde",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/asgi/uvicorn.txt",
+   "domain": "programming",
+   "evidence_digest": "c95574b0eae8dd17b8f32856be37c60bb6222cea5ab7041d7afe10f9cdf250c9",
+   "extracted_sha256": "7d445ed5c0c5ea43c86bde961ae6db914e7f2f3b4315ff5d44096fd431779fde",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c08d24dfb943817e6cbb3dde5f29b2f08f97d64168365caf979b0a2ae00c9196",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/checklist.txt",
+   "domain": "programming",
+   "evidence_digest": "ee734e8c5f2d1726fd07e282cd761e9ae8901a1bb9e3f3f4fecf535f01a94d89",
+   "extracted_sha256": "c08d24dfb943817e6cbb3dde5f29b2f08f97d64168365caf979b0a2ae00c9196",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "df396b1a71710b5bb9b2c55cbc72c114cd248cb38d1af6797db23b1284254217",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/index.txt",
+   "domain": "programming",
+   "evidence_digest": "8ab1e8e7d5c5be05f9c7dcb4980b278d252bbd5fcf965d9a4f1c127a3a1796fd",
+   "extracted_sha256": "df396b1a71710b5bb9b2c55cbc72c114cd248cb38d1af6797db23b1284254217",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "dd057f5a88bd0b0344fb76c9d8fff93b811d200846c41dde917aacaa7143ca71",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/wsgi/apache-auth.txt",
+   "domain": "programming",
+   "evidence_digest": "62125e1a1f99934edbe68056e528b664c0dd17fc2148617e518a9cb35a0d5a89",
+   "extracted_sha256": "dd057f5a88bd0b0344fb76c9d8fff93b811d200846c41dde917aacaa7143ca71",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ce0d235ededf6e336b02ac379ce2a21c488d0e9f93595da26f0ae5ca62341625",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/wsgi/gunicorn.txt",
+   "domain": "programming",
+   "evidence_digest": "856210be61a61d1b8cae1ee621037d3b5f20f9c8f2b36a27329c7312d6ba05da",
+   "extracted_sha256": "ce0d235ededf6e336b02ac379ce2a21c488d0e9f93595da26f0ae5ca62341625",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d49f7b2c4d18675977d17399f6ad09a488b303a18a7b3dfad3776f753367fe41",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/wsgi/index.txt",
+   "domain": "programming",
+   "evidence_digest": "a905f3f679e0e038880acf3b2e3db01329b381b232be80c262f78afc016dd504",
+   "extracted_sha256": "d49f7b2c4d18675977d17399f6ad09a488b303a18a7b3dfad3776f753367fe41",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "50a2707408ac65d62d3e661f0da61f73a2e56d41af7d5a498265b4001bd54a30",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/wsgi/modwsgi.txt",
+   "domain": "programming",
+   "evidence_digest": "95b537b03b98015f9637dd7c79f2ce0e6ffc325861fcc326e90704259c13b5c0",
+   "extracted_sha256": "50a2707408ac65d62d3e661f0da61f73a2e56d41af7d5a498265b4001bd54a30",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "1346c0c09e945bfc2e45dc8bfba732976f9bf379da4f556c3fbdd83f14db751f",
+   "document_id": "django-docs-0db8bf3--docs/howto/deployment/wsgi/uwsgi.txt",
+   "domain": "programming",
+   "evidence_digest": "369797084cd83c907a5b2843c63eeabad635182c1f930dcb281e6ddd42541054",
+   "extracted_sha256": "1346c0c09e945bfc2e45dc8bfba732976f9bf379da4f556c3fbdd83f14db751f",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9f1dfeea0df6e99a05c9ae7bcdcb6f86a1888b64012291ef35d05704b33e7619",
+   "document_id": "django-docs-0db8bf3--docs/howto/error-reporting.txt",
+   "domain": "programming",
+   "evidence_digest": "fca98bcdb4c601d18f2c719a9505a0b6ca09196ec796e0c740b93ed87103aa97",
+   "extracted_sha256": "9f1dfeea0df6e99a05c9ae7bcdcb6f86a1888b64012291ef35d05704b33e7619",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d29963a2ed277dd70e2dcad437288afa019502c40fef396fc72b363d6f424e48",
+   "document_id": "django-docs-0db8bf3--docs/howto/index.txt",
+   "domain": "programming",
+   "evidence_digest": "b08dd52096c5da8e389b8c88ef5051bb5bf1104bf9e9eee11519a1e27925af15",
+   "extracted_sha256": "d29963a2ed277dd70e2dcad437288afa019502c40fef396fc72b363d6f424e48",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "41ea86db253663c940023f5d911c0ca49e4138f86dfccbfd4b53ebb9fe561b23",
+   "document_id": "django-docs-0db8bf3--docs/howto/initial-data.txt",
+   "domain": "programming",
+   "evidence_digest": "778dbfe4db1c90e7f84e1ca220bc8848d92a17bd06e16bac47ad069ba0e648f4",
+   "extracted_sha256": "41ea86db253663c940023f5d911c0ca49e4138f86dfccbfd4b53ebb9fe561b23",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "2db29f7857f94805af8fb7f85ebad845d98631d1e18e31d29720bdb82e955468",
+   "document_id": "django-docs-0db8bf3--docs/howto/legacy-databases.txt",
+   "domain": "programming",
+   "evidence_digest": "14ad0640283727e3c375c90899b9b4235982196d0addb23ca39ae92c121e825f",
+   "extracted_sha256": "2db29f7857f94805af8fb7f85ebad845d98631d1e18e31d29720bdb82e955468",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a97b5ca998ef771dc174e51981f9efcea9b6eb9d1dce0c6c3d61d605cc03c51f",
+   "document_id": "django-docs-0db8bf3--docs/howto/logging.txt",
+   "domain": "programming",
+   "evidence_digest": "6b8ed1e4adae2ae1d4c02ae2db56050f6bda06ad33f5a95a38e916e43cd24ff5",
+   "extracted_sha256": "a97b5ca998ef771dc174e51981f9efcea9b6eb9d1dce0c6c3d61d605cc03c51f",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "049f78be007100b93721857479763fdfbfdad4aaa3382f5e1d1ef0c9d2e402c9",
+   "document_id": "django-docs-0db8bf3--docs/howto/outputting-csv.txt",
+   "domain": "programming",
+   "evidence_digest": "1e4cbded0ab7a7e7611aa153c5b8962f6b27440657080deedb90f0e196f02500",
+   "extracted_sha256": "049f78be007100b93721857479763fdfbfdad4aaa3382f5e1d1ef0c9d2e402c9",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3bbd32b0a07d166e7ae26c9e898e51edf4cbac5359203f2541401b2f28a3e4d2",
+   "document_id": "django-docs-0db8bf3--docs/howto/outputting-pdf.txt",
+   "domain": "programming",
+   "evidence_digest": "3f03e2fe78d6d84b14378f66ef9695a5a903de9116b7c5da4bf15310e00f3333",
+   "extracted_sha256": "3bbd32b0a07d166e7ae26c9e898e51edf4cbac5359203f2541401b2f28a3e4d2",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e93f0da241435a6039e0948edfb59c43c978f089f114190f5a11dbd9dc9aec6a",
+   "document_id": "django-docs-0db8bf3--docs/howto/overriding-templates.txt",
+   "domain": "programming",
+   "evidence_digest": "1c47f88e145594487ffa52c3b5efa91b88701073e79e8cbe926e30352d3c2ca1",
+   "extracted_sha256": "e93f0da241435a6039e0948edfb59c43c978f089f114190f5a11dbd9dc9aec6a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ba3ebb439763a3a9d156b840480ad91f86b4c916de61c50f2cff5b983c4fe53c",
+   "document_id": "django-docs-0db8bf3--docs/howto/static-files/deployment.txt",
+   "domain": "programming",
+   "evidence_digest": "469cf0a3141627968f26753e55a9b76b5f6afc7c99e9ecb410862547635483fa",
+   "extracted_sha256": "ba3ebb439763a3a9d156b840480ad91f86b4c916de61c50f2cff5b983c4fe53c",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "249d3c76b7034a899237214f31e9f3888645fc032b950eea2215e1cb057a8731",
+   "document_id": "django-docs-0db8bf3--docs/howto/static-files/index.txt",
+   "domain": "programming",
+   "evidence_digest": "56e99155772f840251426256a242522a6c45124026626badd0eb764c8329cd97",
+   "extracted_sha256": "249d3c76b7034a899237214f31e9f3888645fc032b950eea2215e1cb057a8731",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "cdd22d613c083351ca2e323694213364672ee11f5fd9a5536e9436107a277f63",
+   "document_id": "django-docs-0db8bf3--docs/howto/upgrade-version.txt",
+   "domain": "programming",
+   "evidence_digest": "7dfd7b1c5799d050f70f627850df7ee53e6b4cba0b856cc7c912e556e2548e54",
+   "extracted_sha256": "cdd22d613c083351ca2e323694213364672ee11f5fd9a5536e9436107a277f63",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9406042244635ee779ee18d2324ee45032797929b434d8caa7847f4d280cb0b6",
+   "document_id": "django-docs-0db8bf3--docs/howto/windows.txt",
+   "domain": "programming",
+   "evidence_digest": "904d7f3b46fda4f20e5d8c83a081389ff437783352ef12b1efea6fb2bb73e215",
+   "extracted_sha256": "9406042244635ee779ee18d2324ee45032797929b434d8caa7847f4d280cb0b6",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "759b0db37d9952a5023c63bbe73d9b87eace985d8e144e4faf99d7665bf17827",
+   "document_id": "django-docs-0db8bf3--docs/howto/writing-migrations.txt",
+   "domain": "programming",
+   "evidence_digest": "5fd6411090d5bab1cbbf1f0375f8232af5a7cd945f0ab91ae6651c07e6d08bbf",
+   "extracted_sha256": "759b0db37d9952a5023c63bbe73d9b87eace985d8e144e4faf99d7665bf17827",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a997a1783ef738269716c4834f3cf31ec39d56d26687d202708ed795e2d767da",
+   "document_id": "django-docs-0db8bf3--docs/index.txt",
+   "domain": "programming",
+   "evidence_digest": "8cadb2adfe5f7cd4bdddeafe21ea456acee62b3cc2b21edb66b71df2d27f807a",
+   "extracted_sha256": "a997a1783ef738269716c4834f3cf31ec39d56d26687d202708ed795e2d767da",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e278c00b9dd6b3cb2b225d82a18fc3dc5dca37f502dbfc2f49ff2e3c77156ad1",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/committing-code.txt",
+   "domain": "programming",
+   "evidence_digest": "a7fb5b2e2ae03b7155b9a0aceb37e571bdaf1924a08bd8788502e2c090cb8d5d",
+   "extracted_sha256": "e278c00b9dd6b3cb2b225d82a18fc3dc5dca37f502dbfc2f49ff2e3c77156ad1",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "19a08902ef7f4a9de4fa8c943be9a8837c3847ac4c21a2a049376db6437d0e73",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/index.txt",
+   "domain": "programming",
+   "evidence_digest": "6e988d0e2fd462f46147173ade5cc7a4d19b301c6b20531e045a4a55d0ec3bbf",
+   "extracted_sha256": "19a08902ef7f4a9de4fa8c943be9a8837c3847ac4c21a2a049376db6437d0e73",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "865659fecd7544d5a682918fea4270f53cd22dc629fbcca0c616096829ac396d",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/localizing.txt",
+   "domain": "programming",
+   "evidence_digest": "82a4cd5567106bd50faa7d2d20e7b25925b1e0641283cfbcb17e6a17a6d01a2d",
+   "extracted_sha256": "865659fecd7544d5a682918fea4270f53cd22dc629fbcca0c616096829ac396d",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f5eb323d462db7dbf979330e5ae9496557324e80df190fbb80689e0547747295",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/new-contributors.txt",
+   "domain": "programming",
+   "evidence_digest": "5ea8ca586e83b06ae5ea1dbc0d90fe108c0c0c0a9ab1c05aab511cccc6583ba4",
+   "extracted_sha256": "f5eb323d462db7dbf979330e5ae9496557324e80df190fbb80689e0547747295",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ce9fab997bc8660c26fb9922de45c13ff24d9140af7fde5012c714a6a7418dd2",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/triaging-tickets.txt",
+   "domain": "programming",
+   "evidence_digest": "e694ee71ceca9785e7411921d9fc85c1c7e367f334d6ca83aaa630c040a6c368",
+   "extracted_sha256": "ce9fab997bc8660c26fb9922de45c13ff24d9140af7fde5012c714a6a7418dd2",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e5d5142fde5d1ca85f9d8de349626ceca6c8d5a3695e3c73dc9adfc61943b54a",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/writing-code/coding-style.txt",
+   "domain": "programming",
+   "evidence_digest": "180d1d3dc4bfd82eb33ec7eb9b440d3456ab101f646358fbc8fd13e229b60541",
+   "extracted_sha256": "e5d5142fde5d1ca85f9d8de349626ceca6c8d5a3695e3c73dc9adfc61943b54a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "fbcd62f92c7aabe32f30dd601a74f9eb83077fca19989e85f42836497643430d",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/writing-code/index.txt",
+   "domain": "programming",
+   "evidence_digest": "a2998b775a9825976e3a7229adda4eb0dc744b66254aec246d2555c7211ef4dd",
+   "extracted_sha256": "fbcd62f92c7aabe32f30dd601a74f9eb83077fca19989e85f42836497643430d",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3346b95c41d3bc96425082b0926a9b03292cf2a1995823e7d8a931123205cde5",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/writing-code/javascript.txt",
+   "domain": "programming",
+   "evidence_digest": "f9335cb905ebbdcb6f363602e1a9ecc67e4f36a0987d13f35987694f0d1a55ea",
+   "extracted_sha256": "3346b95c41d3bc96425082b0926a9b03292cf2a1995823e7d8a931123205cde5",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0edd2e3634d2dba60085d6b7d61c5dc980d831c5a94e96f16d88dfc9441d2b33",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/writing-code/submitting-patches.txt",
+   "domain": "programming",
+   "evidence_digest": "5fe215e641b45d82d96de833ce3bd203a91eaeeb1a1b32e194517010711b2d55",
+   "extracted_sha256": "0edd2e3634d2dba60085d6b7d61c5dc980d831c5a94e96f16d88dfc9441d2b33",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6638c4358b8744d8976673c3b735313dc7c5ff5c4e8a78afe828a97095fe47c2",
+   "document_id": "django-docs-0db8bf3--docs/internals/contributing/writing-code/unit-tests.txt",
+   "domain": "programming",
+   "evidence_digest": "633d69d792087f70f6365eb0fed0ef1229e05ec29891c4ea1ec6d6544b2a276c",
+   "extracted_sha256": "6638c4358b8744d8976673c3b735313dc7c5ff5c4e8a78afe828a97095fe47c2",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "30a880a1dbefae9a5fa35c8a735021b7c88729712f264c1aa6e6640c562d1190",
+   "document_id": "django-docs-0db8bf3--docs/internals/deprecation.txt",
+   "domain": "programming",
+   "evidence_digest": "a658bf97e9f8b224064c7458fa13369cc091387025a17f083a1cb9470a53e760",
+   "extracted_sha256": "30a880a1dbefae9a5fa35c8a735021b7c88729712f264c1aa6e6640c562d1190",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "0a6c89756b4b87c8f1814b8745c23ad101a789411c0b2ba1f92df2884a03cc38",
+   "document_id": "django-docs-0db8bf3--docs/internals/git.txt",
+   "domain": "programming",
+   "evidence_digest": "c6205f777f6018f9439b0044b882602e89f89c57b68433162a44c9c803ca6f06",
+   "extracted_sha256": "0a6c89756b4b87c8f1814b8745c23ad101a789411c0b2ba1f92df2884a03cc38",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "cb7c592d9d787a2c9011be9d097d41d77cc5fbcb1a7303283c757e41113d7494",
+   "document_id": "django-docs-0db8bf3--docs/internals/organization.txt",
+   "domain": "programming",
+   "evidence_digest": "6941b3a8ec46e1d0ab4f2ac83e393bddf3ad96ff52afd094ece7311f78c5227e",
+   "extracted_sha256": "cb7c592d9d787a2c9011be9d097d41d77cc5fbcb1a7303283c757e41113d7494",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "a3c10b70ef410c28fb2f279ac8d47a70b7d53efbc5183cd58cca62a1cc1019cc",
+   "document_id": "django-docs-0db8bf3--docs/internals/release-process.txt",
+   "domain": "programming",
+   "evidence_digest": "fcb65148ac25407a272fbb8191fa240c9de25759aefe0019b5f591926399b8cf",
+   "extracted_sha256": "a3c10b70ef410c28fb2f279ac8d47a70b7d53efbc5183cd58cca62a1cc1019cc",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6d6d1049451b295432e023d5872d18a97e870fa6d8722e0c76538290fe202b72",
+   "document_id": "django-docs-0db8bf3--docs/intro/contributing.txt",
+   "domain": "programming",
+   "evidence_digest": "f390fe5b0324952c781139b2d20b3b9a116c3ef64f2d637b2dbcb00c10be705e",
+   "extracted_sha256": "6d6d1049451b295432e023d5872d18a97e870fa6d8722e0c76538290fe202b72",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "b8bb5c2b4ba6b8a9e35a12352edf743eae5f66665a2ae2d1f803af909afd5251",
+   "document_id": "django-docs-0db8bf3--docs/intro/index.txt",
+   "domain": "programming",
+   "evidence_digest": "4cac772a28245793ceef095cefec127277a5ef0ec7899113ae10c00f4ab86bee",
+   "extracted_sha256": "b8bb5c2b4ba6b8a9e35a12352edf743eae5f66665a2ae2d1f803af909afd5251",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3941c279d16cfa2a29d1a70e70448fb921ffa2b357f829b0b1cb6ee823d082bd",
+   "document_id": "django-docs-0db8bf3--docs/intro/install.txt",
+   "domain": "programming",
+   "evidence_digest": "0d74943a7bd7010022fbc4f723e8eec4774a1fb4482a7fb920df22f73345883e",
+   "extracted_sha256": "3941c279d16cfa2a29d1a70e70448fb921ffa2b357f829b0b1cb6ee823d082bd",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b9eb7ca0353e98d33447e9e02b62423f03b19cd9cbe76960cf7a15291b342310",
+   "document_id": "django-docs-0db8bf3--docs/intro/overview.txt",
+   "domain": "programming",
+   "evidence_digest": "657e1ebb66261d4f82f6bd09a64de5c620146710b7a827662819a8976e9d0641",
+   "extracted_sha256": "b9eb7ca0353e98d33447e9e02b62423f03b19cd9cbe76960cf7a15291b342310",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "a3c7c53e76349a101136a4a9759195a12a0fde5498caf30f84edddbdeb50e17b",
+   "document_id": "django-docs-0db8bf3--docs/intro/tutorial01.txt",
+   "domain": "programming",
+   "evidence_digest": "94ac83b2e36f1a3fb9697033c87391aed142c004e20cfac78852f1a6e7fd98d4",
+   "extracted_sha256": "a3c7c53e76349a101136a4a9759195a12a0fde5498caf30f84edddbdeb50e17b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "77dbc005019935ed0fd03a88f3ba2641bbe1b0c94aa547fb6e515343d7520f1c",
+   "document_id": "django-docs-0db8bf3--docs/intro/tutorial03.txt",
+   "domain": "programming",
+   "evidence_digest": "93f87b0b52c16f294cc437858db01a63a39e2c55d158859cfb940629962640ff",
+   "extracted_sha256": "77dbc005019935ed0fd03a88f3ba2641bbe1b0c94aa547fb6e515343d7520f1c",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3dc8eada8e8104fcf4b2938d233a742fd6090e9e05f0306bea0130ac4c0dc842",
+   "document_id": "django-docs-0db8bf3--docs/intro/tutorial04.txt",
+   "domain": "programming",
+   "evidence_digest": "3c1e9b8403913e79afb4fd3b257087520971ee4966e1f316aaa78a9c99885bc0",
+   "extracted_sha256": "3dc8eada8e8104fcf4b2938d233a742fd6090e9e05f0306bea0130ac4c0dc842",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "88df318a97d4c727f60fdb0fae1feea4ee9f32ec603824d914ad477ac79b7f7a",
+   "document_id": "django-docs-0db8bf3--docs/intro/tutorial05.txt",
+   "domain": "programming",
+   "evidence_digest": "1fe166a320f7dc2b58a84be789879e7989375db9e17a17bd96f3c5a6030ebad1",
+   "extracted_sha256": "88df318a97d4c727f60fdb0fae1feea4ee9f32ec603824d914ad477ac79b7f7a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "5a0a571432fb6fe292abb46f48cd54017ca92180629559693d0d24588d7ecb04",
+   "document_id": "django-docs-0db8bf3--docs/intro/tutorial06.txt",
+   "domain": "programming",
+   "evidence_digest": "d21f4436d07560ee53a89a5e78386991eaeb183668c35dfd9ef7b9f7041b55a4",
+   "extracted_sha256": "5a0a571432fb6fe292abb46f48cd54017ca92180629559693d0d24588d7ecb04",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8564cfdba98edbc3d90c3b2d42d40ed92702d1b55000736a26b167cda07bedbb",
+   "document_id": "django-docs-0db8bf3--docs/intro/tutorial07.txt",
+   "domain": "programming",
+   "evidence_digest": "8432b9f4eb132a8c18984115a4721748230eddb12e45fb2a8d2dbfbcd250d005",
+   "extracted_sha256": "8564cfdba98edbc3d90c3b2d42d40ed92702d1b55000736a26b167cda07bedbb",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "dca18a5e51023c893c365b904d7c8daa65790de36732c76f5c1857628483ce31",
+   "document_id": "django-docs-0db8bf3--docs/intro/whatsnext.txt",
+   "domain": "programming",
+   "evidence_digest": "9494ab1b063de7f1a3ce300bd5ad47ef9843b331a877bda27b6d9f2873fac1c1",
+   "extracted_sha256": "dca18a5e51023c893c365b904d7c8daa65790de36732c76f5c1857628483ce31",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8bce4c17878179a951e9af94b9075d71432e57fa34f263023bb9d8a78258fa96",
+   "document_id": "django-docs-0db8bf3--docs/misc/api-stability.txt",
+   "domain": "programming",
+   "evidence_digest": "6f9afe3a53fc19fe49097877140efb51af99f0f31c5ca586f6459681a08f9967",
+   "extracted_sha256": "8bce4c17878179a951e9af94b9075d71432e57fa34f263023bb9d8a78258fa96",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c584fbf1c9ddcbdfa64d03735d5b30ef124b8f15a74ab39e909bd74bf21ebd33",
+   "document_id": "django-docs-0db8bf3--docs/misc/design-philosophies.txt",
+   "domain": "programming",
+   "evidence_digest": "ed486deda986eb137a16e51361b60764543ca8510f1cbd3e9dd09e16d1bc828d",
+   "extracted_sha256": "c584fbf1c9ddcbdfa64d03735d5b30ef124b8f15a74ab39e909bd74bf21ebd33",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b5aa1131d04f480df69c6b4a36939b9d83bcdc7856d6698f9f8ccf4642599fa9",
+   "document_id": "django-docs-0db8bf3--docs/misc/distributions.txt",
+   "domain": "programming",
+   "evidence_digest": "164d64b2def5df482637166f8e6a21bd507b546c520046833efc58b0feb50bd7",
+   "extracted_sha256": "b5aa1131d04f480df69c6b4a36939b9d83bcdc7856d6698f9f8ccf4642599fa9",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "5ad815f427e47fff39479312ef1e7d6fed12f30013917deb46a11694a2c530fb",
+   "document_id": "django-docs-0db8bf3--docs/ref/applications.txt",
+   "domain": "programming",
+   "evidence_digest": "fd12d149ab61cedac2961b98dca62dd37e0be1f60a1c31e40ce61ca8e6447480",
+   "extracted_sha256": "5ad815f427e47fff39479312ef1e7d6fed12f30013917deb46a11694a2c530fb",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c254d1e9d9fb0d3cf7cd1747a4cb365f32dc06c4ba37793921f6b7e1bd291035",
+   "document_id": "django-docs-0db8bf3--docs/ref/checks.txt",
+   "domain": "programming",
+   "evidence_digest": "07032db70c6b43790b04a9057709abca1a2503fb86ec558e4cf49cc45101046d",
+   "extracted_sha256": "c254d1e9d9fb0d3cf7cd1747a4cb365f32dc06c4ba37793921f6b7e1bd291035",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "2487558dc4bc40dfed4082911e237f33172e9bc0469a32046b8d46d4a0485fb0",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/base.txt",
+   "domain": "programming",
+   "evidence_digest": "d37bb7afdaf05678bd3effc74651c840b51133bae9b1c904870fae1d57ea9a0a",
+   "extracted_sha256": "2487558dc4bc40dfed4082911e237f33172e9bc0469a32046b8d46d4a0485fb0",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "4d8b1cc3dd8b1ed11e2035cd229882fc6aa1c02fcbb5887e4ac81b0e64da9f18",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/index.txt",
+   "domain": "programming",
+   "evidence_digest": "1bc843dc22471f996baf730bf47334ba8263df3be2927a8429cbe09b94fdb8aa",
+   "extracted_sha256": "4d8b1cc3dd8b1ed11e2035cd229882fc6aa1c02fcbb5887e4ac81b0e64da9f18",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c10e00874891eb403bd29d77bdd0c370a19beb80b0b5155fb0702f9ee385663c",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/mixins-date-based.txt",
+   "domain": "programming",
+   "evidence_digest": "cf57217e8ec9c5ef1025348c5d669cbd07fb3b0797433a886fd78343ec3163a9",
+   "extracted_sha256": "c10e00874891eb403bd29d77bdd0c370a19beb80b0b5155fb0702f9ee385663c",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f21ab58233ac18c8ead9ea0673adf7e46d20329a0d0dc280e1818b9e0f188a0c",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/mixins-editing.txt",
+   "domain": "programming",
+   "evidence_digest": "c199ea21143216bc905ab0c2743ca2a15ef868914ea5476717308425f2f57143",
+   "extracted_sha256": "f21ab58233ac18c8ead9ea0673adf7e46d20329a0d0dc280e1818b9e0f188a0c",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "69cfc1dcc332110f718f99ac3f25078f32c3affedeb00dc3527f829823ff4235",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/mixins-multiple-object.txt",
+   "domain": "programming",
+   "evidence_digest": "c7165cef3cc038d486ac81ec61f3d8fc3f62fb1d06e1c41f0a9c254e02fb2ba4",
+   "extracted_sha256": "69cfc1dcc332110f718f99ac3f25078f32c3affedeb00dc3527f829823ff4235",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "405e444d596c85b5d73ef803ca331a0e13e643c7607d019a4aacd7e326762915",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/mixins-simple.txt",
+   "domain": "programming",
+   "evidence_digest": "37e0b2e38f74d3801b17024116ad51b4989143aa438f100b5b9b88c30729c2d6",
+   "extracted_sha256": "405e444d596c85b5d73ef803ca331a0e13e643c7607d019a4aacd7e326762915",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8f97091e76e464ca218ca64a84987fdf65d87110010715a1920cc464b5b96170",
+   "document_id": "django-docs-0db8bf3--docs/ref/class-based-views/mixins-single-object.txt",
+   "domain": "programming",
+   "evidence_digest": "298c89cd5ff4b176d442407de8dc6188ade18902ca8a6997c662f1e4aebdac19",
+   "extracted_sha256": "8f97091e76e464ca218ca64a84987fdf65d87110010715a1920cc464b5b96170",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3911bcb66c7ef010a504b1c3e4f3fffd15d1acd99bb9deed13b8f501e61939df",
+   "document_id": "django-docs-0db8bf3--docs/ref/clickjacking.txt",
+   "domain": "programming",
+   "evidence_digest": "771194583dd05ab9f00aad40b707ce6d0c25810adacd07563db37ac0e0ecd468",
+   "extracted_sha256": "3911bcb66c7ef010a504b1c3e4f3fffd15d1acd99bb9deed13b8f501e61939df",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0efb868ea4c771028ec60769afc34f2a3cc5dcc42275e5df5ef44edb948fc947",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/admin/actions.txt",
+   "domain": "programming",
+   "evidence_digest": "e3f4817657847b5a5b930f94b725108d5b9625f1be5b607218737672add5a50f",
+   "extracted_sha256": "0efb868ea4c771028ec60769afc34f2a3cc5dcc42275e5df5ef44edb948fc947",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "96d6b0c7406cf961cbd34befbb647ae6eff50c1aa458938c963dde63a16d2a6e",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/admin/admindocs.txt",
+   "domain": "programming",
+   "evidence_digest": "8eb244fff5c6e405f731c88965f4518efdc10f0c7a31e988b1adb8b675a0ccba",
+   "extracted_sha256": "96d6b0c7406cf961cbd34befbb647ae6eff50c1aa458938c963dde63a16d2a6e",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3be5e4ecc80e1425dfd925b0695f31066674acfea4d9ac6b6c9b5001630d80ee",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/admin/filters.txt",
+   "domain": "programming",
+   "evidence_digest": "5eb0d562b699aafe9c60c2cdf54e9a9d4c07009662340474ab8084874108f226",
+   "extracted_sha256": "3be5e4ecc80e1425dfd925b0695f31066674acfea4d9ac6b6c9b5001630d80ee",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c0d78ddd9ff343ae0ad00db84edc02ef4d258ad2bbf6a8aa9e6977641532c1c4",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/admin/javascript.txt",
+   "domain": "programming",
+   "evidence_digest": "795920ffdcdb14df111b55f5aa48ac24058733649e57d20da86e8942b184d8ac",
+   "extracted_sha256": "c0d78ddd9ff343ae0ad00db84edc02ef4d258ad2bbf6a8aa9e6977641532c1c4",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3c9c8cdf5462ebd49ad04d4e3896159e39c68a0647361cf346b97dbc5e7be5fe",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/auth.txt",
+   "domain": "programming",
+   "evidence_digest": "46526de3909c350476bd932bf2ed2888869ea2f64bab886c311bd40bd6d45189",
+   "extracted_sha256": "3c9c8cdf5462ebd49ad04d4e3896159e39c68a0647361cf346b97dbc5e7be5fe",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8607a85e65f1f3baba27d962da47703aece2281dc9c1c5ea2c82ef75b63d0737",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/contenttypes.txt",
+   "domain": "programming",
+   "evidence_digest": "3a438693e76d20e58b67f906eb5910c68cb91a21ceafa24ce8faee8dbf37d9ea",
+   "extracted_sha256": "8607a85e65f1f3baba27d962da47703aece2281dc9c1c5ea2c82ef75b63d0737",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b2cc7c0cabee4f33d9541284c6c99345837d39bab9ac73ac3631bb4d6029fc77",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/flatpages.txt",
+   "domain": "programming",
+   "evidence_digest": "1f014a88ef7134651e43637b79e053ea926f261d63702f4d78d72fbe3c68777e",
+   "extracted_sha256": "b2cc7c0cabee4f33d9541284c6c99345837d39bab9ac73ac3631bb4d6029fc77",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "15f10092304e7dbb135cb74a85bef41a748a1f1e57c1a68ce7b2cd1704557bbb",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/admin.txt",
+   "domain": "programming",
+   "evidence_digest": "75b773b3ccbf311bb7114ee91d1193565cb082a702e122f50d7a395857eb1cfb",
+   "extracted_sha256": "15f10092304e7dbb135cb74a85bef41a748a1f1e57c1a68ce7b2cd1704557bbb",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "624dac9785210f41c06a1f9943c2f5d07a959e66774ce7d1727a2685426ada3f",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/commands.txt",
+   "domain": "programming",
+   "evidence_digest": "d5975b233838d551b03133efa613772a5de66511e59745df98b0208888f28b54",
+   "extracted_sha256": "624dac9785210f41c06a1f9943c2f5d07a959e66774ce7d1727a2685426ada3f",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f25c7380f3c4b4287961d1cc22b2edca12186b604adb2969d33492bcaac44108",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/db-api.txt",
+   "domain": "programming",
+   "evidence_digest": "22da6675468d08dc239c6d8e9ad021ce96f7edce0cdc79d38bc3adddaba89a5a",
+   "extracted_sha256": "f25c7380f3c4b4287961d1cc22b2edca12186b604adb2969d33492bcaac44108",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "56dada999d6153d56465876fa394f365989db00c4d5bb3b4b93ce3f8070cb365",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/deployment.txt",
+   "domain": "programming",
+   "evidence_digest": "67d50796be820ed3152c25962c75967591b1b36f4bd1693559f422d47cd32346",
+   "extracted_sha256": "56dada999d6153d56465876fa394f365989db00c4d5bb3b4b93ce3f8070cb365",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "1842904baa8bb1e468f10ed896b5b6440c2064b086afa60ef3134e5221a712ca",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/feeds.txt",
+   "domain": "programming",
+   "evidence_digest": "ccc6dc4721e3152f2a2290150331717541cd21fb08d9bbd7582f72e8a05e0341",
+   "extracted_sha256": "1842904baa8bb1e468f10ed896b5b6440c2064b086afa60ef3134e5221a712ca",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "e36b2726016b4bc439eae1e0e7f4a6e4d8079b9c3b2963d3f7a2a0e5e2736e8d",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/forms-api.txt",
+   "domain": "programming",
+   "evidence_digest": "f8cc2d5567e463462b95b1bc4898867fde7463731810557d08eb765c14a981a6",
+   "extracted_sha256": "e36b2726016b4bc439eae1e0e7f4a6e4d8079b9c3b2963d3f7a2a0e5e2736e8d",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "62f469fa7c9d5d83bea79f3afa2bf2bace58b70866a57b372e6997f64c119214",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/functions.txt",
+   "domain": "programming",
+   "evidence_digest": "66c22671860b73ee0edf4b853b588a693a7795c70edbe4ab7cb68472e25c7e13",
+   "extracted_sha256": "62f469fa7c9d5d83bea79f3afa2bf2bace58b70866a57b372e6997f64c119214",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "4f97f176645cce747a36a92ae71c6726c094d1d4b2fc26b599bc34ebc3129065",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/gdal.txt",
+   "domain": "programming",
+   "evidence_digest": "86f83ee471f06b85a18da8e86900ed580371069e9fd778ad8dac6f374fb41aa4",
+   "extracted_sha256": "4f97f176645cce747a36a92ae71c6726c094d1d4b2fc26b599bc34ebc3129065",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "40fb8ae6c28247672033b55c83b1bc0e93f40b5e80affc9be2152758191b52de",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/geoip2.txt",
+   "domain": "programming",
+   "evidence_digest": "9449d7577d0fc5b0d3b6e7e355a42d222f50af7129111a0741a85c07f140ccad",
+   "extracted_sha256": "40fb8ae6c28247672033b55c83b1bc0e93f40b5e80affc9be2152758191b52de",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "1e166931e34f8193899a2d6bd65eb9970ac1df5554f88fb37e3d65d3cc0c5924",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/geos.txt",
+   "domain": "programming",
+   "evidence_digest": "d973e8a58ebdd3fa411538704571891c03ba6e4d92e275910ca7a9f1a379900a",
+   "extracted_sha256": "1e166931e34f8193899a2d6bd65eb9970ac1df5554f88fb37e3d65d3cc0c5924",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "cc7129f5d0e6315a0d8d5a2ab5d020dbb041b0961dde59a794b421e241020b96",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/install/geolibs.txt",
+   "domain": "programming",
+   "evidence_digest": "b63cb114eba370c155b33c544001df0e69f0b2c4cfd491df77b07cf2c3a2072f",
+   "extracted_sha256": "cc7129f5d0e6315a0d8d5a2ab5d020dbb041b0961dde59a794b421e241020b96",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6ac6fda4fc1efd85d65ae374afbdaa2237f7ac7865a85c53f357b0fe6722a577",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/install/index.txt",
+   "domain": "programming",
+   "evidence_digest": "d4fb79a7d4101156d96a4a0ba09984df7a026d27bff5b7b3e3cd599b9543af57",
+   "extracted_sha256": "6ac6fda4fc1efd85d65ae374afbdaa2237f7ac7865a85c53f357b0fe6722a577",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "2db17c21223cfc2d3dd728a413e9509a08c8ec69b8b1e4f6ef1e6222aa54a0ca",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/install/postgis.txt",
+   "domain": "programming",
+   "evidence_digest": "114915d0a22e46078025fa9a1e36d3188d113c86fc394a155cb5aa0b2647f207",
+   "extracted_sha256": "2db17c21223cfc2d3dd728a413e9509a08c8ec69b8b1e4f6ef1e6222aa54a0ca",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "4dce58ecb92a7b36cbed9b79fb52d770c39fd8a215834990def52796115d4f2c",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/install/spatialite.txt",
+   "domain": "programming",
+   "evidence_digest": "5aa7bca6f376c93dd1eaaaf1140f446b244534af68df830fdde1055ac9d45674",
+   "extracted_sha256": "4dce58ecb92a7b36cbed9b79fb52d770c39fd8a215834990def52796115d4f2c",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "7896c2bbb71f3d3b5ec191a50e2623bc7f2f60c57e0eff2f7945a99a6341b366",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/layermapping.txt",
+   "domain": "programming",
+   "evidence_digest": "5e90804fe4f0fa036da9b7f18c90bec3d74b2828223964fed079fea4538907bc",
+   "extracted_sha256": "7896c2bbb71f3d3b5ec191a50e2623bc7f2f60c57e0eff2f7945a99a6341b366",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "809f0cef65d167eb7da605b5c9937ae55056330221e27cbd682a2d28052fe9fc",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/measure.txt",
+   "domain": "programming",
+   "evidence_digest": "836093c6f9ccc5ab618fa6beaa3686639bd03c2485ee11b7042f5d800558cc8b",
+   "extracted_sha256": "809f0cef65d167eb7da605b5c9937ae55056330221e27cbd682a2d28052fe9fc",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8b4b16f2e2e0df75866daef85a394d26ef5211341c74b7786081a38c15f666f1",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/model-api.txt",
+   "domain": "programming",
+   "evidence_digest": "225938a7bd11ad1e05b34122a42ed6952305b540befbbfc29879016c2c4bc972",
+   "extracted_sha256": "8b4b16f2e2e0df75866daef85a394d26ef5211341c74b7786081a38c15f666f1",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "604171bdef2165c5335eeeec97ffd18cffb667bfe24b6b496875ea5c271c143a",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/serializers.txt",
+   "domain": "programming",
+   "evidence_digest": "33c32562a91a6adf90ad511806b1152c05f2e442fb9d3cea2e29b0847485e6ed",
+   "extracted_sha256": "604171bdef2165c5335eeeec97ffd18cffb667bfe24b6b496875ea5c271c143a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "39ac9ae5679f877a1623461ecb6554f21e6ea2eedd1e560042a0ce62f6b20619",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/testing.txt",
+   "domain": "programming",
+   "evidence_digest": "f0cc261f2c7f673eff3ebc62e4545d2e3c79422643780aa9a0f63705a8854c65",
+   "extracted_sha256": "39ac9ae5679f877a1623461ecb6554f21e6ea2eedd1e560042a0ce62f6b20619",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "2e54f461ddee60463aa10df4898f17c6201287a4dc528a812423913727236fb0",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/gis/tutorial.txt",
+   "domain": "programming",
+   "evidence_digest": "05960edcf89b83681150289e6863b8064280e29ccbdf2364e9c6b0609cbafd2f",
+   "extracted_sha256": "2e54f461ddee60463aa10df4898f17c6201287a4dc528a812423913727236fb0",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9dfa6e9409ac62ab317fc82d9df7478cf9700038cf48ffa7ba78f5f9ee6ea92b",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/humanize.txt",
+   "domain": "programming",
+   "evidence_digest": "5c5a02164a7c7dd8e97c569bd44bfac9de4301b0b3c47a8ce9bbf933d1f692d1",
+   "extracted_sha256": "9dfa6e9409ac62ab317fc82d9df7478cf9700038cf48ffa7ba78f5f9ee6ea92b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "21a8081b45be716b864d5ab88ec5e332c9c4079c1afee2791d65cea89bcf4d11",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/index.txt",
+   "domain": "programming",
+   "evidence_digest": "2a0ea158fd2e598b1883d4c753d4a19142f5ab575ddcbaec3c87e60dc2a9c15f",
+   "extracted_sha256": "21a8081b45be716b864d5ab88ec5e332c9c4079c1afee2791d65cea89bcf4d11",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "fcac2425602e2be8856defb3fe8c8f419b8e94dd358b276f1185e8213f44e921",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/messages.txt",
+   "domain": "programming",
+   "evidence_digest": "7d2503e0aaeb5a4abf61fa6088818a77e692738fb755e0c0c0c4ae0253a7aa04",
+   "extracted_sha256": "fcac2425602e2be8856defb3fe8c8f419b8e94dd358b276f1185e8213f44e921",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "21960b3d5a37bde902d268c9bc1ef53c97c407d5da55025bccb64960ea404131",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/aggregates.txt",
+   "domain": "programming",
+   "evidence_digest": "2b1961e606a6e1f43488f7d582e7379cc9baf45ef07d31ba35a39de0bbc831e3",
+   "extracted_sha256": "21960b3d5a37bde902d268c9bc1ef53c97c407d5da55025bccb64960ea404131",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c0ffe3fcb13f21bf66ac75fc6e079ded7889a47abd187c8df61e5a2f8ae39b75",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/constraints.txt",
+   "domain": "programming",
+   "evidence_digest": "8141cbfc95c0c80b5fa6a0195f2cd7801b4bef9893c942ef101f0a934d117904",
+   "extracted_sha256": "c0ffe3fcb13f21bf66ac75fc6e079ded7889a47abd187c8df61e5a2f8ae39b75",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9a149a712304c306f41305d5602deb8db38b4de0b6a921d7e676f4899d0207bf",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/expressions.txt",
+   "domain": "programming",
+   "evidence_digest": "1a8bb390588dbd21468cff3935823cf92e8cc6c6fdc92fcd901359d307b2b496",
+   "extracted_sha256": "9a149a712304c306f41305d5602deb8db38b4de0b6a921d7e676f4899d0207bf",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "7006a3e651932531b414546bdda323a8d61c026900762de4a6b4e0f417a1c79f",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/fields.txt",
+   "domain": "programming",
+   "evidence_digest": "3f9add1c4ca9c952d08781c5a910b006204011d3e11702d3f307e1689e1bbb50",
+   "extracted_sha256": "7006a3e651932531b414546bdda323a8d61c026900762de4a6b4e0f417a1c79f",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "cec2a807b1a5ab8213056e498cc315715afe25ae62ae60c172d160e24b28e7b6",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/forms.txt",
+   "domain": "programming",
+   "evidence_digest": "69063b20cc317ad1f04f341d0d8ef3953dcb60ac52579c30dfd2b0b7af973ecb",
+   "extracted_sha256": "cec2a807b1a5ab8213056e498cc315715afe25ae62ae60c172d160e24b28e7b6",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "bca1a29b5354bc07f601e4b97127db4ec8290f5db5f6835a485b0d1eb085a92a",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/functions.txt",
+   "domain": "programming",
+   "evidence_digest": "b9e5c6c64a55e4373c9e23da787b8ace6d9f619d68b260045fc72704b0af6ab8",
+   "extracted_sha256": "bca1a29b5354bc07f601e4b97127db4ec8290f5db5f6835a485b0d1eb085a92a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "24d46ca548a4ab760db2fe9b2935b5c36741e29033bc334c31e36c2083806545",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/index.txt",
+   "domain": "programming",
+   "evidence_digest": "7d1b2d71df932526b62d19b26ca8035c72cdcd926afab3cf42eeaf822707f3b8",
+   "extracted_sha256": "24d46ca548a4ab760db2fe9b2935b5c36741e29033bc334c31e36c2083806545",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "efa7fc0979b15fa2d24a94481f6e78c83582cee596cea336312e80b61e47b6d6",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/indexes.txt",
+   "domain": "programming",
+   "evidence_digest": "7b4af88de40c70c9859e303d6fe5fa2f7a823f46edd8392e8512e4f654e92d42",
+   "extracted_sha256": "efa7fc0979b15fa2d24a94481f6e78c83582cee596cea336312e80b61e47b6d6",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b789ae19785bf044c7eda5d6d4c26ffe17eb26903828f4f0538d1a565d53f1ec",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/lookups.txt",
+   "domain": "programming",
+   "evidence_digest": "56efa3bcc64945d6dddc33eac82651cc3670c8f696482f0b446ecd79a5581061",
+   "extracted_sha256": "b789ae19785bf044c7eda5d6d4c26ffe17eb26903828f4f0538d1a565d53f1ec",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d06d88a7f5aa52ae2a46c3197577bbe46162524a32a7e6b1a59b7c09b7168aa1",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/operations.txt",
+   "domain": "programming",
+   "evidence_digest": "24d51e38fa5243d46a61aad712374acda9a44439268ec52b8a9c2be23666db81",
+   "extracted_sha256": "d06d88a7f5aa52ae2a46c3197577bbe46162524a32a7e6b1a59b7c09b7168aa1",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "666230d9b24f1b6aaf26715800851261178d87972b64b14d4bc53172a6a56668",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/search.txt",
+   "domain": "programming",
+   "evidence_digest": "6f458c0072fac16e8680a2cd48b1bb30eeef1a907b10ea3a32ff0a24ad9bee0f",
+   "extracted_sha256": "666230d9b24f1b6aaf26715800851261178d87972b64b14d4bc53172a6a56668",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ff93ac678c240a3475d45759c126189ea5344af4b880a6bac3ad1fa51ebc38c2",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/postgres/validators.txt",
+   "domain": "programming",
+   "evidence_digest": "071c820b1add046123148b062d13145fcd4f34301e73c888100433a43ef05d5c",
+   "extracted_sha256": "ff93ac678c240a3475d45759c126189ea5344af4b880a6bac3ad1fa51ebc38c2",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "cd9fc116dcf2eff7e7fb92ab109ae2a79ff7e41b8dbffed01f25733eff41c560",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/redirects.txt",
+   "domain": "programming",
+   "evidence_digest": "ff83031556e68f031f3a24cefc7d7255d6486b36ee4401a820b98d7395a95c67",
+   "extracted_sha256": "cd9fc116dcf2eff7e7fb92ab109ae2a79ff7e41b8dbffed01f25733eff41c560",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ea0db76beb7c6f6b201cba51eb6d6281c4151765fbc79d0c0a67dfb5afcc9ac8",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/sitemaps.txt",
+   "domain": "programming",
+   "evidence_digest": "59d10791e1c53f2ba6a5a9f7da35a89ba97a6b7015c80968333569178abc5cae",
+   "extracted_sha256": "ea0db76beb7c6f6b201cba51eb6d6281c4151765fbc79d0c0a67dfb5afcc9ac8",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "5550728f660f244f80c05a0950c49e2b88c1da5a8e47f9761e67104faf26871e",
+   "document_id": "django-docs-0db8bf3--docs/ref/contrib/staticfiles.txt",
+   "domain": "programming",
+   "evidence_digest": "9eac275abdf72f0ab94b941db67c490902d95cb6f22c7b5c97bd08c3cdd64590",
+   "extracted_sha256": "5550728f660f244f80c05a0950c49e2b88c1da5a8e47f9761e67104faf26871e",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e6786abd92de2d1575cb1292b6596937f87a76ae0d5d275a0dc77a51c16ddf0a",
+   "document_id": "django-docs-0db8bf3--docs/ref/csrf.txt",
+   "domain": "programming",
+   "evidence_digest": "b1e32b30c01309277e8948e8c28ac59e982c5cfeae45a2b962edfd28672b3dba",
+   "extracted_sha256": "e6786abd92de2d1575cb1292b6596937f87a76ae0d5d275a0dc77a51c16ddf0a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ebefeccd38596b9a4c7dc223e4b7471106b30b7beaed77b1ae099979540e5117",
+   "document_id": "django-docs-0db8bf3--docs/ref/databases.txt",
+   "domain": "programming",
+   "evidence_digest": "8cf95475af88ac07fe21a4fdff13587c44dc7d949806a90dac7f1eeb1ea6bd60",
+   "extracted_sha256": "ebefeccd38596b9a4c7dc223e4b7471106b30b7beaed77b1ae099979540e5117",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "949f3a6259fc9256fae5b3aa93007778c07d1fabef791a8e8fc4ac2f0504cd6d",
+   "document_id": "django-docs-0db8bf3--docs/ref/exceptions.txt",
+   "domain": "programming",
+   "evidence_digest": "6bf40669f68700f686fece307796668ebd9134e012fde27d087888749ef00839",
+   "extracted_sha256": "949f3a6259fc9256fae5b3aa93007778c07d1fabef791a8e8fc4ac2f0504cd6d",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "7e4b099bf1644f67b13c7439d59c7b0e8ed616a3ec5a1cb6f1dcf955a1e36f4d",
+   "document_id": "django-docs-0db8bf3--docs/ref/files/file.txt",
+   "domain": "programming",
+   "evidence_digest": "1e0639672a8b2718fc282fe86dfa67ea447bd8a5fb0d1e7e118d2ddae933d0e6",
+   "extracted_sha256": "7e4b099bf1644f67b13c7439d59c7b0e8ed616a3ec5a1cb6f1dcf955a1e36f4d",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e4bc8b6bbca0b06ee5120a8760e46995251545bdf4e35a6df01c53c2ba532eba",
+   "document_id": "django-docs-0db8bf3--docs/ref/files/storage.txt",
+   "domain": "programming",
+   "evidence_digest": "4e6c0813232b4d9dedc808d42f8f3df1858378878b1ac3253c15afd361c92c80",
+   "extracted_sha256": "e4bc8b6bbca0b06ee5120a8760e46995251545bdf4e35a6df01c53c2ba532eba",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "60724bb82446672dabbd5be0b7b509e2fbff54f3bb1dfb2a7d3ae97607f0bae1",
+   "document_id": "django-docs-0db8bf3--docs/ref/files/uploads.txt",
+   "domain": "programming",
+   "evidence_digest": "33e1a8b03259920e7571f93ea9b0d7845496a2c43b550cf878556b67add07a23",
+   "extracted_sha256": "60724bb82446672dabbd5be0b7b509e2fbff54f3bb1dfb2a7d3ae97607f0bae1",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "5226aac050ca0146b52d2e4b78e2ec561616cdefcd91100be743a2fa9d4af59b",
+   "document_id": "django-docs-0db8bf3--docs/ref/forms/models.txt",
+   "domain": "programming",
+   "evidence_digest": "2c35a5955fc97104723c763f12db2c1cefb873fa5742a74974de3f1c6ef8ac16",
+   "extracted_sha256": "5226aac050ca0146b52d2e4b78e2ec561616cdefcd91100be743a2fa9d4af59b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "91dcc89a01bcf88325d1a0f1e27cd32d131d5823f9e487617c68eb46440ca28b",
+   "document_id": "django-docs-0db8bf3--docs/ref/forms/renderers.txt",
+   "domain": "programming",
+   "evidence_digest": "2c795e2d1df4876e3443d5296a609096ead8bf00d6b09accd753382f638a965d",
+   "extracted_sha256": "91dcc89a01bcf88325d1a0f1e27cd32d131d5823f9e487617c68eb46440ca28b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "55ed852291ac544dce282347f3ae07822da2eaf16b3fa1794b1787850f2e2bc9",
+   "document_id": "django-docs-0db8bf3--docs/ref/forms/widgets.txt",
+   "domain": "programming",
+   "evidence_digest": "a9a48533969b517e0a17b8eac357e6006614f6febbb9f3a74fa25555b94d4f79",
+   "extracted_sha256": "55ed852291ac544dce282347f3ae07822da2eaf16b3fa1794b1787850f2e2bc9",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "4e4ae8a828f8a8401a5342134af1a8648f7815e76975d9d89855e2e4e50e0eff",
+   "document_id": "django-docs-0db8bf3--docs/ref/logging.txt",
+   "domain": "programming",
+   "evidence_digest": "b5f7368307127fc9ea4bd104ce2c1af7924e430ffd92cdba7bd683211b1f06b1",
+   "extracted_sha256": "4e4ae8a828f8a8401a5342134af1a8648f7815e76975d9d89855e2e4e50e0eff",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f10e5b1872d689e03dedb9d8baeeb73bb775e19ec1ae55b10f26f3f57242e2b7",
+   "document_id": "django-docs-0db8bf3--docs/ref/middleware.txt",
+   "domain": "programming",
+   "evidence_digest": "10d54ac28398210b1240cf50a33f8aed2ec16f78412d821d0a06b6c8870d8c50",
+   "extracted_sha256": "f10e5b1872d689e03dedb9d8baeeb73bb775e19ec1ae55b10f26f3f57242e2b7",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "5a316393327647b78bcdc8148e91d4fa9e2d225f1fedd9ab7167ee32b8df90a8",
+   "document_id": "django-docs-0db8bf3--docs/ref/migration-operations.txt",
+   "domain": "programming",
+   "evidence_digest": "0805a00c121b94ac88639bf5142563ba7acfa0d8a074cbbfb055b2372e5e0086",
+   "extracted_sha256": "5a316393327647b78bcdc8148e91d4fa9e2d225f1fedd9ab7167ee32b8df90a8",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "acda0f81960572eec9d34dcfc9eaf917a835a2501588e385080317a3d50a6aca",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/class.txt",
+   "domain": "programming",
+   "evidence_digest": "fa8207579ce6a74bc9df78fd8f38ec084b9c98810510cb50ec1932eb9728cc03",
+   "extracted_sha256": "acda0f81960572eec9d34dcfc9eaf917a835a2501588e385080317a3d50a6aca",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "15ffa58f2383e5bc709e857cb36ce8a3e52dcb3f3bf815a38d88475049a59342",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/conditional-expressions.txt",
+   "domain": "programming",
+   "evidence_digest": "ac0b883db92ac094461f34a66277de091b9d96aead76febf9b1765fb34a1e809",
+   "extracted_sha256": "15ffa58f2383e5bc709e857cb36ce8a3e52dcb3f3bf815a38d88475049a59342",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "5688e5d48d4934aeb8ce82f7b5f86bf90789e734e77ca5a99961a3d97a0571df",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/constraints.txt",
+   "domain": "programming",
+   "evidence_digest": "559f49b1a4ecdc616e0696772bfd33b16ac13d455f1e568f07e4db4fa0222843",
+   "extracted_sha256": "5688e5d48d4934aeb8ce82f7b5f86bf90789e734e77ca5a99961a3d97a0571df",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "48dfc2653787cfd64bcb4471eed003e86e234e0e8029ba06ffd4e959b0d2769d",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/database-functions.txt",
+   "domain": "programming",
+   "evidence_digest": "88819b385bac8660f06c8894363ed0ec3e23aaee2ab9f233fe10716d90db0e4e",
+   "extracted_sha256": "48dfc2653787cfd64bcb4471eed003e86e234e0e8029ba06ffd4e959b0d2769d",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "5dfc89f1d83a8d1c35228e5563398191aff824949d6485dc659c8f3b3e7098cb",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/expressions.txt",
+   "domain": "programming",
+   "evidence_digest": "aed61b78cb747987e8c26431399c980c17bcb0ce6dbe6cb75adbde1f184d9e0d",
+   "extracted_sha256": "5dfc89f1d83a8d1c35228e5563398191aff824949d6485dc659c8f3b3e7098cb",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ef24d13027e50855fdfa00773f0465d4277d12d2c76897e7197dd4f06a892b62",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/indexes.txt",
+   "domain": "programming",
+   "evidence_digest": "adfa4db792964fc86c87006ef480fa2d37cbca9dce9e1af20f0f1e7a89fa56f2",
+   "extracted_sha256": "ef24d13027e50855fdfa00773f0465d4277d12d2c76897e7197dd4f06a892b62",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c996a01710c168546d156c56246d8e4eae88062f3ae87addbd33b8408372652c",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/instances.txt",
+   "domain": "programming",
+   "evidence_digest": "7d337ded335730ec8c08c1529c766c341328cd9be4116ee2d66d64a2fba11084",
+   "extracted_sha256": "c996a01710c168546d156c56246d8e4eae88062f3ae87addbd33b8408372652c",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "1cabab4daebb90c7abb574ce69b03bf8dd61b4de2c96c3dfed79b4f6e7f5c6a3",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/lookups.txt",
+   "domain": "programming",
+   "evidence_digest": "900ed5968cc21930c4a50be505b8434c95cb46a3265e62e1ceec98ab8333a577",
+   "extracted_sha256": "1cabab4daebb90c7abb574ce69b03bf8dd61b4de2c96c3dfed79b4f6e7f5c6a3",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "95c51506d0ad17ed59104f5e6be64696684ef0f8a88b0e8fa3bcac084f68db68",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/meta.txt",
+   "domain": "programming",
+   "evidence_digest": "6eba64bbc2920ef986a23ef0808a2e59e584050523f6901fb053c38d2ba0a675",
+   "extracted_sha256": "95c51506d0ad17ed59104f5e6be64696684ef0f8a88b0e8fa3bcac084f68db68",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "02ae75e6582805c794edc1911ed6e53ae782ca4539b389fa0f67f9afb147ca6e",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/options.txt",
+   "domain": "programming",
+   "evidence_digest": "6d74ae43f2b283d2ea00b89d357d6b96630042fb34901ad56260899b61f8f26f",
+   "extracted_sha256": "02ae75e6582805c794edc1911ed6e53ae782ca4539b389fa0f67f9afb147ca6e",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "feb55e0790c5a90817048160fc7d478494888ab200289dd461c11fa38ffb2b56",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/querysets.txt",
+   "domain": "programming",
+   "evidence_digest": "59d6bd738e3cc4e9a6af26d9e3333b1b5c2baf553df7734f0ff85ab80e2d6c55",
+   "extracted_sha256": "feb55e0790c5a90817048160fc7d478494888ab200289dd461c11fa38ffb2b56",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "025dfe11369e8393a111fdbdc6eede7a18353a4a04a42e4d05bfd75f0df47c12",
+   "document_id": "django-docs-0db8bf3--docs/ref/models/relations.txt",
+   "domain": "programming",
+   "evidence_digest": "dc29ff28e7a223615fc43c29aa2bfe6f47a143a91c3d23dd86bd434fd9292b2e",
+   "extracted_sha256": "025dfe11369e8393a111fdbdc6eede7a18353a4a04a42e4d05bfd75f0df47c12",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6d5fc08c45f0c8bf3fb632a6d1bcb7c7783977828950313e7940ce8dde2b442e",
+   "document_id": "django-docs-0db8bf3--docs/ref/paginator.txt",
+   "domain": "programming",
+   "evidence_digest": "8fb6adfccd89fbbf78c1dea93290a86b08bb92fcb70919038cfd8e174dad43da",
+   "extracted_sha256": "6d5fc08c45f0c8bf3fb632a6d1bcb7c7783977828950313e7940ce8dde2b442e",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6cf6626ea4f1c590cd5425a4c51a1fdf745cf911dbe3c00b284598c6b5d63067",
+   "document_id": "django-docs-0db8bf3--docs/ref/request-response.txt",
+   "domain": "programming",
+   "evidence_digest": "59ea1eb044a8be51fd4502dad6b910b778c479e93d5873569053ffa3698b95bb",
+   "extracted_sha256": "6cf6626ea4f1c590cd5425a4c51a1fdf745cf911dbe3c00b284598c6b5d63067",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c46c5327df4f5e6c7a4cec9ce4e3c5e4e7e40d4b8939b75fd686875b7f05ece2",
+   "document_id": "django-docs-0db8bf3--docs/ref/schema-editor.txt",
+   "domain": "programming",
+   "evidence_digest": "2270f5631114f39659a5d61b19c88b78440e262e997df2a67b4b228173040c05",
+   "extracted_sha256": "c46c5327df4f5e6c7a4cec9ce4e3c5e4e7e40d4b8939b75fd686875b7f05ece2",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "10a5c8f7a4110dea2c2357ca9201dec44cd4b5b3a073c064b9eb3718c2c83e3b",
+   "document_id": "django-docs-0db8bf3--docs/ref/signals.txt",
+   "domain": "programming",
+   "evidence_digest": "33e6de0f6f3425737cce6089eeb35a146cf73146e6681a9027dad19b34b097ed",
+   "extracted_sha256": "10a5c8f7a4110dea2c2357ca9201dec44cd4b5b3a073c064b9eb3718c2c83e3b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "53cc40056348f4c8bd9f0411ae15d0a8af57e4c54078de806da32e963cdd73d5",
+   "document_id": "django-docs-0db8bf3--docs/ref/template-response.txt",
+   "domain": "programming",
+   "evidence_digest": "b345706d581a51a6139c68bc80489d0d127f30b53b3393255b8d9667a4b3354c",
+   "extracted_sha256": "53cc40056348f4c8bd9f0411ae15d0a8af57e4c54078de806da32e963cdd73d5",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "7dcc94024d5e709b35fc6fde80215c7d23aa84a1cf6a1e4e1bc08e6102e2b0d4",
+   "document_id": "django-docs-0db8bf3--docs/ref/templates/api.txt",
+   "domain": "programming",
+   "evidence_digest": "c751df019c3f4661dbc4003491a08ec44e1100945c7a50d5dec944bcbd7cfb6d",
+   "extracted_sha256": "7dcc94024d5e709b35fc6fde80215c7d23aa84a1cf6a1e4e1bc08e6102e2b0d4",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c6d9ea730b259ad7464a1d84328195b497f0eec10ddfa21c17fe74799ff2cabc",
+   "document_id": "django-docs-0db8bf3--docs/ref/templates/index.txt",
+   "domain": "programming",
+   "evidence_digest": "f21ebfe9d2cea08295b1eec4b1fdc08b5cfe8692623c72f3377a5aa54be49842",
+   "extracted_sha256": "c6d9ea730b259ad7464a1d84328195b497f0eec10ddfa21c17fe74799ff2cabc",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b1ab01cd46f43dff8095ffa7a5e963eec86c587d12e64be2e170fc9d5f95925b",
+   "document_id": "django-docs-0db8bf3--docs/ref/templates/language.txt",
+   "domain": "programming",
+   "evidence_digest": "d77f281d0a8684d7d43430a4be700f3eee942dca7dea59a8e1b4b9a584f33864",
+   "extracted_sha256": "b1ab01cd46f43dff8095ffa7a5e963eec86c587d12e64be2e170fc9d5f95925b",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "c21fa3b00ce6b6e3ffa6c37c1859f2f2cd6213c5adf3633f1f5c53d4d65046eb",
+   "document_id": "django-docs-0db8bf3--docs/ref/unicode.txt",
+   "domain": "programming",
+   "evidence_digest": "05f50a8f0c7710f55317c51a42c90c1a6f55a6363581ff18f243ad64065a736c",
+   "extracted_sha256": "c21fa3b00ce6b6e3ffa6c37c1859f2f2cd6213c5adf3633f1f5c53d4d65046eb",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "92aaf78fc933be37ee7faf7b7a8c7f9ae8a0f995b2c4ee066974e6df72efafe9",
+   "document_id": "django-docs-0db8bf3--docs/ref/urlresolvers.txt",
+   "domain": "programming",
+   "evidence_digest": "0473010279ac83fed920f89a9ab2667d5f67f111958bdc1fc1aa264c64d29708",
+   "extracted_sha256": "92aaf78fc933be37ee7faf7b7a8c7f9ae8a0f995b2c4ee066974e6df72efafe9",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "aac1dd33c33cf98741156dbe8b541eaf50c2ec70e85ca710a221a8f1ee30edbd",
+   "document_id": "django-docs-0db8bf3--docs/ref/urls.txt",
+   "domain": "programming",
+   "evidence_digest": "2e7320533244f910c16f54bd6e11b48039b6f59fad1fb9845948ae7ac48e15a5",
+   "extracted_sha256": "aac1dd33c33cf98741156dbe8b541eaf50c2ec70e85ca710a221a8f1ee30edbd",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ee1b7079749ed41b5f8625304d13f00ea6200d8b9a625df9ceaa605879ef4a6f",
+   "document_id": "django-docs-0db8bf3--docs/ref/utils.txt",
+   "domain": "programming",
+   "evidence_digest": "036d9967713d36baa9d9560a639af144129866b0c456bffdf2bf9e483a6ec5ac",
+   "extracted_sha256": "ee1b7079749ed41b5f8625304d13f00ea6200d8b9a625df9ceaa605879ef4a6f",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "13077768fa6fcc159478d80ae9ad3d1827c163aa5229bb7008cf91ad10137d01",
+   "document_id": "django-docs-0db8bf3--docs/ref/validators.txt",
+   "domain": "programming",
+   "evidence_digest": "527734b233e23534cdfe03c2ca34d4e0d6994fd18a955a48b3319a8c16d6b0e6",
+   "extracted_sha256": "13077768fa6fcc159478d80ae9ad3d1827c163aa5229bb7008cf91ad10137d01",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e5b0d803ffe939f1aee7573b88cd6b64adbc8e04d63e15a42720ba6f0a21cfde",
+   "document_id": "django-docs-0db8bf3--docs/ref/views.txt",
+   "domain": "programming",
+   "evidence_digest": "96f8307414033d539e8d2808b79a63be349130e7180f52a1adff599a6e12b177",
+   "extracted_sha256": "e5b0d803ffe939f1aee7573b88cd6b64adbc8e04d63e15a42720ba6f0a21cfde",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8ed31eb653d92b584112c880e95ecf60f1e0acccaea5c9c2b0107a2bdfbf8e68",
+   "document_id": "django-docs-0db8bf3--docs/topics/async.txt",
+   "domain": "programming",
+   "evidence_digest": "f6536657e621541660a4d4685a0cd449601ff3d5a2e0cb292b6ad9e120885335",
+   "extracted_sha256": "8ed31eb653d92b584112c880e95ecf60f1e0acccaea5c9c2b0107a2bdfbf8e68",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b46c81762215f0d38582820ca38339d34f2307ecf85a9a88a19597b1a10e562d",
+   "document_id": "django-docs-0db8bf3--docs/topics/auth/customizing.txt",
+   "domain": "programming",
+   "evidence_digest": "b0cd2fc8258f44a643f805323d477a074c357a1270371126efb95e2f573a1096",
+   "extracted_sha256": "b46c81762215f0d38582820ca38339d34f2307ecf85a9a88a19597b1a10e562d",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c759ec37dc700f748ca4bffcf59eeaa64637b6cffc9b7b2c833ff4a163384491",
+   "document_id": "django-docs-0db8bf3--docs/topics/auth/index.txt",
+   "domain": "programming",
+   "evidence_digest": "ab18dbdcad7b990215ca85014381a7eb5ae138b784f9aa98359808cad2bad82f",
+   "extracted_sha256": "c759ec37dc700f748ca4bffcf59eeaa64637b6cffc9b7b2c833ff4a163384491",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f39552567b7cc1137d8ae03d13efae105c1bba8f3fcbb841f6e5543aa97fc58f",
+   "document_id": "django-docs-0db8bf3--docs/topics/auth/passwords.txt",
+   "domain": "programming",
+   "evidence_digest": "113feea4dcf8a88bae5693471d0771d877bdeb98231e1ba4e4587e0228674e7b",
+   "extracted_sha256": "f39552567b7cc1137d8ae03d13efae105c1bba8f3fcbb841f6e5543aa97fc58f",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "12871a68d21b11fdb53e42c359131ce3de64e26daa2e850eaa318648d244ea73",
+   "document_id": "django-docs-0db8bf3--docs/topics/checks.txt",
+   "domain": "programming",
+   "evidence_digest": "d7b04fb9068bde051c0c48ee3b064cc1356a956ebbae0059270795b17fc5a38c",
+   "extracted_sha256": "12871a68d21b11fdb53e42c359131ce3de64e26daa2e850eaa318648d244ea73",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "416e4b7a4dd4d7eb8eed7df55948106f88030d56afdf00625d7ece113acdd1bc",
+   "document_id": "django-docs-0db8bf3--docs/topics/class-based-views/generic-display.txt",
+   "domain": "programming",
+   "evidence_digest": "0765bc1d0988a9ecae6367594804ebc66f7b43b8994381d06fc9b955d22f78d4",
+   "extracted_sha256": "416e4b7a4dd4d7eb8eed7df55948106f88030d56afdf00625d7ece113acdd1bc",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "cb91c63d2fc2c432cbc66469489aefa1fcd725b6b8b6df94363e91874b9feee0",
+   "document_id": "django-docs-0db8bf3--docs/topics/class-based-views/generic-editing.txt",
+   "domain": "programming",
+   "evidence_digest": "1ee78b854810c2e861881249ce3534d3abed2f5009a6fb5fd1f6e9d6a13902c6",
+   "extracted_sha256": "cb91c63d2fc2c432cbc66469489aefa1fcd725b6b8b6df94363e91874b9feee0",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f9dddf256cd7b2663c113ae3b860a16e2e2cc637428f7231aea15b1de2c7f18e",
+   "document_id": "django-docs-0db8bf3--docs/topics/class-based-views/index.txt",
+   "domain": "programming",
+   "evidence_digest": "5618503a511bb08f99d58c11557083c80059f0c710041a077e351446f38e1118",
+   "extracted_sha256": "f9dddf256cd7b2663c113ae3b860a16e2e2cc637428f7231aea15b1de2c7f18e",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "4a67b5384f2cd07e85a2baf6d0f971657e2a7c897382a2ca7b38c0e65f6c1042",
+   "document_id": "django-docs-0db8bf3--docs/topics/class-based-views/intro.txt",
+   "domain": "programming",
+   "evidence_digest": "938483e0a556762a507ae0ba5d7ffe5a095f25aea1ecefba088fc56b8dd81d35",
+   "extracted_sha256": "4a67b5384f2cd07e85a2baf6d0f971657e2a7c897382a2ca7b38c0e65f6c1042",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "05877099d22d6b2c42894e28d6d8058279faebb076c6e46a8e9fffbe3ea6f0a9",
+   "document_id": "django-docs-0db8bf3--docs/topics/class-based-views/mixins.txt",
+   "domain": "programming",
+   "evidence_digest": "16feb74bd9d4c5886f1f5654de8b579f9b8299f1437d44bc43d591b5695deea5",
+   "extracted_sha256": "05877099d22d6b2c42894e28d6d8058279faebb076c6e46a8e9fffbe3ea6f0a9",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "6d163cbe792dbcaf26de31151ea8911731d3a26cd8a43e0f8fee31d7dd75317e",
+   "document_id": "django-docs-0db8bf3--docs/topics/conditional-view-processing.txt",
+   "domain": "programming",
+   "evidence_digest": "03b584adc97b5289088dd7102a7137b4a9523c6f75f95220448c8dd2e0169277",
+   "extracted_sha256": "6d163cbe792dbcaf26de31151ea8911731d3a26cd8a43e0f8fee31d7dd75317e",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9384b05da6f56b4d21f4dbedb099fbaf9377968c7645bf6e2c8aa0148c307525",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/aggregation.txt",
+   "domain": "programming",
+   "evidence_digest": "f7ef85845990d99440615185808bfcc58ac86eeee2f0e5ff6f8ccfb565ab60a9",
+   "extracted_sha256": "9384b05da6f56b4d21f4dbedb099fbaf9377968c7645bf6e2c8aa0148c307525",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0d0a9df10b17b86c2371a292814a74f69f3a86df8450c48f9ffb49f6929124dd",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/fixtures.txt",
+   "domain": "programming",
+   "evidence_digest": "ff2af3787ea2c4851e8177acef4e2625ad730a76198ed1e73b03a44f21530575",
+   "extracted_sha256": "0d0a9df10b17b86c2371a292814a74f69f3a86df8450c48f9ffb49f6929124dd",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "08cebd949e6e253397dd5db80e717cb612ebadd9ad50ba49d7a752a849b5694a",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/instrumentation.txt",
+   "domain": "programming",
+   "evidence_digest": "81a2d3a8be1c006c987d833baf32356d558a3c0406fdcb4475d2292a7446f04e",
+   "extracted_sha256": "08cebd949e6e253397dd5db80e717cb612ebadd9ad50ba49d7a752a849b5694a",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "30f5eb0f5b022fa61f64e3c165ef2a33701391ad5f1620ccfe682b92d54d6a38",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/managers.txt",
+   "domain": "programming",
+   "evidence_digest": "087ab77e5d667a92e516d48f9d431cb20efbc3c7737fc4833be1d7ec9a76b6f4",
+   "extracted_sha256": "30f5eb0f5b022fa61f64e3c165ef2a33701391ad5f1620ccfe682b92d54d6a38",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b4557a6ea3fd84e3c81a1909dd1af6433a9639dfa084d37c860968107af952bc",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/models.txt",
+   "domain": "programming",
+   "evidence_digest": "60b3c327f00b5871d86211bf09f61e986660e6cdb2303a28af99735f05e187da",
+   "extracted_sha256": "b4557a6ea3fd84e3c81a1909dd1af6433a9639dfa084d37c860968107af952bc",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c5e4fdd0d582e0003e842ec9dc1f743f6793526c71cc285b715a62a98fe85543",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/multi-db.txt",
+   "domain": "programming",
+   "evidence_digest": "951ae3ad43d15922cf6b42e99762752c0bcbf19e06fe81aa6b1fc2cf1e4ace75",
+   "extracted_sha256": "c5e4fdd0d582e0003e842ec9dc1f743f6793526c71cc285b715a62a98fe85543",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "32ad8b491857bf901ae260c5e4733f21ac25a24e8ebec38fd52425fa81a394dc",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/optimization.txt",
+   "domain": "programming",
+   "evidence_digest": "ab3a2c00e1a7972cbf58e848b7dfcdc46cf917516b46412a332ada0a668b8d6c",
+   "extracted_sha256": "32ad8b491857bf901ae260c5e4733f21ac25a24e8ebec38fd52425fa81a394dc",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3fb8d41c18c99a1b01b1a395da5377b0be0423c79717cfea19b0f7fe872bb67e",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/queries.txt",
+   "domain": "programming",
+   "evidence_digest": "ccc2dc0ee07dc4c6d9a184666ad8089c47ef6022963114a8a227ce4e3b01e669",
+   "extracted_sha256": "3fb8d41c18c99a1b01b1a395da5377b0be0423c79717cfea19b0f7fe872bb67e",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9cb878334303325ea30648ab4cc421756fcfaa7c165e58fa88896dd1b273e1c3",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/search.txt",
+   "domain": "programming",
+   "evidence_digest": "33ed4f5182da92502f4e2b69bd2120713c476a84fd4efd08f76d86edc17cfac8",
+   "extracted_sha256": "9cb878334303325ea30648ab4cc421756fcfaa7c165e58fa88896dd1b273e1c3",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "6c5e64b52b53ffbd76ca9fd40da9177f9275c7efb58bb9a66556a5d7c83f1870",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/sql.txt",
+   "domain": "programming",
+   "evidence_digest": "8bec50779339fa6feb477d00a4014b47b0f6ff0e8e83c3621cef8278d704b3d6",
+   "extracted_sha256": "6c5e64b52b53ffbd76ca9fd40da9177f9275c7efb58bb9a66556a5d7c83f1870",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "01477de57a11ad476400e4230667369fb15a5dbbf12b9a99b49ad2d07dd245f9",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/tablespaces.txt",
+   "domain": "programming",
+   "evidence_digest": "9905fd90d36c9e2ecc75ebbd4e1e90e9d3d55017b6aa618dbe161f18da8b4748",
+   "extracted_sha256": "01477de57a11ad476400e4230667369fb15a5dbbf12b9a99b49ad2d07dd245f9",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "96df694f271f7e8c001f0c6d3b5a24c37948664e37b1e5e9c5ebee38d228d4a7",
+   "document_id": "django-docs-0db8bf3--docs/topics/db/transactions.txt",
+   "domain": "programming",
+   "evidence_digest": "5b83a696a0ed34f901b74844b96c1be5bd4044ab6f35c7776874ae217f3a390c",
+   "extracted_sha256": "96df694f271f7e8c001f0c6d3b5a24c37948664e37b1e5e9c5ebee38d228d4a7",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "5756ef3b22a6cb27f57ad4ac4221c2a688dad8eb4db5dae1d476afd661bf48df",
+   "document_id": "django-docs-0db8bf3--docs/topics/external-packages.txt",
+   "domain": "programming",
+   "evidence_digest": "75b873d3b1c71cede01c47498af559e1ad659b3715ef95135876e8ad70adea12",
+   "extracted_sha256": "5756ef3b22a6cb27f57ad4ac4221c2a688dad8eb4db5dae1d476afd661bf48df",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ed2ab1ce19cdae19ec1113d1cdc3a6dc2798966ed9f73d068fbb956d4d395698",
+   "document_id": "django-docs-0db8bf3--docs/topics/files.txt",
+   "domain": "programming",
+   "evidence_digest": "a07d83d03537c6d13cf4ee199a45e05ba7e68845f8cd8627653b15665c08a1c0",
+   "extracted_sha256": "ed2ab1ce19cdae19ec1113d1cdc3a6dc2798966ed9f73d068fbb956d4d395698",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d27e71c4bccfec18ce721d69769089910d11856bdd392c972f56849edc4d5fb2",
+   "document_id": "django-docs-0db8bf3--docs/topics/forms/formsets.txt",
+   "domain": "programming",
+   "evidence_digest": "87d640cd10a9c8a05942baf624b5686ed58abb5fa6eb097fcdf71787f941b361",
+   "extracted_sha256": "d27e71c4bccfec18ce721d69769089910d11856bdd392c972f56849edc4d5fb2",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "4286fcd42bd6ec3862c4650df521205828d7d7a8fda14c2138eb9e2feb120f44",
+   "document_id": "django-docs-0db8bf3--docs/topics/forms/media.txt",
+   "domain": "programming",
+   "evidence_digest": "78169f7f8fbf3fe9586dd3d126332c65aad25d2e7e5dbd3fff51be1685977176",
+   "extracted_sha256": "4286fcd42bd6ec3862c4650df521205828d7d7a8fda14c2138eb9e2feb120f44",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "688f8f0e7ca9360ca49899f2e5732d3a966a025cd2210480cbe17f501289a9b6",
+   "document_id": "django-docs-0db8bf3--docs/topics/forms/modelforms.txt",
+   "domain": "programming",
+   "evidence_digest": "8d5e9c9e907b846f69a6cf815a0062de5965e52d1409c95383d4b5868e981cd6",
+   "extracted_sha256": "688f8f0e7ca9360ca49899f2e5732d3a966a025cd2210480cbe17f501289a9b6",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0e8d8b800b0028a8daeda73aa2ea9e769e70e26c12bb6ad946cadabec01ad6c8",
+   "document_id": "django-docs-0db8bf3--docs/topics/http/decorators.txt",
+   "domain": "programming",
+   "evidence_digest": "92d34dc4fb2fb55ce9fc1249ea4703e95557856f1d5b2d08bce3cbeee04def29",
+   "extracted_sha256": "0e8d8b800b0028a8daeda73aa2ea9e769e70e26c12bb6ad946cadabec01ad6c8",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b31bba35140ea77fabf2f66e0e0aac771089425d80e1711a52421b53b6af530d",
+   "document_id": "django-docs-0db8bf3--docs/topics/http/file-uploads.txt",
+   "domain": "programming",
+   "evidence_digest": "6ca1a700eaa8c58e4c1ef31ca3561899fec98bcd28dbe4c9be8c20c5bf221914",
+   "extracted_sha256": "b31bba35140ea77fabf2f66e0e0aac771089425d80e1711a52421b53b6af530d",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ba5b9906b8b100f5a3ca7fe6ce681547d1a58d093a2a88e0927ce1d1894ab8fd",
+   "document_id": "django-docs-0db8bf3--docs/topics/http/middleware.txt",
+   "domain": "programming",
+   "evidence_digest": "a9560eeb89e9c0076cbe0e7a73df3014a07a7916eb6880af3cb5244bd95215f7",
+   "extracted_sha256": "ba5b9906b8b100f5a3ca7fe6ce681547d1a58d093a2a88e0927ce1d1894ab8fd",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "dd7c35f22df6cb45114eda3c00fc7a36e1095e4a4f956f568fbf52f4f8e40d1a",
+   "document_id": "django-docs-0db8bf3--docs/topics/http/sessions.txt",
+   "domain": "programming",
+   "evidence_digest": "0175aa6111671f270982d5c95327aca118f10eb6b71ed126d270128de714e9e3",
+   "extracted_sha256": "dd7c35f22df6cb45114eda3c00fc7a36e1095e4a4f956f568fbf52f4f8e40d1a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "dbbf8f93a8144caa2ced4c7b779d8c36b99ebf215e8a0ae1a1a51bd8b81adcf3",
+   "document_id": "django-docs-0db8bf3--docs/topics/http/shortcuts.txt",
+   "domain": "programming",
+   "evidence_digest": "35921c0c1e040c8ce40683c65605096dfc4590f33b84ac35deeeca3be48ac67b",
+   "extracted_sha256": "dbbf8f93a8144caa2ced4c7b779d8c36b99ebf215e8a0ae1a1a51bd8b81adcf3",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f5f49cc023275176e07564c2ef06576c8ee66658a835ebdb12156c1868e67f5e",
+   "document_id": "django-docs-0db8bf3--docs/topics/http/urls.txt",
+   "domain": "programming",
+   "evidence_digest": "eb92bd1513b389344901b24b2542698661618c20dd93fa536063c25968362585",
+   "extracted_sha256": "f5f49cc023275176e07564c2ef06576c8ee66658a835ebdb12156c1868e67f5e",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f3612445cecaeed55a52c96493dffc31d2f3b007b850a4470020ef8231b69b94",
+   "document_id": "django-docs-0db8bf3--docs/topics/http/views.txt",
+   "domain": "programming",
+   "evidence_digest": "0524bee185cf202ee7fd41eaa683ea6c476d0658eefe65886deeea02668be032",
+   "extracted_sha256": "f3612445cecaeed55a52c96493dffc31d2f3b007b850a4470020ef8231b69b94",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "139da7fe19528e7812c543af618f16d62ec701977e5c51e0b6c9747bbe9c327a",
+   "document_id": "django-docs-0db8bf3--docs/topics/i18n/formatting.txt",
+   "domain": "programming",
+   "evidence_digest": "06abb485b1cc668b048fa6616c38b8275a760f73cf29836c5cdeb8d3aa5c90af",
+   "extracted_sha256": "139da7fe19528e7812c543af618f16d62ec701977e5c51e0b6c9747bbe9c327a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ae4770564c43fad2b3d46d82d03be85354c4e6358ebe4f7ba9bbeef5ae5052ac",
+   "document_id": "django-docs-0db8bf3--docs/topics/i18n/index.txt",
+   "domain": "programming",
+   "evidence_digest": "1067b7b44a3b68a6fa9a9a83618e577997c1b32d39c3a0917802ab06c9e931ca",
+   "extracted_sha256": "ae4770564c43fad2b3d46d82d03be85354c4e6358ebe4f7ba9bbeef5ae5052ac",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "fd8299002b1ccc80432866a2780afb8b0d3c291b29312c506c244562e212b2c8",
+   "document_id": "django-docs-0db8bf3--docs/topics/i18n/timezones.txt",
+   "domain": "programming",
+   "evidence_digest": "96255d6100e791520e3902dca5b6fd31442f3d7dc10b8cdaed6d3416e42c18e2",
+   "extracted_sha256": "fd8299002b1ccc80432866a2780afb8b0d3c291b29312c506c244562e212b2c8",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b2a943bd77bff89c7313306997df6059c5227f4bde06529900ab22840300ee5b",
+   "document_id": "django-docs-0db8bf3--docs/topics/i18n/translation.txt",
+   "domain": "programming",
+   "evidence_digest": "adc42c8e46bfeefbe7209c3a9b9e495a790b2f3b05cba9b4786e755191875e3e",
+   "extracted_sha256": "b2a943bd77bff89c7313306997df6059c5227f4bde06529900ab22840300ee5b",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c7da6a5e665b676be2b3df424dd1ce9b70ff8b9d50d1a9eba80075de7fa9b2bf",
+   "document_id": "django-docs-0db8bf3--docs/topics/install.txt",
+   "domain": "programming",
+   "evidence_digest": "dbb784df16a79ccb31aada63d371b75ba198139e7ad62a62d7a528c478c2e656",
+   "extracted_sha256": "c7da6a5e665b676be2b3df424dd1ce9b70ff8b9d50d1a9eba80075de7fa9b2bf",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "72fc455fbfc36763873b9ab97f6f08396664be413585dc739f70e5312d6aa29a",
+   "document_id": "django-docs-0db8bf3--docs/topics/logging.txt",
+   "domain": "programming",
+   "evidence_digest": "04c1fc213f9de0a79e32b58a12017221541e35f7d1fb81c7810b12636eebed79",
+   "extracted_sha256": "72fc455fbfc36763873b9ab97f6f08396664be413585dc739f70e5312d6aa29a",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "423276a7204a5a88105ed6d6d271739358413a6d347c4734b326d232996686ec",
+   "document_id": "django-docs-0db8bf3--docs/topics/migrations.txt",
+   "domain": "programming",
+   "evidence_digest": "27245dd87cb2693875fa4db04386bcbc8a102448eaf70dc11b18c8b47d5e0aa3",
+   "extracted_sha256": "423276a7204a5a88105ed6d6d271739358413a6d347c4734b326d232996686ec",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "52557d568cb812ba9bc34f2e41aa7ad28bc056a2e71dff039a2bfc3e5d851d66",
+   "document_id": "django-docs-0db8bf3--docs/topics/pagination.txt",
+   "domain": "programming",
+   "evidence_digest": "5474117f3f33ea71a242637590aa5016e56b1619d43743c67b53fd1bfc42241e",
+   "extracted_sha256": "52557d568cb812ba9bc34f2e41aa7ad28bc056a2e71dff039a2bfc3e5d851d66",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "2ae72bcfa8ccfd16715bc061fd05d1ace95ab8d6143880957b9941fc033c7179",
+   "document_id": "django-docs-0db8bf3--docs/topics/performance.txt",
+   "domain": "programming",
+   "evidence_digest": "77b669f1b8c6304f8e0324cf81872e5ca4e3f129f6ef46a97f36cd4fc72e0ccd",
+   "extracted_sha256": "2ae72bcfa8ccfd16715bc061fd05d1ace95ab8d6143880957b9941fc033c7179",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "74b1418c03982c078f86b269dd028068109ee18a2564576cb8940738cda7554c",
+   "document_id": "django-docs-0db8bf3--docs/topics/security.txt",
+   "domain": "programming",
+   "evidence_digest": "bf2628d661b3a5293cd5863e345195445e6815272158f3fe1bdfa945fb1793c4",
+   "extracted_sha256": "74b1418c03982c078f86b269dd028068109ee18a2564576cb8940738cda7554c",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "babc261dad4fd2ea17e7a6c1a095a027bccf3fe78b0d92ecd4a0740055a84959",
+   "document_id": "django-docs-0db8bf3--docs/topics/serialization.txt",
+   "domain": "programming",
+   "evidence_digest": "7542d3cec7c95ac7716688aa0e786db749ef5d0556fe9b1c5afe581054715042",
+   "extracted_sha256": "babc261dad4fd2ea17e7a6c1a095a027bccf3fe78b0d92ecd4a0740055a84959",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "85f0085caf5976d6015aa8e0ec69f48eb44c1c31a1435bb287958b0023b3ee04",
+   "document_id": "django-docs-0db8bf3--docs/topics/signals.txt",
+   "domain": "programming",
+   "evidence_digest": "63bd54373c65de7e037c80bf087df97b6d4712f021cf714049951aaae7343fea",
+   "extracted_sha256": "85f0085caf5976d6015aa8e0ec69f48eb44c1c31a1435bb287958b0023b3ee04",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "4cbee6843bf441d00cf5d1b22469e4edcba0fa6fefe787483dc770a8d5469a22",
+   "document_id": "django-docs-0db8bf3--docs/topics/signing.txt",
+   "domain": "programming",
+   "evidence_digest": "79d51bf153e40357bd2122521c9d7b259cd1b3d21f52fa007e6e86c84646dbb2",
+   "extracted_sha256": "4cbee6843bf441d00cf5d1b22469e4edcba0fa6fefe787483dc770a8d5469a22",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ee43071fdd40cdee2fa4973ff8c7c8866b2270791262ab4722972c74ee0f221e",
+   "document_id": "django-docs-0db8bf3--docs/topics/templates.txt",
+   "domain": "programming",
+   "evidence_digest": "3595caa31f93b0feb93bd1a37adcf90fe7cefe79d8ab88c650a4a32a63ae212e",
+   "extracted_sha256": "ee43071fdd40cdee2fa4973ff8c7c8866b2270791262ab4722972c74ee0f221e",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "43e8a68d01f1509e8728ffd25429567d5a09d11ce5aa4401b6c387cd92605084",
+   "document_id": "django-docs-0db8bf3--docs/topics/testing/advanced.txt",
+   "domain": "programming",
+   "evidence_digest": "a4b87ca92cbe34120dfbda6a81675b556981a2296d912a9ceb8cb622ecec68e5",
+   "extracted_sha256": "43e8a68d01f1509e8728ffd25429567d5a09d11ce5aa4401b6c387cd92605084",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "61a419bfdd06fe07d6ba676935e6056e5299b1b9c68fc7bf00076c0f3026b13c",
+   "document_id": "django-docs-0db8bf3--docs/topics/testing/index.txt",
+   "domain": "programming",
+   "evidence_digest": "a7655355793dab2dab76b1171c3483f03e12389d9e956332c14055db3d70edb5",
+   "extracted_sha256": "61a419bfdd06fe07d6ba676935e6056e5299b1b9c68fc7bf00076c0f3026b13c",
+   "must_decide_individually": true,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "876af5335ea79c57226dd08f4e37db142b45342f41857df0a41dda747120586d",
+   "document_id": "django-docs-0db8bf3--docs/topics/testing/overview.txt",
+   "domain": "programming",
+   "evidence_digest": "d21b96384605568ca4c2cb5228f97e8659dce642794823868601704581c10b67",
+   "extracted_sha256": "876af5335ea79c57226dd08f4e37db142b45342f41857df0a41dda747120586d",
+   "must_decide_individually": false,
+   "source_id": "django-docs-0db8bf3",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "350e6313c3e4505fef6918ec03def0a556b200aefe7533d86bb8dfbf54f7dff3",
+   "document_id": "pmc-oa-cloud--PMC4592956.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "1a04bfc1eb430d5cdf5d9a88494e842ff6eee0045dd8024e92fc47a25db92f6c",
+   "extracted_sha256": "350e6313c3e4505fef6918ec03def0a556b200aefe7533d86bb8dfbf54f7dff3",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "f9497c123341c6be709af2e74d0366042cd505de9bfa09082d889226e86036a2",
+   "document_id": "pmc-oa-cloud--PMC4649749.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "73dc07e0c0ff11e3c9028f0b156cb8fcddc2167a5afd5673df0331ebd4980c19",
+   "extracted_sha256": "f9497c123341c6be709af2e74d0366042cd505de9bfa09082d889226e86036a2",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8330849c5e34d9c3a30438c184546c5a3028991c439268e062aa820792843487",
+   "document_id": "pmc-oa-cloud--PMC4650607.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "81ed40692fbfa5c5de165349ccd0a170c985f6e6b21c9b54e68413091f0dba49",
+   "extracted_sha256": "8330849c5e34d9c3a30438c184546c5a3028991c439268e062aa820792843487",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "fec63c557d02bb92b286c500b88863e7119956207f040ea230cf471cfc8e2f92",
+   "document_id": "pmc-oa-cloud--PMC5363062.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "c7b399d574aaa1feefa84415d109cbd38e0c01b05b096d9f1ea4bd1efec4327d",
+   "extracted_sha256": "fec63c557d02bb92b286c500b88863e7119956207f040ea230cf471cfc8e2f92",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3281d026f97e139af5fd153364c1a45310bb51e212db04dad6a5077b2f16f30f",
+   "document_id": "pmc-oa-cloud--PMC5450592.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "91b511a602bf6beb3625f49a3576ec3a28450784c0c8b74100f3587ebf798884",
+   "extracted_sha256": "3281d026f97e139af5fd153364c1a45310bb51e212db04dad6a5077b2f16f30f",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a92fa10e82ea48d05abce15e89728489d05fe7da97273ea146cc17d6ce055323",
+   "document_id": "pmc-oa-cloud--PMC5951329.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "03ae4d805c523d6c1fb233be9e7411cd688877df27d003147ba3e00bf733ddeb",
+   "extracted_sha256": "a92fa10e82ea48d05abce15e89728489d05fe7da97273ea146cc17d6ce055323",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "df28002e1605d8574c16dddc169ddde40791b5c12c6b66027c886bd8ed2a09eb",
+   "document_id": "pmc-oa-cloud--PMC5951345.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "0ec027493c777cbdd3f5dcdcc8bb4cd08a0829f582d150c0e1acf0ee617dd952",
+   "extracted_sha256": "df28002e1605d8574c16dddc169ddde40791b5c12c6b66027c886bd8ed2a09eb",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "dd99c4c2328ab50885f9bb27e92db8d0455a3df2c3533a379951f117e4484213",
+   "document_id": "pmc-oa-cloud--PMC6353965.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "9dc4d27fe7b01ab736a3c8423150237d2886df6875d20aab3efcf3578332f582",
+   "extracted_sha256": "dd99c4c2328ab50885f9bb27e92db8d0455a3df2c3533a379951f117e4484213",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "b80f11339268b319e19b9089cb8e3692acac5f44115208aa95cc6ef606e6eb45",
+   "document_id": "pmc-oa-cloud--PMC7767228.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "a5824912fc301a72cb95a22403ab0467d5f61fc69998f09ae342fe22d8f76164",
+   "extracted_sha256": "b80f11339268b319e19b9089cb8e3692acac5f44115208aa95cc6ef606e6eb45",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "29ccd7fd7be0c50cfca7ed0676ba1bca3d4f80c9d752fab2596b3c97538c5dcb",
+   "document_id": "pmc-oa-cloud--PMC7966375.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "a0a288ac27613d85cc5c37ddad33dcd003a708d4ed639fd87666bb7c036a2b22",
+   "extracted_sha256": "29ccd7fd7be0c50cfca7ed0676ba1bca3d4f80c9d752fab2596b3c97538c5dcb",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6c9248064285f983739bba3846dd8c2cb80db193491935cc29b10b85a9d2ec27",
+   "document_id": "pmc-oa-cloud--PMC7967153.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "1b0a24cdf4fb691f7e929983b0235ec7319d21fe6356500e5bbe5b827e6fc5a2",
+   "extracted_sha256": "6c9248064285f983739bba3846dd8c2cb80db193491935cc29b10b85a9d2ec27",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b166f6be9f2d05bbf5789712d7b12d41c275e2ed7857c611703cbfade36429a5",
+   "document_id": "pmc-oa-cloud--PMC8249455.1",
+   "domain": "natural_sciences",
+   "evidence_digest": "d8f0d1161cc820542374f788381f947e2ab88b7a597c277a57dc987511f16409",
+   "extracted_sha256": "b166f6be9f2d05bbf5789712d7b12d41c275e2ed7857c611703cbfade36429a5",
+   "must_decide_individually": true,
+   "source_id": "pmc-oa-cloud",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a664b2da8a74c8a5ff529ed7c9c6d325cb21b19167572fc8d1d54adad2578034",
+   "document_id": "python-devguide-7dcba58--README.rst",
+   "domain": "programming",
+   "evidence_digest": "aec1d2e732c0e2da370849354f136c11cc28c6253f38e6df59bf1358040f1fe5",
+   "extracted_sha256": "a664b2da8a74c8a5ff529ed7c9c6d325cb21b19167572fc8d1d54adad2578034",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3147e83bd4dab194565d4b935b6cc90ebc9c98e1c89a5b1b67002b96c9b53ecf",
+   "document_id": "python-devguide-7dcba58--advanced-tools/clang.rst",
+   "domain": "programming",
+   "evidence_digest": "aa61d0d17926a1e35a70ac5e11c602463907ef1d3ba8a1f0ced9c5f27c66f750",
+   "extracted_sha256": "3147e83bd4dab194565d4b935b6cc90ebc9c98e1c89a5b1b67002b96c9b53ecf",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "236d83b10c1e0690241212596cc1fed29f6d7cc23b30a91d7bbef3246334c22d",
+   "document_id": "python-devguide-7dcba58--advanced-tools/gdb.rst",
+   "domain": "programming",
+   "evidence_digest": "c7bf3f6bd9a303aa9d10c0c9f6c00f0e170f2ab3212f088feb0ecaa8e1a5ca7b",
+   "extracted_sha256": "236d83b10c1e0690241212596cc1fed29f6d7cc23b30a91d7bbef3246334c22d",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "868d2e3d2a111b63fe9d8913e7f021649dc84245649bd163a09da222f6848636",
+   "document_id": "python-devguide-7dcba58--core-developers/become-core-developer.rst",
+   "domain": "programming",
+   "evidence_digest": "828c17735ae281060e65a2e13ec42a09a7b267a174a3f8860a4002b59cb8a100",
+   "extracted_sha256": "868d2e3d2a111b63fe9d8913e7f021649dc84245649bd163a09da222f6848636",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "fef33ddbfd581e27290312d4ed88f8d4a8686ea33cff3d05a9690acdac5e7a70",
+   "document_id": "python-devguide-7dcba58--core-developers/developer-log.rst",
+   "domain": "programming",
+   "evidence_digest": "e6102bb9b796536c82a6da981208ba6c7bf73b6e79beb43882fcaa62b32aa52c",
+   "extracted_sha256": "fef33ddbfd581e27290312d4ed88f8d4a8686ea33cff3d05a9690acdac5e7a70",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b0535c40ee9c950f38e5a1ed62cc2bd7e545615f1cf1a94cb193a4a25ffb4b4c",
+   "document_id": "python-devguide-7dcba58--core-developers/responsibilities.rst",
+   "domain": "programming",
+   "evidence_digest": "000fd9e0bbe7006430f86b34753c05edaa7bdc8453b29b28c137b7808550bb02",
+   "extracted_sha256": "b0535c40ee9c950f38e5a1ed62cc2bd7e545615f1cf1a94cb193a4a25ffb4b4c",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b9f6226a8bb193f5e7a9bf79bbb33c9f549ad5d7b81a1d06e0db975e5d597837",
+   "document_id": "python-devguide-7dcba58--developer-workflow/c-api.rst",
+   "domain": "programming",
+   "evidence_digest": "6e40701026d8ff280cd46d7e1035aafe1c5def0e6df7e4d4d35284c04089b5b6",
+   "extracted_sha256": "b9f6226a8bb193f5e7a9bf79bbb33c9f549ad5d7b81a1d06e0db975e5d597837",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "6f024d0d4465158ac1a1f1003d7a25c70c53026e8dd34a4d71646d4c911bb1e3",
+   "document_id": "python-devguide-7dcba58--developer-workflow/communication-channels.rst",
+   "domain": "programming",
+   "evidence_digest": "b15208b2a285ff7e7778486bbf1cac40abb1063f655131e17831ee484a5bf69a",
+   "extracted_sha256": "6f024d0d4465158ac1a1f1003d7a25c70c53026e8dd34a4d71646d4c911bb1e3",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "adbec728def72131bb834bfe505702b16c54c2bec8f0b15dfc84f1d85f20428a",
+   "document_id": "python-devguide-7dcba58--developer-workflow/development-cycle.rst",
+   "domain": "programming",
+   "evidence_digest": "d9bff5f5c67a7779bbf6fb1273dc87c703264ef80a43fb21d090c46f0db72b07",
+   "extracted_sha256": "adbec728def72131bb834bfe505702b16c54c2bec8f0b15dfc84f1d85f20428a",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f0a7c4f2829be076781df503fa1c386b62eb1969669f65353fc1ee44da1ad4ad",
+   "document_id": "python-devguide-7dcba58--developer-workflow/grammar.rst",
+   "domain": "programming",
+   "evidence_digest": "488814e8f6a6fb580b08db5b1ba00168a9196139fc7e56fbcb2a57720d1ff578",
+   "extracted_sha256": "f0a7c4f2829be076781df503fa1c386b62eb1969669f65353fc1ee44da1ad4ad",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "84c910dc7f0ee2757fc4dcc165753bc822b1b4b48b4070eaa00a44804e5e57d0",
+   "document_id": "python-devguide-7dcba58--developer-workflow/lang-changes.rst",
+   "domain": "programming",
+   "evidence_digest": "6f8bb58e3de5054dc6ed6eac672929485c74fe92d9c603d52e57864a22b59906",
+   "extracted_sha256": "84c910dc7f0ee2757fc4dcc165753bc822b1b4b48b4070eaa00a44804e5e57d0",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3ae74c579097b63c0f9edd576bf59d160114b59cfb941b2d67546edab18ddc6e",
+   "document_id": "python-devguide-7dcba58--developer-workflow/porting.rst",
+   "domain": "programming",
+   "evidence_digest": "c484474314b0cf038b7051164e1ed5598f6b58efb31061fb931937f67b17ec5a",
+   "extracted_sha256": "3ae74c579097b63c0f9edd576bf59d160114b59cfb941b2d67546edab18ddc6e",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "bbe5d01f7910375d14a339c4fead8eb27f7f14cf83a213ab462b3537263349f3",
+   "document_id": "python-devguide-7dcba58--developer-workflow/stdlib.rst",
+   "domain": "programming",
+   "evidence_digest": "de42636246e8ae5250dff16e4e0e9ac678dc973fd0ef19e1f8d452bc41bbe26c",
+   "extracted_sha256": "bbe5d01f7910375d14a339c4fead8eb27f7f14cf83a213ab462b3537263349f3",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c1f3089c1bf1a8c2cd298a3ad75cac4393005167b02bdb933737570fc1c4a81d",
+   "document_id": "python-devguide-7dcba58--documentation/devguide.rst",
+   "domain": "programming",
+   "evidence_digest": "d1f045399cf367f1049cc28d19e22552d1ad3a0d7f064dc97939f6776e39619d",
+   "extracted_sha256": "c1f3089c1bf1a8c2cd298a3ad75cac4393005167b02bdb933737570fc1c4a81d",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "2753c74654dd82d3ab083cefe9278ca9817a1d04ce5783f6a771a813bced2f8d",
+   "document_id": "python-devguide-7dcba58--documentation/style-guide.rst",
+   "domain": "programming",
+   "evidence_digest": "19870597b1647f45f44d7f8a278deab89ffbb23008fe7b74f205b46092e00843",
+   "extracted_sha256": "2753c74654dd82d3ab083cefe9278ca9817a1d04ce5783f6a771a813bced2f8d",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9db4ef6c231f003cd064c17f2d8a666ced083a61a5238670110fa134fb34b5e2",
+   "document_id": "python-devguide-7dcba58--getting-started/fixing-issues.rst",
+   "domain": "programming",
+   "evidence_digest": "67243d74fc6ac94e7c77197982640176d0e49c35d074fede2b0706272161d6aa",
+   "extracted_sha256": "9db4ef6c231f003cd064c17f2d8a666ced083a61a5238670110fa134fb34b5e2",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d22de9e1ac110532dae34bee2bbc3b5d1fe905d03660361b13e8747c5d13aa84",
+   "document_id": "python-devguide-7dcba58--getting-started/getting-help.rst",
+   "domain": "programming",
+   "evidence_digest": "054054ee1fa00e8ea10222d0b092e9e3b7e01c4d64f8f1954bab543a88c6bef8",
+   "extracted_sha256": "d22de9e1ac110532dae34bee2bbc3b5d1fe905d03660361b13e8747c5d13aa84",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d5446937904e92a85358f486394bd67a605369bfb74a06f5ce80403c14c1c46c",
+   "document_id": "python-devguide-7dcba58--getting-started/pull-request-lifecycle.rst",
+   "domain": "programming",
+   "evidence_digest": "c9abed1ab55389329739f49c4c5a48b077e30d2ab12515c2e1fbcd7d1da7f5fd",
+   "extracted_sha256": "d5446937904e92a85358f486394bd67a605369bfb74a06f5ce80403c14c1c46c",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e4c0bf8ad6ddadbb5e9e29711a05d4197e3ac048d2e7e8634fed5e96228b5956",
+   "document_id": "python-devguide-7dcba58--index.rst",
+   "domain": "programming",
+   "evidence_digest": "e03ce79a69fcb8bbeefda8e94ac6a8d15685e6f78098ddbba66eae146ea59d80",
+   "extracted_sha256": "e4c0bf8ad6ddadbb5e9e29711a05d4197e3ac048d2e7e8634fed5e96228b5956",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "1a518bab4223c7904adbd1864cecc5a006aafc90a16193aef514cc335ae48481",
+   "document_id": "python-devguide-7dcba58--internals/compiler.rst",
+   "domain": "programming",
+   "evidence_digest": "44c6606ff24f78767eff99d346eea2dfe2479c26e6ce657e901228daefbe1838",
+   "extracted_sha256": "1a518bab4223c7904adbd1864cecc5a006aafc90a16193aef514cc335ae48481",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d4234c0c35c33ed481c7182e2b54a5fd58740aa059fe23345d822a21395f7287",
+   "document_id": "python-devguide-7dcba58--internals/exploring.rst",
+   "domain": "programming",
+   "evidence_digest": "b3d21790e2cffbdf5658e27e7b0f6c08cc2f5b9b1b808d6757fe6a952120b461",
+   "extracted_sha256": "d4234c0c35c33ed481c7182e2b54a5fd58740aa059fe23345d822a21395f7287",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ada2b4f230a4c58c31870944309893c1ca56e43aaa6a385b6ca2617d71fc88b6",
+   "document_id": "python-devguide-7dcba58--internals/garbage-collector.rst",
+   "domain": "programming",
+   "evidence_digest": "6a73472ac2a79f37152b3fa29ea965016838d3e5d7c8623baa71aea4ce39c6d4",
+   "extracted_sha256": "ada2b4f230a4c58c31870944309893c1ca56e43aaa6a385b6ca2617d71fc88b6",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "011872c8190fad63cdea7454a3fdca20cfdb99a2c9254832e24c754b404747ac",
+   "document_id": "python-devguide-7dcba58--internals/parser.rst",
+   "domain": "programming",
+   "evidence_digest": "181c02a6f12dca78569cb529c50bddcf45e86247cea6b70d91c52394eaf648aa",
+   "extracted_sha256": "011872c8190fad63cdea7454a3fdca20cfdb99a2c9254832e24c754b404747ac",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "01b3fa21e2fa19197930b2b401a3b10df014482dab7446c74b03d88c54c8340d",
+   "document_id": "python-devguide-7dcba58--testing/coverage.rst",
+   "domain": "programming",
+   "evidence_digest": "7abff4148480a08894998d9cbf54bf38f339d7b21c7dc9bcc44c202f66acd237",
+   "extracted_sha256": "01b3fa21e2fa19197930b2b401a3b10df014482dab7446c74b03d88c54c8340d",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ad93e277a26a7847db2232e74ad57267099cd599bc6c6f2d209de1b3cc30f613",
+   "document_id": "python-devguide-7dcba58--testing/run-write-tests.rst",
+   "domain": "programming",
+   "evidence_digest": "ada6fb30414e9e9d597de60f0eb4a53c0a9b87c2d6c4403badee95a9283558b9",
+   "extracted_sha256": "ad93e277a26a7847db2232e74ad57267099cd599bc6c6f2d209de1b3cc30f613",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "4d09c2b71a5f3d100bc06c62eaccae9316e782370d7222ee884f0d4bed8e4b23",
+   "document_id": "python-devguide-7dcba58--testing/silence-warnings.rst",
+   "domain": "programming",
+   "evidence_digest": "693bd60187075df3b06aafcde15247fd72a77860abc70fd9ecd3c9098859fe82",
+   "extracted_sha256": "4d09c2b71a5f3d100bc06c62eaccae9316e782370d7222ee884f0d4bed8e4b23",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a22382b790f10024984f9dd3d90f770c0d47c71cd9470c5a501bc9c0a987d338",
+   "document_id": "python-devguide-7dcba58--triage/github-bpo-faq.rst",
+   "domain": "programming",
+   "evidence_digest": "4790de536ba31b37aaf281504ec26637bfb249c71a59b9d06c765d45713231cf",
+   "extracted_sha256": "a22382b790f10024984f9dd3d90f770c0d47c71cd9470c5a501bc9c0a987d338",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b4a54a46687f573ff33826ffeb686eb5063ddcec99986548c07eb8e2932051fc",
+   "document_id": "python-devguide-7dcba58--triage/issue-tracker.rst",
+   "domain": "programming",
+   "evidence_digest": "5979e5d4fcd3f0bed07eab52eccd58554798827e0f03a424c0aba3d29bf2746c",
+   "extracted_sha256": "b4a54a46687f573ff33826ffeb686eb5063ddcec99986548c07eb8e2932051fc",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "785c9ec7fe60b9d1527aa9417d64664fffdc566ca71ddf1918dd8e54f8fadcca",
+   "document_id": "python-devguide-7dcba58--triage/labels.rst",
+   "domain": "programming",
+   "evidence_digest": "fd00d14732102521eceadc6266f235bfe36bc768c10484dd52873ebc5577dbcc",
+   "extracted_sha256": "785c9ec7fe60b9d1527aa9417d64664fffdc566ca71ddf1918dd8e54f8fadcca",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c5ad53548842623e40e425f21c5774ae0e2ca919669cf3fd712d15b801c04e09",
+   "document_id": "python-devguide-7dcba58--triage/triage-team.rst",
+   "domain": "programming",
+   "evidence_digest": "4f772c98dd223309c843a761f7e2f0d3c82fa9c8906e229e6858b5057bd526d4",
+   "extracted_sha256": "c5ad53548842623e40e425f21c5774ae0e2ca919669cf3fd712d15b801c04e09",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6a167714ec185e6eb38244ad8e813dfd324d10c42d753386a3e35d133efefa45",
+   "document_id": "python-devguide-7dcba58--triage/triaging.rst",
+   "domain": "programming",
+   "evidence_digest": "8287bb5c85f3f7a338d0b643e38e642dc134cd8a13d7abbc2150aac0b4f53eaa",
+   "extracted_sha256": "6a167714ec185e6eb38244ad8e813dfd324d10c42d753386a3e35d133efefa45",
+   "must_decide_individually": true,
+   "source_id": "python-devguide-7dcba58",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "5cf8172c8a786f201693f859eed9f61bb98f2fd82a20050360a74403a9b367a7",
+   "document_id": "rust-reference-b17be54--src/abi.md",
+   "domain": "programming",
+   "evidence_digest": "31a5d2709eb2d52f152256e8c4f60f883656504e27e4d6c6b1abeba9db55b76d",
+   "extracted_sha256": "5cf8172c8a786f201693f859eed9f61bb98f2fd82a20050360a74403a9b367a7",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "faf60614c72951e7ee8c460048d88208a6673cb134cabb1074f69825dcd004fb",
+   "document_id": "rust-reference-b17be54--src/attributes.md",
+   "domain": "programming",
+   "evidence_digest": "1bbc34ce08d434421fce7782df91bd91c7920f8a208bc01fb837c45bb73fed74",
+   "extracted_sha256": "faf60614c72951e7ee8c460048d88208a6673cb134cabb1074f69825dcd004fb",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ca1a9048e41f0717dc21d464c9b6573d3b96c5cf25ee5bf9ca8de009d0654537",
+   "document_id": "rust-reference-b17be54--src/attributes/codegen.md",
+   "domain": "programming",
+   "evidence_digest": "bf34c71962093a855d25a76452c715b0d2eb65fdca4ce960beeae3512fbfe7da",
+   "extracted_sha256": "ca1a9048e41f0717dc21d464c9b6573d3b96c5cf25ee5bf9ca8de009d0654537",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "5cbed3f67a0e24da72b255266d54bf5d3177593db77efd671e4e9575d253d218",
+   "document_id": "rust-reference-b17be54--src/attributes/derive.md",
+   "domain": "programming",
+   "evidence_digest": "fb650464be7771f946c7f1133ed5c40c77acb527615d4021ab4f1e25b8e25b29",
+   "extracted_sha256": "5cbed3f67a0e24da72b255266d54bf5d3177593db77efd671e4e9575d253d218",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "17c34d0b872b1763e96e4122e8a7f9866c2bf52e9b76d26effbe6e24397ff86c",
+   "document_id": "rust-reference-b17be54--src/attributes/diagnostics.md",
+   "domain": "programming",
+   "evidence_digest": "b84ff813c722ac7b62022efff9aeb6083afa87b555595d84665a19c3ada1f1b6",
+   "extracted_sha256": "17c34d0b872b1763e96e4122e8a7f9866c2bf52e9b76d26effbe6e24397ff86c",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "233671be3ee9e96a0cee536e8e1561e6563727187429673e2cd4bc5e41b4c6a4",
+   "document_id": "rust-reference-b17be54--src/attributes/limits.md",
+   "domain": "programming",
+   "evidence_digest": "a4467134e592e0911d39e8100e9a1da9128f1ac8810a982a7cb01545952032dd",
+   "extracted_sha256": "233671be3ee9e96a0cee536e8e1561e6563727187429673e2cd4bc5e41b4c6a4",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "05a0a1b87c51e935aefdb410a8158ad3a74d9412b4ef8f4bdc00249754de3c4b",
+   "document_id": "rust-reference-b17be54--src/attributes/testing.md",
+   "domain": "programming",
+   "evidence_digest": "4a31bc9aa3f3ba4873b7ff08449c159526194143fc5a8776378e036b5a9bfbf5",
+   "extracted_sha256": "05a0a1b87c51e935aefdb410a8158ad3a74d9412b4ef8f4bdc00249754de3c4b",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "5bb6a06034c91d2ab0e6b89051bc9bc87eec8d492589579fdd986c0b81b2e0f7",
+   "document_id": "rust-reference-b17be54--src/attributes/type_system.md",
+   "domain": "programming",
+   "evidence_digest": "913743ba45164cc14baab2637ad40ddbe3b07341714f505f1819b54880e0098a",
+   "extracted_sha256": "5bb6a06034c91d2ab0e6b89051bc9bc87eec8d492589579fdd986c0b81b2e0f7",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "623048ad4b241ab42b68e604ea884f1d0738014ac212527f66bd8a8697da26ac",
+   "document_id": "rust-reference-b17be54--src/behavior-considered-undefined.md",
+   "domain": "programming",
+   "evidence_digest": "e177bfeeaa046fa2e4f3ca79002c72238e21f567c4a3dfea7a9468b4d9d81f73",
+   "extracted_sha256": "623048ad4b241ab42b68e604ea884f1d0738014ac212527f66bd8a8697da26ac",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "3bb9a236f4bcc5d9593c9dc08dff86708d19af5be2de8d81f7a2f379050997e0",
+   "document_id": "rust-reference-b17be54--src/behavior-not-considered-unsafe.md",
+   "domain": "programming",
+   "evidence_digest": "3be4d7027c7191e2420e148fd7e94480f3b0d8dc00be31be0764a729280d76a3",
+   "extracted_sha256": "3bb9a236f4bcc5d9593c9dc08dff86708d19af5be2de8d81f7a2f379050997e0",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3baf71fa294e944f4f4dca330b3ce313544b3024e64dcf1974364f05c9e287b9",
+   "document_id": "rust-reference-b17be54--src/conditional-compilation.md",
+   "domain": "programming",
+   "evidence_digest": "f8bb06ce46a3d88e190fcfcc32ba645598a375de53753b9d6178c96dbae11ffb",
+   "extracted_sha256": "3baf71fa294e944f4f4dca330b3ce313544b3024e64dcf1974364f05c9e287b9",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e389299422628e9b40192a8a162778c9440d64319728de9e7ba8adc3784eec21",
+   "document_id": "rust-reference-b17be54--src/const_eval.md",
+   "domain": "programming",
+   "evidence_digest": "dcbd3da7dbe94e28b9f24019274ce7274617cd6fee89b46db4a91d66622dde2f",
+   "extracted_sha256": "e389299422628e9b40192a8a162778c9440d64319728de9e7ba8adc3784eec21",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "eace0e6ec2a2ef5fc71c8e8de1ac3b6bfbf998860b3578c16de8ac6f179db656",
+   "document_id": "rust-reference-b17be54--src/crates-and-source-files.md",
+   "domain": "programming",
+   "evidence_digest": "7f4f2cfb410a966a032637bf72e5c60afe99afe25e223e5ebc46718e7c25fc80",
+   "extracted_sha256": "eace0e6ec2a2ef5fc71c8e8de1ac3b6bfbf998860b3578c16de8ac6f179db656",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9c5a0b9019cd3f6a846980ab818a1a5d6dece5a409f7736bd8ef333738797500",
+   "document_id": "rust-reference-b17be54--src/destructors.md",
+   "domain": "programming",
+   "evidence_digest": "33ece09a706cfd6f4078e97d705876949b898629501baf90be073ee3016a87d3",
+   "extracted_sha256": "9c5a0b9019cd3f6a846980ab818a1a5d6dece5a409f7736bd8ef333738797500",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "b20507fd1679472b4bb736240faac14b86102b6eb17cbeb736cdf14ef93fd4d0",
+   "document_id": "rust-reference-b17be54--src/dynamically-sized-types.md",
+   "domain": "programming",
+   "evidence_digest": "68b2ea8e199a7e38704db3e50bc5ddc60e6d4c301adfa1a1447a6052ce74cea4",
+   "extracted_sha256": "b20507fd1679472b4bb736240faac14b86102b6eb17cbeb736cdf14ef93fd4d0",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f2ccfb774edfcc1102106388ddb91d3abfeb790dd20e18c4a9f90c52d9dfd679",
+   "document_id": "rust-reference-b17be54--src/expressions.md",
+   "domain": "programming",
+   "evidence_digest": "8822b2cd3910c110fe0cf83a54004c225b85df785b89ed297643c184b1b16b1b",
+   "extracted_sha256": "f2ccfb774edfcc1102106388ddb91d3abfeb790dd20e18c4a9f90c52d9dfd679",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e62fa6d91013d3edca10d96131ba4b4d40fad5ddc84b911ea2aebaefbb705442",
+   "document_id": "rust-reference-b17be54--src/expressions/array-expr.md",
+   "domain": "programming",
+   "evidence_digest": "a526f0f4bc5f0fe5f0d12dda29d2d4ac05e58b79c3b2c02c4ea777c16720043b",
+   "extracted_sha256": "e62fa6d91013d3edca10d96131ba4b4d40fad5ddc84b911ea2aebaefbb705442",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f21d49624693eb9ff75f8c38f566dad993bf0c9add0c8ef4347b1dcbe9010a34",
+   "document_id": "rust-reference-b17be54--src/expressions/await-expr.md",
+   "domain": "programming",
+   "evidence_digest": "5714131d993fe9d1946c8298214713cdf27fa793de82add481a3fee4a6e0ea18",
+   "extracted_sha256": "f21d49624693eb9ff75f8c38f566dad993bf0c9add0c8ef4347b1dcbe9010a34",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0a8dee88b4f2b56dedcb36f466d77b3701a66d84802139da33c950e4629efa81",
+   "document_id": "rust-reference-b17be54--src/expressions/block-expr.md",
+   "domain": "programming",
+   "evidence_digest": "61fb8ab1315e003306ddfa1fc4f4616f10fb9a50568aba4de73477cb84155b6b",
+   "extracted_sha256": "0a8dee88b4f2b56dedcb36f466d77b3701a66d84802139da33c950e4629efa81",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "80a5641f446cb793f57f665ea0d392b0c753cd74d380db3ac58d4d1f29023148",
+   "document_id": "rust-reference-b17be54--src/expressions/call-expr.md",
+   "domain": "programming",
+   "evidence_digest": "b7e6725991c791d65ee7b87a543fffe7507cbda86bf62d8026a5a9110b77522a",
+   "extracted_sha256": "80a5641f446cb793f57f665ea0d392b0c753cd74d380db3ac58d4d1f29023148",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "63238313d357440bdcbafce622756781a0b1693c8eb19309d9cc8ce17cafcb7e",
+   "document_id": "rust-reference-b17be54--src/expressions/closure-expr.md",
+   "domain": "programming",
+   "evidence_digest": "2f85239c0a66a484e57cd774131d86b03531609229b1c2280ae89c62a7511f15",
+   "extracted_sha256": "63238313d357440bdcbafce622756781a0b1693c8eb19309d9cc8ce17cafcb7e",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "27124d5e4731964d13d99f6cbba4fe7ff61824e28d3f54cde77fea7db55136e8",
+   "document_id": "rust-reference-b17be54--src/expressions/field-expr.md",
+   "domain": "programming",
+   "evidence_digest": "ec985de44c45980a0e4e007481fecde55878e67e739525638587cde3f4316830",
+   "extracted_sha256": "27124d5e4731964d13d99f6cbba4fe7ff61824e28d3f54cde77fea7db55136e8",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "c8051d642729f280b85ac603fbaa480918fbecf2e35bb2d1f7d04123382926fd",
+   "document_id": "rust-reference-b17be54--src/expressions/grouped-expr.md",
+   "domain": "programming",
+   "evidence_digest": "369302ccf89c09a47dabb590b6416865c017fa24a8cb3ddf47fa613b3cd0ed2d",
+   "extracted_sha256": "c8051d642729f280b85ac603fbaa480918fbecf2e35bb2d1f7d04123382926fd",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "7f3c06ae90bc3cb8338eba4d0fd2c56f60bfb52146188c4b6d031eece1853e7d",
+   "document_id": "rust-reference-b17be54--src/expressions/if-expr.md",
+   "domain": "programming",
+   "evidence_digest": "663cc6e1a34e65460d5f2581e849e2adefcfad5652847c591f22942eb12dc38a",
+   "extracted_sha256": "7f3c06ae90bc3cb8338eba4d0fd2c56f60bfb52146188c4b6d031eece1853e7d",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8ae11d9f5c84aa7f17fe53c1d76d401f2cc202ca133932eabfc298f90612a2a3",
+   "document_id": "rust-reference-b17be54--src/expressions/literal-expr.md",
+   "domain": "programming",
+   "evidence_digest": "1279e029335443300dac83ca8be176cd71ab0dd4f0639e75c2743b072954fb3d",
+   "extracted_sha256": "8ae11d9f5c84aa7f17fe53c1d76d401f2cc202ca133932eabfc298f90612a2a3",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "58ca89ab7958eadbbbca6c9c09818e6f8bc038c9f778204623649a207352aa28",
+   "document_id": "rust-reference-b17be54--src/expressions/loop-expr.md",
+   "domain": "programming",
+   "evidence_digest": "d6e091e38a61cdadd3b631c415e3d98b37dfd1fddb2d9fe9c2deb6211fd8879b",
+   "extracted_sha256": "58ca89ab7958eadbbbca6c9c09818e6f8bc038c9f778204623649a207352aa28",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "30689b67bffdba3a96dfd8b9fc8284347a7e71bb0f60d3c0737c7110390bda59",
+   "document_id": "rust-reference-b17be54--src/expressions/match-expr.md",
+   "domain": "programming",
+   "evidence_digest": "9cddef3ae8f313bd75265ed7feccbcf449cddffa6a22d8950f3ee1422d69cb10",
+   "extracted_sha256": "30689b67bffdba3a96dfd8b9fc8284347a7e71bb0f60d3c0737c7110390bda59",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "aa5aa1863b6ac971b721631a18f66da42fe5d49342f4ebfb74312cdf45cb9a2a",
+   "document_id": "rust-reference-b17be54--src/expressions/method-call-expr.md",
+   "domain": "programming",
+   "evidence_digest": "6073d47fad73df8281e994272fbc3d7c6d76af23124d1a3208f30afcc57e8703",
+   "extracted_sha256": "aa5aa1863b6ac971b721631a18f66da42fe5d49342f4ebfb74312cdf45cb9a2a",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "2d67a1dbc9ee9cf97a55060be1b5acb23c32e229d1b7a305323c94b155eb3c1e",
+   "document_id": "rust-reference-b17be54--src/expressions/operator-expr.md",
+   "domain": "programming",
+   "evidence_digest": "d5f186e8658da4d6c3ffffd7bd02bfb492ed577dad5db8d1b8d8377a91faa9e7",
+   "extracted_sha256": "2d67a1dbc9ee9cf97a55060be1b5acb23c32e229d1b7a305323c94b155eb3c1e",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "51fa237e353f8a4c533f81fe1405d86abb97967c0f1cf5bdf17bcc05d8af230a",
+   "document_id": "rust-reference-b17be54--src/expressions/struct-expr.md",
+   "domain": "programming",
+   "evidence_digest": "dbd5bde3ba5972ec0d4e86902a89767821f3c99002c4c5b97393ac9218950e33",
+   "extracted_sha256": "51fa237e353f8a4c533f81fe1405d86abb97967c0f1cf5bdf17bcc05d8af230a",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "20aaf40c4d919975637b0bb14ec83e6be33e20f4df044fdc0392c336775ca27c",
+   "document_id": "rust-reference-b17be54--src/expressions/tuple-expr.md",
+   "domain": "programming",
+   "evidence_digest": "4f5888d8367ab484300d182e3fd157f7cc8a48256c28dc119645ee3102569fba",
+   "extracted_sha256": "20aaf40c4d919975637b0bb14ec83e6be33e20f4df044fdc0392c336775ca27c",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "74d7d6bf9258498cc7b78aae892b5db3d3f211f633371da44ee24585b0d6fcc0",
+   "document_id": "rust-reference-b17be54--src/glossary.md",
+   "domain": "programming",
+   "evidence_digest": "a68e1a9b937d9900206279220dbd9453fdf4ddd139156f3e0664fc4258661808",
+   "extracted_sha256": "74d7d6bf9258498cc7b78aae892b5db3d3f211f633371da44ee24585b0d6fcc0",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "006016cae2910a62ac06908576e0246417ca53f1bd68e8c1a4563fd5a6f67bff",
+   "document_id": "rust-reference-b17be54--src/identifiers.md",
+   "domain": "programming",
+   "evidence_digest": "6575f69881d95349042606041bfc0907353c72efceab245453d43cb4fce6d197",
+   "extracted_sha256": "006016cae2910a62ac06908576e0246417ca53f1bd68e8c1a4563fd5a6f67bff",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "90460613d6387f529ebfd066a8ef6a64e113d2fc0b374573ceb0dc04be75e65f",
+   "document_id": "rust-reference-b17be54--src/inline-assembly.md",
+   "domain": "programming",
+   "evidence_digest": "0202b975bf7ca1afa8454a11f71b97e3eeb1a10b38c653d7cdcc4dafc394726f",
+   "extracted_sha256": "90460613d6387f529ebfd066a8ef6a64e113d2fc0b374573ceb0dc04be75e65f",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "66fa28e50e07e056752a3178d707f6c68c0cdfe4dedd487bf0f93da01a1490fa",
+   "document_id": "rust-reference-b17be54--src/interior-mutability.md",
+   "domain": "programming",
+   "evidence_digest": "a3260be3af609f4dc4173f87a40dd9e88f85ac070596d2a0c0bb1a36b36f2234",
+   "extracted_sha256": "66fa28e50e07e056752a3178d707f6c68c0cdfe4dedd487bf0f93da01a1490fa",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b0dc132b7fb89dfe1a9520ae778090d489926b3bec8dbe9e9049b23b89eee131",
+   "document_id": "rust-reference-b17be54--src/introduction.md",
+   "domain": "programming",
+   "evidence_digest": "7fdecdced57686f6498718046749bbcd2b66d463b99cf4c4f5ed9d2a6f7a7053",
+   "extracted_sha256": "b0dc132b7fb89dfe1a9520ae778090d489926b3bec8dbe9e9049b23b89eee131",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "53f0fd5f91a578745c76021f55a1eda3cbff3bda8b971de5be60cc5c16902158",
+   "document_id": "rust-reference-b17be54--src/items/associated-items.md",
+   "domain": "programming",
+   "evidence_digest": "1bfe94ba7ccf4e755aa1cb3906bc48fb44b6677771a795255e6a3c6367847af5",
+   "extracted_sha256": "53f0fd5f91a578745c76021f55a1eda3cbff3bda8b971de5be60cc5c16902158",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "207dbbbb4ad80cd67f6fa1012904ea7dd496176c5efb0ed51acd96f49234e8b4",
+   "document_id": "rust-reference-b17be54--src/items/constant-items.md",
+   "domain": "programming",
+   "evidence_digest": "525bb4addde845bb864e1004ec57f3d5f781ae87ceddf6c70c67c5080ab8d5c5",
+   "extracted_sha256": "207dbbbb4ad80cd67f6fa1012904ea7dd496176c5efb0ed51acd96f49234e8b4",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c1f0c965140201ea3485e88e42578b7f6232010656334982ea106c1cb1a2e93a",
+   "document_id": "rust-reference-b17be54--src/items/enumerations.md",
+   "domain": "programming",
+   "evidence_digest": "326609e3fce2788ed3eb20fbbf7c75d325b9f4e48552d4a67247624c96f6e9bd",
+   "extracted_sha256": "c1f0c965140201ea3485e88e42578b7f6232010656334982ea106c1cb1a2e93a",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9b6222d09ef048cb09387212d64e36b96d1492f0984c7e6a1a9b28a430fc3ebe",
+   "document_id": "rust-reference-b17be54--src/items/extern-crates.md",
+   "domain": "programming",
+   "evidence_digest": "933620855971812525150f4745c004c7d3ec0a47f85234a599bdb9d14da67061",
+   "extracted_sha256": "9b6222d09ef048cb09387212d64e36b96d1492f0984c7e6a1a9b28a430fc3ebe",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "147b520db8d5c82ecffbbf4898ece325ecb1082f41f53cff77af6bdd917a27b2",
+   "document_id": "rust-reference-b17be54--src/items/external-blocks.md",
+   "domain": "programming",
+   "evidence_digest": "5797f16f638cd4e93dd942dc53e83888164c4d616540757c00d47383d196a50a",
+   "extracted_sha256": "147b520db8d5c82ecffbbf4898ece325ecb1082f41f53cff77af6bdd917a27b2",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "c0209f290669c4ba073f5de763060a3fd5badf74f962c4bd808f803b3b7c66e1",
+   "document_id": "rust-reference-b17be54--src/items/functions.md",
+   "domain": "programming",
+   "evidence_digest": "e4745be89934268a74f4d0883c9842b3e8ad2eb1bb530be56082cec8dd749c01",
+   "extracted_sha256": "c0209f290669c4ba073f5de763060a3fd5badf74f962c4bd808f803b3b7c66e1",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "153c73b58f01c78d410c54e7dfcb79ddbc9dd4b8bf60b92af5aac0eda5a95a7a",
+   "document_id": "rust-reference-b17be54--src/items/generics.md",
+   "domain": "programming",
+   "evidence_digest": "51155e42f3bb8117f0967b5f668a8a77e1c23f34b28a8e1e9d8eb19b2e23d492",
+   "extracted_sha256": "153c73b58f01c78d410c54e7dfcb79ddbc9dd4b8bf60b92af5aac0eda5a95a7a",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e927596d15ec99c06bcd5d2473e38cd0b4d7152fc6a9bf511e551880faf9fbcf",
+   "document_id": "rust-reference-b17be54--src/items/implementations.md",
+   "domain": "programming",
+   "evidence_digest": "02eafc2a68ca6286d3e33f7e6dfeddfe1680a12f6872879e75ba55c9a376b24f",
+   "extracted_sha256": "e927596d15ec99c06bcd5d2473e38cd0b4d7152fc6a9bf511e551880faf9fbcf",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ac505a8f7f7a10bde421f31a08ef5f0b299e22757dbab671afd34b9ba1b0d205",
+   "document_id": "rust-reference-b17be54--src/items/modules.md",
+   "domain": "programming",
+   "evidence_digest": "6941bc765dbcf69769b214513effcda216b16d9eeb6eeb92936bbd7f856b72b3",
+   "extracted_sha256": "ac505a8f7f7a10bde421f31a08ef5f0b299e22757dbab671afd34b9ba1b0d205",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "4f12572e6768f6a64f77ae429457262b07e8ab480c1bf3ae34aaeceab03a0a68",
+   "document_id": "rust-reference-b17be54--src/items/static-items.md",
+   "domain": "programming",
+   "evidence_digest": "a546ae2882d057a18512317b4245308943a63165442893f04ee28c796bea0462",
+   "extracted_sha256": "4f12572e6768f6a64f77ae429457262b07e8ab480c1bf3ae34aaeceab03a0a68",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "b43d10503907b3e6370468a7de2dc6dabfed138358c3c73e460ba8792755f4cf",
+   "document_id": "rust-reference-b17be54--src/items/traits.md",
+   "domain": "programming",
+   "evidence_digest": "08f66cffd8df13917c33e345818c12659976acb5c1cb812cb584707429054130",
+   "extracted_sha256": "b43d10503907b3e6370468a7de2dc6dabfed138358c3c73e460ba8792755f4cf",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0e8ab4d8ed070c2671883f454f327ea96f016ad096ea29389751ca3ce2970005",
+   "document_id": "rust-reference-b17be54--src/items/type-aliases.md",
+   "domain": "programming",
+   "evidence_digest": "f0fdedf361112e5b8876bbc807d72a5f5fa2244d877bb6a540b24e5dedd01c32",
+   "extracted_sha256": "0e8ab4d8ed070c2671883f454f327ea96f016ad096ea29389751ca3ce2970005",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "900551198fa6d8c8f70b47e03e5c3cd9366211459195b434f550c2d0c0521b39",
+   "document_id": "rust-reference-b17be54--src/items/unions.md",
+   "domain": "programming",
+   "evidence_digest": "de21b3b117e008ebfdfe51a07067990836b95747a0b5cc84b8ba78d5b759505e",
+   "extracted_sha256": "900551198fa6d8c8f70b47e03e5c3cd9366211459195b434f550c2d0c0521b39",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "076dc5a611143b2f191ddd0bce1ae18ba24a63df2936d08aa7e76c66fcaf6812",
+   "document_id": "rust-reference-b17be54--src/items/use-declarations.md",
+   "domain": "programming",
+   "evidence_digest": "73e83969fac52f5f7e6e6ebdccf0e1672e291d8f8f78176def6715c65c6cde41",
+   "extracted_sha256": "076dc5a611143b2f191ddd0bce1ae18ba24a63df2936d08aa7e76c66fcaf6812",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b2f5d01435808f6a04188932185eb7673c306d32ad4b5bc5ec209b8841918c38",
+   "document_id": "rust-reference-b17be54--src/lifetime-elision.md",
+   "domain": "programming",
+   "evidence_digest": "a7f13b3c9d7ec19c71baaa078c541d00ddce079ce67b24f311c6e0f9abac2624",
+   "extracted_sha256": "b2f5d01435808f6a04188932185eb7673c306d32ad4b5bc5ec209b8841918c38",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "e67478b9f5ec3efcdd6b35dcf9a09747ab65e680b04576590652e6a8631967cf",
+   "document_id": "rust-reference-b17be54--src/linkage.md",
+   "domain": "programming",
+   "evidence_digest": "9f63507ca3ea0290a56e47fae215a86fdffad5b74d95dc2296e184157abfc36b",
+   "extracted_sha256": "e67478b9f5ec3efcdd6b35dcf9a09747ab65e680b04576590652e6a8631967cf",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "aa709efe09bddf4a212ced642f04620cdd26c97e5438df99e0f2a7edc935078f",
+   "document_id": "rust-reference-b17be54--src/macro-ambiguity.md",
+   "domain": "programming",
+   "evidence_digest": "76cb4b840d5ab7ca236b15782ebd0250233cb169de817d18d18fe226077fd05b",
+   "extracted_sha256": "aa709efe09bddf4a212ced642f04620cdd26c97e5438df99e0f2a7edc935078f",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "74e4bf12061947e342d67f686f9e9f71a2e7837aa1bf1d24f81cd816656ae212",
+   "document_id": "rust-reference-b17be54--src/macros-by-example.md",
+   "domain": "programming",
+   "evidence_digest": "cdbfc1339d1fbcb57ff96c7148453d117c3f94a932b93a066f93863006e2004d",
+   "extracted_sha256": "74e4bf12061947e342d67f686f9e9f71a2e7837aa1bf1d24f81cd816656ae212",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "16f81e0e5d2a10890e61663162bc34f077cadbb92c7b9340f7ae65be7866abfd",
+   "document_id": "rust-reference-b17be54--src/memory-allocation-and-lifetime.md",
+   "domain": "programming",
+   "evidence_digest": "b5b91419e73794d49af25eebe777af6d5c72626fb72658dee4847080081ff8e3",
+   "extracted_sha256": "16f81e0e5d2a10890e61663162bc34f077cadbb92c7b9340f7ae65be7866abfd",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "393f2430a9a9b4a92151e1b72313eedea4ad77ac838a6dd006b9b7b2802fc096",
+   "document_id": "rust-reference-b17be54--src/names/namespaces.md",
+   "domain": "programming",
+   "evidence_digest": "0615e5a17ff293dd2d6cfe9b652d66f6acf24f55c4a3479870fcca64d9576308",
+   "extracted_sha256": "393f2430a9a9b4a92151e1b72313eedea4ad77ac838a6dd006b9b7b2802fc096",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9d7dafafcd550d3d493fcbd13e9aa4bb88db0fd52277122a071d000036efabda",
+   "document_id": "rust-reference-b17be54--src/names/preludes.md",
+   "domain": "programming",
+   "evidence_digest": "97db8d513eef0ba7a4b4e3b79c9d2df8ddb6db6c849ecb42ffa76f816a0c5e81",
+   "extracted_sha256": "9d7dafafcd550d3d493fcbd13e9aa4bb88db0fd52277122a071d000036efabda",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3ee10f74f21d2acca7d7c774718d3d43e2dd5b1f4430754ad7dcb7430ba224f0",
+   "document_id": "rust-reference-b17be54--src/notation.md",
+   "domain": "programming",
+   "evidence_digest": "040d1b4fe545ac06cd8211fb74f6b80821cadede5eabe1ddfba1ede917d88bf4",
+   "extracted_sha256": "3ee10f74f21d2acca7d7c774718d3d43e2dd5b1f4430754ad7dcb7430ba224f0",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8727a4d530b94d93bf8b249f2a607d8843a0feb9b912f75bbff3670999941171",
+   "document_id": "rust-reference-b17be54--src/paths.md",
+   "domain": "programming",
+   "evidence_digest": "0baa20405d815567897e9b0473d97814b9cfe52b08ca1865be1099e0db825e47",
+   "extracted_sha256": "8727a4d530b94d93bf8b249f2a607d8843a0feb9b912f75bbff3670999941171",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "77eb58eef80a97587f114d2844566f3a3c0b573a6834d3f966074dc2c63b896b",
+   "document_id": "rust-reference-b17be54--src/patterns.md",
+   "domain": "programming",
+   "evidence_digest": "edb1fb929ae775972ee7f68cd5ab6a794ea742b2c064571b047ca165c7a4c4fc",
+   "extracted_sha256": "77eb58eef80a97587f114d2844566f3a3c0b573a6834d3f966074dc2c63b896b",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "fc013b564b3a2c73ea4d2f0931a857b60e4bf3caa366a6586bef2428603c8cc3",
+   "document_id": "rust-reference-b17be54--src/procedural-macros.md",
+   "domain": "programming",
+   "evidence_digest": "fe2edc66e7420b8fa4a7add50ef245073f95434270d7834bc5d33fac6d7d191a",
+   "extracted_sha256": "fc013b564b3a2c73ea4d2f0931a857b60e4bf3caa366a6586bef2428603c8cc3",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b85dd6f864efd0d31f4b69295f83d959984ba461736b82b8788344d2925ab075",
+   "document_id": "rust-reference-b17be54--src/runtime.md",
+   "domain": "programming",
+   "evidence_digest": "12cf136d5c8630e1b6cd64b7677bbf55184de3b60fc8f827d92396bc318c7f23",
+   "extracted_sha256": "b85dd6f864efd0d31f4b69295f83d959984ba461736b82b8788344d2925ab075",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a1d7d8d2f40ef8d7cfe8a127502bcb3588985804ed81715631cfb0463883ba8f",
+   "document_id": "rust-reference-b17be54--src/special-types-and-traits.md",
+   "domain": "programming",
+   "evidence_digest": "05ce6a70f1701f962bb107fc7da343f97205a3898715dc1a5e0a04de91d7fead",
+   "extracted_sha256": "a1d7d8d2f40ef8d7cfe8a127502bcb3588985804ed81715631cfb0463883ba8f",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "2980152624b5fc7a0547fb624bd0fb843215cf71cae5190b901ad72458ce8c8d",
+   "document_id": "rust-reference-b17be54--src/statements-and-expressions.md",
+   "domain": "programming",
+   "evidence_digest": "3d4da92614620c931089931087204ac727561ac15a9695b7d32fc9d585d26921",
+   "extracted_sha256": "2980152624b5fc7a0547fb624bd0fb843215cf71cae5190b901ad72458ce8c8d",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "b589c05230cbfb9018db6c75f8a4a7d8918c0ed6c64e566801ba81e3b52e04dd",
+   "document_id": "rust-reference-b17be54--src/statements.md",
+   "domain": "programming",
+   "evidence_digest": "ab32dcc743b34b082761c6d310ae6acdd36ca71baffbb1410bc9183b5a261698",
+   "extracted_sha256": "b589c05230cbfb9018db6c75f8a4a7d8918c0ed6c64e566801ba81e3b52e04dd",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "87e7830f87dd564879004bef089828c37abc65a321bbf1049efafb0ef03759d1",
+   "document_id": "rust-reference-b17be54--src/subtyping.md",
+   "domain": "programming",
+   "evidence_digest": "34a0c0732ab048116fc886f98a8b7df8e614340e518af6455efa39e43954c234",
+   "extracted_sha256": "87e7830f87dd564879004bef089828c37abc65a321bbf1049efafb0ef03759d1",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9b0a77a4dedb3dc28d3d54e5cb4d3175c877ef226d97b5a5d8c569151c4af522",
+   "document_id": "rust-reference-b17be54--src/tokens.md",
+   "domain": "programming",
+   "evidence_digest": "9d35be7db4976ff06c1dbdfb7f1d5583b5595a21c50f172140afa2458abb7380",
+   "extracted_sha256": "9b0a77a4dedb3dc28d3d54e5cb4d3175c877ef226d97b5a5d8c569151c4af522",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "aea7d6b5b34c5b4fb327a97efe3d51635d9e613bda70bc6341e53a41c7f7c76d",
+   "document_id": "rust-reference-b17be54--src/trait-bounds.md",
+   "domain": "programming",
+   "evidence_digest": "37f1be7e5b0882287cb93665c691da1e9a282a718ab6f3a1c6ff9dd7032c6bff",
+   "extracted_sha256": "aea7d6b5b34c5b4fb327a97efe3d51635d9e613bda70bc6341e53a41c7f7c76d",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6ea6d250d967904368f3cc2ce997d21be8c408d909c69ae234f15d0b69398a1f",
+   "document_id": "rust-reference-b17be54--src/type-coercions.md",
+   "domain": "programming",
+   "evidence_digest": "0f8772f8f154a2ff0429a53e97d7416c9334c262703dfa0fa83c173448bd87cb",
+   "extracted_sha256": "6ea6d250d967904368f3cc2ce997d21be8c408d909c69ae234f15d0b69398a1f",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "bdb79b94c412984bf6b7a3bbc8f67436760e9f1c9d12611260205122536bfb5b",
+   "document_id": "rust-reference-b17be54--src/type-layout.md",
+   "domain": "programming",
+   "evidence_digest": "ec501cffd84e1ce188c30240d0cd41d1c01a50b95f6097a8b0cc51f4472cf151",
+   "extracted_sha256": "bdb79b94c412984bf6b7a3bbc8f67436760e9f1c9d12611260205122536bfb5b",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "1bd26df1cc5d00559c74658bff6fb789563946a454d7bd79da474f03b1cabafd",
+   "document_id": "rust-reference-b17be54--src/types.md",
+   "domain": "programming",
+   "evidence_digest": "1a8591ceacdd3dff1fceb3daca44697966b37597eab926fa66576e35feff5ed7",
+   "extracted_sha256": "1bd26df1cc5d00559c74658bff6fb789563946a454d7bd79da474f03b1cabafd",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0af0325ed544e976e9f6ec40760ce08ea0f2f0ea327a7ddd289d26ddeb2940d0",
+   "document_id": "rust-reference-b17be54--src/types/array.md",
+   "domain": "programming",
+   "evidence_digest": "05f98fe13d32a0c22b716a2ff7eb102133ae87d612c827a9788f4b2deeeffe93",
+   "extracted_sha256": "0af0325ed544e976e9f6ec40760ce08ea0f2f0ea327a7ddd289d26ddeb2940d0",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "validation"
+  },
+  {
+   "curated_sha256": "2532c167a9a741c3649af683cd0113dd9f416c44989b75fba866aad5718dc585",
+   "document_id": "rust-reference-b17be54--src/types/boolean.md",
+   "domain": "programming",
+   "evidence_digest": "567ec3ee8a3bb0861a700013cd1ca772dad91fbd3165833979748e416e8150bf",
+   "extracted_sha256": "2532c167a9a741c3649af683cd0113dd9f416c44989b75fba866aad5718dc585",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "db4d186470589d376af055cb258e1ab8c0fccc5dd5d5f547c26305ac9dc4681c",
+   "document_id": "rust-reference-b17be54--src/types/closure.md",
+   "domain": "programming",
+   "evidence_digest": "0f83b2115f559b11c6c7d24fef856e82b9c4b65163e93ff7292b3b9e5735989d",
+   "extracted_sha256": "db4d186470589d376af055cb258e1ab8c0fccc5dd5d5f547c26305ac9dc4681c",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "1b66ffd8c9791e112086aab8b2407b841b3816cb2a77db8fe2e6f3dcddd59b4b",
+   "document_id": "rust-reference-b17be54--src/types/enum.md",
+   "domain": "programming",
+   "evidence_digest": "3d2a0f6fefde764b38e96f481a8d8f63f172ef45676818b36593f85af5d29f87",
+   "extracted_sha256": "1b66ffd8c9791e112086aab8b2407b841b3816cb2a77db8fe2e6f3dcddd59b4b",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a915ad1bae0acb99a3422216aba3493d6cf081ddabf6467c3c06e365485ff80f",
+   "document_id": "rust-reference-b17be54--src/types/function-item.md",
+   "domain": "programming",
+   "evidence_digest": "170a14d9cc12fb4f982dbfa839d9fac1ca80aa3b2cafb70e81611fcebf39b0ed",
+   "extracted_sha256": "a915ad1bae0acb99a3422216aba3493d6cf081ddabf6467c3c06e365485ff80f",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d73c07be8cc991a95f8680da28cc65a6334d10f2b688dc791a8a5f9a4f8cb18c",
+   "document_id": "rust-reference-b17be54--src/types/impl-trait.md",
+   "domain": "programming",
+   "evidence_digest": "7b51bd78982b599ac6852dfbd4eb78980003d8558aa53913609d7e16c103fb31",
+   "extracted_sha256": "d73c07be8cc991a95f8680da28cc65a6334d10f2b688dc791a8a5f9a4f8cb18c",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "831e2d7f169cb359a30aa2b2bf5b58eeba2b0d86ced0c880451b75efbf7575d0",
+   "document_id": "rust-reference-b17be54--src/types/never.md",
+   "domain": "programming",
+   "evidence_digest": "872c5e459408517348f62bcdfffe7df41d68cc94bf582b05c637c76f25f6fe19",
+   "extracted_sha256": "831e2d7f169cb359a30aa2b2bf5b58eeba2b0d86ced0c880451b75efbf7575d0",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "b3043575d63ae1b9727f46445c415184095270e22b385e3655bdeab7414218c3",
+   "document_id": "rust-reference-b17be54--src/types/pointer.md",
+   "domain": "programming",
+   "evidence_digest": "091ac4640daab4dd8ca8a6700912027576ae719f15d136a6d29b1b6a86f779c9",
+   "extracted_sha256": "b3043575d63ae1b9727f46445c415184095270e22b385e3655bdeab7414218c3",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "29244ef639f0d2156b5b2e60748ca08e21a6afa2837632cbb459aa25f2d24362",
+   "document_id": "rust-reference-b17be54--src/types/slice.md",
+   "domain": "programming",
+   "evidence_digest": "b7c027f328f398fee98bd1ee1ddf56e0d5cb511fcb488213a44cec4733c6ef1c",
+   "extracted_sha256": "29244ef639f0d2156b5b2e60748ca08e21a6afa2837632cbb459aa25f2d24362",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "142a48d1ae96f75d3de15b4af1257f463aae6410075bda1ba6bb555ff558cc2c",
+   "document_id": "rust-reference-b17be54--src/types/struct.md",
+   "domain": "programming",
+   "evidence_digest": "195f7e414d3e9470a98e6492a108bb59b8b0ee9f3e229c8ef86131cf9ae5b065",
+   "extracted_sha256": "142a48d1ae96f75d3de15b4af1257f463aae6410075bda1ba6bb555ff558cc2c",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "030ee6eb8abcd243f06c2ceb3355a82e02d01cec4c3024e3d8e0ed2c5326a2e4",
+   "document_id": "rust-reference-b17be54--src/types/textual.md",
+   "domain": "programming",
+   "evidence_digest": "5421c9cc2fd81c803eb4241450caab84d4b54895f8195122bab7e9dce2063df3",
+   "extracted_sha256": "030ee6eb8abcd243f06c2ceb3355a82e02d01cec4c3024e3d8e0ed2c5326a2e4",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "a42c7aef5afcec1c667bd2f433fc1c5f9f081cc55eaaab5a8c0092a02bd7864e",
+   "document_id": "rust-reference-b17be54--src/types/trait-object.md",
+   "domain": "programming",
+   "evidence_digest": "5efa4c68b87a50dfb48c1e257e66eb98d20ba5908f97f6809b898cc9a4cb0b1a",
+   "extracted_sha256": "a42c7aef5afcec1c667bd2f433fc1c5f9f081cc55eaaab5a8c0092a02bd7864e",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "f34cdfe385a5bb66f9969351fd1bf6ebe9310333b13f74a789914a57d9a6c6bb",
+   "document_id": "rust-reference-b17be54--src/types/tuple.md",
+   "domain": "programming",
+   "evidence_digest": "1fd6d86da4dc2804a1c74b2f64f80a1765491f86f7b51d4b3a1362b8ca649f6c",
+   "extracted_sha256": "f34cdfe385a5bb66f9969351fd1bf6ebe9310333b13f74a789914a57d9a6c6bb",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "3602a8ec6cb47482ada5484f46e2578d0e42ceb2d4c43a0c395d9542f67fab9a",
+   "document_id": "rust-reference-b17be54--src/types/union.md",
+   "domain": "programming",
+   "evidence_digest": "4cb677fc19e9299e4b367a4af6a1b00059875b05962faa854880e2d899001124",
+   "extracted_sha256": "3602a8ec6cb47482ada5484f46e2578d0e42ceb2d4c43a0c395d9542f67fab9a",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "c3774f60fae6f8abc22869c7972fe7a2604806b98e9e683d999d750ff026ccb3",
+   "document_id": "rust-reference-b17be54--src/unsafe-keyword.md",
+   "domain": "programming",
+   "evidence_digest": "5dba9ddaa5ade7630bcd14815d851094f47de7ddaa720db1df7c87dcb7667899",
+   "extracted_sha256": "c3774f60fae6f8abc22869c7972fe7a2604806b98e9e683d999d750ff026ccb3",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "ce5a764d01801a28fba6ac7b5fd2cf577e4e171deba43db744c11cfae123f9f5",
+   "document_id": "rust-reference-b17be54--src/unsafety.md",
+   "domain": "programming",
+   "evidence_digest": "bff2a41766a09efbdcc76ebcab34887b5706b8bf1f1897929386a1a08e148d31",
+   "extracted_sha256": "ce5a764d01801a28fba6ac7b5fd2cf577e4e171deba43db744c11cfae123f9f5",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "fd456f63719c74fd55a8f685698cf508fe1f9a8111a004d9ed8dc40f0b1fc62b",
+   "document_id": "rust-reference-b17be54--src/variables.md",
+   "domain": "programming",
+   "evidence_digest": "dc5d94a3ca2a0a58497f64438314cd13c2836923d18e8e85f2988054a02c290b",
+   "extracted_sha256": "fd456f63719c74fd55a8f685698cf508fe1f9a8111a004d9ed8dc40f0b1fc62b",
+   "must_decide_individually": false,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "39653f5e79a161227140bc11a2b18ec97b2b0060061759f9cca0add6db679a05",
+   "document_id": "rust-reference-b17be54--src/visibility-and-privacy.md",
+   "domain": "programming",
+   "evidence_digest": "acfcd418d86f1abeb659134d729f42d75132a905186bf48dd7d1d766e62c1cf7",
+   "extracted_sha256": "39653f5e79a161227140bc11a2b18ec97b2b0060061759f9cca0add6db679a05",
+   "must_decide_individually": true,
+   "source_id": "rust-reference-b17be54",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "29a9132ad9bf859fcf0ed96f546ec372c659217dbdacda68347890e5d292745e",
+   "document_id": "standard-ebooks-github--arnold-bennett_the-old-wives-tale",
+   "domain": "narrative_essays",
+   "evidence_digest": "1fd8564429890053a3fa4e1736bbb60da291debd72c5fedbe703d2abe2e064e9",
+   "extracted_sha256": "29a9132ad9bf859fcf0ed96f546ec372c659217dbdacda68347890e5d292745e",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "fb7b25eff253aa43d4fa48e0fd26b127ee9eaeb7d6c513e81bc04bb3c91a4eb0",
+   "document_id": "standard-ebooks-github--e-nesbit_the-phoenix-and-the-carpet",
+   "domain": "narrative_essays",
+   "evidence_digest": "1225fdf60bfcc4466b0892ea1283ff922dde9799dc2b0e8680ce4182e0a7369e",
+   "extracted_sha256": "fb7b25eff253aa43d4fa48e0fd26b127ee9eaeb7d6c513e81bc04bb3c91a4eb0",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "6223e37a32dbf60ce1fa8a828d76139de6d375de5b09388364fcb407c31c97ef",
+   "document_id": "standard-ebooks-github--elizabeth-barrett-browning_sonnets-from-the-portuguese",
+   "domain": "narrative_essays",
+   "evidence_digest": "7377a83ca4dcfe3fbf6130f6c1e5d78b171b1b32e9ace2069a1ef1811c8c2f06",
+   "extracted_sha256": "6223e37a32dbf60ce1fa8a828d76139de6d375de5b09388364fcb407c31c97ef",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "72d91e0ca2d33da3dcc408cd7da028b863ff7a55562f7dceeb1e51aad4de2bfa",
+   "document_id": "standard-ebooks-github--hugh-walpole_the-secret-city",
+   "domain": "narrative_essays",
+   "evidence_digest": "33bcc6fb117bd0914da3803c7588e5094325b5f08245d748a58710a07bc6d44d",
+   "extracted_sha256": "72d91e0ca2d33da3dcc408cd7da028b863ff7a55562f7dceeb1e51aad4de2bfa",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "607e8dedee3102f5dc12bd48f3628684d0d6e8aaecb664a1d39834dc4f54e1ae",
+   "document_id": "standard-ebooks-github--jack-london_the-call-of-the-wild",
+   "domain": "narrative_essays",
+   "evidence_digest": "6b1d1c87ad9ee99914b7c6072e6b1fe4c9fbc2a905709ae2183ef039affd051e",
+   "extracted_sha256": "607e8dedee3102f5dc12bd48f3628684d0d6e8aaecb664a1d39834dc4f54e1ae",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "dc2ff6364e029ad78977d4f8bba482ea5fccafe482a50d4e9aea767871735aae",
+   "document_id": "standard-ebooks-github--john-locke_some-thoughts-concerning-education",
+   "domain": "narrative_essays",
+   "evidence_digest": "cff6ff612db514e8b54dc50f7b6ae0f42be16c9bfd2e93ecdd1acbd71315bfe4",
+   "extracted_sha256": "dc2ff6364e029ad78977d4f8bba482ea5fccafe482a50d4e9aea767871735aae",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "63145381b4aeb69db3bc74d046dfcd0c8fd7afdceefa9d2896df876eb03ef045",
+   "document_id": "standard-ebooks-github--joseph-conrad_the-secret-agent",
+   "domain": "narrative_essays",
+   "evidence_digest": "3ba2a0e89acbb48f7478094b13f28a9fa47d7de58d6ef8504fce64f426b18154",
+   "extracted_sha256": "63145381b4aeb69db3bc74d046dfcd0c8fd7afdceefa9d2896df876eb03ef045",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "faa894180452fc24a51a932a0ebfe1f27d9f7cd31e07f9dd57ed8b7816e61d61",
+   "document_id": "standard-ebooks-github--lew-wallace_ben-hur",
+   "domain": "narrative_essays",
+   "evidence_digest": "3340caee86d78079bef05c1aa682a7a7116fd70414d70da42027dfd079c5253e",
+   "extracted_sha256": "faa894180452fc24a51a932a0ebfe1f27d9f7cd31e07f9dd57ed8b7816e61d61",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "test"
+  },
+  {
+   "curated_sha256": "d115f9dcbc59143e49b8709aab976f3b471dc673067e444b82236b14b33be5b3",
+   "document_id": "standard-ebooks-github--mark-twain_the-prince-and-the-pauper",
+   "domain": "narrative_essays",
+   "evidence_digest": "33e1e6eb52ddadc24fc1069b6fea0577681eeb328020ae362d2953064e64b97f",
+   "extracted_sha256": "d115f9dcbc59143e49b8709aab976f3b471dc673067e444b82236b14b33be5b3",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "6220c645753be8ab613c974e92fc539c56651312e159a955a050100d236c95af",
+   "document_id": "standard-ebooks-github--oscar-wilde_lady-windermeres-fan",
+   "domain": "narrative_essays",
+   "evidence_digest": "99a019f162d258d273168fb1e71dac3f2365687ff6a92992aefb6ac4bf2459e4",
+   "extracted_sha256": "6220c645753be8ab613c974e92fc539c56651312e159a955a050100d236c95af",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "8539d6d36b2f44749a13bbfcda022acebc854e790593929368db1d540c8176a9",
+   "document_id": "standard-ebooks-github--p-g-wodehouse_psmith-journalist",
+   "domain": "narrative_essays",
+   "evidence_digest": "64ce527f736823305918f78a438c17287a913f02ad339ea290d8c82cf7ddb96a",
+   "extracted_sha256": "8539d6d36b2f44749a13bbfcda022acebc854e790593929368db1d540c8176a9",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "eb5f8842ffc183a63f2f8256d37d680b039180bcec3cdf7c584ddad991452c32",
+   "document_id": "standard-ebooks-github--percy-marks_the-plastic-age",
+   "domain": "narrative_essays",
+   "evidence_digest": "a195cc65105087bbbdb96c9cdd3a0edf67b9e67ac214aa83e3cd815aa27a66c8",
+   "extracted_sha256": "eb5f8842ffc183a63f2f8256d37d680b039180bcec3cdf7c584ddad991452c32",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "70a40a7302ef0f64019d94ef8e4a6b05b4fa59e4ce9539101dde1657dc970578",
+   "document_id": "standard-ebooks-github--r-h-tawney_the-acquisitive-society",
+   "domain": "narrative_essays",
+   "evidence_digest": "380488338dfe1007edc90438b844762f531b4093bf5099f0d3866d661e363699",
+   "extracted_sha256": "70a40a7302ef0f64019d94ef8e4a6b05b4fa59e4ce9539101dde1657dc970578",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "be28b6b6b0e31fa334ae593feb5ed07c6be9fe08eff5c77e17b1eaaa9d39d793",
+   "document_id": "standard-ebooks-github--thomas-hardy_the-mayor-of-casterbridge",
+   "domain": "narrative_essays",
+   "evidence_digest": "076a73492202acac7e0f1fc9b913575131cedc05352cc29afa1a46b0955a8bff",
+   "extracted_sha256": "be28b6b6b0e31fa334ae593feb5ed07c6be9fe08eff5c77e17b1eaaa9d39d793",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "9cd1bf70210d7850cddb53fc9c63b9938e0423fcca233d1c0fb1fa72b2a8ab38",
+   "document_id": "standard-ebooks-github--voltairine-de-cleyre_poetry",
+   "domain": "narrative_essays",
+   "evidence_digest": "c3434e01981b5a363eeabfc4dffb2db539d71c66b396a565c0ac1a1ba1371bd6",
+   "extracted_sha256": "9cd1bf70210d7850cddb53fc9c63b9938e0423fcca233d1c0fb1fa72b2a8ab38",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "0dd653d3faeef1d066c05ba11df4253ae3fc9686eac9cbb94e06fc45072b0756",
+   "document_id": "standard-ebooks-github--william-faulkner_soldiers-pay",
+   "domain": "narrative_essays",
+   "evidence_digest": "1b3d6b707580fa2a45a534a74411fa6d97838c286d028e22138d61ba76faa18a",
+   "extracted_sha256": "0dd653d3faeef1d066c05ba11df4253ae3fc9686eac9cbb94e06fc45072b0756",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "d08a7a0c805ca290e8cd6e3bb3530340f70a8a3a21a84bc315b9fb2d6ff581d8",
+   "document_id": "standard-ebooks-github--william-makepeace-thackeray_vanity-fair",
+   "domain": "narrative_essays",
+   "evidence_digest": "3752e5162d4b2956f75fb5bf1ad5d30a9f6e2c7a2880445864036a8700916841",
+   "extracted_sha256": "d08a7a0c805ca290e8cd6e3bb3530340f70a8a3a21a84bc315b9fb2d6ff581d8",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  },
+  {
+   "curated_sha256": "56401762a61c727100509a1ac22b21adbce717a8afb77057919410bb3d8e7f5c",
+   "document_id": "standard-ebooks-github--william-shakespeare_richard-ii",
+   "domain": "narrative_essays",
+   "evidence_digest": "ffd6465b729ccd4709e8b500b376d78c0e6ac8a56010ba5055ef86f7b42ea48a",
+   "extracted_sha256": "56401762a61c727100509a1ac22b21adbce717a8afb77057919410bb3d8e7f5c",
+   "must_decide_individually": true,
+   "source_id": "standard-ebooks-github",
+   "split": "train"
+  }
+ ],
+ "documents_sha256": "58dc9224d63d3233901e72dca1bd0366ff4df1d853a46f8679df01fee612f3b5",
+ "draft_documents_sha256": "92371bcbd6333671c163bb85455dde31b87656f8624c3ccc8327b8f447348131",
+ "kind": "nightfall-zero consolidated admission approval (v2 batch)",
+ "not_synthetic_basis": "Confirmo ese fundamento: la atribuci\u00f3n de los autores, las revisiones originales fijadas y la revisi\u00f3n t\u00e9cnica de las seis fuentes del expediente A1.",
+ "predicted_snapshot_id": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121",
+ "reference": {
+  "documents_parquet_sha256": "4957706753cb566ce8daf2e50b1fb6d463067a09960501b3d4afa2ca94211a06",
+  "hf_commit": "c97e4f47de8cf87f57230045d98dcb9d2551fb2d",
+  "release": "releases/2026-12-04-promoted-49577067",
+  "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+  "v1_snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb"
+ },
+ "rejected": {
+  "pmc-oa-cloud--PMC7579669.1": "[quality] inline equations dropped in extraction, leaving empty values in key sentences (\u2026, \u2026); equation-dependent content not usable",
+  "python-devguide-7dcba58--core-developers/experts.rst": "[quality] page is almost entirely a lookup table of module/area names mapped to GitHub handles; little prose",
+  "python-devguide-7dcba58--developer-workflow/extension-modules.rst": "[quality] near-empty page (508 chars) that is almost entirely a list of external links; two sentences of prose",
+  "python-devguide-7dcba58--documentation/translating.rst": "[quality] mostly a broken RST grid table of languages and personal contacts with dangling link markup (\u2026_, misaligned \u2026 cells); limited prose",
+  "python-devguide-7dcba58--versions.rst": "[quality] the version-status tables were dropped in extraction: \u2026/\u2026 sections are empty and the \u2026 lost its keys; near-empty, garbled stub",
+  "rust-reference-b17be54--src/comments.md": "[quality] mostly grammar notation with &nbsp;/<sup> residue (33% of lines) (same criterion as range-expr.md)",
+  "rust-reference-b17be54--src/expressions/range-expr.md": "[quality] page dominated by grammar notation with HTML-entity residue (&nbsp;, <sup>) and a markdown table; only about three sentences of prose (stopword ratio 0.06)",
+  "rust-reference-b17be54--src/expressions/return-expr.md": "[quality] about 46 words of prose; the rest is grammar notation (same criterion as range-expr.md)",
+  "rust-reference-b17be54--src/items/structs.md": "[quality] about half the 2.3k-char page is grammar notation with &nbsp;/<sup> markup residue; prose is a few one-line sentences (stopword ratio 0.09)",
+  "rust-reference-b17be54--src/types/numeric.md": "[quality] mostly grammar notation with &nbsp;/<sup> residue (41% of lines); little prose (same criterion as range-expr.md)"
+ },
+ "rights_scope": "United States only",
+ "rule_drafts_sha256": {
+  "cpython-docs-v3-10-0": "a2310780555af3edef41c0a45322450663de0b29c09fcc42dfd1dc4d1e0fd967",
+  "django-docs-0db8bf3": "f5cf0dac7d4b1df24fb837b808fec8851e7e0755ab414e6d8c6ed45e674c55da",
+  "govinfo-bills-118-scale": "b6b9c160d8a316e4f58cb6c22336202aa11a849837e0c73f71ede8ede51ba7ec",
+  "numpy-docs-557a752": "12114dcd6caabdebb358a35142a6f2ae1798746122cbdbb7536c4f09f6fc7bbe",
+  "pmc-oa-cloud": "36895f96b41e697f604ec27f1c9ac7decbaf7d99ee5f3b42d1d288215c65bcb0",
+  "postgresql-docs-d74a366": "9f86e8d37d4743a398a2a94da8bc41826290f3d3909f4496dd30c25284119853",
+  "python-devguide-7dcba58": "387f2220aea57ca6a2211b39159c81f9af5775fe8bf1cecac34594835ec67ed3",
+  "python-peps-02d07ca": "8120814cc42a7130a0b2e110737d526f6007f0b362688d1a67c782fcb20bb771",
+  "rust-book-72b2348": "5a06c65f373453b7636a2ab51c284dd153072d29efc2eca11998a8a47b42f58c",
+  "rust-reference-b17be54": "f1597e3882751164c7e7ddeb6bc3bb57fbcbb44d65306b0e5b58705f6ab6d5c3",
+  "standard-ebooks-github": "ce7f5e6d66d4f4324500a7136a553cdd3b720357fedc8a82229e3d22506e558e"
+ },
+ "signed_on": "2026-12-05T01:28:09+00:00",
+ "signed_rules_sha256": {
+  "cpython-docs-v3-10-0": "33544af21c00953635775125e585830ee723ec81c2db5828722e020cb6c59631",
+  "django-docs-0db8bf3": "995e3aae1a82c2408f1c2d735cded40b3f9a207b8a3f070b33d8345b94273d3f",
+  "pmc-oa-cloud": "b34d5562520e6c8ac4a86a4eb1cdfdcd0ecca40fe2e49bb6ead5d17fdca38212",
+  "python-devguide-7dcba58": "92a16150115da87a89cac76580cea6dff404d322d36dcd626e9565ab9a6b85de",
+  "rust-reference-b17be54": "c7abc4485654f69e9e7bd9a92835e6d9c6eeeecefdd28b79c6b52a0d79dde6b7",
+  "standard-ebooks-github": "0211304b2e8b13c7e6252a477adac81cb5a2b6e13c02f3fca0c48b98d30b8644"
+ },
+ "signer": "Fernando Albornoz",
+ "sources": [
+  "cpython-docs-v3-10-0",
+  "django-docs-0db8bf3",
+  "pmc-oa-cloud",
+  "python-devguide-7dcba58",
+  "rust-reference-b17be54",
+  "standard-ebooks-github"
+ ],
+ "statement": "Apruebo todo hazlo ejec\u00fatalo",
+ "status": "SIGNED"
+}

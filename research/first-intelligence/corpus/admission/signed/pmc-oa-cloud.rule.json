@@ -1,0 +1,46 @@
+{
+ "allowed_license_ids": [
+  "CC-BY-2.0",
+  "CC-BY-2.5",
+  "CC-BY-3.0",
+  "CC-BY-4.0",
+  "CC0-1.0"
+ ],
+ "decision_log_sha256": "32bed2479a214e713be7a70de03348a682f45ad0d778696cb16aa77822453c91",
+ "domain": "natural_sciences",
+ "evidence_manifest_sha256": "1a3522abe20f10df3e51142eee63e135638cade4ee661ed84dd170503e4c7554",
+ "extraction_version": "rina-f3-extract/0.1.0:jats",
+ "family": "PMC OA Cloud Service articles, individually verified CC BY / CC0 (JSON license_code and the article XML agree), published <= 2022-11-30",
+ "forbidden_evidence_markers": [],
+ "frame_sha256": [
+  "4957706753cb566ce8daf2e50b1fb6d463067a09960501b3d4afa2ca94211a06"
+ ],
+ "language": "en",
+ "min_sample": 50,
+ "not_synthetic_basis": "Confirmo ese fundamento: la atribuci\u00f3n de los autores, las revisiones originales fijadas y la revisi\u00f3n t\u00e9cnica de las seis fuentes del expediente A1.",
+ "required_rights_markers": [
+  "pmc_json_license_code:",
+  "article_xml_license",
+  "pre_genai_basis:"
+ ],
+ "rule_id": "fi-v2-pmc-oa-cloud",
+ "sample_document_ids": [
+  "pmc-oa-cloud--PMC5951345.1",
+  "pmc-oa-cloud--PMC5363062.1",
+  "pmc-oa-cloud--PMC6353965.1",
+  "pmc-oa-cloud--PMC4650607.1",
+  "pmc-oa-cloud--PMC5450592.1",
+  "pmc-oa-cloud--PMC4649749.1",
+  "pmc-oa-cloud--PMC5951329.1",
+  "pmc-oa-cloud--PMC4592956.1",
+  "pmc-oa-cloud--PMC7767228.1",
+  "pmc-oa-cloud--PMC7579669.1",
+  "pmc-oa-cloud--PMC7966375.1",
+  "pmc-oa-cloud--PMC8249455.1",
+  "pmc-oa-cloud--PMC7967153.1"
+ ],
+ "seed": 20261203,
+ "signed_on": "2026-12-05",
+ "signer": "Fernando Albornoz",
+ "source_id": "pmc-oa-cloud"
+}
