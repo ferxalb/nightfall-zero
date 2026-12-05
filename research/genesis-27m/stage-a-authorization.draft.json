@@ -72,7 +72,7 @@
     ]
   },
   "execution_sources": {
-    ".github/workflows/genesis27m-train.yml": "d796fc2c1001d92b7c8d129b66638fe7ce4ec832c13849166bd92643627d6026",
+    ".github/workflows/genesis27m-train.yml": "a72242a8e318804a3642ce383796a91feac90667a357ce3a913125c557cb8f75",
     "configs/models/genesis-27m.yaml": "4ceb1c5bdae0073a8ba96aa5b8bbcf123c425d49ce3f110ca18d938b7ff06c64",
     "infra/modal/genesis27m_plan.py": "a9b02733a13a4db9987513286acc5d0fdd969c42eb401494c5055f81ab495989",
     "infra/modal/genesis27m_train.py": "c48406289a660d7ef4e7390e06fe938e8a3984fbea8285059656caccca7007c0",
@@ -105,7 +105,7 @@
   "owner": "Fernando Albornoz",
   "parent_checkpoint_path": null,
   "parent_checkpoint_sha256": null,
-  "plan_sha256": "7920142da4f147809d48e6faabfb63770a68ff8827d3c23bae4cea1e18104b54",
+  "plan_sha256": "93a129c365b40be76a22c5065e47cb77ed8924f08eea1af203a67a3cceaeaaf5",
   "profile_evidence_path": "research/genesis-27m/results/ci-47572408038/profile.json",
   "profile_sha256": "726844ae07103bbb01914f8f18de97b4aad50e131802858caab94c674b0d8cbe",
   "signed_on": "",

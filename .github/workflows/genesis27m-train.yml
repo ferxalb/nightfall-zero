@@ -82,9 +82,8 @@ jobs:
           if not re.fullmatch(r"[A-Za-z0-9._-]+", launch["tokenizer_name"]):
               raise ValueError("tokenizer_name must be one private-volume directory name")
           parent_path = launch["parent_path"]
-          if launch["stage"] == "A" and parent_path:
-              raise ValueError("Stage A cannot have a parent checkpoint")
-          if launch["stage"] != "A" and parent_path != approval.get("parent_checkpoint_path"):
+          expected_parent = approval.get("parent_checkpoint_path") or ""
+          if parent_path != expected_parent:
               raise ValueError("TRAIN_LAUNCH parent path differs from signed authorization")
           summary = {
               "stage": launch["stage"],
