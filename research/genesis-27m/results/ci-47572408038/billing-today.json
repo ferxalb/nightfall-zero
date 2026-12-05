@@ -1,0 +1,23 @@
+[
+  {
+    "object_id": "ap-JNkg9kUSl1RU873jx6oRsR",
+    "description": "nightfall-zero-genesis27m-profile",
+    "environment": "main",
+    "interval_start": "2026-12-05T00:00:00",
+    "cost": "0.00374645"
+  },
+  {
+    "object_id": "ap-JfwCFt7PLm2HnkJqHnlSoU",
+    "description": "nightfall-zero-ignition-02-stage",
+    "environment": "main",
+    "interval_start": "2026-12-05T00:00:00",
+    "cost": "0.00143367"
+  },
+  {
+    "object_id": "ap-QW0KsGASZ3ewEKxf3J5c19",
+    "description": "nightfall-zero-ignition-02",
+    "environment": "main",
+    "interval_start": "2026-12-05T00:00:00",
+    "cost": "0.40193863"
+  }
+]

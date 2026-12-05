@@ -1,0 +1,159 @@
+{
+  "action": "genesis27m-profile",
+  "authorization": {
+    "approver": "Fernando Albornoz",
+    "plan_sha256": "2082db387c50fde8d856f53573717783b6f0a569e75a50f25a20e7ea834b44ac",
+    "signed_on": "2026-12-05"
+  },
+  "batch_size": 16,
+  "checkpoint_written": false,
+  "hardware": {
+    "cuda": "13.2",
+    "device_count": 1,
+    "gpu_memory_bytes": 85123137536,
+    "gpu_name": "NVIDIA A100 80GB PCIe",
+    "torch": "2.15.0+cu132"
+  },
+  "limits": [
+    "Activation peak memory and actual tokens/second require a bounded A100-80GB profile.",
+    "The 6x-MAC training FLOP figure is a planning approximation, not a measured kernel count.",
+    "Expert utilization and initialization loss require a measured forward pass on the pinned runtime.",
+    "Recurrent-state scalars are not equivalent to an attention context window or a guaranteed recall capacity."
+  ],
+  "measured_steps": 50,
+  "memory": {
+    "actual_initialized_adam_state_bytes": 213816680,
+    "initial_recurrent_state_bytes": 5242880,
+    "initial_recurrent_state_shape": [
+      16,
+      2,
+      10,
+      64,
+      64
+    ],
+    "peak_cuda_allocated_bytes": 4802911232,
+    "peak_cuda_reserved_bytes": 5312086016,
+    "recurrent_state_bytes_per_sequence": 327680
+  },
+  "model_config": {
+    "chunk_size": 64,
+    "embed_std": 0.02,
+    "expert_backend": "grouped",
+    "experts": 8,
+    "gate_init": "multiscale",
+    "grouped_blocks_per_expert": 8,
+    "grouped_layout": "v2",
+    "grouped_select": "index",
+    "heads": 10,
+    "hidden": 1280,
+    "loops": 2,
+    "rank": 16,
+    "temporal_backend": "chunk_wy",
+    "temporal_schedule": "interleaved",
+    "train_seq_len": 512,
+    "vocab": 8192,
+    "width": 640
+  },
+  "parameters": {
+    "active_parameter_uses_per_token": 11858580,
+    "analytical": 26727060,
+    "instantiated": 26727060,
+    "matches": true
+  },
+  "profile_only": true,
+  "routing": {
+    "after_disposable_updates": {
+      "per_recurrent_loop": [
+        {
+          "experts_used": 8,
+          "fraction_by_expert": [
+            0.1318359375,
+            0.1273193359375,
+            0.1171875,
+            0.1177978515625,
+            0.13330078125,
+            0.123046875,
+            0.118896484375,
+            0.130615234375
+          ],
+          "max_fraction": 0.13330078125,
+          "normalized_entropy": 0.9994100401816206
+        },
+        {
+          "experts_used": 8,
+          "fraction_by_expert": [
+            0.147705078125,
+            0.124755859375,
+            0.1024169921875,
+            0.1322021484375,
+            0.1414794921875,
+            0.1207275390625,
+            0.111572265625,
+            0.119140625
+          ],
+          "max_fraction": 0.147705078125,
+          "normalized_entropy": 0.9969559194968766
+        }
+      ]
+    },
+    "initial": {
+      "per_recurrent_loop": [
+        {
+          "experts_used": 8,
+          "fraction_by_expert": [
+            0.125244140625,
+            0.1300048828125,
+            0.12548828125,
+            0.119140625,
+            0.1339111328125,
+            0.1180419921875,
+            0.1219482421875,
+            0.126220703125
+          ],
+          "max_fraction": 0.1339111328125,
+          "normalized_entropy": 0.9996197065129494
+        },
+        {
+          "experts_used": 8,
+          "fraction_by_expert": [
+            0.138916015625,
+            0.125244140625,
+            0.119873046875,
+            0.1134033203125,
+            0.1405029296875,
+            0.1239013671875,
+            0.12109375,
+            0.1170654296875
+          ],
+          "max_fraction": 0.1405029296875,
+          "normalized_entropy": 0.9987220695188708
+        }
+      ]
+    },
+    "these are profile routes, not evidence of trained specialization": true
+  },
+  "schema": "rina-genesis27m-profile-v1",
+  "seq_len": 512,
+  "stability": {
+    "all_gradient_norms_finite": true,
+    "final_loss_on_disposable_batch": 0.009645843878388405,
+    "final_outputs_finite": true,
+    "initial_loss": 9.141816139221191,
+    "initial_outputs_finite": true,
+    "max_gradient_norm": 1.077584147453308
+  },
+  "supervised_tokens_per_update": 8176,
+  "temporary_optimizer_updates": 60,
+  "throughput": {
+    "full_profile_seconds": 11.542810149000001,
+    "measured_supervised_tokens": 408800,
+    "measured_supervised_tokens_per_second": 105865.93677455255,
+    "measured_wall_seconds_including_sync": 3.8614875800000004,
+    "median_step_seconds": 0.0772339940000002,
+    "p95_step_seconds": 0.07773204999999983,
+    "tokens_per_second_at_median_step": 105860.12164539853
+  },
+  "training_corpus_tokens": 0,
+  "warmup_steps": 10,
+  "weights_discarded_on_exit": true
+}
