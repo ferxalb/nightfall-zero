@@ -1,0 +1,33 @@
+{
+  "data_budget": {
+    "batch_size": 16,
+    "conversation_manifest_sha256": null,
+    "early_stopping_can_reduce_exposure": true,
+    "hard_ceiling_target_exposures": 100000000,
+    "max_epochs": 4,
+    "max_steps": 12500,
+    "max_supervised_tokens": 100000000,
+    "objective_target_density": 0.9978543344840813,
+    "planned_epoch_count": 4,
+    "planned_model_input_token_positions": 26695680,
+    "planned_optimizer_steps_before_validation_early_stop": 3260,
+    "planned_target_exposures_before_validation_early_stop": 26638400,
+    "schedule_stop_reason": "epoch_limit",
+    "seq_len": 512,
+    "snapshot_id": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+    "snapshot_manifest_sha256": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+    "stream_kind": "document_next_token",
+    "target_mask": "Foundation target_mask",
+    "test_split_read": false,
+    "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+    "train_examples": 968,
+    "unique_objective_targets_per_epoch": 6659600,
+    "validation_examples": 105
+  },
+  "next_gate": "signed A100 profile evidence, then a separate owner-signed data/config-bound Stage A plan",
+  "paid_execution_authorized": false,
+  "profile_measured": false,
+  "schema": "rina-genesis27m-stage-budget-v1",
+  "stage": "A",
+  "training_authorized": false
+}

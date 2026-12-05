@@ -92,7 +92,8 @@ def load_model(checkpoint, device="cpu", expected_sha256: str | None = None, exe
 
 def find_binding(checkpoint) -> dict | None:
     """The snapshot/tokenizer binding recorded next to a checkpoint (manifest.json), if present."""
-    m = Path(checkpoint).with_name("manifest.json")
+    checkpoint = Path(checkpoint)
+    m = checkpoint.with_name("manifest.json")
     if not m.exists():
         return None
     raw = json.loads(m.read_text())
@@ -159,7 +160,15 @@ class Rina:
         binding = find_binding(checkpoint)
         tok_manifest = digest(Path(tokenizer_dir) / "manifest.json")
         if binding is not None:
-            if binding.get("tokenizer_manifest_sha256") != tok_manifest or binding.get("snapshot") != snapshot_id:
+            bound_snapshot = binding.get("snapshot", binding.get("snapshot_id"))
+            tokenizer_manifest = json.loads((Path(tokenizer_dir) / "manifest.json").read_text())
+            bound_tokenizer_manifest = binding.get("tokenizer_manifest_sha256")
+            bound_tokenizer_model = binding.get("tokenizer_sha256")
+            if bound_tokenizer_manifest is not None and bound_tokenizer_manifest != tok_manifest:
+                raise ValueError("tokenizer/snapshot differ from those the checkpoint was trained with")
+            if bound_tokenizer_model is not None and bound_tokenizer_model != tokenizer_manifest.get("model_sha256"):
+                raise ValueError("tokenizer/snapshot differ from those the checkpoint was trained with")
+            if bound_snapshot != snapshot_id:
                 raise ValueError("tokenizer/snapshot differ from those the checkpoint was trained with")
         info = {
             **info,

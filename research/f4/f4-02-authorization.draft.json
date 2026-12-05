@@ -51,7 +51,7 @@
   "src/rina/architecture/topology.py": "2132b52f41a1daeb1624829251bbaf9e9432e3efbf3bb8c1d31fff8f7dc02b9e",
   "src/rina/data/learning/fast.py": "97f2c06e2adaa862c2832c73f76e13503fb7c00a1ca1565eba854f5b44fd7a27",
   "src/rina/data/learning/packing.py": "0e697118f5bbc329484a0620bb344c92d85b5dc66a688be1503b475e25740c9f",
-  "src/rina/data/learning/tokenizer.py": "db901001996b9b9d72123525eb567a1fca8c010c422b54788545b14639c2ac14",
+  "src/rina/data/learning/tokenizer.py": "051507176282ab475546a837ba6cdaadbf0e8fe930f416fb02969a5bb1234a3d",
   "src/rina/training/engine.py": "9fdac983ee713a1fe6833b00fd9af078c2e4f67a2567429d8fe5d7e669839ff1",
   "src/rina/training/f3a.py": "860388af500a114ad615a6013373059a3461420a21173e95aae0454ae480f405",
   "src/rina/training/f4_01.py": "dc43186f59bcc245b912cd65c0b741e4ff65ecc4d15cc38985df82056de9b013",

@@ -1,0 +1,20 @@
+# RiNA Genesis 27M: first full-size Foundation configuration.
+# Architecture identity remains the shared recurrent Gated DeltaNet core + sparse SwiGLU experts.
+status: target
+vocab: 8192
+width: 640
+heads: 10                 # width / heads = 64 dimensions per head
+experts: 8
+hidden: 1280
+rank: 16
+loops: 2                  # shared parameters, two recurrent applications
+temporal_schedule: interleaved
+temporal_backend: chunk_wy
+expert_backend: grouped
+chunk_size: 64
+grouped_select: index
+grouped_layout: v2
+grouped_blocks_per_expert: 8
+gate_init: multiscale
+embed_std: 0.02
+train_seq_len: 512

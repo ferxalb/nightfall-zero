@@ -1,0 +1,95 @@
+{
+  "model": {
+    "vocab": 8192,
+    "width": 640,
+    "heads": 10,
+    "experts": 8,
+    "hidden": 1280,
+    "rank": 16,
+    "loops": 2,
+    "temporal_schedule": "interleaved",
+    "temporal_backend": "chunk_wy",
+    "expert_backend": "grouped",
+    "chunk_size": 64,
+    "grouped_select": "index",
+    "grouped_layout": "v2",
+    "grouped_blocks_per_expert": 8,
+    "gate_init": "multiscale",
+    "embed_std": 0.02,
+    "train_seq_len": 512
+  },
+  "parameters": {
+    "tied_embedding_and_lm_head": 5242880,
+    "temporal_qkv": 1228800,
+    "temporal_gates": 12820,
+    "temporal_output": 409600,
+    "expert_swiglu_bank": 19660800,
+    "expert_plastic_bank": 163840,
+    "router": 5120,
+    "three_rmsnorm_scales": 1920,
+    "loop_depth_embeddings": 1280,
+    "total": 26727060,
+    "per_expert": 2478080,
+    "shared_outside_experts": 6902420,
+    "active_parameter_uses_per_token": 11858580,
+    "active_unique_parameters_per_token_min_if_same_expert_both_loops": 9380500,
+    "active_unique_parameters_per_token_max": 11858580,
+    "expected_unique_if_uniform_independent_routing": 11548820.0
+  },
+  "compute": {
+    "recurrent_macs_per_token_per_loop": 163840,
+    "temporal_projection_and_recurrence_macs_per_token_per_loop": 1815040,
+    "router_macs_per_token_per_loop": 5120,
+    "selected_expert_macs_per_token_per_loop": 2457600,
+    "tied_vocabulary_head_macs_per_token": 5242880,
+    "forward_macs_per_token": 13798400,
+    "approx_training_flops_per_token_6x_macs": 82790400,
+    "approx_training_petaflops_per_100m_tokens": 8.27904,
+    "approx_training_petaflops_per_500m_tokens": 41.3952
+  },
+  "memory": {
+    "fp32_parameter_bytes": 106908240,
+    "fp32_parameter_mib": 101.95564270019531,
+    "fp32_adam_parameter_grad_moments_lower_bound_bytes": 427632960,
+    "fp32_adam_parameter_grad_moments_lower_bound_mib": 407.82257080078125,
+    "fp32_recurrent_state_elements_per_sequence": 81920,
+    "fp32_recurrent_state_bytes_per_sequence": 327680,
+    "fp32_recurrent_state_kib_per_sequence": 320.0,
+    "fp32_logits_bytes_per_sequence_at_train_seq_len": 16777216,
+    "fp32_logits_mib_per_sequence_at_train_seq_len": 16.0
+  },
+  "initialization": {
+    "embedding_std": 0.02,
+    "gate_init": "multiscale",
+    "alpha_half_lives_tokens": [
+      8.0,
+      12.699208415745595,
+      20.15873679831797,
+      31.999999999999996,
+      50.79683366298238,
+      80.63494719327188,
+      127.99999999999999,
+      203.18733465192955,
+      322.5397887730875,
+      512.0
+    ],
+    "alpha_range": [
+      0.9170040432046712,
+      0.9986471128909702
+    ],
+    "beta_initial": 0.5,
+    "expected_top1_assignments_per_expert_under_uniform_routing": 0.125,
+    "expected_routing_is_not_an_observed_utilization_measure": true
+  },
+  "limitations": [
+    "Activation peak memory and actual tokens/second require a bounded A100-80GB profile.",
+    "The 6x-MAC training FLOP figure is a planning approximation, not a measured kernel count.",
+    "Expert utilization and initialization loss require a measured forward pass on the pinned runtime.",
+    "Recurrent-state scalars are not equivalent to an attention context window or a guaranteed recall capacity."
+  ],
+  "instantiated_parameters": null,
+  "instantiated_matches_analytic": null,
+  "runtime": {
+    "torch": "unavailable; Linux instantiation gate remains"
+  }
+}

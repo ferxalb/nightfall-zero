@@ -1,0 +1,72 @@
+name: Authorized RiNA Genesis 27M profile
+
+on:
+  push:
+    branches: ["main"]
+    paths: ["research/genesis-27m/LAUNCH"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: genesis27m-profile
+  cancel-in-progress: false
+
+env:
+  MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+  MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+  PYTHONPATH: src:.
+  EV: research/genesis-27m/results/ci-${{ github.run_id }}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Environment
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then echo "Modal token secrets missing"; exit 1; fi
+          python -m pip install uv
+          uv sync --frozen --extra neural --extra cloud --extra dev
+          mkdir -p "$EV"
+      - name: Exact owner authorization preflight (no Modal call)
+        run: |
+          uv run --frozen python - <<'PY'
+          import json, os
+          from pathlib import Path
+          from infra.modal.genesis27m_plan import require_profile_approval
+          launch = json.loads(Path("research/genesis-27m/LAUNCH").read_text())
+          approval = require_profile_approval(launch["authorization"])
+          Path(os.environ["EV"], "preflight.json").write_text(json.dumps({
+              "action": approval["action"],
+              "tag": approval["tag"],
+              "plan_sha256": approval["plan_sha256"],
+              "maximum_cost_usd": approval["maximum_cost_usd"],
+          }, indent=2) + "\n")
+          with open(os.environ["GITHUB_ENV"], "a") as stream:
+              stream.write(f"AUTH={launch['authorization']}\nTAG={approval['tag']}\n")
+          print("GENESIS 27M PROFILE AUTHORIZATION VERIFIED")
+          PY
+      - name: Run bounded A100 profile
+        run: uv run --frozen python -m modal run -m infra.modal.genesis27m_profile --authorization "$AUTH"
+      - name: Fetch profile metadata
+        if: always()
+        run: |
+          uv run --frozen python -m modal volume get nz-genesis27m "profiles/$TAG/profile.json" "$EV/profile.json" >/dev/null 2>&1 || true
+          { uv run --frozen python -m modal billing report --for today --json || true; } > "$EV/billing-today.json" 2>&1
+      - name: Preserve metadata evidence
+        if: always()
+        run: |
+          git config user.name "genesis27m-ci"
+          git config user.email "genesis27m-ci@users.noreply.github.com"
+          git add "$EV"
+          git commit -m "test(genesis27m): A100 profile evidence from CI run ${{ github.run_id }} (outcome: ${{ job.status }})" || exit 0
+          for i in 1 2 3; do git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME" && break; sleep 5; done

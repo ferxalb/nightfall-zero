@@ -1,0 +1,139 @@
+{
+  "accepted_split_counts": {
+    "test": 89,
+    "train": 4413,
+    "unassigned": 857,
+    "validation": 105
+  },
+  "accepted_total_documents": 5464,
+  "approved_train_documents": 4413,
+  "combined_v1_plus_extension_supervised_targets": 21511332,
+  "combined_v1_plus_extension_token_positions": 21515745,
+  "cumulative_signed_owner_approved_train_material": {
+    "token_counts_are_positions_across_deduplicated_documents": true,
+    "training_ready_snapshot_positions": 6660568,
+    "training_ready_snapshot_targets": 6659600,
+    "unfrozen_signed_admission_positions": 3205739,
+    "unfrozen_signed_admission_targets": 3205407,
+    "unique_next_token_targets": 9865007,
+    "unique_token_positions": 9866307
+  },
+  "curated_text_hash_mismatches": [],
+  "currently_approved_frozen_v1": {
+    "snapshot_id": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+    "token_counts_are_positions_across_deduplicated_documents": true,
+    "train_documents": 968,
+    "train_ready_under_local_fail_closed_schema": true,
+    "unique_next_token_targets": 6659600,
+    "unique_token_positions": 6660568
+  },
+  "distinct_curated_text_hashes": 4413,
+  "distinct_document_ids": 4413,
+  "distinct_family_ids": 4222,
+  "manifest_conflict": {
+    "accepted_audit_train": 4413,
+    "details": "current accepted/train data contains v1 plus a 3,445-document extension, while top-level release and snapshot manifests still describe v1's 1,162 documents",
+    "release_manifest_admitted": 1162,
+    "top_level_snapshot_documents": 1162
+  },
+  "metadata_sha256": {
+    "accepted/audit.json": "01f805b4a8b58f0a52d26a265bbeddbcbb95c779721599268469b7298a619c3b",
+    "release-manifest.json": "8f7102e2d443bf76ac68df4ccaba9cb5580a33c82ddddef90811908de8d24061",
+    "releases/2026-12-04-training-74c4eff9/audit.json": "74c4eff9fe5d6c85ae63ea14629cb66e0a09562d727596671a9999e98173aff0",
+    "releases/2026-12-04-training-74c4eff9/tokenizer/manifest.json": "9e6bfb2d69d114798756a01b696f0e7562a59f59e84fb13f08345b697957fdf4",
+    "snapshot-manifest.json": "e1656371b50f900003987e73524a8435a822cc1448ce1ff9c558450cdc45aa78",
+    "tokenizer-manifest.json": "1773d0c57d236cc8ee1286923d647454b7060a2584b2ee90a1624ed0c4c030f6"
+  },
+  "missing_record_evidence_counts": {
+    "author": 0,
+    "authorship_evidence": 0,
+    "canonical_url": 0,
+    "curated_sha256": 0,
+    "extracted_sha256": 0,
+    "license_id": 0,
+    "raw_sha256": 3445,
+    "review_evidence": 3445,
+    "revision": 0,
+    "rights_evidence": 0,
+    "text": 0
+  },
+  "record_statuses": {
+    "approval_status": {
+      "owner_approved": 4413
+    },
+    "dataset_status": {
+      "accepted": 4413
+    },
+    "synthetic_status": {
+      "None": 3445,
+      "not_synthetic": 968
+    }
+  },
+  "repo": "ferxalb/nightfall-zero-corpus",
+  "repo_visibility": "public at audit time; conflicts with project policy requiring private corpus",
+  "revision": "a62c2a146310a0f594cca173f90f5c62b51dc8cc",
+  "signed_a1_admission_not_locally_frozen": {
+    "approval_sha256": "36c2ae393189a2b48bc1b7d6d11aa82c7d4ae7cbdb641bedb44c4590130c97ff",
+    "checklist_attested": false,
+    "counts_are_positions_across_deduplicated_documents": true,
+    "frozen_snapshot_verified_locally": false,
+    "signed_on": "2026-12-05T01:28:09+00:00",
+    "signer": "Fernando Albornoz",
+    "snapshot_id": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121",
+    "snapshot_present_locally": false,
+    "train_documents": 332,
+    "training_blocker": "owner-signed A1 admission is not backed by a locally available, independently verified frozen snapshot",
+    "training_ready": false,
+    "unique_next_token_targets": 3205407,
+    "unique_token_positions": 3205739
+  },
+  "token_count_semantics": "token positions across distinct, deduplicated documents; not distinct vocabulary IDs",
+  "tokenizer_binding_snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "tokenizer_model_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+  "top_level_release_manifest_admitted": 1162,
+  "top_level_release_manifest_pending": 1498,
+  "top_level_snapshot_documents": 1162,
+  "train_parquet_sha256": "969e325cb71f560d798f36b27bdb5636cca9295789832f4c31f3939af5b34dc6",
+  "train_ready_reasons": [
+    "3,445 extension rows lack explicit synthetic_status=not_synthetic",
+    "3,445 extension rows lack review_evidence and raw_sha256 in the accepted train records",
+    "top-level accepted/release/snapshot manifests disagree on the canonical release",
+    "canonical corpus repository is public while repository policy requires private storage",
+    "the 4,413-row accepted table has not been wrapped in a new verified frozen snapshot"
+  ],
+  "train_ready_under_local_fail_closed_schema": false,
+  "train_tokens_by_domain": {
+    "legal": 820922,
+    "narrative_essays": 2696943,
+    "natural_sciences": 6244745,
+    "programming": 11753135
+  },
+  "train_tokens_by_source": {
+    "CMake": 844231,
+    "cpython-docs-v3-10-0": 1392479,
+    "django-docs-0db8bf3": 852242,
+    "godot-docs": 942275,
+    "govinfo-bills-118-scale": 820922,
+    "julia": 551668,
+    "numpy-docs-557a752": 404016,
+    "openstax-physics-294b565": 412563,
+    "openstax-university-physics-93d499e": 4047429,
+    "pandas": 689655,
+    "pmc-oa-cloud": 1784753,
+    "postgresql-docs-d74a366": 1551356,
+    "python-devguide-7dcba58": 81981,
+    "python-peps-02d07ca": 2093398,
+    "rust-book-72b2348": 273034,
+    "rust-reference-b17be54": 236173,
+    "scikit-learn": 709658,
+    "scipy": 503830,
+    "standard-ebooks-github": 2696943,
+    "sympy": 627139
+  },
+  "training_audit_extension_documents": 3445,
+  "training_audit_extension_supervised_targets": 14851732,
+  "training_audit_extension_token_positions": 14855177,
+  "training_audit_frozen_snapshot": "1c148df3b0371eb44b7dd114f9bacc6a6bd43a634f259c20c6b29246357f20cb",
+  "training_supervised_next_token_targets": 21511332,
+  "training_unique_token_positions": 21515745
+}
