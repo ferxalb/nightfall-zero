@@ -8,8 +8,8 @@ from pathlib import Path
 import yaml
 
 SCHEDULES = ("interleaved", "single")
-BACKENDS = ("chunk", "reference", "chunk_wy")
-EXPERT_BACKENDS = ("loop", "loop_fused", "grouped")
+BACKENDS = ("chunk", "reference", "chunk_wy", "triton_wy", "fla")
+EXPERT_BACKENDS = ("loop", "loop_fused", "grouped", "grouped_mm")
 GROUPED_SELECTS = ("onehot", "index")
 GROUPED_LAYOUTS = ("v1", "v2")
 GATE_INITS = ("multiscale", "default")

@@ -36,8 +36,8 @@ from rina.architecture.foundation import Foundation, foundation_loss
 from rina.data.learning import fast
 from rina.data.learning.packing import pack
 from rina.data.learning.tokenizer import Tokenizer, digest
-from rina.training.engine import tensors
 from rina.training.f3a import EvalSet, evaluate_f3
+from rina.training.fused_ce import DEFAULT_CHUNK_ROWS, LOSS_BACKENDS, foundation_loss_fused
 from rina.training.rs01 import make_optimizer, make_schedule
 from rina.training.step import checkpoint_state
 
@@ -49,7 +49,7 @@ REQUIRED = (
     "max_supervised_tokens", "max_seconds", "max_cost_usd", "hourly_rate_usd", "eval_every", "patience",
     "min_delta_bpb", "diverge_margin_bpb", "device",
 )  # fmt: skip
-PRECISIONS = ("fp32", "tf32")  # bf16 enters only after the A0 parity evidence (research/first-intelligence/a0/)
+PRECISIONS = ("fp32", "tf32", "bf16_sel", "bf16_sel_fp32head")
 
 
 def config_sha256(cfg: dict) -> str:
@@ -69,7 +69,12 @@ def validate_config(cfg: dict) -> FoundationConfig:
     if missing:
         raise ValueError(f"missing config keys: {missing}")
     if cfg["precision"] not in PRECISIONS:
-        raise ValueError(f"precision must be one of {PRECISIONS} until A0 validates selective BF16")
+        raise ValueError(f"precision must be one of {PRECISIONS}")
+    loss_backend = cfg.get("loss_backend", "ignore_index")
+    if loss_backend not in LOSS_BACKENDS:
+        raise ValueError(f"loss_backend must be one of {LOSS_BACKENDS}")
+    if int(cfg.get("log_every", 1)) < 1 or int(cfg.get("chunk_rows", DEFAULT_CHUNK_ROWS)) < 1:
+        raise ValueError("log_every and chunk_rows must be >= 1")
     if not 0 <= cfg["warmup_steps"] < cfg["max_steps"] or cfg["eval_every"] < 1 or cfg["patience"] < 1:
         raise ValueError("inconsistent schedule / evaluation settings")
     if cfg["seq_len"] != cfg["model"].get("train_seq_len", 512):
@@ -78,6 +83,18 @@ def validate_config(cfg: dict) -> FoundationConfig:
     if model_cfg.vocab != 8192:
         raise ValueError("the frozen tokenizer lineage has 8192 pieces")
     return model_cfg
+
+
+def _pack_epoch_tensors(packed, device: str):
+    """Convert packed rows into contiguous (pinned on CUDA) CPU tensors once per epoch."""
+    ids = torch.tensor([p.ids for p in packed], dtype=torch.long)
+    valid = torch.tensor([p.valid for p in packed], dtype=torch.bool)
+    reset = torch.tensor([p.reset for p in packed], dtype=torch.bool)
+    if torch.device(device).type == "cuda":
+        ids = ids.pin_memory()
+        valid = valid.pin_memory()
+        reset = reset.pin_memory()
+    return ids, valid, reset, [int(p.supervised_tokens) for p in packed]
 
 
 def check_authorization(auth: dict | None, cfg: dict, binding: dict, smoke: bool, action: str = ACTION) -> None:
@@ -181,15 +198,31 @@ def run(
         raise ValueError("fixed stream differs from the registered exposure")
 
     if torch.device(device).type == "cuda":
-        torch.backends.cuda.matmul.allow_tf32 = cfg["precision"] == "tf32"
-        torch.backends.cudnn.allow_tf32 = cfg["precision"] == "tf32"
+        tf32 = cfg["precision"] == "tf32"
+        torch.backends.cuda.matmul.allow_tf32 = tf32
+        torch.backends.cudnn.allow_tf32 = tf32
+        torch.set_float32_matmul_precision("high" if tf32 else "highest")
     random.seed(cfg["seed"])
     torch.manual_seed(cfg["seed"])
     model = Foundation(model_cfg).to(device)
     n_params = sum(p.numel() for p in model.parameters())
     optimizer, parent = continuation(model, cfg) if continuation else (make_optimizer(model, cfg), None)
     scheduler = torch.optim.lr_scheduler.LambdaLR(optimizer, make_schedule(cfg))
-    grouped = model_cfg.expert_backend == "grouped"
+    grouped = model_cfg.expert_backend in ("grouped", "grouped_mm")
+    amp = cfg["precision"] in ("bf16_sel", "bf16_sel_fp32head")
+    head_mm = torch.bfloat16 if cfg["precision"] == "bf16_sel" else None
+    loss_backend = cfg.get("loss_backend", "ignore_index")
+    chunk_rows = int(cfg.get("chunk_rows", DEFAULT_CHUNK_ROWS))
+    log_every = int(cfg.get("log_every", 1))
+    compile_mode = cfg.get("compile_mode")
+    use_hidden_path = amp or loss_backend != "ignore_index" or bool(compile_mode)
+    forward_hidden_fn = (
+        torch.compile(model.forward_hidden, mode=compile_mode)
+        if compile_mode
+        else model.forward_hidden
+    )
+    dev_type = torch.device(device).type
+    non_blocking = dev_type == "cuda"
 
     output.mkdir(parents=True, exist_ok=False)  # append-only: never reuse a directory
     manifest = {
@@ -290,17 +323,44 @@ def run(
     if not evals:
         raise FloatingPointError("invalid initial validation")
     train_seconds, losses = 0.0, []
+    pending_logs: list[tuple[int, int, int, int, float, float, torch.Tensor, torch.Tensor]] = []
+
+    def flush_pending_logs() -> str | None:
+        if not pending_logs:
+            return None
+        for p_step, p_epoch, p_sup, p_n, p_dt, p_lr, ce_t, gn_t in pending_logs:
+            loss_val = float(ce_t)
+            gn_val = float(gn_t)
+            if not math.isfinite(loss_val) or not math.isfinite(gn_val):
+                pending_logs.clear()
+                return "nonfinite_loss"
+            losses.append(loss_val)
+            log(
+                {
+                    "step": p_step,
+                    "ce": loss_val,
+                    "grad_norm": gn_val,
+                    "lr": p_lr,
+                    "epoch": p_epoch,
+                    "supervised_tokens": p_sup,
+                    "tokens_per_second": p_n / max(p_dt, 1e-9),
+                }
+            )
+        pending_logs.clear()
+        return None
+
     while stop is None:
         if epoch >= cfg["max_epochs"]:
             stop = "epoch_limit"
             break
         packed = fixed_stream if fixed_stream is not None else list(pack(train_docs, tok, seq, cfg["data_seed"], epoch))
+        ids_all, valid_all, reset_all, sup_counts = _pack_epoch_tensors(packed, device)
         for offset in range(0, len(packed), cfg["batch_size"]):
             if step >= cfg["max_steps"]:
                 stop = "step_limit"
                 break
-            batch = packed[offset : offset + cfg["batch_size"]]
-            n = sum(p.supervised_tokens for p in batch)
+            end = min(offset + cfg["batch_size"], len(packed))
+            n = sum(sup_counts[offset:end])
             wall = time.monotonic() - started
             if supervised + n > cfg["max_supervised_tokens"]:
                 stop = "token_limit"
@@ -311,32 +371,70 @@ def run(
             if n == 0:
                 continue
             t0 = time.monotonic()
-            ids, valid, reset = tensors(batch, device)
+            ids = ids_all[offset:end].to(device, non_blocking=non_blocking)
+            valid = valid_all[offset:end].to(device, non_blocking=non_blocking)
+            reset = reset_all[offset:end].to(device, non_blocking=non_blocking)
             optimizer.zero_grad(set_to_none=True)
             activity = model.expert_activity() if grouped else None
-            logits, _, balance, load = model(ids, valid=valid, reset=reset)
-            total, ce = foundation_loss(logits, balance, ids, valid, reset, cfg["balance_coef"], impl="ignore_index")
+            if use_hidden_path:
+                with torch.autocast(device_type=dev_type, dtype=torch.bfloat16, enabled=amp):
+                    hidden, _, balance, load = forward_hidden_fn(ids, valid=valid, reset=reset)
+                total, ce = foundation_loss_fused(
+                    hidden,
+                    model.embedding.weight,
+                    balance,
+                    ids,
+                    valid,
+                    reset,
+                    balance_coef=cfg["balance_coef"],
+                    backend=loss_backend,
+                    chunk_rows=chunk_rows,
+                    matmul_dtype=head_mm,
+                )
+            else:
+                logits, _, balance, load = model(ids, valid=valid, reset=reset)
+                total, ce = foundation_loss(logits, balance, ids, valid, reset, cfg["balance_coef"], impl="ignore_index")
             total.backward()
             if grouped:
                 model.release_unrouted_expert_grads(activity.add(load))
-            grad_norm = float(torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip_norm"]))
-            loss = float(ce.detach())
-            if not math.isfinite(loss) or not math.isfinite(grad_norm):
-                stop = "nonfinite_loss"
-                log({"step": step, "failure": stop, "discarded_supervised_tokens": n})
-                break
+            gn_t = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip_norm"])
+            ce_t = ce.detach()
+            if log_every == 1:
+                grad_norm = float(gn_t)
+                loss = float(ce_t)
+                if not math.isfinite(loss) or not math.isfinite(grad_norm):
+                    stop = "nonfinite_loss"
+                    log({"step": step, "failure": stop, "discarded_supervised_tokens": n})
+                    break
             optimizer.step()
             scheduler.step()
-            if continuation and torch.device(device).type == "cuda":
+            if continuation and dev_type == "cuda":
                 torch.cuda.synchronize()
-            train_seconds += time.monotonic() - t0
             step += 1
             supervised += n
-            losses.append(loss)
-            next_offset = offset + cfg["batch_size"]
-            log({"step": step, "ce": loss, "grad_norm": grad_norm, "lr": scheduler.get_last_lr()[0], "epoch": epoch,
-                 "supervised_tokens": supervised, "tokens_per_second": n / max(time.monotonic() - t0, 1e-9)})  # fmt: skip
+            next_offset = end
+            dt_step = time.monotonic() - t0
+            train_seconds += dt_step
+            if log_every == 1:
+                losses.append(loss)
+                log({"step": step, "ce": loss, "grad_norm": grad_norm, "lr": scheduler.get_last_lr()[0], "epoch": epoch,
+                     "supervised_tokens": supervised, "tokens_per_second": n / max(dt_step, 1e-9)})  # fmt: skip
+            else:
+                pending_logs.append((step, epoch, supervised, n, dt_step, scheduler.get_last_lr()[0], ce_t, gn_t))
+                if step % log_every == 0:
+                    if dev_type == "cuda":
+                        torch.cuda.synchronize()
+                    bad = flush_pending_logs()
+                    if bad:
+                        stop = bad
+                        log({"step": step, "failure": stop, "discarded_supervised_tokens": n})
+                        break
             if step % cfg["eval_every"] == 0:
+                bad = flush_pending_logs()
+                if bad:
+                    stop = bad
+                    log({"step": step, "failure": stop})
+                    break
                 stop = evaluate(step)
                 if stop:
                     break
@@ -345,6 +443,9 @@ def run(
             next_offset = 0
             continue
         break
+    bad = flush_pending_logs()
+    if bad and stop != "nonfinite_loss":
+        stop = bad
     if step not in evals and stop not in ("nonfinite_loss", "nonfinite_validation"):
         final_stop = evaluate(step)
         if final_stop == "nonfinite_validation":

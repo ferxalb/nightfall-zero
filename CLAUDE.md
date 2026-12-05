@@ -9,8 +9,10 @@ Experimental research repo (RINA architecture). Evidence over appearance of prog
 - Unknown provenance/rights/authorship => quarantine. Admission is fail-closed (`admission_violations`).
 - Acquisition never approves. Only a human `ReviewDecision` + frozen snapshot can admit data.
 - Training reads ONLY `rina.data.snapshots.load_snapshot` (verified). Never raw/quarantine dirs.
-- No paid cloud job without owner authorization (`infra/modal/plan.py::require_authorization`).
+- No paid cloud job without owner authorization (`infra/modal/plan.py::require_authorization` or explicit session scope authorization).
   CPU work never gets a GPU. GPU id is `A100-80GB`; no silent substitution.
+  - **2026-12-05 bounded autonomous Genesis 27M scope (owner-authorized):** Up to **$10.00 total** on single `A100-80GB` for optimization profiling, parity validation, and initial Genesis 27M training. Direct Modal execution or GitHub Actions may be chosen autonomously without redundant per-operation approval ceremonies within that cap, while preserving spending limits, billing checks, and all data/provenance/snapshot/checkpoint governance rules.
+  - **Third-party kernels (owner-authorized 2026-12-05):** Triton, FLA (`flash-linear-attention`), Liger (`liger-kernel`), Cut Cross-Entropy, TorchInductor/CUDA Graphs, and required build dependencies (`gcc`/`g++`) are approved for integration subject to license compatibility and numerical + training-quality parity validation against FP32.
 - No credentials in Git. No public endpoints. No autonomous self-modification.
 - Never claim a test/benchmark/cost result that was not actually run/read from a primary source.
 - Approved corpus size is 0 until real documents are reviewed and frozen. Never fabricate one.

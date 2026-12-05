@@ -55,7 +55,7 @@ def train_step(
     mark("start")
     optimizer.zero_grad(set_to_none=True)
     mark("zero_grad")
-    activity = model.expert_activity() if model.cfg.expert_backend == "grouped" else None
+    activity = model.expert_activity() if model.cfg.expert_backend in ("grouped", "grouped_mm") else None
     counts, n_valid = [], []
     for ids, valid, reset in microbatches:
         counts.append(target_mask(ids, valid, reset).sum())

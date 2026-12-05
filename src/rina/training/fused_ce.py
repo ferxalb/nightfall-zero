@@ -17,8 +17,9 @@ from __future__ import annotations
 
 import torch
 from torch import nn
+from torch.nn import functional as F
 
-from rina.architecture.foundation import target_mask
+from rina.architecture.foundation import foundation_loss, target_mask
 
 IGNORE_INDEX = -100
 DEFAULT_CHUNK_ROWS = 4096  # 4096 x 8192 x 4 B = 128 MiB of FP32 logits per chunk
@@ -125,6 +126,80 @@ def foundation_loss_chunked(
         hidden.reshape(-1, hidden.shape[-1]), weight, targets.reshape(-1), chunk_rows, matmul_dtype
     )
     ce = total_ce / count.clamp(min=1)
+    return ce + balance_coef * balance, ce
+
+
+LOSS_BACKENDS = ("ignore_index", "chunked", "liger", "cce")
+_LIGER_FN = None
+
+
+def _get_liger_loss():
+    global _LIGER_FN
+    if _LIGER_FN is None:
+        from liger_kernel.transformers.fused_linear_cross_entropy import LigerFusedLinearCrossEntropyLoss
+
+        _LIGER_FN = LigerFusedLinearCrossEntropyLoss(ignore_index=IGNORE_INDEX, reduction="sum")
+    return _LIGER_FN
+
+
+def foundation_loss_fused(
+    hidden,
+    weight,
+    balance,
+    ids,
+    valid=None,
+    reset=None,
+    balance_coef=0.01,
+    backend: str = "chunked",
+    chunk_rows: int = DEFAULT_CHUNK_ROWS,
+    matmul_dtype=None,
+):
+    """Exact R5 objective from final-norm ``hidden [B, T, d]`` and tied ``weight [V, d]``.
+
+    Supports ``ignore_index``, ``chunked``, ``liger``, and ``cce`` (exact backward, ``filter_eps=None``).
+    Softmax/CE reduction stays FP32; ``matmul_dtype`` controls the head GEMM input dtype when not None.
+    """
+    if backend not in LOSS_BACKENDS:
+        raise ValueError(f"backend must be one of {LOSS_BACKENDS}")
+    if backend == "chunked":
+        return foundation_loss_chunked(
+            hidden,
+            weight,
+            balance,
+            ids,
+            valid,
+            reset,
+            balance_coef=balance_coef,
+            chunk_rows=chunk_rows,
+            matmul_dtype=matmul_dtype,
+        )
+    if backend == "ignore_index":
+        mm = matmul_dtype
+        h_in = hidden.float() if mm is None else hidden.to(mm)
+        w_in = weight.float() if mm is None else weight.to(mm)
+        logits = F.linear(h_in, w_in)
+        return foundation_loss(logits, balance, ids, valid, reset, balance_coef=balance_coef, impl="ignore_index")
+
+    mask = target_mask(ids, valid, reset)
+    count = mask.sum()
+    targets = torch.full_like(ids, IGNORE_INDEX)
+    targets[:, :-1] = torch.where(mask, ids[:, 1:], IGNORE_INDEX)
+    flat_h = hidden.reshape(-1, hidden.shape[-1])
+    flat_t = targets.reshape(-1)
+    mm = (
+        torch.promote_types(torch.promote_types(hidden.dtype, weight.dtype), torch.float32)
+        if matmul_dtype is None
+        else matmul_dtype
+    )
+    h_in = flat_h.to(mm)
+    w_in = weight.to(mm)
+    if backend == "liger":
+        total_ce = _get_liger_loss()(w_in, h_in, flat_t)
+    else:
+        from cut_cross_entropy import linear_cross_entropy
+
+        total_ce = linear_cross_entropy(h_in, w_in, flat_t, ignore_index=IGNORE_INDEX, reduction="sum", filter_eps=None)
+    ce = total_ce.float() / count.clamp(min=1)
     return ce + balance_coef * balance, ce
 
 

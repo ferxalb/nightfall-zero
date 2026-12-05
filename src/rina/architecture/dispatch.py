@@ -39,7 +39,7 @@ from dataclasses import dataclass
 import torch
 from torch.nn import functional as F
 
-EXPERT_BACKENDS = ("loop", "loop_fused", "grouped")
+EXPERT_BACKENDS = ("loop", "loop_fused", "grouped", "grouped_mm")
 
 
 @dataclass(frozen=True)
@@ -371,3 +371,57 @@ def loop_fused_expert_update(z, index, weight, valid, experts, hidden: int, cach
             values = out * weight[rows, None].to(z.dtype)
             update = update.index_copy(0, rows, values.to(z.dtype))
     return update
+
+
+def _perm_by_expert(index: torch.Tensor, e_count: int):
+    """Sync-free token permutation grouped by expert id; returns (order, inv_order, offs int32[E])."""
+    n = index.shape[0]
+    idx_i32 = index.to(torch.int32)
+    order = torch.argsort(idx_i32)
+    inv_order = torch.empty_like(order)
+    inv_order.scatter_(0, order, torch.arange(n, device=index.device, dtype=order.dtype))
+    counts = torch.zeros(e_count, dtype=torch.int32, device=index.device)
+    counts.scatter_add_(0, index, torch.ones(n, dtype=torch.int32, device=index.device))
+    offs = counts.cumsum(0, dtype=torch.int32)
+    return order, inv_order, offs
+
+
+def grouped_mm_expert_update(z, index, weight, valid, w1, w2, hidden: int, extra=()):
+    """Top-1 dropless expert output using native ``F.grouped_mm`` without padding blocks or host syncs.
+
+    Falls back to slice-wise matmul on CPU or when ``F.grouped_mm`` is unavailable for the tensor dtype/device.
+    """
+    n = z.shape[0]
+    e_count = w1.shape[0]
+    if n == 0:
+        return torch.zeros_like(z)
+    order, inv_order, offs = _perm_by_expert(index, e_count)
+    z_sorted = z.index_select(0, order)
+    w1_m = w1.to(z.dtype)
+    w2_m = w2.to(z.dtype)
+    use_native = z.is_cuda and hasattr(F, "grouped_mm") and z.dtype in (torch.bfloat16, torch.float16)
+    if use_native:
+        gua = F.grouped_mm(z_sorted, w1_m.transpose(1, 2), offs=offs)
+        g, u, a = gua.split((hidden, hidden, gua.shape[-1] - 2 * hidden), -1)
+        mid = torch.cat((F.silu(g) * u, a), -1)
+        out_sorted = F.grouped_mm(mid, w2_m.transpose(1, 2), offs=offs)
+        for a_s, b_s in extra:
+            ha = F.grouped_mm(z_sorted, a_s.to(z.dtype).transpose(1, 2), offs=offs)
+            out_sorted = out_sorted + F.grouped_mm(ha, b_s.to(z.dtype).transpose(1, 2), offs=offs)
+    else:
+        ends = offs.tolist()
+        starts = [0, *ends[:-1]]
+        chunks = []
+        for i, (s, e) in enumerate(zip(starts, ends, strict=True)):
+            if s == e:
+                continue
+            zs = z_sorted[s:e]
+            gua = F.linear(zs, w1_m[i])
+            g, u, a = gua.split((hidden, hidden, gua.shape[-1] - 2 * hidden), -1)
+            out_e = F.linear(torch.cat((F.silu(g) * u, a), -1), w2_m[i])
+            for a_s, b_s in extra:
+                out_e = out_e + F.linear(F.linear(zs, a_s[i].to(z.dtype)), b_s[i].to(z.dtype))
+            chunks.append(out_e)
+        out_sorted = torch.cat(chunks, 0) if chunks else torch.zeros_like(z_sorted)
+    values = out_sorted.index_select(0, inv_order) * weight[:, None].to(z.dtype)
+    return torch.where(valid[:, None], values, torch.zeros_like(values))

@@ -11,6 +11,7 @@ from rina.architecture.dispatch import (
     ExpertPlan,
     build_expert_plan,
     grouped_expert_update,
+    grouped_mm_expert_update,
     loop_expert_update,
     loop_fused_expert_update,
     route_onehot,
@@ -102,6 +103,7 @@ class TemporalCore(nn.Module):
             valid,
             backend=self.cfg.temporal_backend,
             chunk_size=self.cfg.chunk_size,
+            io_dtype=x.dtype if self.cfg.temporal_backend == "fla" else None,
         )
         return self.out(y.transpose(1, 2).reshape(b, t, d).to(x.dtype)), state
 
@@ -298,8 +300,8 @@ class Foundation(nn.Module):
         dev = device if device is not None else self.embedding.weight.device
         return torch.zeros(batch, c.depth_states, c.heads, c.width // c.heads, c.width // c.heads, device=dev)
 
-    def forward(self, ids, state=None, reset=None, valid=None):
-        """Returns (logits [B,T,V], state [B,S,H,Dh,Dh], balance [], load [L,E]) per research/architecture.md §2."""
+    def forward_hidden(self, ids, state=None, reset=None, valid=None):
+        """Returns (hidden [B,T,d] after final_norm, state [B,S,H,Dh,Dh], balance [], load [L,E])."""
         if ids.ndim != 2 or ids.shape[1] == 0:
             raise ValueError("ids must be nonempty [batch, time]")
         b, t = ids.shape
@@ -317,7 +319,7 @@ class Foundation(nn.Module):
         plan = self.expert_plan()
         n_routable = len(plan.routable)
         executable = [self.experts[i] for i in plan.executable]
-        grouped = cfg.expert_backend == "grouped"
+        grouped = cfg.expert_backend in ("grouped", "grouped_mm")
         stacked = stacked_expert_weights(executable) if grouped else None  # once per call, shared by all loops
         extras = stacked_plastic_extras(executable) if grouped else ()  # grown rank segments (empty if never grown)
         fused_cache: dict = {}  # loop_fused: per routed expert, built on first use, shared by all loops
@@ -337,7 +339,7 @@ class Foundation(nn.Module):
             if self.branch_child is not None:
                 index = self.branch_route(z, index)
             exec_index = index if plan.executable_prefix else plan.executable_position[index]
-            if grouped:
+            if cfg.expert_backend == "grouped":
                 update = grouped_expert_update(
                     z,
                     exec_index,
@@ -348,6 +350,17 @@ class Foundation(nn.Module):
                     select=cfg.grouped_select,
                     layout=cfg.grouped_layout,
                     blocks_per_expert=cfg.grouped_blocks_per_expert,
+                    extra=extras,
+                )
+                onehot = route_onehot(index, cfg.experts) * flat_valid[:, None]
+            elif cfg.expert_backend == "grouped_mm":
+                update = grouped_mm_expert_update(
+                    z,
+                    exec_index,
+                    weight,
+                    flat_valid,
+                    *stacked,
+                    hidden=cfg.hidden,
                     extra=extras,
                 )
                 onehot = route_onehot(index, cfg.experts) * flat_valid[:, None]
@@ -368,8 +381,13 @@ class Foundation(nn.Module):
             balances.append(n_routable * (route_load * mean_p).sum())
             loads.append(load.detach())
             h = h + update.reshape_as(h) / cfg.loops
-        logits = F.linear(self.final_norm(h), self.embedding.weight)
-        return logits, torch.stack(new_states, 1), torch.stack(balances).mean(), torch.stack(loads)
+        return self.final_norm(h), torch.stack(new_states, 1), torch.stack(balances).mean(), torch.stack(loads)
+
+    def forward(self, ids, state=None, reset=None, valid=None):
+        """Returns (logits [B,T,V], state [B,S,H,Dh,Dh], balance [], load [L,E]) per research/architecture.md §2."""
+        hidden, state, balance, load = self.forward_hidden(ids, state, reset, valid)
+        logits = F.linear(hidden, self.embedding.weight)
+        return logits, state, balance, load
 
 
 def target_mask(ids, valid=None, reset=None):

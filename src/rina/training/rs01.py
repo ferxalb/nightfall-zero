@@ -371,15 +371,25 @@ def esa100(curve, routing, finite_all, expert_grad_none_by_step, steps=ORIGINAL_
 # ----------------------------------------------------------------------------------------------------------------
 def make_optimizer(model, cfg):
     """AdamW with a global lr group and (Foundation only) a router group with its own peak lr. With equal lrs the
-    update of every parameter is identical to a single-group AdamW (per-parameter, foreach=False)."""
+    update of every parameter is identical to a single-group AdamW (per-parameter, foreach=False by default)."""
     router = [p for n, p in model.named_parameters() if n.startswith("router.")]
     other = [p for n, p in model.named_parameters() if not n.startswith("router.")]
     groups = [{"params": other, "lr": cfg["lr"], "name": "global"}]
     if router:
         groups.append({"params": router, "lr": cfg["router_lr"], "name": "router"})
-    return torch.optim.AdamW(
-        groups, lr=cfg["lr"], betas=tuple(cfg["betas"]), eps=cfg["eps"], weight_decay=cfg["weight_decay"], foreach=False
-    )
+    kwargs = {
+        "lr": cfg["lr"],
+        "betas": tuple(cfg["betas"]),
+        "eps": cfg["eps"],
+        "weight_decay": cfg["weight_decay"],
+    }
+    if cfg.get("optimizer_fused"):
+        kwargs["fused"] = True
+        if cfg.get("optimizer_capturable"):
+            kwargs["capturable"] = True
+    else:
+        kwargs["foreach"] = False
+    return torch.optim.AdamW(groups, **kwargs)
 
 
 def make_schedule(cfg):
