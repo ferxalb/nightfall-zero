@@ -1,13 +1,13 @@
 # Genesis 27M: one approval (request `d24910541b2fc546beb507c0d5fb68a8c458cc1386ecae942b4ae144d3143db4`)
 
 Nothing is admitted yet. Each record passed or failed automated gates; failures are quarantined individually
-(`quarantine-exceptions.jsonl`, 228 ids + reason codes, no text). You approve **sources**, once.
+(`quarantine-exceptions.jsonl`, 235 ids + reason codes, no text). You approve **sources**, once.
 
 | Source | Admitted by gates | Tokens | Quarantined exceptions | Snapshot (predicted) |
 |---|---|---|---|---|
-| common-pile (LibreTexts, PressBooks, PD Review) | 2,164 docs | 4.14M (2.42M if share-alike excluded) | 212: 211 near-duplicates, 7 bare "PD" licence, 1 too short | A `4a36f0f7…` (cumulative: frozen 217e858e + fresh) |
+| common-pile (LibreTexts, PressBooks, PD Review) | 2,164 docs | 4.14M (2.42M if share-alike excluded) | 219: 211 near-duplicates, 7 bare "PD" licence, 1 too short | A `4a36f0f7…` (cumulative: frozen 217e858e + fresh) |
 | standard-ebooks | **0 new**: 13 works already in the frozen corpus | 0 | 3 "courtesy of" works; 13 duplicates | none |
-| oasst1 (Apache-2.0) | 11,261 conversations | 5.40M | ~76k messages/branches dropped by the human/PII/language gates | B `0cf58f93…` |
+| oasst1 (Apache-2.0) | 11,261 conversations | 5.40M | per-reason message counts in the request (mostly non-English and non-leaf branches) | B `0cf58f93…` |
 | dolly15k (CC-BY-SA-3.0) | 10,526 no-context pairs | 1.63M | 4,467 copied-context rows, 9 contact-pattern rows | C `d73e2174…` |
 
 Gates per record: licence allow-list, author + URL present, text sha256 matches, ≥400 chars, no email/phone pattern,
