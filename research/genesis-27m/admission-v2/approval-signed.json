@@ -1,0 +1,14 @@
+{
+ "not_synthetic_basis": "Documented dataset authorship, verified source provenance, OASST1 synthetic=false filtering, and Dolly's human-authored contributions. Residual authorship uncertainty is acknowledged. Quarantine questionable records.",
+ "request_sha256": "d24910541b2fc546beb507c0d5fb68a8c458cc1386ecae942b4ae144d3143db4",
+ "schema": "genesis27m-admission-signed-v2",
+ "share_alike": "accept",
+ "signed_on": "2026-12-06",
+ "signer": "ferxalbs",
+ "sources_approved": [
+  "common-pile",
+  "dolly15k",
+  "oasst1"
+ ],
+ "statement": "I approve the eligible Common Pile, OASST1, and Dolly 15K records under the disclosed risks, including ShareAlike uncertainty, for private research and training."
+}

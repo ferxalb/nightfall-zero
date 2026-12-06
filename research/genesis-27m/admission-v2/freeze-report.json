@@ -1,0 +1,20 @@
+{
+ "signed_approval_sha256": "287fe9e16c0176075dd49a00a29bc903c64623c3a09cc03c2a5dae7d9d537433",
+ "snapshots": {
+  "A": {
+   "documents": 3701,
+   "snapshot_id": "4a36f0f7b7c7c62f988b225176940e121f156c2e2a9d256c97d747ed61990ac5",
+   "verify_problems": []
+  },
+  "B": {
+   "documents": 11261,
+   "snapshot_id": "0cf58f93597cafb18ea5f7f44bdc0c5b9719926a2496d759f0437d9763dcac22",
+   "verify_problems": []
+  },
+  "C": {
+   "documents": 10526,
+   "snapshot_id": "d73e2174d6170229e07c78b1c48b2cc94441a43cfd2de50c5d6734ee48def593",
+   "verify_problems": []
+  }
+ }
+}

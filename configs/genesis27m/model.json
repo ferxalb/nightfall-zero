@@ -1,0 +1,21 @@
+{
+ "model": {
+  "vocab": 8192,
+  "width": 640,
+  "heads": 10,
+  "experts": 8,
+  "hidden": 1280,
+  "rank": 16,
+  "loops": 2,
+  "temporal_schedule": "interleaved",
+  "temporal_backend": "triton_wy",
+  "expert_backend": "grouped_mm",
+  "chunk_size": 64,
+  "grouped_select": "index",
+  "grouped_layout": "v2",
+  "grouped_blocks_per_expert": 8,
+  "gate_init": "multiscale",
+  "embed_std": 0.02,
+  "train_seq_len": 512
+ }
+}

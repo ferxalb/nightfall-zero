@@ -1,0 +1,29 @@
+{
+ "seed": 20261206,
+ "seq_len": 512,
+ "batch_size": 32,
+ "min_lr_ratio": 0.1,
+ "weight_decay": 0.1,
+ "betas": [
+  0.9,
+  0.95
+ ],
+ "eps": 1e-08,
+ "clip_norm": 1.0,
+ "hourly_rate_usd": 3.3481,
+ "min_delta_ce": 0.005,
+ "diverge_margin_ce": 0.5,
+ "tokenizer_sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9",
+ "name": "genesis27m-lineage2-b",
+ "lr": 0.0003,
+ "warmup_steps": 30,
+ "balance_coef": 0.01,
+ "max_steps": 1200,
+ "max_supervised_tokens": 10000000,
+ "max_seconds": 900,
+ "max_cost_usd": 1.0,
+ "max_epochs": 3,
+ "eval_every": 50,
+ "patience": 3,
+ "snapshot_id": "0cf58f93597cafb18ea5f7f44bdc0c5b9719926a2496d759f0437d9763dcac22"
+}

@@ -200,7 +200,10 @@ def load_snapshot_conversations(snapshot: str | Path, split: str = "train") -> l
         if doc_id not in all_docs:
             raise ValueError(f"conversation sidecar row {doc_id} is absent from the frozen snapshot")
         source_doc = all_docs[doc_id]
-        if any(row.get(key) != source_doc.get(key) for key in ("source_id", "revision", "license_id")):
+        if (
+            any(row.get(key) != source_doc.get(key) for key in ("source_id", "license_id"))
+            or row.get("source_revision") != source_doc.get("revision")
+        ):
             raise ValueError(f"conversation sidecar provenance differs from frozen text for {doc_id}")
         if doc_id not in docs:
             continue
