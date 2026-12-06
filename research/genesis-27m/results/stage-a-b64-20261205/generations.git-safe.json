@@ -1,0 +1,367 @@
+{
+ "checkpoint": "step-001208.pt",
+ "checkpoint_sha256": "97eccede9cf333c9d19e3d8bb84095087da7dcba54d3c944086016e5b405834e",
+ "corpus_eligible": false,
+ "items": [
+  {
+   "kind": "validation",
+   "domain": "legal",
+   "document_id": "govinfo-bills-118-scale--BILLS-118s2354is",
+   "prompt": "884f2484f5b3d874",
+   "reference": "b6c3a8a337ba3e7f",
+   "greedy": "df6b7028380c873c",
+   "token_agreement_with_reference": 0.03125,
+   "distinct_bigram_fraction": 0.43157894736842106,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "legal",
+   "document_id": "govinfo-bills-118-scale--BILLS-118hr6065ih",
+   "prompt": "1f1e0864db769590",
+   "reference": "b39b28b243208255",
+   "greedy": "7a417fe9dfee1c4b",
+   "token_agreement_with_reference": 0.0,
+   "distinct_bigram_fraction": 0.43157894736842106,
+   "max_identical_token_run": 6,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "legal",
+   "document_id": "govinfo-bills-118-scale--BILLS-118hr5315ih",
+   "prompt": "ee315d26f00fc43e",
+   "reference": "eda2ff2540216ad1",
+   "greedy": "db44003eff1b481f",
+   "token_agreement_with_reference": 0.010416666666666666,
+   "distinct_bigram_fraction": 0.3157894736842105,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "narrative_essays",
+   "document_id": "standard-ebooks-github--edith-wharton_the-age-of-innocence",
+   "prompt": "60454b8f8a5bfee3",
+   "reference": "60844b70ba58d34b",
+   "greedy": "d32fbb0de894199e",
+   "token_agreement_with_reference": 0.010416666666666666,
+   "distinct_bigram_fraction": 0.4631578947368421,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "narrative_essays",
+   "document_id": "standard-ebooks-github--f-marion-crawford_khaled",
+   "prompt": "995528e4b37b0e11",
+   "reference": "60ba7718bdc00b58",
+   "greedy": "50ad1f16545ecadf",
+   "token_agreement_with_reference": 0.010416666666666666,
+   "distinct_bigram_fraction": 0.2736842105263158,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "narrative_essays",
+   "document_id": "standard-ebooks-github--william-shakespeare_henry-iv-part-i",
+   "prompt": "7be94d5d65b55470",
+   "reference": "2f0814c95efc2100",
+   "greedy": "d85ce600b42c7498",
+   "token_agreement_with_reference": 0.041666666666666664,
+   "distinct_bigram_fraction": 0.12631578947368421,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "natural_sciences",
+   "document_id": "pmc-oa-cloud--PMC6110884.1",
+   "prompt": "4fc0d00583636599",
+   "reference": "06f80c4cd10f5d6f",
+   "greedy": "7743f3e428bdb2a8",
+   "token_agreement_with_reference": 0.010416666666666666,
+   "distinct_bigram_fraction": 0.09473684210526316,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "natural_sciences",
+   "document_id": "pmc-oa-cloud--PMC3980060.2",
+   "prompt": "394f9e174d75e41a",
+   "reference": "7d48e13567dcf28e",
+   "greedy": "e7e71dd900ec71c9",
+   "token_agreement_with_reference": 0.0,
+   "distinct_bigram_fraction": 0.28421052631578947,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "natural_sciences",
+   "document_id": "pmc-oa-cloud--PMC9099035.1",
+   "prompt": "409d3c6a9d707dc6",
+   "reference": "058f79058d9191bb",
+   "greedy": "0bd5ef65c8632f50",
+   "token_agreement_with_reference": 0.020833333333333332,
+   "distinct_bigram_fraction": 0.021052631578947368,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "programming",
+   "document_id": "cpython-docs-v3-10-0--Doc/library/pkgutil.rst",
+   "prompt": "bc02881594207aae",
+   "reference": "40cd711258da392e",
+   "greedy": "984f3af7bec5d0ec",
+   "token_agreement_with_reference": 0.0,
+   "distinct_bigram_fraction": 0.4421052631578947,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "programming",
+   "document_id": "cpython-docs-v3-10-0--Doc/using/mac.rst",
+   "prompt": "bf641bab06633d3d",
+   "reference": "88c418f5055e6059",
+   "greedy": "d541395f349ff767",
+   "token_agreement_with_reference": 0.010416666666666666,
+   "distinct_bigram_fraction": 0.7578947368421053,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "validation",
+   "domain": "programming",
+   "document_id": "python-devguide-7dcba58--testing/run-write-tests.rst",
+   "prompt": "11fee51990debdb0",
+   "reference": "6210df3362aa4fa3",
+   "greedy": "df161b5dedeeb1df",
+   "token_agreement_with_reference": 0.0,
+   "distinct_bigram_fraction": 0.29473684210526313,
+   "max_identical_token_run": 1,
+   "text_fields": "sha256 prefixes (corpus-derived)"
+  },
+  {
+   "kind": "open",
+   "prompt": "The history of the city begins",
+   "greedy": ", and, and, and, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful",
+   "distinct_bigram_fraction": 0.07368421052631578,
+   "max_identical_token_run": 1,
+   "sampled_T0.8_p0.95": [
+    {
+     "seed": 1,
+     "text": " me token with similar falsion. Besides, the ran round the a college, yet we preferable to Found the responsibility of laughed in chimale. I am sure that the gentleman seems to be so much union to other words. He had gone off in his seat and tasting over for some time to whom he left the steel-sed source of jar, at his own particular hand",
+     "distinct_bigram_fraction": 1.0,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 2,
+     "text": " from me, had not anything but bearing a woman that could the story, an ever startled voice in the room, and/or was safe, not to take a tender abandonight from it, and yet why they had been dragged. A deal of yellows, and her sit down to the tedious society of the whole chap. The chief chrish might yet be be no one as bathes and",
+     "distinct_bigram_fraction": 0.9789473684210527,
+     "max_identical_token_run": 2
+    },
+    {
+     "seed": 3,
+     "text": "⁠—a sies about men⁠—‘“Isnone⁠—behil!⁠—I, my heart tone⁠—there is a change.”\n\n“But you?”\n\n“I have no place. I have never done, the story, and I am not aspemantous and next?” she asked.\n\nMetter face. “Soon’t you now?”\n\n“I’m not so long enough.” And then she something to look at the table, and asham,",
+     "distinct_bigram_fraction": 0.9789473684210527,
+     "max_identical_token_run": 1
+    }
+   ]
+  },
+  {
+   "kind": "open",
+   "prompt": "In this study we measured the concentration of",
+   "greedy": " 1-year-dimensional (C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C",
+   "distinct_bigram_fraction": 0.11578947368421053,
+   "max_identical_token_run": 1,
+   "sampled_T0.8_p0.95": [
+    {
+     "seed": 1,
+     "text": " ...\n    Call_type\n\nBackground\n\nUninitialize the previous extension is a line of in 195 ≥86 and 1. FOFFAV patients.\n\nCrinson(2ALL) in H(P))\n\n    Returns _tribution_s_sql_type_temporary(as_svar, ).\n\nDateTimeDogRecord: [`];\n\n    An example, file `i32",
+     "distinct_bigram_fraction": 0.968421052631579,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 2,
+     "text": " 45° 95 μm after 0.1°C but 35 (09 µM). We considered as yielded also with three restrictions (Figure 3b), whereas each termed in size was tested, and the 22 mg/mL were performed at the sample site (p = 0.0197) and 67 (17%) for 72 min. J2/). The model was extracted in 4 × 2H at the β-gomic solutions were constructed as bathery",
+     "distinct_bigram_fraction": 1.0,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 3,
+     "text": " non-displayment of men, including Schon et al. were estimated without examining only by nucleans (for herself a wide show that all novel traffic--\n                            ``(i) an higher enforcement, the Commonth carus, as had been of\n        recommendations, the important toness of lensinomatic.\n        Information, the office term is considered to be carried out for\n        fortunately in dors to accomplished project",
+     "distinct_bigram_fraction": 0.968421052631579,
+     "max_identical_token_run": 1
+    }
+   ]
+  },
+  {
+   "kind": "open",
+   "prompt": "The court held that",
+   "greedy": ", and, and, and, and, and, and, and, the only part of her, and she was in her own, and she had not seen her, she had not seen her, she had not seen her own, she had not seen her, she had not seen her, she had not seen her to her, she had not seen her to her, she had not seen her to her. She had not seen her to her, she had not seen",
+   "distinct_bigram_fraction": 0.25263157894736843,
+   "max_identical_token_run": 1,
+   "sampled_T0.8_p0.95": [
+    {
+     "seed": 1,
+     "text": " ...\n#fe GoWestern Bell Studd, Frank\nare that he might have been look at their Wourt, or the interior of\nthat is stored, and the Installant of\nRaying classes. If you use this union is found.\nFor example, the template tables are all powerful.\nThe discoving right to offer those indexes and objects.\nAn example you will refer to you at your own particular institution",
+     "distinct_bigram_fraction": 0.9894736842105263,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 2,
+     "text": " moment the very chorchman was very violent, but when the staring chains were holding his voice in the room, and, and the waistcoat was deep. The cloud was to please, and he flushed very sulfilling. A deal of yellow, he did not care forgot them as Mr. Mailor, and, had no sound of food that had led herself.\n\nEverything was not saved from his",
+     "distinct_bigram_fraction": 0.9789473684210527,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 3,
+     "text": " would have been sitting, but they may remain more reason to go out without death. He would make a tone on his mind. He was his place in a pinction of jar, and, the story, an the two teeth of taking away from evening, as though they had led him to return to my broke out from them again, with the Moments of the bright, and which were asked to start his desire for,",
+     "distinct_bigram_fraction": 0.968421052631579,
+     "max_identical_token_run": 1
+    }
+   ]
+  },
+  {
+   "kind": "open",
+   "prompt": "She opened the door and saw",
+   "greedy": " the story, and, and, and, and, and, and, and, the hall, and, and, the huge girls, and, and, and, and, and, and, and, and, the huge girls, and, and, and, and, and, and, and, and, and, and, the huge girls, and, and, and, and, and,",
+   "distinct_bigram_fraction": 0.15789473684210525,
+   "max_identical_token_run": 1,
+   "sampled_T0.8_p0.95": [
+    {
+     "seed": 1,
+     "text": " me token, I am a man in the heart? I’d be very sure that awful o’clock it before. Fay the pains to know what I’ve done I tell you. I wanted. How it not⁠—”\n\n“Very unwill, you, murmured me⁠—that you had all powerless you, for you don’t know how he has brought me to you you away.” He looked like a particular se",
+     "distinct_bigram_fraction": 0.968421052631579,
+     "max_identical_token_run": 2
+    },
+    {
+     "seed": 2,
+     "text": " her to the very chorch.\n\nYes, after awful portion of me, his eyes started slowly and looked at him, and the waistcoat was gentleman, and she could imagine herbly at first, and giving her husband in her kneelings her sight of the apes, and her shoulders, and she walked upon her chrivill and apic. Some as her feet was f",
+     "distinct_bigram_fraction": 0.9578947368421052,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 3,
+     "text": " a magnificent about them, but they held the reason touch of coal. The repetition, a desire a man show that all his place was pinning from all this was understood the story, an the two-same were drowned, and had appeared to accustom it. In these two mouths now its ownership, was front of Fay-water. At last he sat his face moved out of the sh",
+     "distinct_bigram_fraction": 1.0,
+     "max_identical_token_run": 1
+    }
+   ]
+  },
+  {
+   "kind": "open",
+   "prompt": "Water boils at",
+   "greedy": " Jane Was, and, and, and, and, and, and, and, and, and, and, and, and, the only man, and his own hands, and his own hands, and his own hands, and his own hands, and his own hands, and his own hands, and his own hands, and his own hands, and his own hands, and his own hands, and his own",
+   "distinct_bigram_fraction": 0.15789473684210525,
+   "max_identical_token_run": 1,
+   "sampled_T0.8_p0.95": [
+    {
+     "seed": 1,
+     "text": " me. They took time to take it in the heart? I saw the riding of this last in his mind that I had preved in French. I felt laughed in, and the truth I wanted.\n\nThe stairs arrived, and she gave me a little, and left him all with the greatral native and powerlessly desire, but I am a woman who had brought me to start you away, not to wait for they. And",
+     "distinct_bigram_fraction": 0.9894736842105263,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 2,
+     "text": " her to the very chorchman Ramaat Island, the starshroy on a little voice of the room, and, and the merit-stonated girls which had been passed into a moment, and flat, but it was the women of the chair. Doctor had been kept her forgotten the next day, and these, and, she was they discovered at the middle of the latter, and they had already discovered that her was",
+     "distinct_bigram_fraction": 0.9473684210526315,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 3,
+     "text": " any rate, we also provide a power of exertion, and all the countries and the function of available, especially here and therefore, a wide show that all novels, based on an immediate formation of the abstract engineers, could only be used in an the two-solutionists who are provided to configured by accusing face. A few masks now its ownership, not with the Mentle attitude of sights, which he brought their desire for knowledge",
+     "distinct_bigram_fraction": 0.9894736842105263,
+     "max_identical_token_run": 1
+    }
+   ]
+  },
+  {
+   "kind": "open",
+   "prompt": "The most important reason to read is",
+   "greedy": "\nthe Python, if anything else isn't be\nto be a Python interpreter.  However, the\n  reference isn't used, the Python's default value, the\n  reference isn't used.\n\nThe default value for Python code, the Python interpreter is\n   not a Python interpreter, the Python interpreter is\n  given, and if no other code is\n  given, and if no other code is",
+   "distinct_bigram_fraction": 0.6,
+   "max_identical_token_run": 1,
+   "sampled_T0.8_p0.95": [
+    {
+     "seed": 1,
+     "text": " unique between, and put them it into the systems, and whenever it should not have to do something to be, yet we prefer to Found the responsibility of the lives through which will, is assigned to consult the behavior.\n\nThe boundaries of the future of these tenders unwill being these utilities as easily with the\ntemporary and powerlessing.\n\nThe Fire_pop\n-------------------------\n\nThe default starts, such as not to your file, but can be used to",
+     "distinct_bigram_fraction": 0.968421052631579,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 2,
+     "text": " grown very that it is not any to do they bear their as that when the very meantime is started. You haven’t afraid a mass of gentleman.”\n\nIt was no riders, and at first, and giving women with his dear songs and his casts, drew them into Mr. Mailon, and, walked upon his chrish, and a bottle of the horror, that had been f",
+     "distinct_bigram_fraction": 0.9894736842105263,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 3,
+     "text": "\na module that also provide a valid value, use the signature where a\npartletes is only repetition, a right-line or show that\nand set the robust implementation will not be\nyal.  Note that no new modules are the two-piecing data, for example, or\n   a string must be passed to lsvare.\n\nFor example, now its own views, with the Muse_repr().\n\nBe overridden in __init__ (eep,",
+     "distinct_bigram_fraction": 1.0,
+     "max_identical_token_run": 1
+    }
+   ]
+  },
+  {
+   "kind": "open",
+   "prompt": "Once upon a time",
+   "greedy": ", and his own mind was to his own, and his own mind was to his own, and his own mind was to his own, and his own mind was to his own, and his own mind was to his own, and his own mind was to his own, and his own mind was to his own, and his own mind was to his own, and his own mind was to his own, and his own mind was to his own, and his own mind was",
+   "distinct_bigram_fraction": 0.08421052631578947,
+   "max_identical_token_run": 1,
+   "sampled_T0.8_p0.95": [
+    {
+     "seed": 1,
+     "text": ", as well as for the most time, it's not to say that anything should like this to do with his mind, for it will be the most excellent way, but he laughed in it, that children are innocent, it might have been so so often unwilling to have taken murder than ever before⁠—and “the power” gave them for some time in his breast, he has brought much more and last times in the notion of long, and very good",
+     "distinct_bigram_fraction": 0.9894736842105263,
+     "max_identical_token_run": 2
+    },
+    {
+     "seed": 2,
+     "text": ", though, had not anything they bearing a woman that could the very meal-table task of you, and also don’t know. Then, I might show you a watch. It seemed to me, I will see now you. I know what I asked you? I must have not her yet yet my breast ashamed me?”\n\n“No, I can’t go round me?⁠—you know that I do you as you get as it is",
+     "distinct_bigram_fraction": 0.968421052631579,
+     "max_identical_token_run": 2
+    },
+    {
+     "seed": 3,
+     "text": ". Those we alsoed that it had occurred. A reason had heard the two months before, and his face tending his eyes wide. He was his place in a pinvillifferent swiftly, the story, an the two-solutionists dropped toward the party in which they had led him. Then he saw this now, and if he could get Moments to the bright, and which he dropped the desire for his",
+     "distinct_bigram_fraction": 0.9473684210526315,
+     "max_identical_token_run": 1
+    }
+   ]
+  },
+  {
+   "kind": "open",
+   "prompt": "The first law of thermodynamics states that",
+   "greedy": "\ndjango.db.models.Field.query.QuerySet, and\ndjango.db.models.Field.query.QuerySet, and\ndjango.db.models.Field.QuerySet.QuerySet, and\ndjango.db.models.Field.QuerySet.QuerySet.QuerySet, and\nd",
+   "distinct_bigram_fraction": 0.24210526315789474,
+   "max_identical_token_run": 1,
+   "sampled_T0.8_p0.95": [
+    {
+     "seed": 1,
+     "text": "\nof section, the GoWestern Binquot Act, and development, or innovation, and\nStatus Willy, or the ``Shelflyvest\nfares'' includes--\n                    (A) in carrying out the status of\n                relating to other maintains, or partners, shall\n                display any assistance; and\n                    (B) offering bloods with sale or\n                invanced not less than or facilitate\n                ",
+     "distinct_bigram_fraction": 0.9157894736842105,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 2,
+     "text": "\nta manufacturer, or any other data are violated as that have the\nof chain-level starts.\nIn carrying out the __init__ class, the\nPy_Friends.\n\nDecomatically provide incompatible function, but you're used with delete\npassing with their code documentation.\n\n   calls the operator blocking requests to models that do not know that\n   can also be run, yet without being constructed as customized as it is",
+     "distinct_bigram_fraction": 0.9894736842105263,
+     "max_identical_token_run": 1
+    },
+    {
+     "seed": 3,
+     "text": "\nauthorization causes 2 percent of 0.4 percentage of\nparticipation. The repetition, by the Secretary shall submit to\nservice to novel trafficking for as to address the Department of\ndelevant the Committees;\nhow-pieuous and Water, the party in which the\nWildland have been urlled, the Committee shall be\nthat are designed, the attaching, and\nof your own clinical information required to override their",
+     "distinct_bigram_fraction": 0.968421052631579,
+     "max_identical_token_run": 1
+    }
+   ]
+  }
+ ]
+}

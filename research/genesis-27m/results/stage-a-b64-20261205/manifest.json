@@ -1,0 +1,61 @@
+{
+ "checkpoint_sha256": {
+  "checkpoint.pt": "fb96f317e4d3c8fbfd1e00db34f3c6cf251467c4af61bfb5ac53e18a8e6eaa27",
+  "step-000000.pt": "6398691c8f05a9fceaea54270ec2ed4a4528b6386e98630ef12fe9cd0c4ac98f",
+  "step-000050.pt": "50cc65d6b2ea6e33824df525f8038fdf102558c3c2b3f05459cec4b892270a3d",
+  "step-000100.pt": "d5409c3bb9c962cb34195540a90b572ed12d44909b6f2a200677e9a4cd85f1c3",
+  "step-000150.pt": "c25e04ba614855ace802cc3ab9b860c596b546b4d406a5ec9bf0629d9098898e",
+  "step-000200.pt": "74ba5aec1c983cbb6e969947bcc07613f259160a14f442deb5ed3d9f22c00877",
+  "step-000250.pt": "3e497db89f3ae2f6c5a1b5b70d268879eb20fae7a8f42d5b9f7d59cb303a3864",
+  "step-000300.pt": "5145d9e80e5af8df07b532a7f9afb20ffd03b747acf04b090dd04d3f83152492",
+  "step-000350.pt": "f65c87bf45f0fbbb168e572540a70320faf815c9b4d7ac39968d57675809f09f",
+  "step-000400.pt": "9be73395a0f12d470cd946e286ffc4596b12d240cb6766619f11ed906c83e737",
+  "step-000450.pt": "0ae0a5cc723e90babf1751c0cd3114c14abd019a6d264833ae8f95ab75d736a9",
+  "step-000500.pt": "a4809c404bbf172b50d930ad6238577fa41783b8753c9444c8ad95ad962d155a",
+  "step-000550.pt": "90927d07ab18120101a30701a48c680c8a4c5dd0cfad7a7a6e63f0a33c5b263a",
+  "step-000600.pt": "cf8e8a0c88d43a5b490d982f7f465416c082e6c5621bfe7dee676f473e8c1767",
+  "step-000650.pt": "30403e18fcf17bbaec045982e803fa34592fb95232aca528f7a70fb5d3ed0e7e",
+  "step-000700.pt": "059d27fc1d4654bbedda12d47f60702c346b1babf601b713b17c7154fc163a66",
+  "step-000750.pt": "022cad847857d86decd94aaf044451f35210ecc2c182677b3419917f4a23c0cb",
+  "step-000800.pt": "c4352d4528f71d50c68936d11814b21bf48d31d1f2b54b0313a82397ada05ed9",
+  "step-000850.pt": "e27d9f007ebd0f310e6507ecee91658770555f3c6ea22c1f9f58428aed499882",
+  "step-000900.pt": "059e424c09e2328a56bf64a7bb1d62b3368cfef67ed8107e8dc1e78e9e89b1dd",
+  "step-000950.pt": "b5d72c7e3854a24b6ed0a7569192702cf62bdc002e2193f7a9c4abf78e4ca8ff",
+  "step-001000.pt": "47fdf029b41b54cb6f43efed1c717a9472d08d47539c4e3ca668e0394a79a0a7",
+  "step-001050.pt": "f9d230291f7a5fb634754732ee0b4124997cb585b2a23605f29dfafacfa823c5",
+  "step-001100.pt": "4ac86bba30269f6f116901707f9704dfbd3a3e0f7a300e10960bd07ec7b793f7",
+  "step-001150.pt": "a3d86b7a3637363f6253e04b7b27840034c8595209739fef91a651c9e138bc15",
+  "step-001200.pt": "f0f6809ec337be7d406d7c72594fc5788a44ff48023ee6dff3d3abbed2ad9a86",
+  "step-001208.pt": "97eccede9cf333c9d19e3d8bb84095087da7dcba54d3c944086016e5b405834e"
+ },
+ "config_sha256": "8404490a525c5d1fb7173e7cf042284e280acf72a02eed4df16788c4b4c62730",
+ "gpu": "NVIDIA A100-SXM4-80GB",
+ "packages": {
+  "cut-cross-entropy": {
+   "license": null,
+   "version": "25.1.1"
+  },
+  "flash-linear-attention": {
+   "license": "MIT",
+   "version": "0.6.1"
+  },
+  "liger-kernel": {
+   "license": "BSD 2-CLAUSE LICENSE\nCopyright 2024 LinkedIn Corporation \nAll Rights Reserved.\nRedistribution and use in source and binary forms, with or\nwithout modification, are permitted provided that the following\nconditions are met:\n1. Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n2. Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following\ndisclaimer in the documentation and/or other materials provided\nwith the distribution.\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nHOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+   "version": "0.8.6"
+  },
+  "torch": {
+   "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+   "version": "2.15.0"
+  },
+  "triton": {
+   "license": "MIT",
+   "version": "3.9.0"
+  }
+ },
+ "run_wall_seconds": 368.929925162,
+ "seed": 20261204,
+ "snapshot_id": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121",
+ "snapshot_manifest_sha256": "e0815ddc5361c8816786259f33e3ce7f8cf947beb0a7e73c3175b4eff328691a",
+ "tag": "genesis27m-stage-a-b64-20261205",
+ "tokenizer_manifest_sha256": "1af063e3eb153fcee739d23ea8d47aa63e1397579d1039103bb4401db6fdf54b"
+}

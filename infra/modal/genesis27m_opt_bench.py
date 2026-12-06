@@ -52,6 +52,12 @@ if modal.is_local():
     image = image.add_local_file(ROOT / "pyproject.toml", "/repo/pyproject.toml").add_local_file(
         ROOT / "uv.lock", "/repo/uv.lock"
     )
+    # Owner-frozen manifest of snapshot 217e858e... (metadata only, no corpus text). The volume's copy has the same
+    # corpus.parquet but different created_at/git_commit bytes, so the job pairs this manifest with the volume's parquet.
+    image = image.add_local_file(
+        ROOT / "data/f3/snapshots/217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121/manifest.json",
+        "/repo/frozen_snapshot_manifest.json",
+    )
 else:
     image = modal.Image.debian_slim(python_version="3.11")
 
@@ -1047,9 +1053,17 @@ def run_stage_a(tag: str, config_json: str) -> str:
 
     gpu = _check_a100()
     cfg = json.loads(config_json)
-    snapshot = Path("/vol/snapshots") / SNAPSHOT_ID
+    import shutil
+
     tok_dir = Path("/vol/tokenizers") / TOKENIZER_NAME
     out = Path("/vol/genesis27m") / tag / "A"
+    frozen = Path("/repo/frozen_snapshot_manifest.json")
+    if hashlib.sha256(frozen.read_bytes()).hexdigest() != SNAPSHOT_MANIFEST_SHA256:
+        raise PermissionError("shipped frozen manifest differs from the owner-frozen digest")
+    snapshot = Path("/tmp/snap") / SNAPSHOT_ID  # read-only copy; the shared volume is not modified
+    snapshot.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(Path("/vol/snapshots") / SNAPSHOT_ID / "corpus.parquet", snapshot / "corpus.parquet")
+    shutil.copyfile(frozen, snapshot / "manifest.json")
     if out.exists():
         raise FileExistsError(f"{out} exists; a new experiment version needs a new tag")
     auth = {
