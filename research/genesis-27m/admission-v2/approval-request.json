@@ -1,0 +1,200 @@
+{
+ "created_on": "2026-12-06",
+ "frozen_base": {
+  "bytes": 46598027,
+  "documents": 1537,
+  "snapshot_id": "217e858ec352ec1e3eea65a747dc435e80a0d707cbe4ee0066ea3f7729cfb121"
+ },
+ "gates": {
+  "13_gram_containment_vs_frozen_and_earlier_docs_ge": 0.2,
+  "author_and_url_required": true,
+  "contact_pattern_quarantine": true,
+  "dolly15k": "no-context rows only; contact-pattern rows dropped; exact duplicates dropped",
+  "license_allowlist": [
+   "Apache-2.0",
+   "CC-BY-3.0",
+   "CC-BY-4.0",
+   "CC-BY-SA-3.0",
+   "CC-BY-SA-4.0",
+   "CC0-1.0",
+   "US-PD-pre-1931-publication"
+  ],
+  "min_chars": 400,
+  "oasst1": "synthetic=false, not deleted, review_result, ready_for_export, pii label present and zero, English, no user_id",
+  "sha256_text_match": true
+ },
+ "policy": "automated gates admit/quarantine per record; owner approves per source; exceptions never block a source",
+ "quarantine_exceptions_sha256": "26ec2a864bae151967b46362ece5288a4e04b3af581e4531fd7c37686a0dfc90",
+ "request_sha256": "d24910541b2fc546beb507c0d5fb68a8c458cc1386ecae942b4ae144d3143db4",
+ "risks": [
+  "Share-alike (CC-BY-SA-3.0/4.0): whether a model trained on SA text must itself be SA is legally unsettled. Owner policy needed. Mitigation: weights stay private (HF private repo), per-document attribution list ships with every release. Public weight release needs separate legal review.",
+  "Privacy: contact-pattern regex + OASST pii labels remove known cases; no human read of conversation text. Residual personal data may remain in free-text turns.",
+  "Authorship: 'human-written' for OASST1/Dolly/Common Pile rests on dataset cards and source licensing metadata, not on per-record verification. Wikipedia-derived Dolly rows with context are excluded; no-context rows are admitted on the card's word.",
+  "Common Pile author fields are source-supplied strings (publisher or organization names appear); attribution is carried as given.",
+  "Data volume is the binding limit for language quality (see data_volume in this request), not GPU budget."
+ ],
+ "scenarios": {
+  "accept": {
+   "share_alike": "accept",
+   "stage_a_fresh": {
+    "by_license": {
+     "CC-BY-3.0": 132,
+     "CC-BY-4.0": 1200,
+     "CC-BY-SA-4.0": 798,
+     "CC0-1.0": 34
+    },
+    "by_source": {
+     "common-pile/libretexts_filtered": 677,
+     "common-pile/pressbooks_filtered": 836,
+     "common-pile/public_domain_review_filtered": 651
+    },
+    "by_split": {
+     "test": 69,
+     "train": 2028,
+     "validation": 67
+    },
+    "documents": 2164,
+    "exception_reasons": {
+     "license_not_allowed": 7,
+     "near_duplicate_of_earlier_new_doc": 211,
+     "overlaps_frozen_corpus_1.00": 13,
+     "third_party_rights_marker(courtesy of)": 3,
+     "too_short": 1
+    },
+    "exceptions_common_pile": 219,
+    "exceptions_standard_ebooks": 16,
+    "predicted_snapshot_id": "4a36f0f7b7c7c62f988b225176940e121f156c2e2a9d256c97d747ed61990ac5",
+    "snapshot_scope": "cumulative: frozen 217e858e + fresh documents",
+    "token_positions": 4136366
+   },
+   "stage_b_oasst1": {
+    "branch_gate_counts": {
+     "train:accepted_branches": 10739,
+     "train:branch_does_not_end_with_assistant": 4410,
+     "train:branch_length_or_duplicate": 2645,
+     "train:contact_pattern": 54,
+     "train:deleted_or_unknown": 829,
+     "train:non_english": 45154,
+     "train:not_approved_for_export": 671,
+     "train:positive_privacy_or_content_label": 3486,
+     "train:unknown_pii_label": 1709,
+     "validation:accepted_branches": 535,
+     "validation:branch_does_not_end_with_assistant": 227,
+     "validation:branch_length_or_duplicate": 142,
+     "validation:contact_pattern": 1,
+     "validation:deleted_or_unknown": 40,
+     "validation:non_english": 2379,
+     "validation:not_approved_for_export": 46,
+     "validation:positive_privacy_or_content_label": 190,
+     "validation:unknown_pii_label": 30
+    },
+    "by_split": {
+     "test": 339,
+     "train": 10387,
+     "validation": 535
+    },
+    "conversations": 11261,
+    "predicted_snapshot_id": "0cf58f93597cafb18ea5f7f44bdc0c5b9719926a2496d759f0437d9763dcac22",
+    "token_positions": 5401353
+   },
+   "stage_c_dolly15k": {
+    "by_split": {
+     "test": 331,
+     "train": 9889,
+     "validation": 306
+    },
+    "conversations": 10526,
+    "predicted_snapshot_id": "d73e2174d6170229e07c78b1c48b2cc94441a43cfd2de50c5d6734ee48def593",
+    "skipped": {
+     "contact_pattern": 9,
+     "context_source_attribution_unresolved": 4467
+    },
+    "token_positions": 1633735
+   }
+  },
+  "exclude": {
+   "share_alike": "exclude",
+   "stage_a_fresh": {
+    "by_license": {
+     "CC-BY-3.0": 132,
+     "CC-BY-4.0": 1200,
+     "CC0-1.0": 34
+    },
+    "by_source": {
+     "common-pile/libretexts_filtered": 585,
+     "common-pile/pressbooks_filtered": 781
+    },
+    "by_split": {
+     "test": 38,
+     "train": 1295,
+     "validation": 33
+    },
+    "documents": 1366,
+    "exception_reasons": {
+     "license_not_allowed": 7,
+     "near_duplicate_of_earlier_new_doc": 152,
+     "overlaps_frozen_corpus_1.00": 13,
+     "share_alike_policy_excluded": 857,
+     "third_party_rights_marker(courtesy of)": 3,
+     "too_short": 1
+    },
+    "exceptions_common_pile": 1017,
+    "exceptions_standard_ebooks": 16,
+    "predicted_snapshot_id": "a263b8065c1cc69bfe05f8a8d7fae703b27ab1ba6ed068a6fd573442e7bea423",
+    "snapshot_scope": "cumulative: frozen 217e858e + fresh documents",
+    "token_positions": 2416198
+   },
+   "stage_b_oasst1": {
+    "branch_gate_counts": {
+     "train:accepted_branches": 10739,
+     "train:branch_does_not_end_with_assistant": 4410,
+     "train:branch_length_or_duplicate": 2645,
+     "train:contact_pattern": 54,
+     "train:deleted_or_unknown": 829,
+     "train:non_english": 45154,
+     "train:not_approved_for_export": 671,
+     "train:positive_privacy_or_content_label": 3486,
+     "train:unknown_pii_label": 1709,
+     "validation:accepted_branches": 535,
+     "validation:branch_does_not_end_with_assistant": 227,
+     "validation:branch_length_or_duplicate": 142,
+     "validation:contact_pattern": 1,
+     "validation:deleted_or_unknown": 40,
+     "validation:non_english": 2379,
+     "validation:not_approved_for_export": 46,
+     "validation:positive_privacy_or_content_label": 190,
+     "validation:unknown_pii_label": 30
+    },
+    "by_split": {
+     "test": 339,
+     "train": 10387,
+     "validation": 535
+    },
+    "conversations": 11261,
+    "predicted_snapshot_id": "0cf58f93597cafb18ea5f7f44bdc0c5b9719926a2496d759f0437d9763dcac22",
+    "token_positions": 5401353
+   },
+   "stage_c_dolly15k": {
+    "by_split": {},
+    "conversations": 0,
+    "predicted_snapshot_id": null,
+    "skipped": {
+     "contact_pattern": 9,
+     "context_source_attribution_unresolved": 4467
+    },
+    "token_positions": 0
+   }
+  }
+ },
+ "schema": "genesis27m-admission-request-v2",
+ "sources": {
+  "common-pile": "eb42929764d0c69175d8ff66b8f8d67069eb7a5b0a4d554699574b8e77c52954",
+  "dolly15k": "282f7d495360294184ad50be1fc27c8f34c2f8032f85a9ec015ac7eeba76365f",
+  "oasst1": "282f7d495360294184ad50be1fc27c8f34c2f8032f85a9ec015ac7eeba76365f",
+  "standard-ebooks": "1f497f20ec7003a3a7b9215ddd95057e71956153acacfa683950b5238689c1af"
+ },
+ "tokenizer": {
+  "name": "tokenizer-bpe8192-a1",
+  "sha256": "29302e67cef72d13d06eb02f5089d1a4627ec34bd748c6c64d7a5ceb2917bfd9"
+ }
+}

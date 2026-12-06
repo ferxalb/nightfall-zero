@@ -1,3 +1,5 @@
+> **2026-12-06: superseded for the four Genesis sources by `admission-v2/APPROVAL.md` (one signed approval; exceptions quarantined per record).**
+
 # Genesis 27M lineage: what blocks continued pretraining and Stages B/C (2026-12-06)
 
 Lineage head: `genesis27m-stage-a-b64-20261205` (HF `ferxalb/nightfall-zero-checkpoints`, tag of the same name; `checkpoint.pt` sha256
