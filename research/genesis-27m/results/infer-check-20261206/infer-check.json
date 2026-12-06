@@ -1,0 +1,96 @@
+{
+ "chunk_wy": [
+  {
+   "prompt": "The history of the city begins",
+   "max_abs_logit_diff": 6.67572021484375e-06,
+   "mean_abs_logit_diff": 5.645865144288109e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": ", and, and, and, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the a",
+   "no_state_text": ", and, and, and, the awful, the awful, the awful, the a"
+  },
+  {
+   "prompt": "In this study we measured the concentration of",
+   "max_abs_logit_diff": 6.67572021484375e-06,
+   "mean_abs_logit_diff": 5.454655820358312e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": " 1-year-dimensional (C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C",
+   "no_state_text": " 1-year-dimensional (C-C-C-C-C-C-C-C"
+  },
+  {
+   "prompt": "The court held that",
+   "max_abs_logit_diff": 6.67572021484375e-06,
+   "mean_abs_logit_diff": 5.337672064342769e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": ", and, and, and, and, and, and, and, the only part of her, and she was in her own, and she had not seen her, she had not seen her, she had not seen her own, she had not seen her, she had not seen her, she had not seen",
+   "no_state_text": ", and, and, and, and, and, and, and, the only part of her, and she was"
+  },
+  {
+   "prompt": "She opened the door and saw",
+   "max_abs_logit_diff": 8.58306884765625e-06,
+   "mean_abs_logit_diff": 5.380052812142821e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": " the story, and, and, and, and, and, and, and, the hall, and, and, the huge girls, and, and, and, and, and, and, and, and, the huge girls, and, and, and,",
+   "no_state_text": " the story, and, and, and, and, and, and, and, the hall, and,"
+  },
+  {
+   "prompt": "Water boils at",
+   "max_abs_logit_diff": 6.67572021484375e-06,
+   "mean_abs_logit_diff": 5.655337531607074e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": " Jane Was, and, and, and, and, and, and, and, and, and, and, and, and, the only man, and his own hands, and his own hands, and his own hands, and his own hands, and his own hands, and",
+   "no_state_text": " Jane Was, and, and, and, and, and, and, and, and, and, and"
+  }
+ ],
+ "reference": [
+  {
+   "prompt": "The history of the city begins",
+   "max_abs_logit_diff": 6.67572021484375e-06,
+   "mean_abs_logit_diff": 5.418374371402024e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": ", and, and, and, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the awful, the a",
+   "no_state_text": ", and, and, and, the awful, the awful, the awful, the a"
+  },
+  {
+   "prompt": "In this study we measured the concentration of",
+   "max_abs_logit_diff": 6.67572021484375e-06,
+   "mean_abs_logit_diff": 5.405464662544546e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": " 1-year-dimensional (C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C-C",
+   "no_state_text": " 1-year-dimensional (C-C-C-C-C-C-C-C"
+  },
+  {
+   "prompt": "The court held that",
+   "max_abs_logit_diff": 7.62939453125e-06,
+   "mean_abs_logit_diff": 5.44425915904867e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": ", and, and, and, and, and, and, and, the only part of her, and she was in her own, and she had not seen her, she had not seen her, she had not seen her own, she had not seen her, she had not seen her, she had not seen",
+   "no_state_text": ", and, and, and, and, and, and, and, the only part of her, and she was"
+  },
+  {
+   "prompt": "She opened the door and saw",
+   "max_abs_logit_diff": 6.67572021484375e-06,
+   "mean_abs_logit_diff": 5.306605430632771e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": " the story, and, and, and, and, and, and, and, the hall, and, and, the huge girls, and, and, and, and, and, and, and, and, the huge girls, and, and, and,",
+   "no_state_text": " the story, and, and, and, and, and, and, and, the hall, and,"
+  },
+  {
+   "prompt": "Water boils at",
+   "max_abs_logit_diff": 6.67572021484375e-06,
+   "mean_abs_logit_diff": 5.577763886321918e-07,
+   "teacher_forced_argmax_matches_incremental": 1.0,
+   "incremental_equals_no_state_greedy_first24": true,
+   "incremental_text": " Jane Was, and, and, and, and, and, and, and, and, and, and, and, and, the only man, and his own hands, and his own hands, and his own hands, and his own hands, and his own hands, and",
+   "no_state_text": " Jane Was, and, and, and, and, and, and, and, and, and, and"
+  }
+ ]
+}

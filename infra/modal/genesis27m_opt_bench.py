@@ -1126,10 +1126,127 @@ def run_stage_a(tag: str, config_json: str) -> str:
     return json.dumps({"summary": summary, "manifest_tag": tag})
 
 
+@app.function(
+    image=image,
+    cpu=(4.0, 4.0),
+    memory=(8192, 8192),
+    timeout=900,
+    retries=0,
+    max_containers=1,
+    volumes={"/vol/tokenizers": tokenizers_volume, "/vol/genesis27m": output_volume},
+    block_network=True,
+)
+def run_infer_check(ckpt_rel: str, config_json: str) -> str:
+    """CPU only. Incremental (state-carrying) decoding vs full-sequence logits on a saved checkpoint, hand-written prompts."""
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+    from rina.architecture.foundation import Foundation
+    from rina.data.learning.tokenizer import Tokenizer
+    from rina.training.f3_eval import generate_incremental
+
+    cfg = json.loads(config_json)
+    torch.set_num_threads(4)
+    ck = torch.load(Path("/vol/genesis27m") / ckpt_rel, map_location="cpu", weights_only=False)
+    base = Tokenizer(Path("/vol/tokenizers") / TOKENIZER_NAME, SNAPSHOT_ID)
+    banned = (base.pad_id, base.sp.unk_id())
+    results = {}
+    for backend in ("chunk_wy", "reference"):
+        mcfg = FoundationConfig(**{**cfg["model"], "temporal_backend": backend, "expert_backend": "grouped"})
+        model = Foundation(mcfg).eval()
+        model.load_state_dict(ck["model"])
+        rows = []
+        for text in OPEN_PROMPTS[:5]:
+            ids = base.encode(text)
+            gen, step_logits = generate_incremental(model, ids, 64, "cpu", banned)
+            full_ids = torch.tensor([ids + gen], dtype=torch.long)
+            with torch.no_grad():
+                logits, _, _, _ = model(full_ids)
+            full = logits[0, len(ids) - 1 : len(ids) + len(gen) - 1].float().clone()
+            for b in banned:
+                full[:, b] = -torch.inf
+            inc = step_logits.float()
+            finite = torch.isfinite(inc) & torch.isfinite(full)
+            diff = (inc - full).abs()[finite]
+            # teacher-forced greedy from full-sequence logits must reproduce the incrementally generated tokens
+            full_arg = full.argmax(-1).tolist()
+            # greedy with NO carried state: full forward on the growing prefix each step
+            cur = list(ids)
+            nostate = []
+            for _ in range(24):
+                with torch.no_grad():
+                    lg, _, _, _ = model(torch.tensor([cur], dtype=torch.long))
+                sc = lg[0, -1].float().clone()
+                for b in banned:
+                    sc[b] = -torch.inf
+                nxt = int(sc.argmax())
+                nostate.append(nxt)
+                cur.append(nxt)
+            rows.append({
+                "prompt": text,
+                "max_abs_logit_diff": float(diff.max()),
+                "mean_abs_logit_diff": float(diff.mean()),
+                "teacher_forced_argmax_matches_incremental": sum(a == b for a, b in zip(full_arg, gen, strict=True)) / len(gen),
+                "incremental_equals_no_state_greedy_first24": nostate == gen[:24],
+                "incremental_text": base.decode(gen),
+                "no_state_text": base.decode(nostate),
+            })
+        results[backend] = rows
+    return json.dumps(results)
+
+
+@app.function(
+    image=image,
+    cpu=(4.0, 4.0),
+    memory=(8192, 8192),
+    timeout=900,
+    retries=0,
+    max_containers=1,
+    volumes={"/vol/tokenizers": tokenizers_volume, "/vol/genesis27m": output_volume},
+    block_network=True,
+)
+def run_generate(ckpts_json: str, prompts_json: str, config_json: str, new_tokens: int = 80) -> str:
+    """CPU only. Plain decoding (greedy, and nucleus T0.8/p0.95 seeds 1-2; no repetition penalty) of hand-written prompts
+    from several saved checkpoints. Inference only; outputs are never corpus-eligible."""
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+    from rina.architecture.foundation import Foundation
+    from rina.data.learning.tokenizer import Tokenizer
+    from rina.training.f3_eval import _repetition, generate_incremental
+    from rina.training.f3_sampling import sample_incremental
+
+    cfg = json.loads(config_json)
+    torch.set_num_threads(4)
+    base = Tokenizer(Path("/vol/tokenizers") / TOKENIZER_NAME, SNAPSHOT_ID)
+    banned = (base.pad_id, base.sp.unk_id())
+    out = {}
+    for rel in json.loads(ckpts_json):
+        ck = torch.load(Path("/vol/genesis27m") / rel, map_location="cpu", weights_only=False)
+        model = Foundation(FoundationConfig(**{**cfg["model"], "temporal_backend": "chunk_wy", "expert_backend": "grouped"})).eval()
+        model.load_state_dict(ck["model"])
+        rows = []
+        for text in json.loads(prompts_json):
+            ids = base.encode(text)
+            g, _ = generate_incremental(model, ids, new_tokens, "cpu", banned)
+            smp = []
+            for seed in (1, 2):
+                sid, _ = sample_incremental(model, ids, new_tokens, "cpu", banned, seed, 0.8, 0.95)
+                smp.append({"seed": seed, "text": base.decode(sid), **_repetition(sid)})
+            rows.append({"prompt": text, "greedy": base.decode(g), **_repetition(g), "sampled": smp})
+        out[rel] = rows
+    return json.dumps(out, ensure_ascii=False)
+
+
 @app.local_entrypoint()
 def main(mode: str = "bench", run_id: str = "r1", candidate_json: str = "{}", steps: int = 200) -> None:
     if mode == "bench":
         print(run_opt_bench.remote(run_id))
+    elif mode == "generate":
+        payload = json.loads(candidate_json)  # run_id = JSON list of checkpoint paths on the volume
+        print(run_generate.remote(run_id, json.dumps(payload["prompts"]), json.dumps(payload["config"])))
+    elif mode == "infer_check":
+        print(run_infer_check.remote(run_id, candidate_json))
     elif mode == "stage_a":
         print(run_stage_a.remote(run_id, candidate_json))
     elif mode == "validate":
