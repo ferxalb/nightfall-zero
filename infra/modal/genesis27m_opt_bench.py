@@ -37,7 +37,7 @@ if modal.is_local():
     image = (
         modal.Image.debian_slim(python_version="3.11")
         .apt_install("gcc", "g++", "git")
-        .uv_sync(str(ROOT), extras=["neural", "tokenizer", "cloud"], frozen=True, extra_options="--no-install-project")
+        .uv_sync(str(ROOT), extras=["neural", "tokenizer", "cloud", "dev"], frozen=True, extra_options="--no-install-project")
         .run_commands(
             "printf 'torch==2.15.0\\ntriton==3.9.0\\n' > /tmp/c.txt"
             " && /.uv/uv pip install --python /.uv/.venv/bin/python -c /tmp/c.txt flash-linear-attention liger-kernel"
@@ -47,7 +47,7 @@ if modal.is_local():
         .env(ENV)
         .workdir("/repo")
     )
-    for _dir in ("src", "infra", "scripts", "configs", "research/foundation"):
+    for _dir in ("src", "infra", "scripts", "configs", "research/foundation", "tests"):
         image = image.add_local_dir(ROOT / _dir, f"/repo/{_dir}")
     image = image.add_local_file(ROOT / "pyproject.toml", "/repo/pyproject.toml").add_local_file(
         ROOT / "uv.lock", "/repo/uv.lock"
@@ -964,11 +964,163 @@ def run_real_parity(run_id: str, candidate_json: str, steps: int = 200) -> str:
     return json.dumps(out)
 
 
+@app.function(
+    image=image,
+    gpu=GPU_ID_A100_80GB,
+    region=["us"],
+    cpu=(4.0, 4.0),
+    memory=(24576, 24576),
+    timeout=900,
+    startup_timeout=300,
+    retries=0,
+    max_containers=1,
+    volumes={"/vol/genesis27m": output_volume},
+    block_network=True,
+)
+def run_validate(run_id: str) -> str:
+    """Operator/step-0 parity vs the FP64 reference and the torch unit tests, on the committed code (no sweep)."""
+    import subprocess
+
+    gpu = _check_a100()
+    out_dir = Path("/vol/genesis27m/opt-bench") / run_id
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = {
+        "gpu": gpu.name,
+        "packages": _pkg_info(),
+        "temporal_parity": _test_temporal_backends(),
+        "expert_parity": _test_expert_backends(),
+        "loss_parity": _test_loss_backends(),
+        "step0_model_parity": _step0_model_parity(),
+    }
+    proc = subprocess.run(
+        ["python", "-m", "pytest", "-q", "-x", "-p", "no:cacheprovider",
+         "tests/unit/test_temporal.py", "tests/unit/test_cell.py", "tests/unit/test_foundation.py",
+         "tests/unit/test_fused_ce.py", "tests/unit/test_optimized.py", "tests/unit/test_train_step.py", "tests/unit/test_fi.py"],
+        cwd="/repo", capture_output=True, text=True, env={**os.environ, "PYTHONPATH": "src:."},
+    )
+    out["pytest"] = {"returncode": proc.returncode, "tail": (proc.stdout + proc.stderr)[-3000:]}
+    (out_dir / "validate.json").write_text(json.dumps(out, indent=2, sort_keys=True) + "\n")
+    output_volume.commit()
+    return json.dumps(out)
+
+
+SNAPSHOT_MANIFEST_SHA256 = "e0815ddc5361c8816786259f33e3ce7f8cf947beb0a7e73c3175b4eff328691a"
+TOKENIZER_MANIFEST_SHA256 = "1af063e3eb153fcee739d23ea8d47aa63e1397579d1039103bb4401db6fdf54b"
+OPEN_PROMPTS = (
+    "The history of the city begins",
+    "In this study we measured the concentration of",
+    "The court held that",
+    "She opened the door and saw",
+    "Water boils at",
+    "The most important reason to read is",
+    "Once upon a time",
+    "The first law of thermodynamics states that",
+)
+
+
+@app.function(
+    image=image,
+    gpu=GPU_ID_A100_80GB,
+    region=["us"],
+    cpu=(4.0, 4.0),
+    memory=(24576, 24576),
+    timeout=2400,
+    startup_timeout=300,
+    retries=0,
+    max_containers=1,
+    volumes={"/vol/snapshots": snapshots_volume, "/vol/tokenizers": tokenizers_volume, "/vol/genesis27m": output_volume},
+    block_network=True,
+)
+def run_stage_a(tag: str, config_json: str) -> str:
+    """Genesis 27M Stage A with the validated B64 stack on the frozen v1+A1 snapshot, then real generations."""
+    import hashlib
+
+    import torch
+
+    from rina.architecture.config import FoundationConfig
+    from rina.architecture.foundation import Foundation
+    from rina.data.learning import fast
+    from rina.data.learning.tokenizer import Tokenizer
+    from rina.training.f3_eval import _repetition, generate_incremental, generation_prompts
+    from rina.training.f3_sampling import sample_incremental
+    from rina.training.fi import config_sha256, run
+
+    gpu = _check_a100()
+    cfg = json.loads(config_json)
+    snapshot = Path("/vol/snapshots") / SNAPSHOT_ID
+    tok_dir = Path("/vol/tokenizers") / TOKENIZER_NAME
+    out = Path("/vol/genesis27m") / tag / "A"
+    if out.exists():
+        raise FileExistsError(f"{out} exists; a new experiment version needs a new tag")
+    auth = {
+        "owner": "Fernando Albornoz",
+        "approver": "owner, interactive session-scope authorization (CLAUDE.md 2026-12-05 scope; chat: resume remote execution within original $10)",
+        "signed_on": "2026-12-05",
+        "action": "first-intelligence-campaign",
+        "configs": {cfg["name"]: config_sha256(cfg)},
+        "snapshot": SNAPSHOT_ID,
+        "snapshot_manifest_sha256": SNAPSHOT_MANIFEST_SHA256,
+        "tokenizer_manifest_sha256": TOKENIZER_MANIFEST_SHA256,
+    }
+    t0 = time.perf_counter()
+    summary = run(cfg, snapshot, tok_dir, out, authorization=auth, persist=output_volume.commit)
+    train_wall = time.perf_counter() - t0
+    (out / "authorization.json").write_text(json.dumps(auth, indent=1, sort_keys=True) + "\n")
+
+    # real generations from the best-validation checkpoint (weights loaded into a chunk_wy/grouped copy; parity validated)
+    best = out / summary["best_checkpoint"]
+    ck = torch.load(best, map_location="cpu", weights_only=False)
+    mcfg = FoundationConfig(**{**cfg["model"], "temporal_backend": "chunk_wy", "expert_backend": "grouped"})
+    model = Foundation(mcfg).to("cuda").eval()
+    model.load_state_dict(ck["model"])
+    base = Tokenizer(tok_dir, SNAPSHOT_ID)
+    ctok = fast.CachedTokenizer(base)
+    banned = (base.pad_id, base.sp.unk_id())
+    val_docs = fast.verified_rows(snapshot, "validation")
+    domains = fast.domain_map([*fast.verified_rows(snapshot, "train"), *val_docs])
+    items = []
+    for pr in generation_prompts(val_docs, ctok, domains, new_tokens=96):
+        g, _ = generate_incremental(model, pr["prompt_ids"], 96, "cuda", banned)
+        ref = pr["reference_ids"]
+        items.append({
+            "kind": "validation", "domain": pr["domain"], "document_id": pr["document_id"],
+            "prompt": base.decode(pr["prompt_ids"]), "reference": base.decode(ref), "greedy": base.decode(g),
+            "token_agreement_with_reference": sum(a == b for a, b in zip(g, ref, strict=False)) / max(len(ref), 1),
+            **_repetition(g),
+        })
+    for text in OPEN_PROMPTS:
+        ids = base.encode(text)
+        g, _ = generate_incremental(model, ids, 96, "cuda", banned)
+        samples = []
+        for seed in (1, 2, 3):
+            sid, lp = sample_incremental(model, ids, 96, "cuda", banned, seed, 0.8, 0.95)
+            samples.append({"seed": seed, "text": base.decode(sid), **_repetition(sid)})
+        items.append({"kind": "open", "prompt": text, "greedy": base.decode(g), **_repetition(g), "sampled_T0.8_p0.95": samples})
+    gens = {
+        "checkpoint": summary["best_checkpoint"], "checkpoint_sha256": summary["best_checkpoint_sha256"],
+        "corpus_eligible": False, "items": items,
+    }
+    (out / "generations.json").write_text(json.dumps(gens, indent=1, ensure_ascii=False) + "\n")
+    manifest = {
+        "tag": tag, "config_sha256": config_sha256(cfg), "seed": cfg["seed"], "snapshot_id": SNAPSHOT_ID,
+        "snapshot_manifest_sha256": SNAPSHOT_MANIFEST_SHA256, "tokenizer_manifest_sha256": TOKENIZER_MANIFEST_SHA256,
+        "gpu": gpu.name, "checkpoint_sha256": {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(out.glob("*.pt"))},
+        "packages": _pkg_info(), "run_wall_seconds": train_wall,
+    }
+    (out / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n")
+    output_volume.commit()
+    return json.dumps({"summary": summary, "manifest_tag": tag})
+
+
 @app.local_entrypoint()
 def main(mode: str = "bench", run_id: str = "r1", candidate_json: str = "{}", steps: int = 200) -> None:
     if mode == "bench":
         print(run_opt_bench.remote(run_id))
+    elif mode == "stage_a":
+        print(run_stage_a.remote(run_id, candidate_json))
+    elif mode == "validate":
+        print(run_validate.remote(run_id))
     elif mode == "parity":
         print(run_real_parity.remote(run_id, candidate_json, steps))
     else:
-        raise ValueError("mode must be bench or parity")
+        raise ValueError("mode must be bench, validate or parity")

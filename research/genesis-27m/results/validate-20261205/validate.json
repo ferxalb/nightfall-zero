@@ -1,0 +1,327 @@
+{
+ "expert_parity": {
+  "balanced/grouped_mm/bf16": {
+   "max_param_grad_err": 0.005918972194194794,
+   "ok": true,
+   "out_rel_l2": 0.00581023097038269,
+   "w_grad_rel_l2": 0.006070563569664955,
+   "z_grad_rel_l2": 0.005837635602802038
+  },
+  "balanced/grouped_mm/fp32": {
+   "max_param_grad_err": 8.191990445993724e-07,
+   "ok": true,
+   "out_rel_l2": 7.870924605413165e-07,
+   "w_grad_rel_l2": 7.798654451107723e-07,
+   "z_grad_rel_l2": 8.038392138587369e-07
+  },
+  "collapsed/grouped_mm/bf16": {
+   "max_param_grad_err": 0.00614076666533947,
+   "ok": true,
+   "out_rel_l2": 0.005814544390887022,
+   "w_grad_rel_l2": 0.006043975241482258,
+   "z_grad_rel_l2": 0.005829426925629377
+  },
+  "collapsed/grouped_mm/fp32": {
+   "max_param_grad_err": 1.094135882340197e-06,
+   "ok": true,
+   "out_rel_l2": 1.5183508139671176e-07,
+   "w_grad_rel_l2": 1.9257839767305995e-07,
+   "z_grad_rel_l2": 8.61361343140743e-07
+  },
+  "empty_experts/grouped_mm/bf16": {
+   "max_param_grad_err": 0.00591256283223629,
+   "ok": true,
+   "out_rel_l2": 0.005806348752230406,
+   "w_grad_rel_l2": 0.006058531813323498,
+   "z_grad_rel_l2": 0.005833771079778671
+  },
+  "empty_experts/grouped_mm/fp32": {
+   "max_param_grad_err": 8.434359415332437e-07,
+   "ok": true,
+   "out_rel_l2": 7.70175461184408e-07,
+   "w_grad_rel_l2": 7.770646561766625e-07,
+   "z_grad_rel_l2": 7.952671126076893e-07
+  }
+ },
+ "gpu": "NVIDIA A100 80GB PCIe",
+ "loss_parity": {
+  "cce/bf16": {
+   "ce_abs_diff": 1.9073486328125e-06,
+   "h_grad_rel_l2": 0.007109267637133598,
+   "ok": true,
+   "w_grad_rel_l2": 0.0065313298255205154,
+   "zero_count_ce": 0.0
+  },
+  "chunked/bf16": {
+   "ce_abs_diff": 9.5367431640625e-07,
+   "h_grad_rel_l2": 0.0031142167281359434,
+   "ok": true,
+   "w_grad_rel_l2": 0.002351005095988512,
+   "zero_count_ce": 0.0
+  },
+  "chunked/fp32": {
+   "ce_abs_diff": 0.0,
+   "h_grad_rel_l2": 1.0492341289136675e-06,
+   "ok": true,
+   "w_grad_rel_l2": 1.9697865809575887e-06,
+   "zero_count_ce": 0.0
+  },
+  "liger/bf16": {
+   "ce_abs_diff": 0.0,
+   "h_grad_rel_l2": 0.003323185723274946,
+   "ok": true,
+   "w_grad_rel_l2": 0.00408241618424654,
+   "zero_count_ce": 0.0
+  },
+  "liger/fp32": {
+   "ce_abs_diff": 0.0,
+   "h_grad_rel_l2": 1.1512257742651855e-06,
+   "ok": true,
+   "w_grad_rel_l2": 1.7078161818062654e-06,
+   "zero_count_ce": 0.0
+  }
+ },
+ "packages": {
+  "cut-cross-entropy": {
+   "license": null,
+   "version": "25.1.1"
+  },
+  "flash-linear-attention": {
+   "license": "MIT",
+   "version": "0.6.1"
+  },
+  "liger-kernel": {
+   "license": "BSD 2-CLAUSE LICENSE\nCopyright 2024 LinkedIn Corporation \nAll Rights Reserved.\nRedistribution and use in source and binary forms, with or\nwithout modification, are permitted provided that the following\nconditions are met:\n1. Redistributions of source code must retain the above copyright\nnotice, this list of conditions and the following disclaimer.\n2. Redistributions in binary form must reproduce the above\ncopyright notice, this list of conditions and the following\ndisclaimer in the documentation and/or other materials provided\nwith the distribution.\nTHIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n\"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\nLIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\nA PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\nHOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\nSPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\nLIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\nDATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\nTHEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\nOF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n",
+   "version": "0.8.6"
+  },
+  "torch": {
+   "license": "Apache-2.0 AND Apache-2.0 WITH LLVM-exception AND BSD-2-Clause AND BSD-3-Clause AND BSL-1.0 AND ISC AND MIT AND Zlib",
+   "version": "2.15.0"
+  },
+  "triton": {
+   "license": "MIT",
+   "version": "3.9.0"
+  }
+ },
+ "pytest": {
+  "returncode": 0,
+  "tail": "........................................................................ [ 28%]\n........................................................................ [ 56%]\n........................................................................ [ 84%]\n........................................                                 [100%]\n=============================== warnings summary ===============================\ntests/unit/test_foundation.py::test_padding_invariance[canonical-chunk]\n  /repo/tests/unit/test_foundation.py:140: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n  Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n    assert math.isclose(float(ce_b), float(manual), rel_tol=1e-5)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n256 passed, 1 warning in 10.73s\n"
+ },
+ "step0_model_parity": {
+  "arms": {
+   "bf16_sel/fla/grouped/liger": {
+    "metrics": {
+     "balance_abs_diff": 2.86102294921875e-06,
+     "ce_abs_diff": 0.0002040863037109375,
+     "grad_rel_l2_global": 0.02413700334727764,
+     "grad_rel_l2_max_param": 0.08073132485151291,
+     "plastic_a_init_max_grad": 0.0,
+     "route_flip_frac": 0.005958230958230958,
+     "state_rel_l2": 0.010387521237134933
+    },
+    "ok": false
+   },
+   "bf16_sel/fla/grouped_mm/chunked": {
+    "metrics": {
+     "balance_abs_diff": 2.86102294921875e-06,
+     "ce_abs_diff": 0.00020503997802734375,
+     "grad_rel_l2_global": 0.02403482049703598,
+     "grad_rel_l2_max_param": 0.08075924217700958,
+     "plastic_a_init_max_grad": 0.0,
+     "route_flip_frac": 0.005958230958230958,
+     "state_rel_l2": 0.010387521237134933
+    },
+    "ok": false
+   },
+   "bf16_sel/fla/grouped_mm/liger": {
+    "metrics": {
+     "balance_abs_diff": 2.86102294921875e-06,
+     "ce_abs_diff": 0.0002040863037109375,
+     "grad_rel_l2_global": 0.024136999621987343,
+     "grad_rel_l2_max_param": 0.08072209358215332,
+     "plastic_a_init_max_grad": 0.0,
+     "route_flip_frac": 0.005958230958230958,
+     "state_rel_l2": 0.010387521237134933
+    },
+    "ok": false
+   },
+   "bf16_sel/triton_wy/grouped/chunked": {
+    "metrics": {
+     "balance_abs_diff": 1.0728836059570312e-06,
+     "ce_abs_diff": 0.000148773193359375,
+     "grad_rel_l2_global": 0.024077340960502625,
+     "grad_rel_l2_max_param": 0.0825827494263649,
+     "plastic_a_init_max_grad": 0.0,
+     "route_flip_frac": 0.006081081081081081,
+     "state_rel_l2": 0.0105791250243783
+    },
+    "ok": true
+   },
+   "bf16_sel/triton_wy/grouped_mm/liger": {
+    "metrics": {
+     "balance_abs_diff": 1.0728836059570312e-06,
+     "ce_abs_diff": 0.000148773193359375,
+     "grad_rel_l2_global": 0.024174921214580536,
+     "grad_rel_l2_max_param": 0.08258742839097977,
+     "plastic_a_init_max_grad": 0.0,
+     "route_flip_frac": 0.006081081081081081,
+     "state_rel_l2": 0.0105791250243783
+    },
+    "ok": true
+   },
+   "bf16_sel_fp32head/fla/grouped_mm/liger": {
+    "metrics": {
+     "balance_abs_diff": 2.86102294921875e-06,
+     "ce_abs_diff": 0.0001888275146484375,
+     "grad_rel_l2_global": 0.023899933323264122,
+     "grad_rel_l2_max_param": 0.08061136305332184,
+     "plastic_a_init_max_grad": 0.0,
+     "route_flip_frac": 0.005958230958230958,
+     "state_rel_l2": 0.010387521237134933
+    },
+    "ok": true
+   },
+   "bf16_sel_fp32head/triton_wy/grouped/chunked": {
+    "metrics": {
+     "balance_abs_diff": 1.0728836059570312e-06,
+     "ce_abs_diff": 0.00013637542724609375,
+     "grad_rel_l2_global": 0.02395079843699932,
+     "grad_rel_l2_max_param": 0.08255261927843094,
+     "plastic_a_init_max_grad": 0.0,
+     "route_flip_frac": 0.006081081081081081,
+     "state_rel_l2": 0.0105791250243783
+    },
+    "ok": true
+   },
+   "tf32/chunk_wy/grouped/ignore_index": {
+    "metrics": {
+     "balance_abs_diff": 1.0728836059570312e-06,
+     "ce_abs_diff": 8.96453857421875e-05,
+     "grad_rel_l2_global": 0.00897661130875349,
+     "grad_rel_l2_max_param": 0.03582671284675598,
+     "plastic_a_init_max_grad": 0.0,
+     "route_flip_frac": 0.0015356265356265355,
+     "state_rel_l2": 0.0020848894491791725
+    },
+    "ok": true
+   }
+  },
+  "ref_balance": 1.0009750127792358,
+  "ref_ce": 9.14816665649414,
+  "ref_plastic_a_max_grad": 0.0
+ },
+ "temporal_parity": {
+  "clean/chunk_wy": {
+   "grad_rel_l2_by_input": [
+    1.8459157047345798e-07,
+    2.3494780521104985e-07,
+    2.2275996514053986e-07,
+    2.5708305884108995e-07,
+    2.3639596236080251e-07,
+    2.1833382390923362e-07
+   ],
+   "max_grad_rel_l2": 2.5708305884108995e-07,
+   "ok": true,
+   "s_rel_l2": 1.2334007237768674e-07,
+   "y_rel_l2": 1.8087560249568924e-07
+  },
+  "clean/fla": {
+   "grad_rel_l2_by_input": [
+    0.0008038679952733219,
+    0.0008630735683254898,
+    0.0017615754622966051,
+    0.000853878038469702,
+    0.001786916283890605,
+    0.0007852758280932903
+   ],
+   "max_grad_rel_l2": 0.001786916283890605,
+   "ok": true,
+   "s_rel_l2": 0.0007736093830317259,
+   "y_rel_l2": 0.001467172522097826
+  },
+  "clean/fla_bf16io": {
+   "grad_rel_l2_by_input": [
+    0.004542651120573282,
+    0.004498517140746117,
+    0.004197699949145317,
+    0.0045732371509075165,
+    0.004192644730210304,
+    0.0024456933606415987
+   ],
+   "max_grad_rel_l2": 0.0045732371509075165,
+   "ok": true,
+   "s_rel_l2": 0.0037113388534635305,
+   "y_rel_l2": 0.004535299725830555
+  },
+  "clean/triton_wy": {
+   "grad_rel_l2_by_input": [
+    1.7341197633413685e-07,
+    2.260176898971622e-07,
+    2.5225358513125684e-07,
+    2.484796652879595e-07,
+    2.649833845680405e-07,
+    2.1823758800110227e-07
+   ],
+   "max_grad_rel_l2": 2.649833845680405e-07,
+   "ok": true,
+   "s_rel_l2": 8.64376730191907e-08,
+   "y_rel_l2": 1.701297520639855e-07
+  },
+  "reset_pad/chunk_wy": {
+   "grad_rel_l2_by_input": [
+    1.8227483167265746e-07,
+    2.3207883259601658e-07,
+    2.2147915501591342e-07,
+    2.5482503929197264e-07,
+    2.3823837125291902e-07,
+    0.0
+   ],
+   "max_grad_rel_l2": 2.5482503929197264e-07,
+   "ok": true,
+   "s_rel_l2": 1.1772009855803844e-07,
+   "y_rel_l2": 1.7968901033782458e-07
+  },
+  "reset_pad/fla": {
+   "grad_rel_l2_by_input": [
+    0.0008071694173850119,
+    0.0008652976248413324,
+    0.0017613032832741737,
+    0.0008881065878085792,
+    0.0017625726759433746,
+    957832101888.0
+   ],
+   "max_grad_rel_l2": 957832101888.0,
+   "ok": true,
+   "s_rel_l2": 0.0007744852337054908,
+   "y_rel_l2": 0.001472933916375041
+  },
+  "reset_pad/fla_bf16io": {
+   "grad_rel_l2_by_input": [
+    0.004503642208874226,
+    0.004452130291610956,
+    0.004154582042247057,
+    0.004678110592067242,
+    0.004113709554076195,
+    958158995456.0
+   ],
+   "max_grad_rel_l2": 958158995456.0,
+   "ok": true,
+   "s_rel_l2": 0.0036824559792876244,
+   "y_rel_l2": 0.004512108862400055
+  },
+  "reset_pad/triton_wy": {
+   "grad_rel_l2_by_input": [
+    1.7105794825056364e-07,
+    2.236244114328656e-07,
+    2.499119489129953e-07,
+    2.4866761805242277e-07,
+    2.6396048724564025e-07,
+    0.0
+   ],
+   "max_grad_rel_l2": 2.6396048724564025e-07,
+   "ok": true,
+   "s_rel_l2": 8.634813752905757e-08,
+   "y_rel_l2": 1.6897438115393015e-07
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
-  "name": "genesis27m-stage-a-b64-candidate",
+  "name": "genesis27m-stage-a-b64",
   "model": {
     "vocab": 8192,
     "width": 640,
